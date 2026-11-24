@@ -786,8 +786,9 @@
   /* ============ Desktop dropdown-interaktion ============
      JS-styrd (.is-open), inte ren :hover/:focus-within -- se kravet
      "hover OCH klick OCH tangentbord". En panel åt gången; kort
-     öppnings-fördröjning (skydd mot att pekaren bara passerar över
-     navet) och kort stängnings-fördröjning (tid att flytta pekaren
+     kort öppnings-fördröjning när ingen panel är öppen (skydd mot att
+     pekaren bara passerar navet), direkt byte mellan öppna paneler och
+     stängnings-fördröjning (tid att flytta pekaren
      från länken till panelen -- själva panelen ligger DOM-mässigt
      inuti .hz8-cat-item, så mouseleave på hela item-wrappern täcker
      redan förflyttningen dit, ingen separat panel-hover-koppling
@@ -796,7 +797,7 @@
     var items = Array.prototype.slice.call(header.querySelectorAll(".hz8-cat-item[data-hz8-cat]"));
     if (!items.length) return;
 
-    var OPEN_DELAY = 120;
+    var OPEN_DELAY = 45;
     var CLOSE_DELAY = 220;
     var openTimer = null;
     var closeTimer = null;
@@ -841,7 +842,7 @@
       var trigger = item.querySelector(".hz8-cat");
       if (!trigger) return;
 
-      item.addEventListener("mouseenter", function () { openItem(item, false); });
+      item.addEventListener("mouseenter", function () { openItem(item, !!current); });
       item.addEventListener("mouseleave", function () { closeItem(item, false); });
 
       /* Toppnivålänken är en riktig länk till formatets egen sida (Vapes ->
