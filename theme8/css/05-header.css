@@ -385,14 +385,12 @@ html.hz8 .hz8-header-nav .hz8-cat-item{ position:relative; }
    Dropdown-panel -- JS-styrd (.is-open), INTE ren :hover/:focus-within.
    Se initDropdowns() i 05-header.js för öppning/stängning (hover-
    intent-fördröjning, klick, tangentbord, en åt gången, Escape,
-   klick utanför). CSS här sköter bara det VISUELLA (opacity/transform/
-   blur), aldrig show/hide-logiken själv. */
+   klick utanför). CSS här sköter bara det VISUELLA (opacity/transform),
+   aldrig show/hide-logiken själv. */
 html.hz8 .hz8-header-nav .hz8-dropdown{
   position:absolute; top:calc(100% + 14px); left:50%;
-  transform:translateX(-50%) translateY(6px);
-  background:color-mix(in srgb, var(--hz8-surface) 94%, transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
-  backdrop-filter:blur(22px) saturate(160%);
+  transform:translateX(-50%) translateY(4px);
+  background:color-mix(in srgb, var(--hz8-surface) 98%, transparent);
   border:1px solid color-mix(in srgb, var(--hz8-ink) 9%, transparent);
   border-radius:18px;
   box-shadow:0 20px 48px color-mix(in srgb, var(--hz8-ink) 16%, transparent);
@@ -400,8 +398,7 @@ html.hz8 .hz8-header-nav .hz8-dropdown{
   width:min(72vw, 560px);
   color:var(--hz8-ink);
   opacity:0; visibility:hidden; pointer-events:none;
-  transition:opacity 220ms var(--hz8-ease), transform 220ms var(--hz8-ease), filter 220ms var(--hz8-ease);
-  filter:blur(4px);
+  transition:opacity 150ms var(--hz8-ease), transform 150ms var(--hz8-ease);
   z-index:5;
   /* KORRIGERING (2026-09-24, Serier+Format-utökningen gjorde panelen
      betydligt högre): Nyehandels egen native ".main-wrapper" har
@@ -420,14 +417,13 @@ html.hz8 .hz8-header-nav .hz8-dropdown{
 html.hz8 .hz8-header-nav .hz8-cat-item.is-open .hz8-dropdown{
   opacity:1; visibility:visible; pointer-events:auto;
   transform:translateX(-50%) translateY(0);
-  filter:blur(0);
 }
 /* CBD sitter näst längst till höger i navet -- ett centrerat 560px-brett
    Kort skulle skjuta ut över headerns högerkant vid 1440px (uppmätt).
    Höger-ankrat i stället för sina egna, smalare gruppstorlekar. */
 html.hz8 .hz8-header-nav .hz8-cat-item[data-hz8-cat="cbd"] .hz8-dropdown{
   left:auto; right:-24px;
-  transform:translateY(6px);
+  transform:translateY(4px);
 }
 html.hz8 .hz8-header-nav .hz8-cat-item[data-hz8-cat="cbd"].is-open .hz8-dropdown{
   transform:translateY(0);
