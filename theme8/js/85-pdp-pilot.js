@@ -634,7 +634,9 @@
       sf.querySelector(".hz8-pp__legend-text").textContent = "Välj " + label();
       var tl = sf.querySelector(".hz8-pp__tiles");
       tl.setAttribute("aria-label", "Välj " + label() + ", " + S.values.length + " alternativ");
-      tl.innerHTML = S.values.map(function (x) { return '<button type="button" class="hz8-pp__tile" aria-pressed="false" data-value="' + esc(x.id) + '"><span class="hz8-pp__tile-name">' + esc(x.name) + '</span><span class="hz8-pp__tile-stock"></span></button>'; }).join("");
+      /* TASK 26: prefixnamn ("Buds – Yoda Ice Cream") visar strainen som
+         namn och formatet i statusraden; övriga namn oförändrade. */
+      tl.innerHTML = S.values.map(function (x) { return '<button type="button" class="hz8-pp__tile" aria-pressed="false" data-value="' + esc(x.id) + '"><span class="hz8-pp__tile-name">' + esc(formatPrefix(x.name) ? formatPrefix(x.name)[0] : x.name) + '</span><span class="hz8-pp__tile-stock"></span></button>'; }).join("");
     }
     var help = sf.querySelector(".hz8-pp__help"), ht = strainHelp();
     if (help.textContent !== ht) help.textContent = ht;
@@ -654,6 +656,8 @@
       /* Storlek: värdets eget pris (storlekar har egna priser). Övriga:
          lagerstatus. Bara känd status -- före API-svaret ingen rad. */
       var t = out ? "Slut" : !S.product ? "" : variantModel() === "size" && x && x.price ? x.price.formatted_price : "I lager";
+      var fp = formatPrefix(valueName(b.getAttribute("data-value")));
+      if (fp && t) t = fp[1] + " · " + t;
       if (s.textContent !== t) s.textContent = t;
       b.setAttribute("aria-label", valueName(b.getAttribute("data-value")) + (out ? ", slut i lager" : ""));
     });
@@ -1145,8 +1149,18 @@
   function shortName(n) { return strainParts(n)[0]; }
   function upSize() { return UPS.qty ? upSizes().filter(function (s) { return s.qty === UPS.qty && upFillable(s.qty); })[0] || null : null; }
   function packMode() { return !!upSize(); }
-  /* "Gelato - Indica" -> ["Gelato", "Indica"]; övriga namn oförändrade. */
+  /* "Gelato - Indica" -> ["Gelato", "Indica"]; övriga namn oförändrade.
+     TASK 26: 5 g-familjebaser har formatet först ("Buds – Yoda Ice Cream",
+     "Hasch – KitKat", samma prefixmodell som 02-shared.js läser) ->
+     ["Yoda Ice Cream", "Buds"], så att strainnamnet inte kapas i platserna
+     och formatet står som undertext. */
+  function formatPrefix(name) {
+    var pre = String(name || "").match(/^(buds|blommor|hasch|hash)\s*[–—-]\s*(.+)$/i);
+    return pre ? [pre[2].trim(), pre[1].charAt(0).toUpperCase() + pre[1].slice(1).toLowerCase()] : null;
+  }
   function strainParts(name) {
+    var pre = formatPrefix(name);
+    if (pre) return pre;
     var m = String(name || "").match(/^(.*?)\s*[-–]\s*(indica|sativa|hybrid)\s*$/i);
     return m ? [m[1].trim(), m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()] : [String(name || "").trim(), ""];
   }

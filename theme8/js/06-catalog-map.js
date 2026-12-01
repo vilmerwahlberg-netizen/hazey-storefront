@@ -58,11 +58,14 @@
     { name: "THCbA", hub: "thcba" },
     /* Core-familjen = WooCommerce "Hero Vapes" (Core-vapen, High Life,
        El Gringo). Den gamla /core-kategorin är tom. */
-    { name: "Core", attr: "Core", hub: "hero-vapes" },
+    /* TASK 26k: High Life buds (high-life-buds) listas inte i headern men
+       är familjens buds-kategori (high-life-hash kommer från headern). */
+    { name: "Core", attr: "Core", hub: "hero-vapes", extra: { buds: "high-life-buds" } },
     /* D10 = Magic Farmers egen formula, egen serie (d10-1 = importerad
        "D10"). Aldrig 10-OH-THC: den gamla 10-oh-thc-kopplingen är borttagen. */
     { name: "D10", hub: "d10-1" },
-    { name: "Nano-11", aliases: ["Nano11"], attr: "Nano11", hub: "nano-11" },
+    /* TASK 26k: Nano11 Hash (Zkittlez Mousse) listas inte i headern. */
+    { name: "Nano-11", aliases: ["Nano11"], attr: "Nano11", hub: "nano-11", extra: { hasch: "nano11-hash" } },
     /* `legacy` (TASK 04, beslut 2026-10-27; TASK 17): kategorin finns kvar
        men är ingen kunddestination -- THCV är pausad (bara sökbar/slut i
        WooCommerce), HHCPM/THCNM är tomma. Används bara av upptäckts-

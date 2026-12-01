@@ -239,7 +239,7 @@
   var stateInflight = {};
   HZ8.productState = function (productUrl) {
     if (!productUrl) return Promise.reject(new Error("no product url"));
-    var key = "state7:" + HZ8.path(productUrl);
+    var key = "state8:" + HZ8.path(productUrl);
     var cached = cacheGet(key);
     if (cached) return Promise.resolve(cached);
     var priority = userInitiated();
@@ -276,11 +276,38 @@
         /* TASK 23: varianterna (för variantkort i listor). Ett variantval
            (P.options) med flera värden; bild = variantens egen (image_id),
            annars ingen. Lager = samma definition som köpet (variantOrderable). */
-        var opt = (product.options || []).length === 1 ? product.options[0] : null;
+        /* TASK 26b: en basprodukt kan ha två val -- strain/smak + "Typ"
+           (Buds/Hasch), t.ex. Magic Sauce 50 % 5 g där buds och hasch
+           är varianter av samma produkt. Då blir kortnamnet strainvärdet
+           och variantens format (buds/hasch) läses ur Typ, så att listor
+           kan visa varje variant i rätt katalog. Andra kombinationer av
+           val (två eller fler utan just strain + typ) ger inga variantkort,
+           som förut. */
+        var popts = product.options || [];
+        var opt = popts.length === 1 ? popts[0] : null, typeOpt = null;
+        if (popts.length === 2) {
+          var so = popts.filter(function (o) { return /^(strain|smak|doft|sort|variant)/i.test(String(o.name || "").trim()); });
+          var to = popts.filter(function (o) { return /^(typ|format)\b/i.test(String(o.name || "").trim()); });
+          if (so.length === 1 && to.length === 1 && so[0] !== to[0]) { opt = so[0]; typeOpt = to[0]; }
+        }
+        var formatOf = function (name) { var t = String(name || "").toLowerCase(); return /hasch|hash/.test(t) ? "hasch" : /bud|blom/.test(t) ? "buds" : null; };
+        /* Alternativ modell med ETT val (fungerar med dagens PDP, som bara
+           hanterar ett variantval): strainvärdet börjar med formatet,
+           "Buds – Yoda Ice Cream" / "Hasch – KitKat". Kortet visar då bara
+           strainnamnet och formatet läses ur prefixet. */
+        var PREFIX = /^(buds|blommor|hasch|hash)\s*[–—-]\s*(.+)$/i;
+        var strainLike = opt && /^(strain|smak|doft|sort|variant)/i.test(String(opt.name || "").trim());
         var thumbOf = function (id) { var im = images.filter(function (i) { return i.id === id; })[0]; return im ? im.thumb_url || im.image_url || null : null; };
         var variantList = variants.filter(function (v) { return v.active !== false; }).map(function (v) {
-          return { id: v.id, name: (v.option_values || []).map(function (o) { return o.name; }).join(" · "), image: v.image_id ? thumbOf(v.image_id) : null, orderable: HZ8.variantOrderable(v), price: v.price ? v.price.formatted_price : "" };
-        });
+          var ov = v.option_values || [];
+          var pick = function (o) { return o ? ov.filter(function (x) { return x.product_option_id === o.id; })[0] : null; };
+          var sv2 = typeOpt ? pick(opt) : null, tv = typeOpt ? pick(typeOpt) : null;
+          var name = typeOpt ? (sv2 ? sv2.name : "") : ov.map(function (o) { return o.name; }).join(" · ");
+          var format = tv ? formatOf(tv.name) : null, type = tv ? tv.name : null;
+          var pm = !typeOpt && strainLike && ov.length === 1 ? PREFIX.exec(name) : null;
+          if (pm) { type = pm[1]; format = formatOf(pm[1]); name = pm[2].trim(); }
+          return { id: v.id, name: name, type: type, format: format, image: v.image_id ? thumbOf(v.image_id) : null, orderable: HZ8.variantOrderable(v), price: v.price ? v.price.formatted_price : "" };
+        }).filter(function (v) { return v.name; });
         var value = {
           productId: product.id || null,
           name: name,

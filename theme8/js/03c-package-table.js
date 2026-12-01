@@ -40,6 +40,30 @@
       { kind: "strain", qty: 3, packageId: 270, route: "/sv/products/d10-2ml-3-pack-blandbart", verified: true, display: "upsell" },
       { kind: "strain", qty: 5, packageId: 271, route: "/sv/products/d10-2ml-5-pack-blandbart", verified: true, display: "upsell" }
     ] },
+    /* TASK 26: 5 g-familjebaser (en bas per familj, strains som varianter,
+       blandning bara inom familjen). Alla baser och paket är UTKAST i
+       Nyehandel: product/state och paketsidan svarar inte förrän de
+       aktiveras, och då visas inget paketval (loadPackages ger null).
+       Korgtestade med tillfälligt lager 2026-11-17/24 och 2026-12-01
+       (5g-variant-migration-2026-11/pilot/klart/RESULTAT.md). Paketpriser
+       läses från Nyehandel; inga belopp hårdkodas här. Lagerdrag vid en
+       faktisk paketorder är INTE provat. */
+    278: { home: "/sv/products/magic-sauce-50-5g", label: "Magic Sauce 50\u00a0% 5\u00a0g", packs: [
+      { kind: "strain", qty: 3, packageId: 279, route: "/sv/products/magic-sauce-50-5g-3-pack-blandbart", verified: true, display: "upsell" },
+      { kind: "strain", qty: 5, packageId: 280, route: "/sv/products/magic-sauce-50-5g-5-pack-blandbart", verified: true, display: "upsell" }
+    ] },
+    281: { home: "/sv/products/nano11-5g", label: "Nano11 7\u00a0% 5\u00a0g", packs: [
+      { kind: "strain", qty: 3, packageId: 282, route: "/sv/products/nano11-5g-3-pack-blandbart", verified: true, display: "upsell" },
+      { kind: "strain", qty: 5, packageId: 283, route: "/sv/products/nano11-5g-5-pack-blandbart", verified: true, display: "upsell" }
+    ] },
+    284: { home: "/sv/products/d10-5g", label: "D10 5\u00a0g", packs: [
+      { kind: "strain", qty: 3, packageId: 285, route: "/sv/products/d10-5g-3-pack-blandbart", verified: true, display: "upsell" },
+      { kind: "strain", qty: 5, packageId: 286, route: "/sv/products/d10-5g-5-pack-blandbart", verified: true, display: "upsell" }
+    ] },
+    287: { home: "/sv/products/high-life-5g", label: "High Life 5\u00a0g", packs: [
+      { kind: "strain", qty: 3, packageId: 288, route: "/sv/products/high-life-5g-3-pack-blandbart", verified: true, display: "upsell" },
+      { kind: "strain", qty: 5, packageId: 289, route: "/sv/products/high-life-5g-5-pack-blandbart", verified: true, display: "upsell" }
+    ] },
     236: { home: "/sv/products/thcba-vape-faraoh-2ml", label: "Faraoh THCbA 47 % 2 ml", packs: [
       { kind: "strain", qty: 3, packageId: 272, route: "/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart", verified: true, display: "upsell" },
       { kind: "strain", qty: 5, packageId: 273, route: "/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart", verified: true, display: "upsell" }

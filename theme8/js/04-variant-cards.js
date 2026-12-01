@@ -21,13 +21,20 @@
       variant-URL som öppnar produktsidan med just den varianten vald.
       Inga nya produktsidor eller SEO-URL:er; canonical är produktens.
       Kan varianterna inte läsas ligger produktkortet kvar (inget kort
-      försvinner tyst). Ingen strainlista i koden -- allt ur Nyehandel. */
+      försvinner tyst). Ingen strainlista i koden -- allt ur Nyehandel.
+
+   3. TASK 26b: en basprodukt med valen strain + "Typ" (Buds/Hasch) ligger
+      i både buds- och haschkategorier. Varje variant får format ur Typ
+      (variant.format = "buds"/"hasch"); expand(list, { format }) visar
+      bara varianter i sidans format, och utan format (blandade listor)
+      får varje variantpost src = variantens format så att listornas typ-
+      filter och räknare hamnar rätt. Produkter utan Typ påverkas inte. */
 (function () {
   "use strict";
 
   var HZ8 = window.HZ8;
   var STRAIN_OPTION = /^(strain|smak|doft|sort|variant)/i;
-  var weights = {};      // produktsökväg -> { all, inStock }
+  var weights = {};      // produktsökväg (+ "|format") -> { all, inStock }
   var names = {};        // produktsökväg -> [{ name, orderable }] (sökning/antal)
   var listeners = [];
 
@@ -105,6 +112,7 @@
      product (produktens namn). */
   function expand(list, opts) {
     opts = opts || {};
+    var fmt = opts.format === "buds" || opts.format === "hasch" ? opts.format : null;
     var items = (list || []).filter(function (c) { return !isPackageCard(c.html); });
     return Promise.all(items.map(function (c) {
       if (!hasVariants(c.html)) return Promise.resolve([c]);
@@ -115,7 +123,13 @@
         var path = pathOf(href);
         var ordered = vs.filter(function (v) { return v.orderable; }).concat(vs.filter(function (v) { return !v.orderable; }));
         weights[path] = { all: ordered.length, inStock: vs.filter(function (v) { return v.orderable; }).length };
-        names[path] = ordered.map(function (v) { return { name: v.name, orderable: v.orderable }; });
+        names[path] = ordered.map(function (v) { return { name: v.name, orderable: v.orderable, format: v.format || null }; });
+        ["buds", "hasch"].forEach(function (k) {
+          var inK = vs.filter(function (v) { return v.format === k; });
+          if (inK.length) weights[path + "|" + k] = { all: inK.length, inStock: inK.filter(function (v) { return v.orderable; }).length };
+        });
+        /* Sidans format: varianter av annat format visas inte här. */
+        if (fmt) ordered = ordered.filter(function (v) { return !v.format || v.format === fmt; });
         if (opts.inStockOnly) ordered = ordered.filter(function (v) { return v.orderable; });
         return ordered.map(function (v) {
           var out = {};
@@ -123,7 +137,8 @@
           out.html = variantHtml(c.html, state, v) || c.html;
           out.path = path;
           out.product = decode(state.name);
-          out.variant = { id: v.id, name: v.name, orderable: v.orderable };
+          out.variant = { id: v.id, name: v.name, orderable: v.orderable, format: v.format || null };
+          if (v.format && !fmt && out.src && out.src !== "all") out.src = v.format;
           return out;
         });
       }, function () { return [c]; });
@@ -134,8 +149,9 @@
   }
 
   /* Antal kort en produkt blir (null = okänt ännu, räkna 1). Paketkort = 0. */
-  function weight(path, inStockOnly) {
-    var w = weights[path];
+  function weight(path, inStockOnly, format) {
+    var w = format && weights[path + "|" + format] ? weights[path + "|" + format] : weights[path];
+    if (format && !weights[path + "|" + format] && Object.keys(weights).some(function (k) { return k.indexOf(path + "|") === 0; })) return 0;
     if (!w) return null;
     return inStockOnly ? w.inStock : w.all;
   }

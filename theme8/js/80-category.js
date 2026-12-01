@@ -621,7 +621,7 @@
            antal och "Visa fler". Kundens "I lager" (native filter) gäller
            per variant. */
         var stockOnly = nativeFilterTokens().indexOf(STOCK_TOKEN) !== -1;
-        return HZ8.variantCards.expand(prods, { inStockOnly: stockOnly }).then(function (expanded) {
+        return HZ8.variantCards.expand(prods, { inStockOnly: stockOnly, format: sources.length === 1 ? sources[0].key : null }).then(function (expanded) {
         if (mine !== token) return;
         var out = HZ8.variantCards.settle(expanded.filter(function (c) { return !(extraOn() && !opts.extra.test(c)); }), sort);
 
@@ -742,7 +742,7 @@
           var n = {}, cards = [];
           list.forEach(function (c) { var path = cardPath(c.html); if (path && !n[path] && inType[path] && !(opts.exclude && opts.exclude(path))) { n[path] = true; cards.push(c); } });
           /* TASK 23: antal = kort (paket bort, varianter, "I lager" per variant). */
-          return HZ8.variantCards.expand(cards, { inStockOnly: nativeFilterTokens().indexOf(STOCK_TOKEN) !== -1 }).then(function (exp) {
+          return HZ8.variantCards.expand(cards, { inStockOnly: nativeFilterTokens().indexOf(STOCK_TOKEN) !== -1, format: sources.length === 1 ? sources[0].key : null }).then(function (exp) {
           var count = exp.length;
           if (!count && it.querySelector("button").getAttribute("aria-pressed") !== "true") { it.remove(); return; }
           var el = it.querySelector(".hz8-rail__count");
@@ -2475,7 +2475,7 @@
           if (qt.length && !searchHit(haystack(cardPath(c.html), cardName(c.html), cardBrand(c.html)), qt)) return false;
         }
         if (t.length) {
-          var types = portal ? portalTypes[cardPath(c.html)] || [] : [c.src];
+          var types = c.variant && c.variant.format ? [c.variant.format] : portal ? portalTypes[cardPath(c.html)] || [] : [c.src];
           if (!types.some(function (k) { return t.indexOf(k) !== -1; })) return false;
         }
         if (v.length) { var vol = cardUnit(cardName(c.html), gram); if (!vol || v.indexOf(vol.key) === -1 || (!broad && !portal && !VAPES_VOLUMES[vol.key])) return false; }
@@ -2587,16 +2587,23 @@
         /* TASK 23: antal = kort (varianter), inte produkter. Sökning matchar
            även variantens namn; "I lager" räknar bara köpbara varianter. */
         var vs = HZ8.variantCards.variants(it.p);
-        var w = 1;
+        var w = 1, perType = null;
         if (vs) {
-          w = vs.filter(function (x) { return (!stockOn || x.orderable) && (!qt.length || searchHit(haystack(it.p, it.name + " " + x.name, it.brand), qt)); }).length;
+          var xs = vs.filter(function (x) { return (!stockOn || x.orderable) && (!qt.length || searchHit(haystack(it.p, it.name + " " + x.name, it.brand), qt)); });
+          /* TASK 26b: varianter med eget format (Typ) räknas i sitt format. */
+          if (vs.some(function (x) { return x.format; })) {
+            xs = xs.filter(function (x) { return !t.length || !x.format || t.indexOf(x.format) !== -1; });
+            perType = {};
+            xs.forEach(function (x) { var k = x.format || types[0]; if (k) perType[k] = (perType[k] || 0) + 1; });
+          }
+          w = xs.length;
           if (!w) return;
         } else if (qt.length && !searchHit(haystack(it.p, it.name, it.brand), qt)) return;
-        if (t.length && !types.some(function (k) { return t.indexOf(k) !== -1; })) return;
+        if (t.length && !perType && !types.some(function (k) { return t.indexOf(k) !== -1; })) return;
         if (v.length && (!it.vol || v.indexOf(it.vol) === -1)) return;
         if (!portal && sel.length && !(pilotSeries[it.p] || []).some(function (n) { return sel.indexOf(n) !== -1; })) return;
         if (stockOn && !pilotStock[it.p]) return;
-        if (d === "typ") types.forEach(function (k) { out[k] = (out[k] || 0) + w; });
+        if (d === "typ") { if (perType) Object.keys(perType).forEach(function (k) { out[k] = (out[k] || 0) + perType[k]; }); else types.forEach(function (k) { out[k] = (out[k] || 0) + w; }); }
         else if (it.vol) out[it.vol] = (out[it.vol] || 0) + w;
       });
       dims[d].opts.forEach(function (o) { if (out[o.key] == null) out[o.key] = 0; });
@@ -2631,8 +2638,11 @@
           typeCount = {};
           pilotBase.forEach(function (it) {
             if (it.pkg) return;
-            var w = HZ8.variantCards.weight(it.p);
-            (portal ? portalTypes[it.p] || [] : [it.src]).forEach(function (k) { typeCount[k] = (typeCount[k] || 0) + (w == null ? 1 : w); });
+            var ks = portal ? portalTypes[it.p] || [] : [it.src];
+            /* TASK 26b: bas med Typ -> antal per variantformat. */
+            var vf = (HZ8.variantCards.variants(it.p) || []).map(function (x) { return x.format; }).filter(function (k, i, a) { return k && a.indexOf(k) === i; });
+            if (vf.length) ks = vf;
+            ks.forEach(function (k) { var w = HZ8.variantCards.weight(it.p, false, vf.length ? k : null); typeCount[k] = (typeCount[k] || 0) + (w == null ? 1 : w); });
           });
           renderDims(); schedule();
         });
@@ -3759,7 +3769,7 @@
         var sel = readList(VOLUME_PARAM).filter(function (k) { return !!vols[k]; })[0] || "";
         var needs = foreign > 0 || (mlFormat && volOpts.length > 1) || prods.some(function (c) { return HZ8.variantCards.isPackageCard(c.html) || /class="has-variants"/.test(c.html); });
         if (!needs) { if (mine === sfTok) { sfOff(); sfSizes.hidden = true; } return null; }
-        return HZ8.variantCards.expand(prods, { inStockOnly: f.indexOf(STOCK_TOKEN) !== -1 }).then(function (exp) {
+        return HZ8.variantCards.expand(prods, { inStockOnly: f.indexOf(STOCK_TOKEN) !== -1, format: format && format.key }).then(function (exp) {
           if (mine !== sfTok) return;
           var counts = {};
           exp.forEach(function (c) { var v = cardVolume(cardName(c.html)); if (v) counts[v.key] = (counts[v.key] || 0) + 1; });

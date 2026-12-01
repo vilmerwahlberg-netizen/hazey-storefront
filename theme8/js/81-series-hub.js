@@ -411,10 +411,17 @@
           var path = productPath(c.html);
           if (!validCard(c)) return;
           if (hubSet && sources[i].key === "") hubSet[path] = true;
-          if (seen[path]) return;
           var key = typeOf(cardName(c.html)) || sources[i].key;
           if (!key) return;
-          seen[path] = true;
+          /* TASK 26b: en variantprodukt i flera formatkällor (bas med Typ
+             Buds/Hasch) läggs i varje formats rad; expand({ format })
+             behåller bara varianterna i radens format. Saknar produkten Typ
+             tas extraposterna bort efter expand (som förut: en rad). */
+          if (seen[path]) {
+            if (seen[path] !== key && /class="has-variants"/.test(c.html) && !(byFormat[key] || []).some(function (x) { return productPath(x.html) === path; })) (byFormat[key] = byFormat[key] || []).push({ html: c.html, __extra: true });
+            return;
+          }
+          seen[path] = key;
           (byFormat[key] = byFormat[key] || []).push(c);
         });
       });
@@ -422,7 +429,8 @@
          (04-variant-cards) -- radernas kort, antal per format och totalen
          räknar kort. raw = produktlistorna (syskonseriernas märkesanalys). */
       var keys = Object.keys(byFormat);
-      return Promise.all(keys.map(function (k) { return HZ8.variantCards.expand(byFormat[k]); })).then(function (lists) {
+      return Promise.all(keys.map(function (k) { return HZ8.variantCards.expand(byFormat[k], { format: k }); })).then(function (lists) {
+        lists = lists.map(function (l) { return l.filter(function (c) { return !c.__extra || (c.variant && c.variant.format); }); });
         var cards = {}, total = 0;
         keys.forEach(function (k, i) { if (lists[i].length) { cards[k] = HZ8.variantCards.settle(lists[i], ""); total += lists[i].length; } });
         return { byFormat: cards, raw: byFormat, paths: seen, hubSet: hubSet, failed: failed, total: total, sources: sources.length };
@@ -461,7 +469,7 @@
       if (!cards.length) return null;
       /* Samma variantkort som i seriens egna hyllor: en D10-produkt med
          flera strains ska inte krympa till ett enda tillverkarkort. */
-      return Promise.all([HZ8.variantCards.expand(cards), allPages(withParam(route, "filters=" + SH_STOCK))]).then(function (r) {
+      return Promise.all([HZ8.variantCards.expand(cards, { format: sib.format }), allPages(withParam(route, "filters=" + SH_STOCK))]).then(function (r) {
         var expanded = r[0];
         if (!expanded.length) return null;
         /* Lager för raden ur syskonseriens egen I lager-lista (samma källa
