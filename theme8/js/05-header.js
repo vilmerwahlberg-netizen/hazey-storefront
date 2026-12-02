@@ -68,7 +68,7 @@
   var TONE_SECTIONS = [
     ["[data-hz8-tone]", null],
     [".hz8-hero", "photo"],                          // startsidans hero (10-hero.js)
-    [".hz8-rv", "photo"],                            // omdömen: mörk olivbotten + miljöplåt (55-reviews)
+    /* .hz8-rv (omdömen) är ljus sand sedan 2026-12-02 -- ljust läge (fallback). */
     ["html.hz8-series-hub .hz8-cat-hero", "dark"],   // seriehubbens masthead (81-series-hub)
     [".hz8-svc-mast--photo, .hz8-svc-mast--band", "photo"], // servicesidornas foto-/olivmasthead (89-service)
     [".hz8-footer", "dark"]                          // footern (läses, ändras inte)

@@ -34,76 +34,25 @@ html[data-hz8-page="home"] .hz8-home {
 
 /* ---- Skuggor: kort placerade på ytan, inte svävande ---- */
 html[data-hz8-page="home"] .hz8-bs-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), var(--hz8-co-shadow-card); }
-html[data-hz8-page="home"] .hz8-pcard:not(.is-skeleton) { box-shadow: var(--hz8-co-shadow-card); }
+/* Våra produkters och Utvalda seriers kort: ytor och skuggor ägs av
+   40-catalog.css respektive 45-series-education.css (2026-12-02). */
 html[data-hz8-page="home"] .hz8-series-card { box-shadow: var(--hz8-co-shadow-control); }
 @media (min-width: 768px) {
   html[data-hz8-page="home"] .hz8-spot { box-shadow: var(--hz8-co-shadow-feature); }
-  html[data-hz8-page="home"] .hz8-sedu-card { box-shadow: 0 4px 9px rgba(35, 31, 20, .11), 0 16px 34px rgba(35, 31, 20, .08); }
 }
 @media (max-width: 767px) {
   html[data-hz8-page="home"] .hz8-spot__info { box-shadow: var(--hz8-co-shadow-feature); }
-  html[data-hz8-page="home"] .hz8-sedu__slide .hz8-sedu-card { box-shadow: inset 0 0 0 1px rgba(160, 123, 76, .2), var(--hz8-co-shadow-card); }
-}
-/* Produkthyllans panel smälter in i miljön (samma ton, mjuk kant). */
-html[data-hz8-page="home"] .hz8-products { box-shadow: inset 0 0 0 1px rgba(160, 123, 76, .08); }
-
-/* ---- Utvalda serier -> Trust (desktop): övergången ägs av Trusts topp.
-   Trusts bakgrundslager sträcks upp över seriesektionens tomma
-   nederkant (dess padding) så att ingen extra höjd uppstår: varm sand ->
-   dämpad varm oliv -> Trusts mörkoliv, klar innan rubriken. Kanterna av
-   miljöbilden syns tydligare, mitten bakom text och omdömen är lugnare. */
-@media (min-width: 768px) {
-  html[data-hz8-page="home"] .hz8-rv { padding-top: 64px; }
-  html[data-hz8-page="home"] .hz8-rv::before, html[data-hz8-page="home"] .hz8-rv::after { top: calc(-1 * var(--hz8-co-gap)); }
-  html[data-hz8-page="home"] .hz8-rv::before {
-    background:
-      /* EN kontinuerlig övergång, ca 140 px: sand (redan i seriernas luft)
-         -> varm sand-umbra -> dämpad oliv -> trust. Mittstoppen är nästan
-         täta (88-94 %) så att Trust-miljön anas innan den är helt mörk --
-         inga helt transparenta hål, inga radialband. */
-      linear-gradient(180deg, var(--hz8-co-sand) 0, color-mix(in srgb, color-mix(in srgb, var(--hz8-co-sand) 78%, var(--hz8-co-umber)) 96%, transparent) 30px, color-mix(in srgb, color-mix(in srgb, var(--hz8-co-sand) 46%, var(--hz8-co-umber)) 92%, transparent) 62px, color-mix(in srgb, var(--hz8-co-umber) 88%, transparent) 90px, color-mix(in srgb, var(--hz8-co-olive-mid) 90%, transparent) 116px, color-mix(in srgb, var(--hz8-co-trust) 84%, transparent) 140px, color-mix(in srgb, var(--hz8-co-trust) 0%, transparent) 250px),
-      /* lugnt centrum bakom text och omdömen */
-      radial-gradient(52% 58% at 50% 54%, color-mix(in srgb, var(--hz8-co-trust) 62%, transparent), transparent 100%),
-      radial-gradient(34% 44% at 24% 30%, color-mix(in srgb, var(--hz8-co-trust) 70%, transparent), transparent 82%),
-      linear-gradient(color-mix(in srgb, var(--hz8-co-trust) 10%, transparent), color-mix(in srgb, var(--hz8-co-trust) 10%, transparent)),
-      var(--hz8-rv-plate) var(--hz8-rv-plate-pos) / var(--hz8-rv-plate-size) no-repeat,
-      var(--hz8-co-trust);
-  }
-  html[data-hz8-page="home"] .hz8-rv::after {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px); mask-image: linear-gradient(180deg, transparent 0, #000 140px);
-  }
 }
 
-/* ---- Trust -> feedback: mörkoliv -> varm umbra -> sand, ägs av
-   feedbackens topp. Den grå marginalremsan mellan dem tas bort. ---- */
+/* ---- Utvalda serier -> omdömen -> feedback (2026-12-02): ETT ljust
+   sandkapitel. Det mörka trustbandet, dess rampar och dissolven mot
+   feedbacken är borttagna; sandytan bärs av remsans lager (41-series-
+   strip.css, sträckt till omdömenas nederkant av 40-catalog.js) och
+   omdömenas egna ljus/bladskugga (55-reviews.css). Feedbacken är ett kort
+   i omdömessektionen (58-feedback.css, .hz8-fbc). Formulärsektionens
+   regler (.hz8-fb) ligger i 58-feedback.css och är vilande. ---- */
 html[data-hz8-page="home"] .hz8-rv { margin-bottom: 0; }
-html[data-hz8-page="home"] .hz8-fb { padding-top: 96px; }
-/* Trust -> feedback: kort fotografisk dissolve i stället för färgramp.
-   Feedbackens bakgrund (sandfotot) börjar 56 px upp i Trusts tomma
-   nederkant och maskas in över Trusts egen bokhyllemiljö; där de möts
-   mörkas sandfotot med Trusts faktiskt renderade nederkantston
-   (#1a130a, varm brun, uppmätt 2026-10-09) som klingar av över ca
-   120 px. Inga mellanfärger, ingen platå. */
-html[data-hz8-page="home"] .hz8-fb::before {
-  top: -56px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px); mask-image: linear-gradient(180deg, transparent 0, #000 56px);
-  background:
-    linear-gradient(180deg, rgba(26, 19, 10, .94) 0, rgba(26, 19, 10, .8) 48px, rgba(40, 30, 17, .42) 92px, rgba(40, 30, 17, 0) 150px),
-    /* nederkant: sand -> FAQ:s elfenben */
-    linear-gradient(0deg, var(--hz8-co-faq) 0, color-mix(in srgb, var(--hz8-co-faq) 62%, #e2c8a3) 26px, color-mix(in srgb, #e2c8a3 0%, transparent) 70px),
-    radial-gradient(26% 34% at 27% 38%, color-mix(in srgb, #ecdcc2 55%, transparent), transparent 80%),
-    var(--hz8-fb-plate) left bottom / cover no-repeat,
-    var(--hz8-co-fb-sand);
-}
-/* Papperskortet, flikar och duk: kombinerad skugghierarki. */
-html[data-hz8-page="home"] .hz8-fb__sheet {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(184, 147, 95, .18), var(--hz8-co-shadow-feature);
-}
-html[data-hz8-page="home"] .hz8-fb__type:has(input:checked) { box-shadow: inset 0 1px 0 #fff, var(--hz8-co-shadow-control), 0 10px 18px rgba(45, 37, 24, .14); }
-html[data-hz8-page="home"] .hz8-fb__type:not(:has(input:checked)) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(40, 36, 25, .08); }
-html[data-hz8-page="home"] .hz8-fb__fabric {
-  filter: drop-shadow(-2px -3px 2px rgba(42, 26, 8, .34)) drop-shadow(-10px -12px 16px rgba(42, 26, 8, .2));
-}
+
 
 /* ---- Feedback -> FAQ -> footer: FAQ på varm elfenben i full bredd
    (inga hårda vita skivor), kort förankring mot footerns oliv. ---- */
@@ -111,6 +60,9 @@ html[data-hz8-page="home"] .hz8-faq { position: relative; isolation: isolate; }
 html[data-hz8-page="home"] .hz8-faq::before {
   content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
   top: calc(-1 * var(--hz8-co-gap)); bottom: -8px; pointer-events: none;
+  /* Toppen tonas in över 90 px (2026-12-02) så att omdömenas sand glider
+     över i FAQ:s elfenben utan kant. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px); mask-image: linear-gradient(180deg, transparent 0, #000 90px);
   /* elfenben hela vägen, och en kort varm förankring (ca 44 px) som
      slutar nära footerns oliv -- tydlig kapitelgräns utan skugglinje. */
   background: linear-gradient(180deg, var(--hz8-co-faq) 0, var(--hz8-co-faq) calc(100% - 40px), #ddd5c0 calc(100% - 24px), #9d9878 calc(100% - 8px), #5d6247 100%);
@@ -118,33 +70,3 @@ html[data-hz8-page="home"] .hz8-faq::before {
 html[data-hz8-page="home"] .hz8-faq__card { box-shadow: var(--hz8-co-shadow-card); }
 html[data-hz8-page="home"] .hz8-footer { position: relative; }
 
-/* ---- Mobil ---- */
-@media (max-width: 767px) {
-  /* Utvalda serier -> Trust: kort övergång (ca 62 px) som ägs av Trusts
-     topp och ligger över seriernas egen nederkantsluft (ingen extra höjd).
-     Toner uppmätta: sand #f0e4d2 ovanför, Trust-oliv #1d2817 nedanför.
-     Lagren under är 55-reviews.css mobila bakgrund, oförändrade. */
-  html[data-hz8-page="home"] .hz8-rv::before { top: calc(-1 * var(--hz8-co-gap)); }
-  html[data-hz8-page="home"] .hz8-rv::before {
-    background:
-      linear-gradient(180deg, #f0e4d2 0, #cfbd9e 14px, #8a7d5f 30px, #4a4a33 46px, #1d2817 62px, rgba(29, 40, 23, 0) 112px),
-      linear-gradient(180deg, var(--hz8-rv-bg) 0, var(--hz8-rv-bg-a0) 8%, var(--hz8-rv-bg-a0) 76%, color-mix(in srgb, var(--hz8-rv-bg) 76%, transparent) 92%, var(--hz8-rv-bg) 100%),
-      linear-gradient(90deg, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent), var(--hz8-rv-bg-a0) 30%, var(--hz8-rv-bg-a0) 70%, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent)),
-      linear-gradient(color-mix(in srgb, var(--hz8-rv-bg) 14%, transparent), color-mix(in srgb, var(--hz8-rv-bg) 14%, transparent)),
-      var(--hz8-rv-plate) var(--hz8-rv-plate-pos) / var(--hz8-rv-plate-size) no-repeat,
-      var(--hz8-rv-bg);
-  }
-  html[data-hz8-page="home"] .hz8-rv::after { top: calc(-1 * var(--hz8-co-gap)); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 62px); mask-image: linear-gradient(180deg, transparent 0, #000 62px); }
-  html[data-hz8-page="home"] .hz8-fb { padding-top: 70px; }
-  /* Samma dissolve, kortare; Trusts mobila nederkant är oliv (#1e2817). */
-  html[data-hz8-page="home"] .hz8-fb::before {
-    top: -36px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px); mask-image: linear-gradient(180deg, transparent 0, #000 36px);
-    background:
-      linear-gradient(180deg, rgba(30, 40, 23, .94) 0, rgba(30, 40, 23, .78) 30px, rgba(44, 42, 26, .4) 60px, rgba(44, 42, 26, 0) 100px),
-      linear-gradient(0deg, var(--hz8-co-faq) 0, color-mix(in srgb, #e2c8a3 0%, transparent) 52px),
-      radial-gradient(85% 21% at 40% 17%, color-mix(in srgb, #ecdcc2 86%, transparent), transparent 84%),
-      var(--hz8-fb-plate) center top / cover no-repeat,
-      var(--hz8-co-fb-sand);
-  }
-}

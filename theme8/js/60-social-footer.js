@@ -65,7 +65,21 @@
     if (!context.home) return;
     var wrapper = document.createElement("div");
     /* Kundomdömena ligger i 55-reviews.js (riktig data, 2026-10-08). */
-    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq"><div class="hz8-faq__card"><h2>Har du fler frågor?<br>Vi hjälper dig gärna.</h2><p>Kontakta vår kundtjänst så får du snabbt och personligt svar.</p><a href="/sv/page/kontakt">Kontakta oss</a></div><div class="hz8-faq__list"><details open><summary>Hur lägger jag en beställning på er hemsida?</summary><p>Välj en produkt och följ stegen i varukorgen.</p></details><details><summary>Finns det ett minsta ordervärde?</summary></details><details><summary>Kan jag ändra eller avbryta min beställning?</summary></details><details><summary>Vilka betalningsmetoder accepterar ni?</summary></details><details><summary>Erbjuder ni rabatter eller lojalitetsprogram?</summary></details></div></section>'
+    /* Startsidans FAQ (2026-12-03): frågor och svar ordagrant från Hazeys
+       befintliga FAQ-sida (/sv/page/faq, läst READ-ONLY 2026-12-03) -- inga
+       egna påståenden om laglighet, leverans, betalning eller retur.
+       Fler svar (labbtest, THC-halt, cannabinoider, åldersgräns) finns på
+       FAQ-sidan, som länkas. Semantiska <details>/<summary>, alla stängda. */
+    var FAQ = [
+      ["Är Hazeys produkter lagliga i Sverige?", "Ja. Vi säljer endast cannabinoider som är lagliga i Sverige och håller oss löpande uppdaterade mot gällande lagstiftning. Våra produkter håller en THC-halt under gränsvärdet och är avsedda för samlings- och prydnadsändamål. Skulle rättsläget för en specifik cannabinoid ändras tar vi omedelbart bort produkten ur sortimentet."],
+      ["Hur snabbt får jag min beställning?", "Vi skickar från Sverige inom 1–2 vardagar. Du får ett spårningsnummer via mail så snart paketet har lämnat oss. Fri frakt på alla beställningar över 499 kr."],
+      ["Skickar ni diskret?", "Alltid. Alla paket skickas i neutralt, omärkt emballage – varken avsändare eller produkt framgår på utsidan. Din integritet är lika viktig för oss som för dig."],
+      ["Hur betalar jag?", "Du betalar tryggt och enkelt med Swish direkt i kassan."],
+      ["Kan jag ångra mitt köp eller returnera en vara?", 'Kontakta oss på <a href="mailto:Hej@hazey.se">Hej@hazey.se</a> så hjälper vi dig. Detaljer om ångerrätt och retur hittar du i våra <a href="/sv/page/kop-och-leveransvillkor">köp- och leveransvillkor</a>.']
+    ];
+    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title">Har du frågor?</h2><p class="hz8-faq__text">Kontakta vår kundtjänst så får du snabbt och personligt svar.</p><p class="hz8-faq__links"><a href="/sv/page/kontakt">Kontakta oss</a><a href="/sv/page/faq">Alla vanliga frågor</a></p></div><div class="hz8-faq__list">' +
+      FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><div class="hz8-faq__a"><p>' + f[1] + '</p></div></details>'; }).join("") +
+      '</div></section>'
       /* Footer kompletterad (2026-09-25) med innehåll som redan finns på
          Theme 6/livesajten (hämtat READ-ONLY från https://hazeyse.
          nyehandel.se/, inget ändrat där) -- ansvarstext, utökad

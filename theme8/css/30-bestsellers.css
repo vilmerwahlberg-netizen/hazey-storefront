@@ -1,6 +1,8 @@
-/* Startsidans Bästsäljare + produkt i fokus -- facit Concept B
-   (theme8/review/bestsellers-spotlight-concepts-2026-10/concept-b-cinematic-stage.png).
-   Data och logik: 30-bestsellers.js. */
+/* Startsidans Bästsäljare -- fem jämnstora kort i en rad (desktop), ett
+   stort kort + glimt av nästa i en svepbar rad (mobil). Facit:
+   HZY/design/homepage-bc-direction-2026-11-12/section-01-bastsaljare-2026-12-02/.
+   Data och logik: 30-bestsellers.js. Allt nedan är scopat till
+   .hz8-bestsellers (finns bara på startsidan). */
 
 /* ---- Delat med katalogsektionen (40-catalog.css/js): knappen .hz8-add
    och overlay-länken .hz8-card-link. Oförändrat. ---- */
@@ -61,239 +63,313 @@
 }
 
 /* ======================================================================
-   Bästsäljare -- hybrid: Concept A på desktop, Concept B på mobil.
-   Knappspråk och detaljer från Concept B (12-13 px radie, botaniska
-   skuggor, varma bildytor). Data/logik: 30-bestsellers.js.
+   Bästsäljare (sektion 1, 2026-12-02)
+   Ljus: ett solljus uppifrån vänster för hela sektionen. Korten är ljusa
+   cremeytor med ljuskant och låg varm kontaktskugga; bildytan är en lugn
+   CSS-scen (inga bildfiler per kort). Dekor = ETT bladskuggelager och EN
+   olivkvist bakom korten, laddas sent (is-decor, 30-bestsellers.js).
    ====================================================================== */
 .hz8-bestsellers {
-  --hz8-bs-radius: 13px;
-  --hz8-bs-stage: #f3e7d6;
-  --hz8-bs-card: #fbf6ee;
-  --hz8-bs-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='3.2'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%233b3a22'%3E%3Cpath d='M18 196C60 150 96 108 150 70l4 5C102 112 66 154 26 198z'/%3E%3Cpath d='M70 140c-18-26-24-48-20-70 12 22 20 44 28 66zM96 116c-14-28-16-52-8-74 10 24 14 48 16 72zM122 94c-8-30-6-54 6-74 6 26 6 50 2 74zM60 154c-30-8-50-22-62-42 24 6 44 18 66 34zM86 128c-30-6-52-18-66-36 26 4 48 14 72 28zM112 104c-28-4-50-14-66-30 26 2 48 10 72 22zM138 82c-26-2-48-10-64-24 26 0 48 6 70 16z'/%3E%3C/g%3E%3C/svg%3E");
+  --bs-r: 14px;
+  --bs-card: color-mix(in srgb, #fbefdf 78%, transparent);
+  --bs-stage: #f8ebd9;
+  --bs-card-edge: color-mix(in srgb, #fff 62%, transparent);
+  --bs-umber: 92, 60, 26;
+  --bs-buy: #3c4421;
+  --bs-buy-hover: #2c3318;
+  --bs-gap: 16px;
+  position: relative;
+  isolation: isolate;
 }
-/* Rubrik: eyebrow med Concept B:s orange streck, en enda "Visa alla". */
-.hz8-bs-head { align-items: flex-end; }
-.hz8-bs-head__titles { min-width: 0; }
-.hz8-bs-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--hz8-text-muted); font: 700 11.5px/1.2 Arial, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; }
-.hz8-bs-eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 1px; background: var(--hz8-cta); }
-.hz8-bs-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--hz8-ink) !important; font: 700 14px/1 Arial, sans-serif !important; text-decoration: underline !important; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.hz8-bs-all svg { width: 17px; height: 17px; color: var(--hz8-cta); transition: transform .16s var(--hz8-ease); }
-@media (hover: hover) { .hz8-bs-all:hover svg { transform: translateX(3px); } }
+.hz8-bestsellers > :not(.hz8-bs-decor) { position: relative; z-index: 1; }
 
-.hz8-bestsellers__grid { display: grid; gap: 16px; }
-.hz8-bs-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
-.hz8-bs-cards[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+/* ---- Dekor: varmt ljus + bladskugga + olivkvist, aldrig över text ---- */
+.hz8-bs-decor {
+  position: absolute; z-index: 0; top: -56px; bottom: 0;
+  left: calc(50% - 50vw); width: 100vw;
+  pointer-events: none; overflow: hidden;
+  /* Solljuset: tonar in/ut i sidans sand -- inga kanter mot hero/serier. */
+  background:
+    radial-gradient(38% 70% at 6% 22%, rgba(255, 222, 176, .42), transparent 72%),
+    radial-gradient(46% 60% at 62% 8%, rgba(255, 234, 204, .34), transparent 72%),
+    linear-gradient(rgba(238, 196, 146, .3), rgba(238, 196, 146, .3));
+  /* Nederkanten tonar ut över sektionens egen luft (150 px) och slutar
+     vid sektionens kant -- inget lager ligger över serieremsan. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 72px, #000 calc(100% - 150px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 72px, #000 calc(100% - 150px), transparent 100%);
+}
+/* Luft mot serieremsan: korten får landa innan nästa rubrik. */
+html[data-hz8-page="home"] .hz8-home__section.hz8-bestsellers { padding-bottom: 50px; }
+@media (min-width: 1600px) { html[data-hz8-page="home"] .hz8-home__section.hz8-bestsellers { padding-bottom: 60px; } }
+/* Mobil: serieremsans kort ligger ~20 px under produktkorten (facit), mätt
+   från kortens nederkant (svepradens egen luft är 14 px). */
+@media (max-width: 767px) { html[data-hz8-page="home"] .hz8-home__section.hz8-bestsellers { padding-bottom: 6px; } }
+.hz8-bs-decor > span { position: absolute; display: block; background-repeat: no-repeat; opacity: 0; transition: opacity .9s var(--hz8-ease); }
+.hz8-bestsellers.is-decor .hz8-bs-decor > span { opacity: var(--o, 1); }
+/* Bladskuggan: ett lager bakom rubrik och första korten (multiply). */
+.hz8-bs-decor__shade {
+  --o: .3;
+  left: 0; top: 0;
+  width: min(1100px, 82vw); aspect-ratio: 800 / 270;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+}
+.hz8-bestsellers.is-decor .hz8-bs-decor__shade { background-image: url("assets/landing-engangsvape/leaf-shadow-800.webp"); background-size: 100% 100%; }
+/* Olivkvisten: bara desktop. Ligger BAKOM första kortet (korten är
+   ogenomskinliga över bildytan) och syns bara i vänster ytterkant -- den
+   börjar under rubrikens nederkant, så den aldrig korsar text. */
+.hz8-bs-decor__branch { display: none; }
+@media (min-width: 1024px) {
+  .hz8-bs-decor__branch {
+    --o: 1;
+    --edge: calc((100vw - var(--bs-w, 1312px)) / 2);
+    --bw: clamp(250px, 19vw, 360px);
+    display: block;
+    left: calc(var(--edge) + 96px - var(--bw));
+    top: calc(56px + var(--bs-cards-top, 82px) + 8px);
+    width: var(--bw); aspect-ratio: 768 / 512;
+    transform: scaleY(-1) rotate(-6deg);
+    transform-origin: 100% 50%;
+    filter: drop-shadow(6px -12px 10px rgba(var(--bs-umber), .16));
+  }
+  .hz8-bestsellers.is-decor .hz8-bs-decor__branch { background-image: url("assets/landing-thcx/olive-branch-768.webp"); background-size: 100% 100%; }
+}
+
+/* ---- Rubrik ---- */
+.hz8-bs-head { align-items: flex-end; margin-bottom: 18px; }
+.hz8-bs-head__titles { min-width: 0; }
+.hz8-bs-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: color-mix(in srgb, var(--hz8-ink) 72%, #8a6a3c); font: 700 12.5px/1.2 Arial, sans-serif !important; letter-spacing: .17em; text-transform: uppercase; }
+.hz8-bs-eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 1px; background: var(--hz8-cta); }
+.hz8-bestsellers .hz8-bestsellers__title { font: 600 clamp(34px, 2.8vw, 44px)/1 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.005em; }
+.hz8-bestsellers .hz8-bs-head .hz8-bs-all { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--hz8-ink) !important; font: 600 16px/1 "Iowan Old Style", Georgia, serif !important; text-decoration: none !important; }
+.hz8-bs-all svg { width: 18px; height: 18px; color: currentColor; transition: transform .16s var(--hz8-ease); }
+@media (hover: hover) { .hz8-bs-all:hover { text-decoration: underline !important; text-underline-offset: 5px; text-decoration-thickness: 1px; } .hz8-bs-all:hover svg { transform: translateX(3px); } }
+
+/* ---- Raden ---- */
+.hz8-bestsellers__grid { display: block; }
+.hz8-bs-cards { display: grid; grid-template-columns: repeat(var(--bs-cols, 5), minmax(0, 1fr)); gap: var(--bs-gap); align-items: stretch; }
 
 /* ---- Produktkort ---- */
-.hz8-bs-card {
+html[data-hz8-page="home"] .hz8-bestsellers .hz8-bs-card {
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
-  border-radius: var(--hz8-bs-radius);
-  background: var(--hz8-bs-card);
-  box-shadow: 0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset, 0 6px 22px color-mix(in srgb, #5a3d1c 8%, transparent);
+  min-width: 0;
+  border-radius: var(--bs-r);
+  background:
+    linear-gradient(158deg, color-mix(in srgb, #fffcf6 70%, transparent) 0%, transparent 46%),
+    var(--bs-card);
+  /* Ljuskant uppe/vänster (solen), varm låg skugga ned/höger. */
+  box-shadow:
+    inset 0 0 0 1px var(--bs-card-edge),
+    inset 1px 1px 0 color-mix(in srgb, #fff 80%, transparent),
+    0 1px 2px rgba(var(--bs-umber), .08),
+    6px 14px 28px -14px rgba(var(--bs-umber), .30);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   overflow: hidden;
   cursor: pointer;
-  transition: box-shadow .2s var(--hz8-ease);
+  transition: box-shadow .22s var(--hz8-ease), transform .22s var(--hz8-ease);
 }
-@media (hover: hover) { .hz8-bs-card:hover { box-shadow: 0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset, 0 12px 30px color-mix(in srgb, #5a3d1c 14%, transparent); } }
-.hz8-bs-card__media {
+@media (hover: hover) {
+  html[data-hz8-page="home"] .hz8-bestsellers .hz8-bs-card:not(.is-skeleton):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px var(--bs-card-edge), inset 1px 1px 0 color-mix(in srgb, #fff 80%, transparent), 0 2px 4px rgba(var(--bs-umber), .08), 8px 20px 34px -14px rgba(var(--bs-umber), .36);
+  }
+}
+/* Kortscenen: bildytan är kortets egen yta i ett varmt solfält med en
+   lugn "bordsskiva" -- ingen ram, ingen bildfil. */
+.hz8-bs-card__stage {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1.02;
   margin: 8px 8px 0;
-  border-radius: calc(var(--hz8-bs-radius) - 4px);
+  border-radius: calc(var(--bs-r) - 5px);
+  /* Solljus uppifrån vänster: ljus fläck bakom produkten, mjuk avtoning
+     mot hörnen och en varm, lite mörkare "bordsyta" där produkten står.
+     Ogenomskinlig (dekor bakom kortet syns inte). */
   background:
-    radial-gradient(120% 90% at 78% 12%, color-mix(in srgb, #fff3dc 90%, transparent), transparent 60%),
-    linear-gradient(160deg, #f6ead8, var(--hz8-bs-stage) 55%, #ead6bd);
+    radial-gradient(58% 46% at 44% 40%, rgba(255, 250, 240, .78), transparent 74%),
+    radial-gradient(80% 60% at 16% 6%, rgba(255, 246, 228, .9), transparent 70%),
+    radial-gradient(120% 70% at 50% 120%, rgba(var(--bs-umber), .10), transparent 62%),
+    linear-gradient(180deg, #f9ecda 0%, var(--bs-stage) 58%, #f0dbbf 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38), inset 0 -10px 18px -14px rgba(var(--bs-umber), .18);
   overflow: hidden;
-  isolation: isolate;
 }
-.hz8-bs-card__media::before { content: ""; position: absolute; inset: -10% auto -10% -12%; width: 70%; background: var(--hz8-bs-leaf) left bottom / contain no-repeat; opacity: .05; z-index: -1; }
-/* Produktbildens egen etikettremsa (översta ~11 %) beskärs bort. */
-/* Bildrutan = själva den kvadratiska produktbilden (så att beskärningen
-   träffar bildens egen etikettremsa, översta ~11 %), lyft så att den
-   beskurna ytan inte blir tom. */
-.hz8-bs-card__img { position: absolute; left: 50%; top: -9%; height: 108%; width: auto; aspect-ratio: 1; max-width: none; transform: translateX(-50%); clip-path: inset(11% 0 0 0); mix-blend-mode: multiply; transition: transform .35s var(--hz8-ease); }
-@media (hover: hover) { .hz8-bs-card:hover .hz8-bs-card__img { transform: translateX(-50%) scale(1.03); } }
-.hz8-bs-card__body { display: grid; grid-template-rows: auto auto 1fr; gap: 2px; padding: 12px 14px 14px; min-width: 0; }
-.hz8-bs-card__name { margin: 0; font: 700 15px/1.25 Arial, sans-serif !important; color: var(--hz8-ink); }
+/* Kontaktskugga: en låg, mjuk ellips där förpackningen möter ytan, något
+   förskjuten åt höger (ljuset kommer från vänster). Bara för frilagda
+   bilder -- bilder med egen bakgrund får ingen extra skugga. Ligger under
+   produktbilden (bilden har z-index 1). */
+.hz8-bs-card__stage:has(> [data-hz8-media="transparent"])::after {
+  content: ""; position: absolute; z-index: 0;
+  left: 22%; right: 16%; bottom: var(--bs-floor, 6.5%); height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--bs-umber), .30), rgba(var(--bs-umber), .12) 55%, transparent);
+  filter: blur(3px);
+  pointer-events: none;
+}
+.hz8-bs-card__media { position: absolute; inset: 0; display: block; }
+/* Produktbilden: hel (96-product-media.css), lite mer luft än standard,
+   och -- bara för frilagda bilder -- en låg kontaktskugga som följer
+   förpackningens egen siluett (drop-shadow på alfakanalen). */
+html.hz8 .hz8-bestsellers .hz8-bs-card__media:not(#hz8-media):not(#hz8-media):not(#hz8-bs) img {
+  inset: 7% 7% 8% !important;
+  max-width: 86% !important;
+  max-height: 85% !important;
+  transition: transform .45s var(--hz8-ease) !important;
+}
+html.hz8 .hz8-bestsellers .hz8-bs-card__media[data-hz8-media="transparent"]:not(#hz8-media):not(#hz8-media):not(#hz8-bs) img {
+  filter: drop-shadow(0 1.5px 1px rgba(var(--bs-umber), .20)) drop-shadow(5px 9px 9px rgba(var(--bs-umber), .14)) !important;
+}
+@media (hover: hover) {
+  html.hz8 .hz8-bestsellers .hz8-bs-card:hover .hz8-bs-card__media:not(#hz8-media):not(#hz8-media):not(#hz8-bs) img { transform: translateY(-2px) scale(1.02) !important; }
+}
+
+/* Text: namn (2 rader reserverade), storlek, pris, köp -- samma baslinje i alla kort. */
+.hz8-bs-card__body { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; padding: 12px 14px 14px; min-width: 0; }
+.hz8-bs-card__name { margin: 0; min-height: calc(2 * 1.3em); font: 700 15px/1.3 Arial, sans-serif !important; color: var(--hz8-ink); }
 .hz8-bs-card__name a { color: inherit !important; text-decoration: none !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (hover: hover) { .hz8-bs-card__name a:hover { text-decoration: underline !important; text-underline-offset: 3px; } }
-.hz8-bs-card__brand { margin: 0; color: var(--hz8-text-muted); font: 500 13px/1.3 Arial, sans-serif !important; }
-.hz8-bs-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-.hz8-bs-card__price, .hz8-spot__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; }
-.hz8-bs-card__price strong { color: var(--hz8-ink); font: 700 19px/1.1 Arial, sans-serif !important; }
-.hz8-bs-card__price del, .hz8-spot__price del { color: var(--hz8-text-muted); font: 500 13px/1.1 Arial, sans-serif !important; }
-.hz8-bs-card__price .is-sale, .hz8-spot__price .is-sale { color: var(--hz8-cta-hover) !important; }
+.hz8-bs-card__meta { margin: 6px 0 0; min-height: 1.3em; color: var(--hz8-text-muted); font: 400 13px/1.3 Arial, sans-serif !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hz8-bs-card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 8px 0 0; }
+.hz8-bs-card__price strong { color: var(--hz8-ink); font: 700 22px/1.1 "Iowan Old Style", Georgia, serif !important; }
+.hz8-bs-card__price del { color: var(--hz8-text-muted); font: 500 13px/1.1 Arial, sans-serif !important; }
+.hz8-bs-card__price .is-sale { color: var(--hz8-cta-hover) !important; }
 
-/* Kortets knapp: direktköp = mörkgrön fylld, Välj = outline, 12 px radie. */
+/* Köpdel: antal + knapp på en rad, nederst i kortet. */
+.hz8-bs-card__buy { display: flex; align-items: stretch; gap: 8px; align-self: end; margin-top: 14px; }
+.hz8-bs-qty { display: inline-flex; flex: none; align-items: stretch; height: 40px; border: 1px solid color-mix(in srgb, #8a6a3c 26%, transparent); border-radius: 10px; background: color-mix(in srgb, #fffdf8 86%, transparent); box-shadow: inset 0 1px 0 #fff; overflow: hidden; }
+.hz8-bs-qty__btn { width: 28px; border: 0; background: none; color: var(--hz8-ink); font: 500 17px/1 Arial, sans-serif !important; cursor: pointer; }
+.hz8-bs-qty__btn:hover:not(:disabled) { background: color-mix(in srgb, #8a6a3c 10%, transparent); }
+.hz8-bs-qty__btn:disabled { color: color-mix(in srgb, var(--hz8-ink) 30%, transparent); cursor: default; }
+.hz8-bs-qty__input { width: 26px; padding: 0; border: 0; background: none; color: var(--hz8-ink); text-align: center; font: 600 15px/1 Arial, sans-serif !important; -moz-appearance: textfield; appearance: textfield; }
+.hz8-bs-qty__input::-webkit-inner-spin-button, .hz8-bs-qty__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.hz8-bs-qty :is(.hz8-bs-qty__btn, .hz8-bs-qty__input):focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: -3px; }
+
 .hz8-bs-cta {
   position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 108px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid var(--hz8-olive);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--hz8-olive) !important;
+  display: inline-flex; flex: 1 1 auto; min-width: 0;
+  align-items: center; justify-content: center; gap: 7px;
+  height: 40px; padding: 0 12px;
+  border: 1.5px solid var(--bs-buy); border-radius: 10px;
+  background: transparent; color: var(--bs-buy) !important;
   font: 700 14px/1 Arial, sans-serif !important;
-  text-decoration: none !important;
-  white-space: nowrap;
+  text-decoration: none !important; white-space: nowrap;
   cursor: pointer;
   transition: background-color .16s var(--hz8-ease), color .16s var(--hz8-ease), border-color .16s var(--hz8-ease);
 }
 .hz8-bs-cta svg { width: 17px; height: 17px; flex: none; }
-.hz8-bs-cta--buy { background: var(--hz8-olive); color: var(--hz8-text-on-dark) !important; }
+.hz8-bs-cta--buy { background: linear-gradient(180deg, color-mix(in srgb, var(--bs-buy) 88%, #fff) 0, var(--bs-buy) 100%); color: #fffaf0 !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 8px -3px rgba(var(--bs-umber), .45); }
 @media (hover: hover) {
-  .hz8-bs-cta--buy:hover { background: color-mix(in srgb, var(--hz8-olive) 82%, #000); }
-  .hz8-bs-cta--choose:hover { background: var(--hz8-olive); color: var(--hz8-text-on-dark) !important; }
+  .hz8-bs-cta--buy:hover { background: var(--bs-buy-hover); border-color: var(--bs-buy-hover); }
+  .hz8-bs-cta--choose:hover { background: var(--bs-buy); color: #fffaf0 !important; }
 }
-.hz8-bs-cta:focus-visible, .hz8-bs-card__name a:focus-visible, .hz8-spot__title a:focus-visible, .hz8-bs-all:focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: 3px; border-radius: 6px; }
-.hz8-bs-cta.is-soldout { cursor: default; border-color: var(--hz8-line-strong); color: var(--hz8-text-muted) !important; background: transparent; }
-.hz8-bs-cta.is-done, .hz8-spot__cta.is-done { background: var(--hz8-olive) !important; border-color: var(--hz8-olive) !important; color: var(--hz8-text-on-dark) !important; }
-.hz8-bs-cta.is-error, .hz8-spot__cta.is-error { border-color: #a3341f !important; color: #8a2a17 !important; background: #fbeee9 !important; }
-.hz8-bs-cta[aria-busy="true"], .hz8-spot__cta[aria-busy="true"] { cursor: progress; }
-
-/* ---- Produkt i fokus ---- */
-.hz8-spot { position: relative; display: grid; border-radius: var(--hz8-bs-radius); background: var(--hz8-bs-card); box-shadow: 0 10px 34px color-mix(in srgb, #5a3d1c 12%, transparent); overflow: hidden; }
-.hz8-spot__art { position: relative; display: block; overflow: hidden; isolation: isolate; }
-/* CSS-scen för produktens egen bild: riktat solnedgångsljus, en ljus
-   sten-/sandyta och lokal bladskugga. Ingen etikett eller annan produkt. */
-.hz8-spot__scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(46% 58% at 74% 26%, color-mix(in srgb, #fff0cf 80%, transparent), transparent 70%),
-    radial-gradient(70% 40% at 50% 104%, color-mix(in srgb, #fbefdd 90%, transparent), transparent 70%),
-    linear-gradient(180deg, #e9b47a 0%, #e0a067 46%, #d5976a 63%, #ead2b4 64%, #f1e1cb 100%);
+.hz8-bs-cta:focus-visible, .hz8-bs-card__name a:focus-visible, .hz8-bs-all:focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: 3px; border-radius: 6px; }
+.hz8-bs-cta.is-soldout { cursor: default; border-color: color-mix(in srgb, var(--hz8-ink) 22%, transparent); color: var(--hz8-text-muted) !important; background: transparent; }
+.hz8-bs-cta.is-done { background: var(--hz8-olive) !important; border-color: var(--hz8-olive) !important; color: #fffaf0 !important; }
+.hz8-bs-cta.is-error { border-color: #a3341f !important; color: #8a2a17 !important; background: #fbeee9 !important; }
+.hz8-bs-cta[aria-busy="true"] { cursor: progress; }
+/* Smala kort (1024-1279 px): antal och knapp på var sin rad. */
+@container hz8bs (max-width: 214px) {
+  .hz8-bs-card__buy.has-qty { flex-wrap: wrap; }
+  .hz8-bs-card__buy.has-qty .hz8-bs-qty { flex: 1 1 100%; justify-content: space-between; }
+  .hz8-bs-card__buy.has-qty .hz8-bs-qty__btn { width: 40px; }
 }
-.hz8-spot__scene::before { content: ""; position: absolute; inset: -6% auto -4% -8%; width: 52%; background: var(--hz8-bs-leaf) left bottom / contain no-repeat; opacity: .12; }
-.hz8-spot__scene::after { content: ""; position: absolute; left: 50%; bottom: 9%; width: 46%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, #4a2a12 32%, transparent), transparent); }
-/* Produkten stor och central; den egna etikettremsan beskärs bort. */
-/* Produktbilden har en egen ljus bakgrundsruta: kanterna tonas ut med
-   en mask så att den smälter in i scenen; produkten i mitten är orörd. */
-.hz8-spot__img { position: absolute; left: 50%; bottom: 7%; height: 96%; width: auto; max-width: 92%; aspect-ratio: 1; transform: translateX(-50%); object-fit: contain; clip-path: inset(11% 0 0 0); -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 56%, #000 64%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 56%, #000 64%, transparent 100%); transition: transform .5s var(--hz8-ease); }
-@media (hover: hover) { .hz8-spot__art:hover .hz8-spot__img { transform: translateX(-50%) scale(1.02); } }
-.hz8-spot__badge { position: absolute; z-index: 2; top: 16px; left: 16px; padding: 7px 10px; border-radius: 6px; background: var(--hz8-olive); color: var(--hz8-text-on-dark); font: 700 11px/1 Arial, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; }
-.hz8-spot__info { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 26px 24px; background: var(--hz8-bs-card); isolation: isolate; }
-.hz8-spot__info::before { content: ""; position: absolute; inset: auto -10% -14% auto; width: 46%; height: 80%; background: var(--hz8-bs-leaf) right bottom / contain no-repeat; opacity: .04; transform: scaleX(-1); z-index: -1; }
-.hz8-spot__eyebrow { margin: 0; color: var(--hz8-text-muted); font: 700 11px/1.2 Arial, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; }
-.hz8-spot__title { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--hz8-line); font: 700 28px/1.1 "Iowan Old Style", Georgia, serif !important; color: var(--hz8-ink); }
-.hz8-spot__title a { color: inherit !important; text-decoration: none !important; }
-@media (hover: hover) { .hz8-spot__title a:hover { text-decoration: underline !important; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
-.hz8-spot__intro { margin: 0; color: var(--hz8-text-muted); font: 400 14.5px/1.5 Arial, sans-serif !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.hz8-spot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.hz8-spot__price strong { color: var(--hz8-ink); font: 700 28px/1 Arial, sans-serif !important; }
-.hz8-spot__stock { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding-left: 18px; border-left: 1px solid var(--hz8-line); color: var(--hz8-olive); font: 600 14px/1.2 Arial, sans-serif !important; }
-.hz8-spot__stock::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--hz8-success-dot, #7cc36b); box-shadow: 0 0 0 1.5px var(--hz8-success-ring, #3f7a32); }
-.hz8-spot__buy { display: flex; gap: 12px; margin-top: 2px; }
+.hz8-bs-card__body { container: hz8bs / inline-size; }
 
-.hz8-qty { display: inline-flex; flex: none; align-items: stretch; border: 1.5px solid var(--hz8-line-strong); border-radius: 12px; background: #fffdf9; overflow: hidden; }
-.hz8-qty__btn { width: 44px; min-height: 48px; border: 0; background: none; color: var(--hz8-ink); font: 700 19px/1 Arial, sans-serif !important; cursor: pointer; }
-.hz8-qty__btn:hover:not(:disabled) { background: var(--hz8-secondary-soft); }
-.hz8-qty__btn:disabled { color: var(--hz8-line-strong); cursor: default; }
-.hz8-qty__input { width: 40px; border: 0; background: none; color: var(--hz8-ink); text-align: center; font: 700 16px/1 Arial, sans-serif !important; -moz-appearance: textfield; appearance: textfield; }
-.hz8-qty__input::-webkit-inner-spin-button, .hz8-qty__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.hz8-qty :is(.hz8-qty__btn, .hz8-qty__input):focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: -3px; }
-.hz8-spot__cta { flex: 1; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--hz8-cta-fill); color: #fff; font: 700 15px/1 Arial, sans-serif !important; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent), 0 6px 16px color-mix(in srgb, #8a3d0f 22%, transparent); transition: background-color .16s var(--hz8-ease); }
-.hz8-spot__cta:hover { background: var(--hz8-cta-hover); }
-.hz8-spot__cta:focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: 3px; }
-
-/* ---- Skelett (fast höjd, inga hopp) ---- */
-.hz8-bs-card.is-skeleton { cursor: default; box-shadow: none; }
-.hz8-bs-card.is-skeleton .hz8-bs-card__media { background: var(--hz8-surface-warm); }
-.hz8-bs-card.is-skeleton .hz8-bs-card__body { min-height: 104px; }
-.hz8-spot.is-skeleton { min-height: 560px; background: var(--hz8-surface-warm); box-shadow: none; }
-:is(.hz8-bs-card.is-skeleton, .hz8-spot.is-skeleton) { animation: hz8-bs-pulse 1.4s ease-in-out infinite; }
+/* ---- Skelett: samma mått som riktiga kort (inga hopp) ---- */
+html[data-hz8-page="home"] .hz8-bestsellers .hz8-bs-card.is-skeleton { cursor: default; animation: hz8-bs-pulse 1.4s ease-in-out infinite; }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body { display: grid; grid-template-rows: none; gap: 0; }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body i { display: block; height: 14px; border-radius: 4px; background: color-mix(in srgb, #8a6a3c 12%, transparent); }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(1) { width: 82%; height: 15px; margin-bottom: 19px; }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(2) { width: 26%; height: 13px; margin-top: 6px; }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(3) { width: 40%; height: 22px; margin-top: 10px; }
+.hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(4) { height: 40px; margin-top: 14px; border-radius: 10px; }
 @keyframes hz8-bs-pulse { 50% { opacity: .62; } }
 .is-missing { display: block; background: var(--hz8-surface-warm); }
 img.is-missing { visibility: hidden; }
 
-/* ---- Desktop (Concept A): 2x2 + fokus sida vid sida ---- */
+/* ---- Desktop: fem kort i en rad ---- */
 @media (min-width: 1024px) {
-  .hz8-bestsellers__grid[data-layout="with-spot"], .hz8-bestsellers__grid:not([data-layout]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
-  .hz8-bestsellers__grid[data-layout="cards-only"] .hz8-bs-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .hz8-spot { grid-template-rows: minmax(0, 1fr) auto; }
-  .hz8-spot__art { min-height: 300px; }
+  .hz8-bestsellers { --bs-w: min(100vw - 2 * max(24px, min(15vw - 152px, 5.556vw - 16px)), 1392px); }
 }
-/* ---- Surfplatta: 2x2 överst, fokus som liggande block under ---- */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hz8-spot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hz8-spot__art { min-height: 340px; }
-  .hz8-spot__info { justify-content: center; }
-  .hz8-spot__title { font-size: 24px !important; }
+@media (min-width: 1600px) {
+  .hz8-bestsellers { --bs-gap: 20px; --bs-r: 16px; }
+  .hz8-bs-head { margin-bottom: 22px; }
+  .hz8-bs-eyebrow { font-size: 13.5px !important; }
+  .hz8-bestsellers .hz8-bs-head .hz8-bs-all { font-size: 18px !important; }
+  .hz8-bestsellers { --bs-cards-top: 92px; }
+  .hz8-bs-card__body { padding: 14px 16px 16px; }
+  .hz8-bs-card__name { font-size: 16.5px !important; }
+  .hz8-bs-card__meta { font-size: 14px !important; }
+  .hz8-bs-card__price strong { font-size: 25px !important; }
+  .hz8-bs-qty, .hz8-bs-cta { height: 44px; }
+  .hz8-bs-qty__btn { width: 32px; }
+  .hz8-bs-qty__input { width: 30px; }
+  .hz8-bs-cta { font-size: 15px !important; }
 }
 
-/* ---- Mobil (Concept B): spår + kompakt fokus ---- */
-@media (max-width: 767px) {
-  .hz8-bs-eyebrow { font-size: 10.5px !important; }
-  .hz8-bs-all { font-size: 13.5px !important; }
-  .hz8-bestsellers__grid { gap: 16px; }
+/* ---- Svepbar rad: surfplatta och mobil ---- */
+@media (max-width: 1023px) {
   .hz8-bs-cards, .hz8-bs-cards[data-count] {
-    display: grid;
     grid-auto-flow: column;
     grid-template-columns: none;
-    grid-auto-columns: 36%;
-    gap: 10px;
-    margin: 0 -14px;
-    padding: 2px 14px 8px;
+    grid-auto-columns: var(--bs-col, 31%);
+    /* Skuggan får plats inne i scrollytan (annars klipps den till en
+       rak kant); den extra luften tas tillbaka med negativ marginal. */
+    margin: 0 -24px -22px;
+    padding: 4px 24px 36px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 14px;
+    scroll-padding-inline: 24px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .hz8-bs-cards::-webkit-scrollbar { display: none; }
-  .hz8-bs-cards[data-count="1"] { grid-auto-columns: 60%; }
   .hz8-bs-card { scroll-snap-align: start; }
-  .hz8-bs-card__media { aspect-ratio: 5 / 4; margin: 5px 5px 0; }
-  .hz8-bs-card__media::before { display: none; }
-  .hz8-bs-card__body { padding: 8px 8px 9px; }
-  .hz8-bs-card__name { font-size: 13px !important; }
-  .hz8-bs-card__brand { font-size: 12px !important; }
-  .hz8-bs-card__foot { flex-direction: column; align-items: stretch; gap: 6px; margin-top: 5px; }
-  .hz8-bs-card__price strong { font-size: 15.5px !important; }
-  .hz8-bs-cta { width: 100%; min-width: 0; padding: 0 8px; font-size: 13.5px !important; }
-  .hz8-bs-cta svg { width: 15px; height: 15px; }
-
-  .hz8-spot { display: block; background: none; box-shadow: none; overflow: visible; }
-  .hz8-spot__art { aspect-ratio: 2 / 1; border-radius: var(--hz8-bs-radius); }
-  .hz8-spot__badge { top: 10px; left: 10px; padding: 6px 8px; font-size: 10px !important; }
-  .hz8-spot__info { margin: -28px 8px 0; padding: 12px 13px 13px; gap: 6px; border-radius: var(--hz8-bs-radius); box-shadow: 0 10px 28px color-mix(in srgb, #5a3d1c 16%, transparent); }
-  .hz8-spot__title { padding-bottom: 6px; font-size: 19px !important; }
-  .hz8-spot__intro { font-size: 13px !important; line-height: 1.4 !important; -webkit-line-clamp: 2; }
-  .hz8-spot__price strong { font-size: 21px !important; }
-  .hz8-spot__stock { padding-left: 12px; font-size: 13px !important; }
-  .hz8-spot__buy { gap: 8px; }
-  .hz8-spot__cta { padding: 0 12px; font-size: 14.5px !important; }
-  .hz8-spot.is-skeleton { min-height: 0; aspect-ratio: 4 / 3.6; }
+}
+@media (max-width: 767px) {
+  .hz8-bestsellers { --bs-gap: 10px; --bs-r: 16px; --bs-col: 61%; }
+  .hz8-bs-cards, .hz8-bs-cards[data-count] { margin: 0 -14px -22px; padding: 4px 14px 36px; scroll-padding-inline: 14px; }
+  .hz8-bs-head { margin-bottom: 14px; }
+  .hz8-bs-eyebrow { gap: 12px; margin-bottom: 6px; font-size: 11px !important; letter-spacing: .18em; }
+  .hz8-bs-eyebrow::before { width: 22px; }
+  .hz8-bestsellers .hz8-bestsellers__title { font-size: 26px !important; }
+  .hz8-bestsellers .hz8-bs-head .hz8-bs-all { gap: 12px; font-size: 16px !important; text-decoration: underline !important; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+  .hz8-bs-all svg { color: var(--hz8-cta); }
+  .hz8-bs-decor__shade { --o: .16; width: 150vw; top: 10px; left: -20vw; }
+  /* Mobilscenen: varmare solfält med ljusbåge och bladskugga (facit). */
+  .hz8-bs-card__stage {
+    aspect-ratio: 10 / 6.6;
+    --bs-floor: 5%;
+    background:
+      radial-gradient(48% 56% at 46% 42%, rgba(255, 246, 228, .62), transparent 74%),
+      radial-gradient(40% 66% at 58% 30%, rgba(255, 242, 218, .5), transparent 72%),
+      radial-gradient(70% 60% at 12% 8%, rgba(255, 234, 200, .85), transparent 70%),
+      radial-gradient(62% 22% at 56% 88%, rgba(var(--bs-umber), .12), transparent 80%),
+      linear-gradient(180deg, #eed0a8 0%, #e9c597 64%, #efd3ae 66%, #f3dcbe 100%);
+  }
+  .hz8-bs-card__body { padding: 8px 12px 11px; }
+  .hz8-bs-card__name { font: 700 15px/1.22 "Iowan Old Style", Georgia, serif !important; min-height: calc(2 * 1.22em); }
+  .hz8-bs-card__meta { margin-top: 2px; font-size: 12.5px !important; }
+  .hz8-bs-card__price { margin-top: 2px; }
+  .hz8-bs-card__price strong { font-size: 19px !important; }
+  .hz8-bs-card__buy { margin-top: 8px; }
+  .hz8-bs-card__buy .hz8-bs-qty { display: none; }
+  .hz8-bs-cta { height: 40px; font-size: 14.5px !important; }
+  html.hz8 .hz8-bestsellers .hz8-bs-card__media:not(#hz8-media):not(#hz8-media):not(#hz8-bs) img { inset: 8% 8% 9% !important; max-width: 84% !important; max-height: 83% !important; }
+  .hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(1) { height: 15px; margin-bottom: 16px; }
+  .hz8-bs-card.is-skeleton .hz8-bs-card__body i:nth-child(4) { height: 40px; margin-top: 8px; }
 }
 @media (max-width: 359px) {
-  .hz8-bs-cards, .hz8-bs-cards[data-count] { grid-auto-columns: 72%; }
-  .hz8-spot__buy { flex-wrap: wrap; }
-  .hz8-spot__cta { flex-basis: 100%; }
-}
-
-/* ---- Stor skärm ---- */
-@media (min-width: 1600px) {
-  .hz8-bestsellers__grid, .hz8-bs-cards { gap: 18px; }
-  .hz8-bs-card__name { font-size: 17px !important; }
-  .hz8-bs-card__brand { font-size: 14px !important; }
-  .hz8-bs-card__price strong { font-size: 22px !important; }
-  .hz8-spot__info { padding: 28px 34px 30px; gap: 12px; }
-  .hz8-spot__title { font-size: 34px !important; }
-  .hz8-spot__intro { font-size: 16px !important; }
-  .hz8-spot__price strong { font-size: 32px !important; }
+  .hz8-bestsellers { --bs-col: 74%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hz8-bs-card, .hz8-bs-card__img, .hz8-spot__img, .hz8-bs-all svg { transition: none !important; }
-  :is(.hz8-bs-card.is-skeleton, .hz8-spot.is-skeleton) { animation: none; }
+  .hz8-bs-card, .hz8-bs-card__media img, .hz8-bs-all svg, .hz8-bs-decor > span { transition: none !important; }
+  html[data-hz8-page="home"] .hz8-bestsellers .hz8-bs-card.is-skeleton { animation: none; }
 }
+/* Dekorlagret är 100vw brett: startsidans omslag klipper i x-led (ingen
+   sidledsscroll), utan att skapa en scrollcontainer. */
+html[data-hz8-page="home"] .hz8-home { overflow-x: clip; }

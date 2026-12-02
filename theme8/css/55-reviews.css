@@ -1,115 +1,175 @@
-/* Kundomdömen (55-reviews.js, 2026-10-08): mörkt trustband i en varm
-   Hazey-miljö. Överst Trustpilots officiella livewidget (reserverad höjd,
-   ingen förskjutning när den laddar) och de riktiga länkarna i en glasyta;
-   under en tydligt avgränsad räls med godkända produktomdömen från
-   hazey.se på pappersobjekt.
+/* Kundomdömen (55-reviews.js), ljust sandkapitel 2026-12-02. Ersätter det
+   mörka olivbandet med miljöplåt (före-snapshot i
+   theme8/review/home-reviews-2026-12/before-snapshot/).
 
-   Lager (bakifrån): 1 solid djup oliv (syns om bilden inte laddas)
-   2 miljöplåt (assets/trust-environment-2026-10, desktop resp. mobil)
-   3 olivton över bilden  4 läsbarhetsgradient bakom rubriken  5 vertikal
-   toning till helt solid oliv mot sektionens över- och nederkant
-   6 vinjett  7 lokal varm glow vid widgeten  8 mycket svagt brus.
-   Bildlagret är ett absolut placerat pseudo-element i full fönsterbredd;
-   #store-main (overflow-x: hidden) klipper det, så ingen sidscroll.
-   Plåten sätts först med .is-lit (när sektionen närmar sig, 55-reviews.js). */
+   Sektionen är transparent: remsans sandlager (41-series-strip.css,
+   --ss-tint-below, sträckt hit av 40-catalog.js) bär honung/sand vidare
+   från Utvalda serier. Egna lager: mjuk bladskugga från vänster och ett
+   varmt ljusfält (::before), aldrig en mörk ramp.
+   Innehåll: rubrik, sedan två olika objekt på samma yta -- vänster ett
+   kompakt olivglaskort med Trustpilots officiella widget (mörkt tema på
+   olivglaset) och de riktiga länkarna, höger feedbackens papperskort
+   (58-feedback.css, monteras i .hz8-rv__fb-slot). Mobil: rubrik, lågt
+   Trustpilot-kort (Micro Combo), feedbackkortet; en liten linneduk med
+   vykort vid rubrikens högra kant (dekor). Rälsen med godkända
+   produktomdömen från hazey.se ligger under, på papper, och döljs helt
+   när inga godkända poster finns. */
 .hz8-rv {
-  --hz8-rv-bg: #26331e;
-  --hz8-rv-bg-a0: color-mix(in srgb, var(--hz8-rv-bg) 0%, transparent);
-  --hz8-rv-muted: color-mix(in srgb, #fff 74%, transparent);
-  --hz8-rv-line: color-mix(in srgb, #fff 17%, transparent);
+  --hz8-rv-ink: var(--hz8-ink);
+  --hz8-rv-brown: color-mix(in srgb, var(--hz8-cta) 42%, var(--hz8-ink));
+  --hz8-rv-umber: 92, 60, 26;
   --hz8-rv-paper: color-mix(in srgb, var(--hz8-beige) 60%, #fff8ec);
   --hz8-rv-paper-edge: color-mix(in srgb, var(--hz8-beige) 70%, #7a5a36);
-  --hz8-rv-glow: color-mix(in srgb, #f2b061 22%, transparent);
   --hz8-rv-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --hz8-rv-plate: none;
-  --hz8-rv-plate-pos: center 68%;
-  --hz8-rv-plate-size: cover;
+  /* Olivglas för Trustpilot-kortet (varumärkesoliv, ljusare i ljuset). */
+  --hz8-rv-glass-hi: rgba(104, 114, 64, .9);
+  --hz8-rv-glass-lo: rgba(44, 54, 28, .94);
   position: relative; isolation: isolate;
-  margin-bottom: 34px; padding: 52px 0 46px;
-  color: var(--hz8-text-on-dark);
+  margin: 0 auto; padding: 6px 0 64px;
+  color: var(--hz8-rv-ink);
 }
-.hz8-rv.is-lit { --hz8-rv-plate: url("assets/trust-environment-2026-10/trust-environment-desktop-v1.webp"); }
-.hz8-rv::before, .hz8-rv::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-}
+/* Bladskugga från vänster + varmt ljusfält till höger (bakom feedbacken).
+   Toppen och botten tonas så att ytan går ihop med serierna och FAQ. */
 .hz8-rv::before {
-  z-index: -2;
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(50% - 50vw); width: 100vw; top: -40px; bottom: 0;
   background:
-    /* 5 vertikal toning: helt solid i över- och nederkant, inga bildkanter */
-    linear-gradient(180deg, var(--hz8-rv-bg) 0, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent) 8%, var(--hz8-rv-bg-a0) 20%, var(--hz8-rv-bg-a0) 80%, color-mix(in srgb, var(--hz8-rv-bg) 72%, transparent) 93%, var(--hz8-rv-bg) 100%),
-    /* 4 läsbarhet bakom rubrik och ingress */
-    radial-gradient(60% 55% at 22% 24%, color-mix(in srgb, var(--hz8-rv-bg) 82%, transparent), var(--hz8-rv-bg-a0) 72%),
-    /* 6 vinjett mot sidorna */
-    linear-gradient(90deg, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent) 0, var(--hz8-rv-bg-a0) 12%, var(--hz8-rv-bg-a0) 88%, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent) 100%),
-    /* 3 olivton */
-    linear-gradient(color-mix(in srgb, var(--hz8-rv-bg) 18%, transparent), color-mix(in srgb, var(--hz8-rv-bg) 18%, transparent)),
-    /* 2 miljöplåt */
-    var(--hz8-rv-plate) var(--hz8-rv-plate-pos) / var(--hz8-rv-plate-size) no-repeat,
-    /* 1 solid grund */
-    var(--hz8-rv-bg);
+    radial-gradient(36% 70% at 78% 52%, rgba(255, 236, 198, .55), transparent 72%),
+    radial-gradient(40% 60% at 18% 60%, rgba(255, 226, 180, .28), transparent 74%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 60px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 90px, #000 calc(100% - 60px), transparent 100%);
 }
-.hz8-rv::after {
-  z-index: -1;
-  background:
-    /* 7 lokal varm glow vid Trustpilot-ytan */
-    radial-gradient(28% 34% at 78% 22%, var(--hz8-rv-glow), transparent 70%),
-    /* 8 mycket svagt brus */
-    var(--hz8-rv-noise) 0 0 / 160px 160px;
-  opacity: .9; mix-blend-mode: soft-light;
+.hz8-rv.is-lit::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(50% - 50vw); width: 100vw; top: -20px; bottom: 0;
+  background: url("assets/landing-engangsvape/leaf-shadow-1600.webp") left -14vw top 10% / max(900px, 58vw) auto no-repeat;
+  mix-blend-mode: multiply; opacity: .3;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%), linear-gradient(90deg, #000 0, rgba(0, 0, 0, .3) 40%, transparent 62%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%), linear-gradient(90deg, #000 0, rgba(0, 0, 0, .3) 40%, transparent 62%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-.hz8-rv a { color: var(--hz8-text-on-dark) !important; }
-.hz8-rv svg { width: 16px; height: 16px; flex: none; }
-.hz8-rv a:focus-visible, .hz8-rv__btn:focus-visible { outline: 2px solid var(--hz8-text-on-dark) !important; outline-offset: 3px; border-radius: 3px; }
+.hz8-rv a svg, .hz8-rv__btn svg { width: 16px; height: 16px; flex: none; }
+.hz8-rv a:focus-visible, .hz8-rv__btn:focus-visible { outline: 2px solid var(--hz8-cta) !important; outline-offset: 3px; border-radius: 4px; }
+.hz8-rv > :not(.hz8-rv__deco) { position: relative; z-index: 1; }
 
-/* Övre trustytan */
-.hz8-rv__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, auto); gap: 20px 64px; align-items: center; padding-bottom: 28px; }
-/* Mjuk avdelare mot rälsen: linjen tonar ut i båda ändar. */
-.hz8-rv__top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--hz8-rv-line) 18%, var(--hz8-rv-line) 82%, transparent); }
-.hz8-rv__eyebrow { margin: 0 0 12px; color: var(--hz8-rv-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .2em; text-transform: uppercase; }
-.hz8-rv__title { margin: 0; color: var(--hz8-text-on-dark) !important; font: 600 46px/1.04 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; text-shadow: 0 2px 24px color-mix(in srgb, #000 35%, transparent); }
-.hz8-rv__lead { margin: 12px 0 0; color: var(--hz8-rv-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
-/* Glasyta för Trustpilot: transparent mörk oliv, tunn ljus kant, inre
-   highlight och mjuk skugga. Utan backdrop-filter blir ytan tätare. */
+/* ---- Rubrik ---- */
+.hz8-rv__head { margin: 0 0 22px; }
+.hz8-rv__eyebrow { margin: 0 0 12px; color: var(--hz8-rv-brown) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .24em; text-transform: uppercase; }
+.hz8-rv__title { margin: 0; color: var(--hz8-rv-ink) !important; font: 600 32px/1.05 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.005em; }
+
+/* ---- Två objekt i samma ljussatta scen: olivglas | tunn linje | vykort.
+   Ljuset kommer, som i hela sandscenen, snett uppifrån vänster: båda
+   föremålen får ljus kant upptill/vänster och skuggan nedåt höger. ---- */
+.hz8-rv__top { display: grid; grid-template-columns: minmax(0, 500px) 1px minmax(0, 1fr); gap: 0 clamp(36px, 4.4vw, 72px); align-items: center; }
+.hz8-rv__rule { align-self: stretch; margin: 26px 0; background: linear-gradient(180deg, transparent, rgba(120, 84, 40, .24) 20%, rgba(120, 84, 40, .24) 80%, transparent); }
+.hz8-rv__fb-slot { position: relative; min-width: 0; }
+.hz8-rv__fb-slot:empty { display: none; }
+.hz8-rv__tp { position: relative; min-width: 0; }
+/* Scenlager: bladskuggor på sanden BAKOM och RUNT glaset (z-index -1 i
+   samma stapling som glaset). De fortsätter utanför kortets kontur och
+   syns suddigt genom glaset via dess backdrop-filter. Ljuset faller snett
+   uppifrån vänster som i hela sandscenen. */
+.hz8-rv__tp::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -180px; right: -200px; top: -110px; bottom: -150px;
+}
+.hz8-rv.is-lit .hz8-rv__tp::before {
+  background:
+    url("assets/landing-engangsvape/leaf-shadow-1600.webp") right -40px top 20px / 560px auto no-repeat,
+    url("assets/landing-engangsvape/leaf-shadow-1600.webp") left -120px top -30px / 560px auto no-repeat;
+  mix-blend-mode: multiply; opacity: .58;
+  -webkit-mask-image: radial-gradient(farthest-side, #000 62%, transparent); mask-image: radial-gradient(farthest-side, #000 62%, transparent);
+}
+
+/* Trustpilot-kortet: genomlyst olivglas i varmt motljus. Lager, nedifrån:
+   1. scenlagret ovan (.hz8-rv__tp::before) -- bladskuggor på sanden;
+   2. backdrop-filter (lätt blur) -- sanden och bladformerna bakom syns
+      suddigt genom glaset;
+   3. olivton (background, sista lagret) -- ljus och genomskinlig, något
+      djupare nere till höger;
+   4. riktat varmt ljus uppe till vänster (radial);
+   5. mörkare nedre kant + lokalt mörkare stöd bakom widgetens vita text
+      (bara där texten står; elementets opacitet sänks aldrig);
+   6. ::after -- smal varm reflex längs över- och vänsterkant;
+   7. box-shadow -- tunn varm ytterkant, ljus inre kant upptill, tät
+      kontaktskugga och en mjuk skugga på sanden UTANFÖR kortets kontur,
+      ned/höger -- kortet svävar några millimeter.
+   Ingen bildplatta. Widgeten (mörkt tema) och länkarna är riktig HTML. */
 .hz8-rv__score {
-  min-width: 0; padding: 12px 18px 8px 18px; border-radius: 14px;
-  border: 1px solid color-mix(in srgb, #fff 13%, transparent);
-  background: linear-gradient(160deg, color-mix(in srgb, #fff 7%, transparent), color-mix(in srgb, #fff 1%, transparent) 45%), color-mix(in srgb, var(--hz8-rv-bg) 62%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent), 0 24px 48px -18px color-mix(in srgb, #000 55%, transparent), 0 0 60px -10px var(--hz8-rv-glow);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  position: relative; overflow: hidden; isolation: isolate; min-width: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 18px;
+  padding: 22px 22px 20px 26px; border-radius: 22px; color: var(--hz8-text-on-dark);
+  background:
+    radial-gradient(58% 46% at 26% 44%, rgba(28, 36, 14, .52), transparent 80%),
+    linear-gradient(180deg, transparent 50%, rgba(24, 30, 12, .5) 100%),
+    radial-gradient(52% 66% at 0 0, rgba(255, 220, 152, .34), rgba(255, 210, 136, .08) 52%, transparent 74%),
+    linear-gradient(152deg, rgba(112, 120, 62, .44) 0%, rgba(80, 90, 44, .58) 45%, rgba(52, 62, 28, .7) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(1.3); backdrop-filter: blur(3px) saturate(1.3);
+  box-shadow:
+    0 0 0 1px rgba(118, 84, 38, .24),
+    inset 0 1px 0 rgba(255, 238, 204, .62),
+    0 2px 3px -1px rgba(52, 36, 14, .36),
+    5px 16px 22px -8px rgba(92, 60, 26, .3),
+    16px 38px 56px -12px rgba(110, 72, 30, .24);
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hz8-rv__score { background: color-mix(in srgb, var(--hz8-rv-bg) 90%, transparent); }
+.hz8-rv__score::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; padding: 1px; border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 240, 206, .9), rgba(255, 232, 190, .3) 24%, transparent 50%, rgba(255, 232, 190, .12) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-/* Trustpilot centrerar Mini-innehållet i sin iframe -- rutan hålls i
-   widgetens naturliga bredd så att den linjerar med länkarna. */
+.hz8-rv__score > * { position: relative; z-index: 1; }
+.hz8-rv a { color: var(--hz8-text-on-dark) !important; }
+/* Mini centrerar innehållet i sin iframe -- rutan hålls i widgetens
+   naturliga bredd så att den linjerar med texten. */
+.hz8-rv__tp-boxes { grid-column: 1 / -1; min-width: 0; }
 .hz8-rv__tp-box { position: relative; width: min(100%, 300px); height: 120px; margin-left: -8px; }
+.hz8-rv__tp-box.is-micro { width: 100%; height: 24px; margin: 0; }
+.hz8-rv__tp-box.is-count { height: auto; margin-top: 4px; }
 .hz8-rv__tp-box iframe { display: block; }
 .hz8-rv__tp-fallback { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 15px/1.2 Arial, sans-serif !important; text-decoration: underline !important; text-underline-offset: 4px; }
-.hz8-rv__links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 4px 0 0; }
-.hz8-rv__links { padding-top: 6px; border-top: 1px solid color-mix(in srgb, #fff 10%, transparent); }
-.hz8-rv__links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font: 700 14.5px/1.2 Arial, sans-serif !important; text-decoration: underline !important; text-underline-offset: 4px; text-decoration-thickness: 1px !important; }
-/* "Läs alla" är huvudlänken, "Skriv ett omdöme" sekundär. */
-.hz8-rv__links a:first-child { font-size: 15.5px !important; }
-.hz8-rv .hz8-rv__links a:last-child { color: var(--hz8-rv-muted) !important; font-weight: 400 !important; text-decoration-color: color-mix(in srgb, #fff 35%, transparent) !important; }
-@media (hover: hover) { .hz8-rv__links a:hover { text-decoration-thickness: 2px !important; } }
+.hz8-rv__tp-box.is-micro .hz8-rv__tp-fallback { left: 0; }
+.hz8-rv__lead { max-width: 24em; margin: 4px 0 0; color: #fff8ec !important; font: 400 13px/1.4 Arial, sans-serif !important; }
+/* Lugn pil till profilen (nere till höger, där glaset är djupast). */
+.hz8-rv__go { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; font: 700 14px/1.2 Arial, sans-serif !important; }
+.hz8-rv__go-dot {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
+  background: rgba(255, 244, 220, .14); box-shadow: inset 0 0 0 1px rgba(255, 240, 210, .38), inset 0 1px 0 rgba(255, 244, 220, .3);
+  transition: background-color .16s var(--hz8-ease);
+}
+.hz8-rv__go-dot svg { width: 18px; height: 18px; }
+@media (hover: hover) { .hz8-rv__go:hover .hz8-rv__go-dot { background: rgba(255, 244, 220, .26); } }
+.hz8-rv__score a:focus-visible { outline-color: #fff8ec !important; }
+/* Tyst textlänk på sanden under glaset. */
+.hz8-rv__write { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 8px 0 0 4px; }
+.hz8-rv .hz8-rv__read { display: none !important; }
+.hz8-rv .hz8-rv__write a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  color: var(--hz8-rv-brown) !important; font: 400 14px/1.2 Arial, sans-serif !important;
+  text-decoration: underline !important; text-decoration-color: rgba(120, 84, 40, .4) !important; text-underline-offset: 4px; text-decoration-thickness: 1px !important;
+}
+@media (hover: hover) { .hz8-rv .hz8-rv__write a:hover { text-decoration-color: currentColor !important; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hz8-rv__score { background: radial-gradient(58% 80% at 4% 0, rgba(255, 214, 142, .28), transparent 72%), linear-gradient(152deg, rgb(104, 110, 58), rgb(46, 56, 26)); }
+}
 
-/* Rälsen med produktomdömen från hazey.se */
-.hz8-rv__rail { padding-top: 28px; }
+/* ---- Rälsen med produktomdömen från hazey.se (papper på sanden) ---- */
+.hz8-rv__rail { padding-top: 44px; }
 .hz8-rv__rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 18px; }
-.hz8-rv__rail-title { margin: 0; color: var(--hz8-text-on-dark) !important; font: 600 24px/1.15 "Iowan Old Style", Georgia, serif !important; }
-.hz8-rv__rail-src { margin: 5px 0 0; color: var(--hz8-rv-muted) !important; font: 400 13.5px/1.35 Arial, sans-serif !important; }
+.hz8-rv__rail-title { margin: 0; color: var(--hz8-rv-ink) !important; font: 600 24px/1.15 "Iowan Old Style", Georgia, serif !important; }
+.hz8-rv__rail-src { margin: 5px 0 0; color: var(--hz8-rv-brown) !important; font: 400 13.5px/1.35 Arial, sans-serif !important; }
 .hz8-rv__ctrl { display: flex; align-items: center; gap: 12px; flex: none; }
 .hz8-rv__btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1.5px solid color-mix(in srgb, #fff 55%, transparent); border-radius: 50%;
-  background: transparent; color: var(--hz8-text-on-dark); cursor: pointer;
+  border: 1.5px solid color-mix(in srgb, var(--hz8-olive) 55%, transparent); border-radius: 50%;
+  background: transparent; color: var(--hz8-olive); cursor: pointer;
   transition: background-color .16s var(--hz8-ease), opacity .16s var(--hz8-ease);
 }
 .hz8-rv__btn svg { width: 20px; height: 20px; }
-@media (hover: hover) { .hz8-rv__btn:not(:disabled):hover { background: color-mix(in srgb, #fff 12%, transparent); } }
+@media (hover: hover) { .hz8-rv__btn:not(:disabled):hover { background: rgba(255, 248, 236, .6); } }
 .hz8-rv__btn:disabled { opacity: .35; cursor: default; }
 .hz8-rv-pos { margin: 0; }
-.hz8-rv-pos__text { display: inline-block; min-width: 64px; color: var(--hz8-text-on-dark) !important; font: 700 13px/1 Arial, sans-serif !important; font-variant-numeric: tabular-nums; text-align: center; }
+.hz8-rv-pos__text { display: inline-block; min-width: 64px; color: var(--hz8-rv-ink) !important; font: 700 13px/1 Arial, sans-serif !important; font-variant-numeric: tabular-nums; text-align: center; }
 .hz8-rv__rail[data-state="loading"] .hz8-rv__ctrl, .hz8-rv__rail.is-static .hz8-rv__ctrl { visibility: hidden; }
 
 .hz8-rv-track {
@@ -124,21 +184,16 @@
   /* Minhöjden rymmer de godkända texterna: laddningsplatserna och de
      färdiga korten blir lika höga, så inget under flyttar sig. */
   display: flex; flex-direction: column; min-width: 0; min-height: 316px; margin: 0; padding: 20px 20px 18px;
-  /* Papper: varm ton, svag fiber (brus + mjukt ljusfall), tunn varm kant,
-     inre highlight och en kontaktskugga nära underkanten. */
-  border: 1px solid var(--hz8-rv-paper-edge); border-radius: 3px; color: var(--hz8-ink);
+  border: 1px solid color-mix(in srgb, var(--hz8-rv-paper-edge) 60%, transparent); border-radius: 3px; color: var(--hz8-ink);
   background:
     var(--hz8-rv-noise) 0 0 / 160px 160px,
     radial-gradient(120% 80% at 20% 0, color-mix(in srgb, #fff 45%, transparent), transparent 60%),
     linear-gradient(180deg, color-mix(in srgb, var(--hz8-rv-paper) 92%, #fff), var(--hz8-rv-paper) 55%, color-mix(in srgb, var(--hz8-rv-paper) 90%, #b98f62));
   background-blend-mode: soft-light, normal, normal;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 1px 1px color-mix(in srgb, #000 22%, transparent), 0 14px 16px -12px color-mix(in srgb, #000 55%, transparent), 0 26px 40px -24px color-mix(in srgb, #1a1206 60%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 1px 1px rgba(var(--hz8-rv-umber), .18), 0 22px 30px -24px rgba(var(--hz8-rv-umber), .5);
   scroll-snap-align: start;
 }
-/* Desktop: små, kontrollerade nivåskillnader (transform -- påverkar inte
-   layout, läsordning eller CLS). */
-@media (min-width: 1024px) { .hz8-rv-card:nth-child(even):not(.is-skeleton) { transform: translateY(8px); } }
-.hz8-rv-card.is-skeleton { border-color: color-mix(in srgb, #fff 10%, transparent); background: color-mix(in srgb, #fff 6%, transparent); box-shadow: none; }
+.hz8-rv-card.is-skeleton { border-color: rgba(120, 84, 40, .14); background: rgba(255, 248, 236, .35); box-shadow: none; }
 .hz8-rv-card__stars { margin: 0 0 12px; line-height: 0; }
 .hz8-rv-card__stars > span[aria-hidden] {
   display: inline-block; width: 85px; height: 16px;
@@ -156,42 +211,157 @@
   display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0 -8px;
   color: var(--hz8-olive) !important; font: 400 13px/1.3 Arial, sans-serif !important; text-decoration: underline !important; text-underline-offset: 3px;
 }
-.hz8-rv .hz8-rv-card a:focus-visible { outline-color: var(--hz8-olive) !important; }
 .hz8-rv-card__src { margin: 6px 0 0; color: color-mix(in srgb, var(--hz8-text-muted) 85%, #7a5a36) !important; font: 700 11px/1 Arial, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; }
 
-@media (min-width: 600px) and (max-width: 1023px) {
-  .hz8-rv { padding: 44px 0 40px; }
-  .hz8-rv__top { grid-template-columns: 1fr; }
-  .hz8-rv__title { font-size: 38px !important; }
+/* Mobilens linneduk: döljs på bredare skärmar (desktop har seriernas duk). */
+.hz8-rv__deco { display: none; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hz8-rv { padding-bottom: 52px; }
+  .hz8-rv__title { font-size: 28px !important; }
+  .hz8-rv__top { grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.1fr); gap: 0 24px; }
+  .hz8-rv__score { padding: 18px 14px 14px 18px; }
+  .hz8-rv__go-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hz8-rv-track { --hz8-rv-per: 2; }
-  .hz8-rv-card { min-height: 296px; }
 }
-/* Mobil: sammanfattningen först, sedan ett helt kort och en antydan av
-   nästa; kontrollerna under rälsen. */
-@media (max-width: 599px) {
-  .hz8-rv { margin-bottom: 28px; padding: 34px 0 28px; --hz8-rv-plate-pos: center -340px; --hz8-rv-plate-size: auto 1180px; }
-  .hz8-rv.is-lit { --hz8-rv-plate: url("assets/trust-environment-2026-10/trust-environment-mobile-v1.webp"); }
-  /* Mobil: plåtens mörka yta bakom rubrik och widget; vinylmiljön kommer
-     fram vid övergången mot rälsen och tonar till solid oliv i botten. */
-  .hz8-rv::before {
-    background:
-      linear-gradient(180deg, var(--hz8-rv-bg) 0, var(--hz8-rv-bg-a0) 8%, var(--hz8-rv-bg-a0) 76%, color-mix(in srgb, var(--hz8-rv-bg) 76%, transparent) 92%, var(--hz8-rv-bg) 100%),
-      linear-gradient(90deg, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent), var(--hz8-rv-bg-a0) 30%, var(--hz8-rv-bg-a0) 70%, color-mix(in srgb, var(--hz8-rv-bg) 55%, transparent)),
-      linear-gradient(color-mix(in srgb, var(--hz8-rv-bg) 14%, transparent), color-mix(in srgb, var(--hz8-rv-bg) 14%, transparent)),
-      var(--hz8-rv-plate) var(--hz8-rv-plate-pos) / var(--hz8-rv-plate-size) no-repeat,
-      var(--hz8-rv-bg);
+/* ---- Desktop (från 1024 px). Glaset till vänster (runda 4: ca 505 x 272,
+   1,86:1); vykortsmotivet (58-feedback.css) ankrat mot viewportens högra
+   kant som i runda 3. --fbw = motivets bredd; --fbr = plats som reserveras
+   till höger (motivets synliga del innanför behållaren + luft). ---- */
+@media (min-width: 1024px) {
+  .hz8-rv.is-lit::after { display: none; } /* stora bladskuggan ovanför kortet */
+  .hz8-rv__head { margin-bottom: 8px; }
+  .hz8-rv__top {
+    --glw: 505px;
+    --fbw: min(100vw - 700px, 900px);
+    --fbr: calc(var(--fbw) * .94 - 40px - (100vw - 100%) / 2 + 72px);
+    position: relative; grid-template-columns: var(--glw); justify-content: start; align-items: center;
+    min-height: calc(var(--fbw) * .54); padding-right: var(--fbr);
   }
-  /* Två lokala ljusfält bryter den mörka kolumnen: vid widgeten och vid
-     övergången mot rälsen. */
-  .hz8-rv::after { background: radial-gradient(70% 18% at 30% 34%, var(--hz8-rv-glow), transparent 70%), radial-gradient(80% 16% at 78% 52%, var(--hz8-rv-glow), transparent 70%), var(--hz8-rv-noise) 0 0 / 160px 160px; }
-  .hz8-rv__score { padding: 10px 14px 4px; }
-  .hz8-rv__top { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 20px; }
-  .hz8-rv__eyebrow { margin-bottom: 10px; font-size: 11px !important; }
-  .hz8-rv__title { font-size: 29px !important; }
-  .hz8-rv__lead { margin-top: 8px; font-size: 14px !important; }
-  .hz8-rv__links { gap: 0 18px; margin-top: 0; }
-  .hz8-rv__links a { font-size: 14px !important; }
-  .hz8-rv__rail { display: flex; flex-direction: column; padding-top: 22px; }
+  .hz8-rv__rule { position: absolute; top: 18%; bottom: 18%; right: calc(var(--fbr) - 36px); width: 1px; margin: 0; }
+  /* Svag naturlig variation i sandens ljus bakom glaset (inga bladformer),
+     så att glaset har något att bryta. */
+  .hz8-rv__tp::before { left: -90px; right: -110px; top: -70px; bottom: -90px; }
+  .hz8-rv.is-lit .hz8-rv__tp::before {
+    background:
+      radial-gradient(34% 40% at 26% 30%, rgba(255, 240, 206, .7), transparent 70%),
+      radial-gradient(30% 36% at 74% 74%, rgba(196, 140, 78, .2), transparent 72%);
+    mix-blend-mode: normal; opacity: 1; -webkit-mask-image: none; mask-image: none;
+  }
+  /* Välvt, ljust olivglas (runda 6). Lager, uppifrån:
+     ::after  -- tunt solfång längs övre och vänstra rundningen;
+     ::before -- tp-glass-light-v1-1100.webp (den godkända tomma glasbilden,
+                 beskuren till glaskroppen) i soft-light: organisk ljusvariation,
+                 varm reflex i hörnen och en diffus bladskugga till höger.
+                 Lagret ändrar bara ljus/mörker i CSS-glaset -- ingen platta;
+     background -- 1. mörkare stöd bakom widgetens vita text och länkraden;
+                   2. varm solreflex uppe till vänster + två svaga strålar;
+                   3. ljusare olivton uppe till höger, solfläck nere till höger;
+                   4. halvgenomskinlig oliv;  + backdrop-filter (sanden anas).
+     box-shadow -- inre ljuskant och ljusare, välvd rand; tät kontaktskugga
+                   och bred mjuk skugga på sanden UTANFÖR konturen, plus ett
+                   svagt ljust sken ovanför (kortet svävar). */
+  .hz8-rv__score {
+    aspect-ratio: 1.86; align-content: center; gap: 4px 18px;
+    padding: 28px 28px 24px 34px; border-radius: 30px;
+    background:
+      radial-gradient(66% 62% at 34% 58%, rgba(32, 44, 14, .5), rgba(32, 44, 14, .18) 62%, transparent 86%),
+      radial-gradient(32% 48% at 2% 0, rgba(255, 206, 136, .74), rgba(255, 196, 120, .26) 46%, transparent 74%),
+      linear-gradient(122deg, transparent 6%, rgba(255, 228, 172, .16) 11%, transparent 17%, transparent 19%, rgba(255, 228, 172, .1) 23%, transparent 29%),
+      radial-gradient(62% 72% at 88% 10%, rgba(206, 200, 128, .3), transparent 66%),
+      radial-gradient(28% 40% at 97% 100%, rgba(238, 216, 142, .44), transparent 72%),
+      linear-gradient(162deg, rgba(120, 132, 62, .54) 0%, rgba(74, 92, 36, .7) 48%, rgba(72, 88, 34, .64) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2) brightness(1.03); backdrop-filter: blur(14px) saturate(1.2) brightness(1.03);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 226, .8),
+      inset 1px 0 0 rgba(255, 242, 212, .4),
+      inset 0 0 22px 3px rgba(236, 218, 152, .3),
+      inset 0 -12px 20px -12px rgba(242, 222, 156, .42),
+      0 0 0 1px rgba(150, 110, 50, .16),
+      0 1px 2px rgba(70, 46, 16, .24),
+      0 6px 12px -5px rgba(80, 52, 20, .26),
+      6px 30px 52px -10px rgba(110, 72, 30, .42),
+      0 -4px 30px -4px rgba(255, 246, 226, .5);
+  }
+  .hz8-rv__score::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; }
+  .hz8-rv.is-lit .hz8-rv__score::before {
+    background: url("assets/home-reviews-2026-12/tp-glass-light-v1-1100.webp") 0 0 / 100% 100% no-repeat;
+    mix-blend-mode: soft-light;
+  }
+  .hz8-rv__score::after {
+    padding: 1.5px;
+    background: linear-gradient(138deg, rgba(255, 248, 226, 1) 0%, rgba(255, 238, 200, .7) 14%, rgba(255, 236, 196, .18) 34%, transparent 48%, transparent 74%, rgba(255, 236, 190, .5) 100%);
+  }
+  .hz8-rv__lead { max-width: 22em; }
+  .hz8-rv__write { margin: 10px 0 0 6px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hz8-rv-track { --hz8-rv-per: 3; }
+}
+@media (min-width: 1600px) {
+  .hz8-rv__title { font-size: 38px !important; }
+  .hz8-rv { padding-bottom: 76px; }
+  .hz8-rv__top { --glw: 535px; }
+  .hz8-rv__score { padding: 30px 30px 26px 36px; border-radius: 32px; }
+  .hz8-rv__go { font-size: 15px !important; }
+  .hz8-rv .hz8-rv__write a { font-size: 15px !important; }
+  .hz8-rv__lead { font-size: 14px !important; }
+  .hz8-rv__rail-title { font-size: 30px !important; }
+  .hz8-rv__rail-src { font-size: 15px !important; }
+  .hz8-rv-track { gap: 20px; grid-auto-columns: calc((100% - 3 * 20px) / 4); }
+  .hz8-rv-card { min-height: 360px; padding: 26px 26px 22px; }
+  .hz8-rv-card__text { font-size: 21px !important; }
+}
+
+/* ---- Mobil 393: rubrik direkt efter serierna, lågt Trustpilot-kort,
+   feedbackens vykort; duken vid rubrikens högra kant. ---- */
+@media (max-width: 767px) {
+  .hz8-rv { padding: 8px 0 40px; }
+  .hz8-rv.is-lit::after { opacity: .22; }
+  .hz8-rv__head { margin-bottom: 14px; }
+  .hz8-rv__eyebrow { display: none; }
+  /* Rubriken bryter efter "kunderna" så att dukens plats till höger är fri. */
+  .hz8-rv__title { max-width: 8em; font-size: 25px !important; line-height: 1.1 !important; }
+  .hz8-rv__top { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .hz8-rv__rule { display: none; }
+  /* Kompakt mobilkort: två officiella mikrorader -- numeriskt betyg
+     ("Utmärkt 4.6 av 5") och antal omdömen -- på lättare olivglas med
+     lokalt mörkare stöd bakom raderna. Under kortet, på sanden: en
+     tydligt understruken länk till profilen och en tystare skriv-länk. */
+  .hz8-rv__tp::before { left: -40px; right: -60px; top: -40px; bottom: -70px; }
+  .hz8-rv.is-lit .hz8-rv__tp::before {
+    background: url("assets/landing-engangsvape/leaf-shadow-1600.webp") right -40px bottom -30px / 440px auto no-repeat;
+    opacity: .3;
+  }
+  .hz8-rv__score {
+    grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0; padding: 12px 14px 10px; border-radius: 18px;
+    background:
+      radial-gradient(80% 90% at 50% 50%, rgba(28, 36, 14, .56), rgba(28, 36, 14, .2) 100%),
+      radial-gradient(40% 140% at 0 0, rgba(255, 220, 152, .26), transparent 72%),
+      linear-gradient(110deg, rgba(104, 112, 58, .56) 0%, rgba(78, 88, 42, .64) 50%, rgba(52, 62, 28, .74) 100%);
+    box-shadow:
+      0 0 0 1px rgba(118, 84, 38, .24),
+      inset 0 1px 0 rgba(255, 238, 204, .6),
+      0 2px 3px -1px rgba(52, 36, 14, .34),
+      4px 12px 16px -6px rgba(92, 60, 26, .26),
+      10px 24px 36px -10px rgba(110, 72, 30, .18);
+  }
+  .hz8-rv__tp-boxes { grid-column: 1; }
+  .hz8-rv__lead, .hz8-rv .hz8-rv__go { display: none !important; }
+  .hz8-rv__write { gap: 0 16px; margin: 4px 0 0 2px; }
+  .hz8-rv .hz8-rv__write .hz8-rv__read { display: inline-flex !important; color: var(--hz8-rv-ink) !important; font-weight: 700 !important; text-decoration-color: currentColor !important; }
+  .hz8-rv .hz8-rv__write a { font-size: 13.5px !important; }
+  /* Liten linneduk med vykort vid rubrikens högra kant, högerkanten
+     utanför fönstret. Bildens alfaram är x 132-703, y 79-327 av 800x400,
+     dvs. motivet ca 179 x 77 px vid 250 px bredd; ca 140 px syns, ca 40 px
+     ligger utanför fönstret. */
+  .hz8-rv__deco {
+    display: block; position: absolute; z-index: 0; pointer-events: none;
+    right: calc((100% - 100vw) / 2 - 69px); top: -26px; width: 250px; aspect-ratio: 2 / 1;
+    background: no-repeat center / contain;
+  }
+  .hz8-rv.is-lit .hz8-rv__deco { background-image: url("assets/home-sedu-2026-12/linen-postcard-mobile-compact-v3-800.webp"); }
+  .hz8-rv__rail { display: flex; flex-direction: column; padding-top: 30px; }
   .hz8-rv__rail-head { display: contents; }
   .hz8-rv__rail-intro { order: 0; margin-bottom: 14px; }
   .hz8-rv__rail-title { font-size: 21px !important; }
@@ -201,24 +371,11 @@
   .hz8-rv-card { min-height: 306px; padding: 18px 18px 16px; }
   .hz8-rv-card__text { font-size: 16.5px !important; }
 }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .hz8-rv-track { --hz8-rv-per: 3; }
-}
 @media (max-width: 359px) {
+  .hz8-rv__title { font-size: 23px !important; }
+  /* 230 px: motivet ca 165 x 71 px, ca 115 px synligt. */
+  .hz8-rv__deco { width: 230px; right: calc((100% - 100vw) / 2 - 78px); }
   .hz8-rv-card { min-height: 380px; }
-}
-@media (min-width: 1600px) {
-  .hz8-rv { padding: 68px 0 60px; }
-  .hz8-rv__title { font-size: 58px !important; }
-  .hz8-rv__lead { font-size: 17px !important; }
-  .hz8-rv__links a { font-size: 16.5px !important; }
-  .hz8-rv__rail-title { font-size: 30px !important; }
-  .hz8-rv__rail-src { font-size: 15px !important; }
-  .hz8-rv-track { gap: 20px; grid-auto-columns: calc((100% - 3 * 20px) / 4); }
-  .hz8-rv-card { min-height: 360px; padding: 26px 26px 22px; }
-  .hz8-rv-card__text { font-size: 21px !important; }
-  .hz8-rv-card__who { font-size: 15px !important; }
-  .hz8-rv .hz8-rv-card__about a { font-size: 14.5px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hz8-rv__btn { transition: none !important; }

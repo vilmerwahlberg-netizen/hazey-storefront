@@ -1,0 +1,219 @@
+/* ======================================================================
+   Startsidans serieremsa (sektion 2, korrigering v2 2026-12-02) --
+   ersätter de fem seriekorten "Våra populära serier". Markup:
+   seriesStripHtml() i 40-catalog.js. Facit: home-desktop-concept.png (låg
+   filmisk kustremsa under Bästsäljare) och mobile-upper-393.png
+   (kompakt kustkort). Bakgrunder: v2-bilderna i
+   theme8/assets/home-series-strip-2026-12/ (textfria; v1 används inte).
+   Bilden bär känslan; ingen glas-/gradientpanel. En enda tunn varm kontur,
+   reflekterat ljus uppåt och en bred, mjuk kontaktskugga.
+   Omgivning: samma solljus och bladskugga som Bästsäljare fortsätter
+   runt remsan: ::before (ljus) + .hz8-sstrip__decor (bladskugga, olivkvist).
+   ====================================================================== */
+.hz8-sstrip {
+  --ss-h: clamp(156px, 11.5vw, 182px);
+  --ss-r: 16px;
+  --ss-ink: #fff8ec;
+  --ss-arrow: #3c4421;
+  --ss-umber: 92, 60, 26;
+  position: relative;
+  isolation: isolate;
+}
+.hz8-sstrip > * { position: relative; z-index: 1; }
+
+/* ---- Omgivning: EN sammanhängande scen remsa -> Våra produkter ----
+   (sista ljusputsen 2026-12-02). Ett enda sandlager (::before) börjar i
+   Bästsäljares tomma nederkant (--ss-above), bär honungsljuset förbi
+   remsan, hela produkthyllan, Utvalda serier och omdömena
+   (--ss-tint-below = avståndet till omdömenas nederkant, satt av
+   40-catalog.js) och tonar ut i deras nedre luft, före FAQ.
+   Bladskugga och kvist (__decor) fortsätter --ss-below ned i produkt-
+   sektionens topp. Våra produkter är positionerad ovanför (z-index 1,
+   transparent), så alla dessa lager ligger BAKOM dess text, hylla och
+   kort. Endast startsidan; ingen global färg ändras. */
+.hz8-sstrip { --ss-above: 50px; --ss-below: 150px; --ss-sand: rgba(226, 172, 108, .44); }
+.hz8-sstrip::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: calc(50% - 50vw); width: 100vw;
+  top: calc(-1 * var(--ss-above)); bottom: calc(-1 * var(--ss-tint-below, 0px));
+  /* Ljus honung uppe till vänster (solen) -> varm sand nedåt; solljuset
+     faller vidare snett ned över hyllan. Ingen jämn fyllning. */
+  background:
+    radial-gradient(40% 520px at 8% 120px, rgba(255, 238, 204, .7), transparent 72%),
+    radial-gradient(30% 380px at 82% 110px, rgba(255, 228, 184, .32), transparent 72%),
+    radial-gradient(70% 640px at 26% 62%, rgba(255, 226, 170, .34), transparent 75%),
+    linear-gradient(180deg, rgba(250, 214, 158, .32) 0, var(--ss-sand) calc(var(--ss-above) + var(--ss-h) + 40px), var(--ss-sand) calc(100% - 70px), rgba(226, 172, 108, .3) 100%);
+  /* Toppen tonas in; nederkanten tonas ut över 130 px i omdömenas nedre
+     luft så att sanden glider över i FAQ:s elfenben utan kant. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46px, #000 calc(100% - 130px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 46px, #000 calc(100% - 130px), transparent 100%);
+}
+.hz8-sstrip > .hz8-sstrip__decor {
+  position: absolute; z-index: 0; pointer-events: none;
+  left: 0; right: 0; top: calc(-1 * var(--ss-above)); bottom: calc(-1 * var(--ss-below));
+  pointer-events: none;
+}
+.hz8-sstrip__decor > span { position: absolute; display: block; background-repeat: no-repeat; opacity: 0; transition: opacity .9s var(--hz8-ease); }
+.hz8-sstrip.is-near .hz8-sstrip__decor > span { opacity: var(--o, 1); }
+/* Stora mjuka bladskuggor som faller snett över sanden under remsan
+   (och in under dess nederkant). Full bredd, multiply, tonar ut nedåt. */
+.hz8-sstrip__shade {
+  --o: .72;
+  left: calc(50% - 50vw); width: 100vw;
+  top: calc(var(--ss-above) + var(--ss-h) - 70px); bottom: 0;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%);
+}
+.hz8-sstrip.is-near .hz8-sstrip__shade {
+  background-image: url("assets/landing-engangsvape/leaf-shadow-1600.webp"), url("assets/landing-engangsvape/leaf-shadow-1600.webp");
+  background-position: left -3vw top -18px, right -10vw top -54px;
+  background-size: max(1000px, 64vw) auto, max(900px, 58vw) auto;
+}
+/* Olivkvisten: kommer in från vänster BAKOM remsan (z under panelen),
+   naturlig storlek, löv syns i ytterkanten och under remsans vänsterhörn.
+   Ingen klippning: sektionen har overflow synlig (bara x-klipp på .hz8-home). */
+.hz8-sstrip__branch {
+  --o: 1;
+  /* Förankrar vänsterkanten: stammen utanför sidan, kvisten korsar
+     remsans nedre hörn; lövverket slutar ovanför rubriken "Våra
+     produkter" (aldrig bakom text eller över klickytor). */
+  --bw: clamp(400px, 31vw, 580px);
+  left: calc(-.42 * var(--bw));
+  top: calc(var(--ss-above) + var(--ss-h) + 50px - var(--bw) * .667);
+  width: var(--bw); aspect-ratio: 768 / 512;
+  transform: rotate(5deg);
+  transform-origin: 0 100%;
+  filter: drop-shadow(12px 16px 12px rgba(var(--ss-umber), .2));
+}
+.hz8-sstrip.is-near .hz8-sstrip__branch { background-image: url("assets/landing-thcx/olive-branch-768.webp"); background-size: 100% 100%; }
+@media (min-width: 1600px) { .hz8-sstrip { --ss-above: 60px; --ss-below: 170px; } }
+
+/* ---- Remsan ---- */
+.hz8-sstrip__panel {
+  position: relative;
+  display: grid;
+  /* Ögonrad överst; rubrik, pil och serielänkar på samma rad (som facit). */
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "eye eye ." "title go nav";
+  align-content: center;
+  align-items: center;
+  column-gap: 20px;
+  min-height: var(--ss-h);
+  padding: 20px clamp(28px, 3.6vw, 56px);
+  border-radius: var(--ss-r);
+  /* Platshållare i bildens egen brons-/olivton (ingen vit ruta). */
+  background: #7a6040 center 50% / cover no-repeat;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 232, 190, .72),     /* ljusfång i övre/vänstra kanten */
+    -1px -1px 0 rgba(255, 238, 206, .5),
+    inset 3px 3px 10px -6px rgba(255, 222, 170, .45),
+    0 0 0 1px rgba(206, 160, 104, .28),            /* mjuk varm kontur, ingen hård linje */
+    -5px -5px 18px -8px rgba(255, 226, 176, .7),   /* reflekterat solljus utanför kanten */
+    0 6px 12px -8px rgba(var(--ss-umber), .22),    /* kontakt */
+    0 24px 44px -22px rgba(var(--ss-umber), .42);  /* bred mjuk skugga */
+  overflow: hidden;
+}
+.hz8-sstrip.is-near .hz8-sstrip__panel { background-image: url("assets/home-series-strip-2026-12/series-coast-desktop-v2.webp"); }
+
+.hz8-sstrip__m { display: none; }
+.hz8-sstrip__lead { display: contents; }
+.hz8-sstrip__eyebrow { grid-area: eye; margin: 0 0 7px; color: rgba(255, 244, 226, .86); font: 700 11.5px/1.2 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(46, 30, 12, .35); }
+.hz8-home .hz8-sstrip .hz8-sstrip__title { grid-area: title; margin: 0; color: var(--ss-ink); font: 500 clamp(27px, 2.15vw, 36px)/1.08 "Iowan Old Style", Georgia, serif !important; letter-spacing: .005em; text-shadow: 0 1px 12px rgba(46, 30, 12, .38); }
+
+/* Pilen till "Utvalda serier": rund, mörkoliv, tunn varm ring. */
+.hz8-sstrip__go { grid-area: go; position: relative; z-index: 1; display: inline-flex; border-radius: 50%; color: var(--ss-ink) !important; text-decoration: none !important; }
+.hz8-sstrip__arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ss-arrow); color: #fff8ec; box-shadow: 0 0 0 1px rgba(255, 226, 180, .32), 0 3px 10px -3px rgba(30, 20, 6, .5); transition: transform .18s var(--hz8-ease), background-color .18s var(--hz8-ease); }
+.hz8-sstrip__arrow svg { width: 17px; height: 17px; }
+@media (hover: hover) { .hz8-sstrip__go:hover .hz8-sstrip__arrow { transform: translateX(3px); background: #2c3318; } }
+
+/* Serielänkar till höger, över klippans naturligt mörkare zon. En mycket
+   svag lokal skuggning (ellips bakom länkarna) håller kontrasten. */
+.hz8-sstrip__nav { grid-area: nav; justify-self: end; position: relative; z-index: 1; isolation: isolate; }
+.hz8-sstrip__nav::before { content: ""; position: absolute; z-index: -1; inset: -18px -36px -18px -44px; background: radial-gradient(closest-side, rgba(52, 34, 14, .26), transparent); pointer-events: none; }
+.hz8-sstrip__nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: 0; padding: 0; list-style: none; }
+.hz8-sstrip__nav li { display: flex; align-items: center; }
+.hz8-sstrip__nav li + li::before { content: ""; width: 1px; height: 16px; background: rgba(255, 240, 216, .42); }
+.hz8-sstrip__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  color: var(--ss-ink) !important; font: 500 16px/1 "Iowan Old Style", Georgia, serif !important;
+  text-decoration: underline !important; text-decoration-color: rgba(255, 240, 216, .38) !important; text-decoration-thickness: 1px !important; text-underline-offset: 7px;
+  text-shadow: 0 1px 8px rgba(46, 30, 12, .4);
+  transition: text-decoration-color .16s var(--hz8-ease);
+}
+.hz8-sstrip__nav li:last-child .hz8-sstrip__link { padding-right: 0; }
+@media (hover: hover) { .hz8-sstrip__link:hover { text-decoration-color: currentColor !important; } }
+.hz8-sstrip__link:focus-visible, .hz8-sstrip__go:focus-visible { outline: 2px solid #fff8ec; outline-offset: 3px; border-radius: 6px; }
+.hz8-sstrip__go:focus-visible { border-radius: 50%; }
+
+/* "Utvalda serier" (ankarmål): headern täcker inte rubriken. */
+#hz8-sedu-title { scroll-margin-top: calc(var(--hz8-top-clear, 104px) + 20px); }
+
+@media (min-width: 1600px) {
+  .hz8-sstrip { --ss-r: 18px; }
+  .hz8-sstrip__eyebrow { font-size: 12.5px !important; }
+  .hz8-sstrip__arrow { width: 42px; height: 42px; }
+  .hz8-sstrip__link { font-size: 18px !important; padding: 0 20px; }
+}
+/* Surfplatta: länkarna under rubriken. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hz8-sstrip__panel { grid-template-columns: auto auto; grid-template-areas: "eye eye" "title go" "nav nav"; row-gap: 4px; justify-content: start; }
+  .hz8-sstrip__nav { justify-self: start; }
+  .hz8-sstrip__nav ul { justify-content: flex-start; }
+  .hz8-sstrip__nav li:first-child .hz8-sstrip__link { padding-left: 0; }
+}
+
+/* ---- Mobil: kompakt kustkort, hela kortet är en länk ---- */
+@media (max-width: 767px) {
+  .hz8-sstrip { --ss-r: 14px; --ss-ink: #2b261b; }
+  /* Rytm mot facit: kortet ligger nära produktkorten ovanför och Våra
+     produkter nedanför (ett kapitel, inte två block). */
+  html[data-hz8-page="home"] .hz8-home__section.hz8-sstrip { padding-bottom: 10px; }
+  /* Svagare dekor på mobil: skuggorna når in bakom rubriken och tonar
+     ut före hyllan; inget nytt mellanrum. */
+  .hz8-sstrip { --ss-above: 18px; --ss-below: 70px; }
+  .hz8-sstrip__shade { --o: .26; top: auto; height: 120px; }
+  .hz8-sstrip.is-near .hz8-sstrip__shade { background-position: left -30vw top -10px, right -40vw top -30px; background-size: 140vw auto, 130vw auto; }
+  /* Kvisten: en liten spets i vänsterkanten under kortets hörn, aldrig
+     över kortets text (ligger bakom kortet). */
+  .hz8-sstrip__branch { --o: .75; --bw: 150px; left: -96px; top: auto; bottom: calc(var(--ss-below) - 26px); transform: rotate(-8deg); filter: drop-shadow(6px 8px 6px rgba(var(--ss-umber), .16)); }
+  .hz8-sstrip__d, .hz8-sstrip__nav { display: none; }
+  .hz8-sstrip__m { display: block; }
+  .hz8-sstrip__panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    column-gap: 10px;
+    min-height: 112px;
+    padding: 13px 14px 13px 16px;
+    /* Platshållare: bildens krämiga vänsterdel. */
+    background: #f4dcc0 68% 58% / cover no-repeat;
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 240, 214, .7),
+      0 0 0 1px rgba(214, 172, 118, .3),
+      -4px -4px 14px -7px rgba(255, 232, 192, .75),
+      0 4px 10px -7px rgba(var(--ss-umber), .2),
+      0 18px 32px -18px rgba(var(--ss-umber), .4);
+  }
+  .hz8-sstrip.is-near .hz8-sstrip__panel { background-image: url("assets/home-series-strip-2026-12/series-coast-mobile-v2.webp"); }
+  .hz8-sstrip__lead { display: block; max-width: 64%; }
+  .hz8-sstrip__eyebrow, .hz8-home .hz8-sstrip .hz8-sstrip__title, .hz8-sstrip__go { grid-area: auto; }
+  .hz8-sstrip__eyebrow { margin-bottom: 4px; color: #86684a; font-size: 10px !important; letter-spacing: .2em; text-shadow: none; }
+  .hz8-home .hz8-sstrip .hz8-sstrip__title { font: 600 19px/1.13 "Iowan Old Style", Georgia, serif !important; text-shadow: none; }
+  .hz8-sstrip__text { margin: 5px 0 0; color: #5e4c37; font: 400 12.5px/1.3 Arial, sans-serif !important; }
+  .hz8-sstrip__go { position: static; align-self: end; }
+  /* Klickytan täcker hela kortet (pilen är den synliga markören). */
+  .hz8-sstrip__go::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--ss-r); }
+  .hz8-sstrip__arrow { position: relative; z-index: 1; width: 34px; height: 34px; box-shadow: 0 0 0 1px rgba(255, 236, 206, .5), 0 3px 8px -3px rgba(60, 40, 14, .45); }
+  .hz8-sstrip__arrow svg { width: 16px; height: 16px; }
+  .hz8-sstrip__go:focus-visible { outline: 0; }
+  .hz8-sstrip__go:focus-visible::after { outline: 2px solid var(--hz8-olive); outline-offset: 3px; }
+  @media (hover: hover) { .hz8-sstrip__go:hover .hz8-sstrip__arrow { transform: translateX(2px); } }
+}
+@media (max-width: 359px) {
+  .hz8-sstrip__panel { background-position: 74% 58%; }
+  .hz8-sstrip__lead { max-width: 70%; }
+  .hz8-home .hz8-sstrip .hz8-sstrip__title { font-size: 17.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hz8-sstrip__arrow, .hz8-sstrip__link, .hz8-sstrip__decor > span { transition: none !important; }
+}

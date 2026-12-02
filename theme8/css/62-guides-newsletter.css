@@ -15,10 +15,12 @@ html[data-hz8-page="home"] .hz8-home, .hz8-nl-sticky {
   --hz8-gd-rust: #a5582a;
   --hz8-gd-shadow-card: 0 3px 7px rgba(45, 37, 24, .11), 0 10px 24px rgba(45, 37, 24, .07);
 }
-/* FAQ -> guider: FAQ:s förankring mot footern ersätts av en lugn
-   elfenben -> sand när guiderna följer (cohesion-lagret orört i övrigt). */
+/* Omdömen -> FAQ -> guider (2026-12-03): omdömenas sand tonar (via
+   cohesion-lagrets mjuka överkant) över i guidernas varma sand, som FAQ
+   och guider sedan delar -- inget ljusare elfenbensband emellan. FAQ:s förankring mot footern
+   ersätts när guiderna följer (cohesion-lagret orört i övrigt). */
 html[data-hz8-page="home"] .hz8-home .hz8-faq:has(+ .hz8-gd)::before {
-  background: linear-gradient(180deg, var(--hz8-gd-ivory) 0, var(--hz8-gd-ivory) calc(100% - 60px), var(--hz8-gd-sand) 100%);
+  background: var(--hz8-gd-sand);
 }
 
 /* ---------- Guider ---------- */

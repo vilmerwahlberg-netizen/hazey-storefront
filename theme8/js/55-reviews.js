@@ -1,4 +1,13 @@
-/* Startsidans kundomdömen (2026-10-08).
+/* Startsidans kundomdömen (2026-10-08; ljust sandkapitel 2026-12-02).
+
+   2026-12-02: det mörka olivkapitlet med miljöplåt är ersatt av en
+   fortsättning på Utvalda seriers sandscen: rubrik, ett kompakt olivglas-
+   kort med Trustpilots officiella widget och -- i samma rad --
+   feedbackkortet från 58-feedback.js (monteras i [data-hz8-fb-slot]).
+   Desktop: Mini (logga, stjärnor, TrustScore, antal). Mobil: Micro Combo
+   (en rad) så att kortet blir lågt. Båda är officiella mallar för samma
+   business unit och renderade med livevärden vid kontroll 2026-12-02.
+   Mobil: liten linneduk med vykort vid rubrikens högra kant (dekor).
 
    Två källor, alltid åtskilda och namngivna:
    1. Trustpilot -- endast Trustpilots officiella TrustBox "Mini" (mall
@@ -26,7 +35,10 @@
   var HZ8 = window.HZ8;
   var TP_PROFILE = "https://se.trustpilot.com/review/hazey.se";
   var TP_WRITE = "https://se.trustpilot.com/evaluate/hazey.se";
-  var TP_TEMPLATE = "53aa8807dec7e10d38f59f32";
+  var TP_TEMPLATE = "53aa8807dec7e10d38f59f32";        /* Mini (desktop) */
+  var TP_TEMPLATE_SCORE = "5419b637fa0340045cd0c936";  /* Micro TrustScore (mobil): "Utmärkt 4.6 av 5" live */
+  var TP_TEMPLATE_COUNT = "5419b6a8b0d04a076446a9ad";  /* Micro Review Count (mobil): "Se alla våra 711 omdömen" live */
+  var MOBILE = "(max-width: 767px)";
   var TP_UNIT = "6479dc28f0b041b3c79af588";
 
   /* Godkända produktomdömen, i visningsordning. product = produktsidans
@@ -60,7 +72,27 @@
   var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   var NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var NEW_TAB = '<span class="hz8-visually-hidden"> (öppnas i ny flik)</span>';
+
+  /* Mallen väljs efter bredd; vid byte av brytpunkt ersätts rutan med en
+     ny (Trustpilot laddar en ruta en gång). Fallbacklänken ligger i rutan
+     tills widgeten har ritats och står kvar om Trustpilot blockeras. */
+  function oneBox(cls, template, height, fallback) {
+    return '<div class="hz8-rv__tp-box' + cls + '" data-locale="sv-SE" data-template-id="' + template + '" data-businessunit-id="' + TP_UNIT + '" data-style-height="' + height + '" data-style-width="100%" data-theme="dark">' +
+      (fallback ? '<a class="hz8-rv__tp-fallback" href="' + TP_PROFILE + '" target="_blank" rel="noopener">Se Hazeys betyg på Trustpilot' + EXT + NEW_TAB + '</a>' : '') + '</div>';
+  }
+  /* Desktop: Mini (logga, stjärnor, TrustScore och antal). Mobil: två
+     officiella mikrorader -- numeriskt betyg och antal omdömen -- så att
+     båda siffrorna syns på 393 px utan klippning. Den andra rutan är tom
+     tills Trustpilot ritar den och kollapsar om widgeten blockeras. */
+  function tpBoxHtml() {
+    var micro = window.matchMedia(MOBILE).matches;
+    return '<div class="hz8-rv__tp-boxes">' + (micro
+      ? oneBox(" is-micro", TP_TEMPLATE_SCORE, "24px", true) + oneBox(" is-micro is-count", TP_TEMPLATE_COUNT, "24px", false)
+      : oneBox("", TP_TEMPLATE, "120px", true)) + '</div>';
+  }
+  function mountAll(root) { Array.prototype.forEach.call(root.querySelectorAll(".hz8-rv__tp-box"), mountTrustbox); }
 
   function mountTrustbox(widget) {
     if (!widget || widget.classList.contains("trustpilot-widget")) return;
@@ -164,15 +196,19 @@
 
   function sectionHtml() {
     return '<section class="hz8-home__section hz8-rv" aria-labelledby="hz8-rv-title">' +
+      '<span class="hz8-rv__deco" aria-hidden="true"></span>' +
+      '<div class="hz8-rv__head"><p class="hz8-rv__eyebrow">Kundomdömen</p>' +
+      '<h2 class="hz8-rv__title" id="hz8-rv-title">Vad kunderna säger om Hazey</h2></div>' +
       '<div class="hz8-rv__top">' +
-      '<div class="hz8-rv__intro"><p class="hz8-rv__eyebrow">Kundomdömen</p>' +
-      '<h2 class="hz8-rv__title" id="hz8-rv-title">Vad kunderna säger om Hazey</h2>' +
-      '<p class="hz8-rv__lead">Betyget och antalet omdömen visas direkt från Trustpilot.</p></div>' +
-      '<div class="hz8-rv__score">' +
-      '<div class="hz8-rv__tp-box" data-locale="sv-SE" data-template-id="' + TP_TEMPLATE + '" data-businessunit-id="' + TP_UNIT + '" data-style-height="120px" data-style-width="100%" data-theme="dark">' +
-      '<a class="hz8-rv__tp-fallback" href="' + TP_PROFILE + '" target="_blank" rel="noopener">Se Hazeys betyg på Trustpilot' + EXT + NEW_TAB + '</a></div>' +
-      '<p class="hz8-rv__links"><a href="' + TP_PROFILE + '" target="_blank" rel="noopener">Läs alla på Trustpilot' + EXT + NEW_TAB + '</a>' +
-      '<a href="' + TP_WRITE + '" target="_blank" rel="noopener">Skriv ett omdöme' + EXT + NEW_TAB + '</a></p></div>' +
+      /* Olivglaset bär widgeten och en lugn pil till profilen; "Skriv ett
+         omdöme" ligger som tyst textlänk på sanden under glaset. */
+      '<div class="hz8-rv__tp"><div class="hz8-rv__score">' + tpBoxHtml() +
+      '<p class="hz8-rv__lead">Betyg och antal omdömen visas direkt från Trustpilot.</p>' +
+      '<a class="hz8-rv__go" href="' + TP_PROFILE + '" target="_blank" rel="noopener"><span class="hz8-rv__go-text">Läs alla omdömen<span class="hz8-visually-hidden"> på Trustpilot</span></span>' +
+      '<span class="hz8-rv__go-dot">' + GO + '</span>' + NEW_TAB + '</a></div>' +
+      '<p class="hz8-rv__write"><a class="hz8-rv__read" href="' + TP_PROFILE + '" target="_blank" rel="noopener">Läs omdömen på Trustpilot' + EXT + NEW_TAB + '</a><a href="' + TP_WRITE + '" target="_blank" rel="noopener">Skriv ett omdöme<span class="hz8-visually-hidden"> på Trustpilot</span>' + EXT + NEW_TAB + '</a></p></div>' +
+      '<span class="hz8-rv__rule" aria-hidden="true"></span>' +
+      '<div class="hz8-rv__fb-slot" data-hz8-fb-slot></div>' +
       '</div>' +
       '<div class="hz8-rv__rail" data-state="loading">' +
       '<div class="hz8-rv__rail-head"><div class="hz8-rv__rail-intro"><h3 class="hz8-rv__rail-title">Produktomdömen från hazey.se</h3>' +
@@ -196,9 +232,18 @@
     function start() {
       if (started) return;
       started = true;
-      /* Miljöbilden (55-reviews.css) laddas först när sektionen närmar sig. */
+      /* Duken och bladskuggan (55-reviews.css) laddas först när sektionen närmar sig. */
       section.classList.add("is-lit");
-      mountTrustbox(section.querySelector(".hz8-rv__tp-box"));
+      mountAll(section);
+      var mq = window.matchMedia(MOBILE);
+      var onMq = function () {
+        var old = section.querySelector(".hz8-rv__tp-boxes");
+        var h = document.createElement("div");
+        h.innerHTML = tpBoxHtml();
+        old.parentNode.replaceChild(h.firstChild, old);
+        mountAll(section);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onMq);
       var rail = section.querySelector(".hz8-rv__rail");
       /* Säkert reservläge: utan svar inom rimlig tid tas rälsen bort
          (samma läge som när inga godkända omdömen finns). 45 s ger långsamma

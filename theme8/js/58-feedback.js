@@ -15,6 +15,15 @@
    med plattformens CSRF-skydd och egen spamhantering/rate limit på
    servern -- sätt då ENDPOINT och kontrollera svarsformatet.
 
+   2026-12-02 (startsidans ljusa sandkapitel): så länge ENDPOINT är null
+   visas INTE formuläret -- en knapp som ser ut att skicka men inte gör
+   det vore vilseledande. I stället ett kompakt pappers-/vykortskort med
+   en ärlig länk till kontaktsidan (/sv/page/kontakt, H1 "Kontakta oss",
+   verifierad 200 2026-12-02). Kortet monteras bredvid Trustpilot-kortet
+   i omdömessektionens [data-hz8-fb-slot] (55-reviews.js); finns ingen
+   plats blir det en egen sektion. Formuläret (sectionHtml/wire/send)
+   ligger kvar orört och används automatiskt när ENDPOINT sätts.
+
    Säkerhet: användartext renderas aldrig som HTML (bara value/
    textContent), loggas inte, lagras inte i localStorage och skickas inte
    till analytics. Dolt honeypot-fält. */
@@ -28,6 +37,9 @@
     product: { label: "Föreslå en produkt", subject: "[Produktförslag]", placeholder: "Vilken produkt eller kategori saknar du?" }
   };
   var PRIVACY = "/sv/page/integritetspolicy";
+  var CONTACT = "/sv/page/kontakt";
+  /* Poststämpel (dekor, aria-hidden): ring + vågor, ritad i linjer. */
+  var POSTMARK = '<svg class="hz8-fbc__postmark" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="88" cy="32" r="24"/><circle cx="88" cy="32" r="19" stroke-width="1"/><path d="M76 34a12 12 0 0 1 24 0M70 40h36M82 24l2 4M94 24l-2 4M88 21v5"/><path d="M2 20c8-5 16 5 24 0s16-5 24 0 12 3 16 1M2 32c8-5 16 5 24 0s16-5 24 0 8 2 14 1M2 44c8-5 16 5 24 0s16-5 24 0 12 3 16 1"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
   /* Submit-adapter: enda stället som pratar med en mottagare. */
@@ -132,12 +144,35 @@
     });
   }
 
+  /* Kompakt kort utan formulär (används så länge ENDPOINT saknas). */
+  function cardHtml(standalone) {
+    var tag = standalone ? "section" : "div";
+    return '<' + tag + ' class="hz8-fbc' + (standalone ? ' hz8-home__section' : '') + '" aria-labelledby="hz8-fbc-title"' + (standalone ? '' : ' role="group"') + '>' +
+      /* __paper: textytan. På desktop läggs den på vykortsbildens tomma
+         papper (58-feedback.css); på mobil är den ett vanligt block. */
+      '<div class="hz8-fbc__paper">' +
+      '<span class="hz8-fbc__mark" aria-hidden="true">' + POSTMARK + '</span>' +
+      '<' + (standalone ? 'h2' : 'h3') + ' class="hz8-fbc__title" id="hz8-fbc-title">Hjälp oss göra Hazey bättre</' + (standalone ? 'h2' : 'h3') + '>' +
+      '<p class="hz8-fbc__lead">Har du en idé, ett önskemål eller feedback på din upplevelse? Skriv till oss via kontaktsidan.</p>' +
+      '<a class="hz8-fbc__cta" href="' + HZ8.esc(HZ8.link(CONTACT)) + '"><span>Gå till kontaktsidan</span>' + ARROW + '</a>' +
+      '</div></' + tag + '>';
+  }
+
   HZ8.register("homepage-feedback", function (context) {
     if (!context.home) return;
+    var reviews = context.home.querySelector(".hz8-rv");
+    if (!ENDPOINT) {
+      var slot = reviews && reviews.querySelector("[data-hz8-fb-slot]");
+      var h = document.createElement("div");
+      h.innerHTML = cardHtml(!slot);
+      if (slot) slot.appendChild(h.firstChild);
+      else if (reviews && reviews.parentNode) reviews.parentNode.insertBefore(h.firstChild, reviews.nextSibling);
+      else context.home.appendChild(h.firstChild);
+      return;
+    }
     var holder = document.createElement("div");
     holder.innerHTML = sectionHtml();
     var section = holder.firstChild;
-    var reviews = context.home.querySelector(".hz8-rv");
     if (reviews && reviews.parentNode) reviews.parentNode.insertBefore(section, reviews.nextSibling);
     else context.home.appendChild(section);
     wire(section);

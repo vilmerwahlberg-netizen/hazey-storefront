@@ -27,6 +27,7 @@
     ".hz8-bs-card__media",            // startsidans bästsäljarkort
     ".hz8-spot__art",                 // startsidans spotlight
     ".hz8-pcard__media",              // startsidans produkthylla
+    ".hz8-sedu-card__media",          // startsidans Utvalda serier
     "#product-thumbnails .thumb"      // PDP-miniatyrer
   ].join(",");
   var parsed = {};

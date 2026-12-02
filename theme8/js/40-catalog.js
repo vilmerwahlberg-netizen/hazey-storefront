@@ -3,20 +3,41 @@
 
   var HZ8 = window.HZ8;
 
-  /* TASK 17: seriehubbarna efter migreringen (06-catalog-map.js). THCaB
-     pekade på /thcb (THCB) och D10/Nano-11 på breda sidor. "THCa"-kortets
-     /thca är tom efter migreringen -- ägarbeslut (OWNER-DECISIONS.md). */
-  var series = [
-    { name: "Magic Sauce", label: "Smak. Effekt. Balans.", href: "/sv/categories/magic-sauce", asset: "campaign-magic.webp" },
-    { name: "THCaB", label: "Kraftfullt. Rent. Äkta.", href: "/sv/categories/thca-b", asset: "campaign-thcab.webp" },
-    { name: "D10", label: "West Coast", href: "/sv/categories/d10-1", asset: "hero-venice-background.webp" },
-    { name: "Nano-11", label: "Nästa generation", href: "/sv/categories/nano-11", asset: "campaign-nano.webp" },
-    { name: "THCa", label: "Premium flower", href: "/sv/categories/thca", asset: "campaign-thca.webp" }
+  /* Serieremsan (startsidan, sektion 2, 2026-12-02). Ersätter de fem
+     seriekorten "Våra populära serier". Facit:
+     HZY/design/homepage-bc-direction-2026-11-12/home-desktop-concept.png
+     (remsan under Bästsäljare) och mobile-upper-393.png (kustkortet).
+     Bakgrund: theme8/assets/home-series-strip-2026-12/ (ren bild, ingen
+     text); all text och alla länkar är HTML. Seriehubbarna verifierade
+     mot katalogen 2026-12-02 (200 + produkter): magic-sauce 22,
+     hero-vapes 6 (Core-familjen, 06-catalog-map.js), d10-1 9, thcba 1. */
+  var STRIP_LINKS = [
+    { name: "Magic Sauce", href: "/sv/categories/magic-sauce" },
+    { name: "Hero\u2019s Core", href: "/sv/categories/hero-vapes" },
+    { name: "D10", href: "/sv/categories/d10-1" },
+    { name: "THCbA", href: "/sv/categories/thcba" }
   ];
+  var STRIP_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 
-
-  function seriesCard(item, assetBase) {
-    return '<a class="hz8-series-card" href="' + item.href + '"><img src="' + assetBase + item.asset + '" alt=""><b>' + item.name + '</b><span>' + item.label + '</span></a>';
+  /* Desktop: rubrik + pil (till "Utvalda serier") och fyra serielänkar.
+     Mobil: hela kortet är EN länk till "Utvalda serier"; serielänkarna
+     döljs där (inga små länkar ovanpå bilden). Ingen nästlad <a>. */
+  function seriesStripHtml() {
+    var links = STRIP_LINKS.map(function (l) {
+      return '<li><a class="hz8-sstrip__link" href="' + HZ8.esc(HZ8.link(l.href)) + '">' + l.name + '</a></li>';
+    }).join("");
+    return '<section class="hz8-home__section hz8-sstrip" aria-labelledby="hz8-sstrip-title">' +
+      '<div class="hz8-sstrip__decor" aria-hidden="true"><span class="hz8-sstrip__shade"></span><span class="hz8-sstrip__branch"></span></div>' +
+      '<div class="hz8-sstrip__panel">' +
+      '<div class="hz8-sstrip__lead">' +
+      '<p class="hz8-sstrip__eyebrow"><span class="hz8-sstrip__d">Utforska våra serier</span><span class="hz8-sstrip__m">Våra serier</span></p>' +
+      '<h2 class="hz8-sstrip__title" id="hz8-sstrip-title"><span class="hz8-sstrip__d">Hitta din favoritserie</span><span class="hz8-sstrip__m">Magic Sauce /<br>Hero\u2019s Core / D10</span></h2>' +
+      '<p class="hz8-sstrip__text hz8-sstrip__m">Hitta rätt serie för dig.</p>' +
+      '</div>' +
+      /* Pilen: på mobil sträcks dess klickyta över hela kortet (::after). */
+      '<a class="hz8-sstrip__go" href="#hz8-sedu-title"><span class="hz8-visually-hidden">Till Utvalda serier</span><span class="hz8-sstrip__arrow">' + STRIP_ARROW + '</span></a>' +
+      '<nav class="hz8-sstrip__nav" aria-label="Serier"><ul>' + links + '</ul></nav>' +
+      '</div></section>';
   }
 
   /* ---- "Våra produkter" (2026-10-08): kategorihylla + riktiga produktkort.
@@ -26,14 +47,25 @@
      kortet; köpbarhet, lager och omdömen ur HZ8.productState (produkt-
      sidan + Nyehandels product/state). Ingen siffra eller text gissas. */
   var SHELF = [
-    { key: "all", label: "Alla produkter", icon: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>' },
+    { key: "all", label: "Alla produkter", short: "Alla", icon: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>' },
     /* Påse, inte blad -- neutral formatikon. */
     { key: "buds", label: "Buds", icon: '<path d="M7 8h10l1.2 12H5.8z"/><path d="M8 8l1-3.5h6L16 8"/><path d="M9.5 12.5h5"/>' },
     { key: "hasch", label: "Hasch", icon: '<path d="M3.5 11l8.5-4.5 8.5 4.5-8.5 4.5z"/><path d="M3.5 11v3.5l8.5 4.5 8.5-4.5V11"/><path d="M12 15.5V19"/>' },
     { key: "carts", label: "Carts", icon: '<path d="M10.5 3h3v3h-3z"/><path d="M9 6h6v10.5H9z"/><path d="M9 10.5h6"/><path d="M10 16.5h4V21h-4z"/>' },
     { key: "vapes", label: "Vapes", icon: '<path d="M10.5 2.5h3v3h-3z"/><rect x="8" y="5.5" width="8" height="16" rx="2.6"/><path d="M11 17.5h2"/>' }
   ];
-  var SHOWN = 6;
+  /* Skyltfönster (2026-12-02): fem kort på desktop (>=1024), fyra
+     (2x2 / 4 i rad) under. Urvalet hämtas alltid som fem KÖPBARA kort
+     (lager enligt HZ8.productState) och visas med antalet för aktuell
+     bredd -- inga dolda extrakort, ingen halv andra rad. */
+  var PICK = 5;
+  var MQ_FOUR = window.matchMedia ? window.matchMedia("(max-width: 1023px)") : null;
+  function shownCount() { return MQ_FOUR && MQ_FOUR.matches ? 4 : 5; }
+  /* Kategorilänken följer valet i både text och mål. */
+  var ALL_LABEL = { all: "Visa alla produkter", buds: "Visa alla buds", hasch: "Visa all hasch", carts: "Visa alla carts", vapes: "Visa alla vapes" };
+  /* Hur många kandidater ur kategorins "Mest populära" som får prövas
+     mot lagret innan vi nöjer oss med färre kort. */
+  var CHECK_MAX = 12;
   var ICON_BASKET = '<svg class="hz8-pcard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H7.1a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9l3.5-5 3.5 5"/></svg>';
   function svg(paths) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
   function text(el) { return el ? el.textContent.replace(/\s+/g, " ").replace(/&amp;/g, "&").trim() : ""; }
@@ -80,6 +112,24 @@
     var href = route + (route.indexOf("?") === -1 ? "?" : "&") + "sort=popular";
     return HZ8.fetchPage(href, shelfCards).then(usable);
   }
+  /* De n första KÖPBARA i listans ordning (populärast först). Lagret
+     prövas i omgångar parallellt; listans ordning behålls. Färre än n
+     köpbara = färre kort, aldrig tomma platser. */
+  function pickBuyable(list, n, skip) {
+    var picked = [];
+    var pool = list.filter(function (p) { return !(skip && skip[pkey(p)]); }).slice(0, CHECK_MAX);
+    function round(from) {
+      if (picked.length >= n || from >= pool.length) return Promise.resolve(picked.slice(0, n));
+      var batch = pool.slice(from, from + (n - picked.length) + 2);
+      return Promise.all(batch.map(function (p) {
+        return HZ8.productState(p.href).then(function (st) { return st.buyable ? p : null; }, function () { return null; });
+      })).then(function (res) {
+        res.forEach(function (p) { if (p && picked.length < n) picked.push(p); });
+        return round(from + batch.length);
+      });
+    }
+    return round(0);
+  }
 
   /* "Alla produkter" = sortimentets bredd, inte bara den globala topp-
      listan: först en köpbar produkt per format i rundgång (formatens
@@ -121,8 +171,12 @@
             return firstBuyable(lists[n + 1], k).then(function (p) { if (p) { seen[pkey(p)] = true; p.source = k; picked.push(p); } });
           });
         }, Promise.resolve()).then(function () {
-          lists[0].forEach(function (p) { if (picked.length < SHOWN && !seen[pkey(p)]) { seen[pkey(p)] = true; p.source = "all"; picked.push(p); } });
-          return picked.slice(0, SHOWN);
+          /* Resten ur den globala populära listan -- också lagerprövad. */
+          if (picked.length >= PICK) return picked.slice(0, PICK);
+          return pickBuyable(lists[0], PICK - picked.length, seen).then(function (rest) {
+            rest.forEach(function (p) { p.source = "all"; picked.push(p); });
+            return picked.slice(0, PICK);
+          });
         });
       });
   }
@@ -156,8 +210,8 @@
     var n = splitName(p.name);
     var meta = [n.format, n.size].filter(Boolean).join(" · ") || (p.variants ? "Flera varianter" : p.brand);
     return '<article class="hz8-pcard" data-href="' + href + '" data-src="' + HZ8.esc(p.href) + '"' + (p.source ? ' data-hz8-source="' + p.source + '"' : '') + '>' +
-      '<a class="hz8-pcard__media' + (p.image ? '' : ' is-missing') + '" href="' + href + '" tabindex="-1" aria-hidden="true"><span class="hz8-pcard__shadow"></span>' +
-      (p.image ? '<img src="' + HZ8.esc(p.image) + '" alt="" loading="lazy" decoding="async" width="400" height="400">' : '') + '</a>' +
+      '<div class="hz8-pcard__stage"><a class="hz8-pcard__media' + (p.image ? '' : ' is-missing') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' +
+      (p.image ? '<img src="' + HZ8.esc(p.image) + '" alt="" loading="lazy" decoding="async" width="400" height="400">' : '') + '</a></div>' +
       '<div class="hz8-pcard__body">' +
       '<h3 class="hz8-pcard__name"><a href="' + href + '" title="' + HZ8.esc(p.name) + '">' + HZ8.esc(n.title || p.name) + '</a></h3>' +
       '<p class="hz8-pcard__meta">' + HZ8.esc(meta) + '</p>' +
@@ -240,6 +294,12 @@
     });
   }
 
+  /* Desktop: i rubrikraden. Mobil: efter korten. Båda uppdateras; CSS
+     visar en (display:none tar den andra ur tabbordningen). */
+  function allLink(where, href) {
+    return '<a class="hz8-products__all hz8-products__all--' + where + '" href="' + HZ8.esc(HZ8.link(href)) + '"><span data-hz8-all-label>' + ALL_LABEL.all + '</span> <span aria-hidden="true">→</span></a>';
+  }
+
   function productsSection() {
     var map = HZ8.catalog ? HZ8.catalog.build() : { formats: [], all: null };
     var routes = {};
@@ -251,13 +311,15 @@
     if (acc && acc.href) routes.batterier = acc.href;
     if (!routes.all) return { html: "", routes: routes };
     var shelf = SHELF.filter(function (f) { return routes[f.key]; }).map(function (f) {
-      return '<button type="button" class="hz8-shelf__opt" data-hz8-shelf="' + f.key + '" aria-pressed="' + (f.key === "all") + '">' + svg(f.icon) + '<span>' + f.label + '</span></button>';
+      var label = f.short ? '<span class="hz8-shelf__d">' + f.label + '</span><span class="hz8-shelf__m">' + f.short + '</span>' : '<span>' + f.label + '</span>';
+      return '<button type="button" class="hz8-shelf__opt" data-hz8-shelf="' + f.key + '" data-label="' + f.label + '" aria-pressed="' + (f.key === "all") + '">' + svg(f.icon) + label + '</button>';
     }).join("");
     return {
       routes: routes,
-      html: '<section class="hz8-home__section hz8-products" aria-labelledby="hz8-products-title"><div class="hz8-home__head"><h2 class="hz8-reveal" id="hz8-products-title">Våra produkter</h2><a class="hz8-products__all" href="' + HZ8.esc(HZ8.link(routes.all)) + '">Visa alla <span aria-hidden="true">→</span></a></div>' +
+      html: '<section class="hz8-home__section hz8-products" aria-labelledby="hz8-products-title"><div class="hz8-home__head"><h2 class="hz8-reveal" id="hz8-products-title">Våra produkter</h2>' + allLink("head", routes.all) + '</div>' +
         '<div class="hz8-shelf" role="group" aria-label="Visa produkter efter typ">' + shelf + '</div>' +
-        '<div class="hz8-products__grid" aria-live="off" aria-busy="true">' + new Array(SHOWN + 1).join('<div class="hz8-pcard is-skeleton" aria-hidden="true"><span class="hz8-pcard__media"></span><span class="hz8-pcard__body"></span></div>') + '</div>' +
+        '<div class="hz8-products__grid" aria-live="off" aria-busy="true">' + new Array(shownCount() + 1).join('<div class="hz8-pcard is-skeleton" aria-hidden="true"><span class="hz8-pcard__stage"></span><span class="hz8-pcard__body"></span></div>') + '</div>' +
+        '<p class="hz8-products__foot">' + allLink("foot", routes.all) + '</p>' +
         '<p class="hz8-visually-hidden" role="status" data-hz8-products-status></p></section>'
     };
   }
@@ -265,24 +327,51 @@
   function wireProducts(section, routes) {
     var grid = section.querySelector(".hz8-products__grid");
     var status = section.querySelector("[data-hz8-products-status]");
-    var all = section.querySelector(".hz8-products__all");
+    var links = section.querySelectorAll(".hz8-products__all");
     var opts = section.querySelectorAll("[data-hz8-shelf]");
     var visible = false;
-    var current = null;
+    var seq = 0;
+    var cache = {};
+    var shownKey = null;
 
+    function render(key, list) {
+      shownKey = key;
+      grid.innerHTML = list.slice(0, shownCount()).map(cardHtml).join("");
+      grid.setAttribute("data-count", String(Math.min(list.length, shownCount())));
+      guardImages(grid);
+      if (visible) hydrate(grid);
+    }
+    function setLinks(key) {
+      links.forEach(function (a) {
+        a.href = HZ8.link(routes[key]);
+        a.querySelector("[data-hz8-all-label]").textContent = ALL_LABEL[key] || ALL_LABEL.all;
+      });
+    }
     function show(key, announce) {
-      current = key;
+      var my = ++seq;
       grid.setAttribute("aria-busy", "true");
-      var source = key === "all" ? curated(routes) : listFor(routes[key]);
+      var source = cache[key] || (cache[key] = (key === "all" ? curated(routes) : listFor(routes[key]).then(function (list) { return pickBuyable(list, PICK); })));
+      source.catch(function () { delete cache[key]; });
       return source.then(function (list) {
-        if (current !== key) return;
-        grid.innerHTML = list.slice(0, SHOWN).map(cardHtml).join("");
-        guardImages(grid);
+        /* Ett senare val har redan startat: det äldre svaret skriver inte över. */
+        if (my !== seq) return;
         grid.setAttribute("aria-busy", "false");
-        all.href = HZ8.link(routes[key]);
-        if (announce) status.textContent = "Visar " + (key === "all" ? "alla produkter" : section.querySelector('[data-hz8-shelf="' + key + '"] span').textContent);
-        if (visible) hydrate(grid);
+        setLinks(key);
+        if (!list.length) {
+          if (!grid.querySelector(".hz8-pcard[data-src]") && key === "all") { section.remove(); return; }
+          grid.innerHTML = '<p class="hz8-products__empty">Inga produkter i lager just nu.</p>';
+          shownKey = key;
+          if (announce) status.textContent = "Inga produkter i lager just nu.";
+          return;
+        }
+        render(key, list);
+        if (announce) {
+          var n = Math.min(list.length, shownCount());
+          var lab = section.querySelector('[data-hz8-shelf="' + key + '"]').getAttribute("data-label");
+          status.textContent = "Visar " + n + (n === 1 ? " produkt" : " populära produkter") + ": " + lab + ".";
+        }
       }).catch(function () {
+        if (my !== seq) return;
         grid.setAttribute("aria-busy", "false");
         /* Första laddningen misslyckades och inga riktiga kort finns: hela
            sektionen döljs (samma reservläge som bästsäljarna) i stället
@@ -290,6 +379,11 @@
            redan visade korten kvar. */
         if (!grid.querySelector(".hz8-pcard[data-src]")) section.remove();
       });
+    }
+    /* Bredden passerar 1024: samma urval, 4 eller 5 kort (ingen ny hämtning). */
+    if (MQ_FOUR) {
+      var onMq = function () { if (shownKey && cache[shownKey]) cache[shownKey].then(function (list) { if (list.length && grid.getAttribute("aria-busy") !== "true") render(shownKey, list); }); };
+      if (MQ_FOUR.addEventListener) MQ_FOUR.addEventListener("change", onMq); else if (MQ_FOUR.addListener) MQ_FOUR.addListener(onMq);
     }
 
     opts.forEach(function (btn) {
@@ -332,11 +426,45 @@
     if (!context.home) return;
     var section = document.createElement("div");
     var products = productsSection();
-    section.innerHTML = '<section class="hz8-home__section hz8-series"><div class="hz8-home__head"><h2 class="hz8-reveal">Våra populära serier</h2><a href="/sv/categories/alla-produkter">Visa alla</a></div><div class="hz8-series__grid hz8-reveal-group">' + series.map(function (item) { return seriesCard(item, context.assetBase); }).join("") + '</div></section>'
+    section.innerHTML = seriesStripHtml()
       + products.html;
     while (section.firstChild) context.home.appendChild(section.firstChild);
 
+    /* Bakgrundsbilden laddas först när remsan närmar sig skärmen. */
+    var strip = context.home.querySelector(".hz8-sstrip");
+    if (strip && "IntersectionObserver" in window) {
+      var sio = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        strip.classList.add("is-near"); sio.disconnect();
+      }, { rootMargin: "400px 0px" });
+      sio.observe(strip);
+    } else if (strip) strip.classList.add("is-near");
+
     var productsEl = context.home.querySelector(".hz8-products");
     if (productsEl) wireProducts(productsEl, products.routes);
+
+    /* Remsans sandlager bär ljuset genom hela produkthyllan, Utvalda
+       serier och omdömena (sätts in efter hyllan av 45/55) och tonar
+       ut först vid omdömenas nederkant (41-series-strip.css,
+       --ss-tint-below). Startsidans rot observeras så att sektionen räknas
+       med när den läggs in. */
+    if (strip && productsEl && "ResizeObserver" in window) {
+      /* --pc-stage-b: bildnischernas nederkant i gridet -- bladskuggan
+         bakom korten (40-catalog.css) tonar ut där, före namn/pris/köp. */
+      var grid = productsEl.querySelector(".hz8-products__grid");
+      var tint = function () {
+        /* Hela det ljusa kapitlet: till omdömenas nederkant (2026-12-02),
+           annars seriernas, annars produkthyllans. */
+        var last = context.home.querySelector(".hz8-sedu ~ .hz8-rv") || context.home.querySelector(".hz8-products + .hz8-sedu") || productsEl;
+        strip.style.setProperty("--ss-tint-below", last.isConnected ? Math.max(0, Math.round(last.getBoundingClientRect().bottom - strip.getBoundingClientRect().bottom)) + "px" : "0px");
+        var st = grid && grid.querySelector(".hz8-pcard__stage");
+        if (st) productsEl.style.setProperty("--pc-stage-b", Math.round(st.getBoundingClientRect().bottom - grid.getBoundingClientRect().top) + "px");
+      };
+      var ro = new ResizeObserver(tint);
+      ro.observe(productsEl);
+      if (grid) ro.observe(grid);
+      ro.observe(context.home);
+      tint();
+    }
   });
 })();

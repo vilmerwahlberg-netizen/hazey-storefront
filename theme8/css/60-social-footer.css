@@ -17,6 +17,74 @@
 .hz8-faq__list details[open] summary::after { content: "\2212"; }
 .hz8-faq__list p { color: var(--hz8-muted); font: 400 12px/1.4 Arial, sans-serif !important; }
 
+/* ---- Startsidans FAQ (2026-12-03): lugn och kompakt på samma varma sand
+   som omdömena -- rubrikspalt till vänster, frågelista med tunna linjer
+   till höger (desktop); mobil: en kolumn, frågorna som låga pappersrader.
+   Ingen bildplatta. Reglerna ovan (.hz8-faq*) delas med FAQ-sidan
+   (89-service.css) och lämnas orörda; här är allt avgränsat till
+   startsidan. Bakgrunden ägs av 95-homepage-cohesion.css / 62-guides-
+   newsletter.css. ---- */
+html[data-hz8-page="home"] .hz8-home .hz8-faq {
+  --faq-ink: #23231d; --faq-muted: #5f5848; --faq-rust: #a5582a; --faq-line: rgba(120, 84, 40, .22);
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 96px); align-items: start;
+  padding-top: 14px; color: var(--faq-ink);
+}
+html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin: 0 0 12px; color: var(--faq-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__title { margin: 0; color: var(--faq-ink) !important; font: 600 44px/1.02 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__text { max-width: 30ch; margin: 14px 0 0; color: var(--faq-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__links { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 6px 0 0; }
+html[data-hz8-page="home"] .hz8-home .hz8-faq a {
+  color: var(--faq-ink) !important; text-decoration: underline !important; text-decoration-color: color-mix(in srgb, var(--faq-rust) 70%, transparent) !important;
+  text-decoration-thickness: 1px !important; text-underline-offset: 4px;
+}
+html[data-hz8-page="home"] .hz8-home .hz8-faq__links a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14.5px/1.2 Arial, sans-serif !important; }
+@media (hover: hover) { html[data-hz8-page="home"] .hz8-home .hz8-faq a:hover { text-decoration-color: currentColor !important; } }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list { border-top: 1px solid var(--faq-line); }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list details { padding: 0; border-bottom: 1px solid var(--faq-line); }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary {
+  min-height: 58px; padding: 14px 4px; border-radius: 6px; color: var(--faq-ink) !important; font: 700 16px/1.35 Arial, sans-serif !important;
+  transition: color .16s var(--hz8-ease);
+}
+/* Plus -> minus: två tunna streck, det lodräta fälls ihop när svaret öppnas. */
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary::after {
+  content: ""; width: 22px; height: 22px; color: var(--faq-rust);
+  background: linear-gradient(currentColor 0 0) center / 14px 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 14px no-repeat;
+  transition: background-size .2s var(--hz8-ease);
+}
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list details[open] summary::after { content: ""; background-size: 14px 1.5px, 1.5px 0; }
+@media (hover: hover) { html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary:hover { color: var(--faq-rust) !important; } }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary:focus-visible { outline: 2px solid var(--faq-rust) !important; outline-offset: 2px; }
+html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { max-width: 66ch; margin: -2px 0 0; padding: 0 48px 20px 4px; color: var(--faq-muted) !important; font: 400 15px/1.6 Arial, sans-serif !important; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary, html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary::after { transition: none; }
+}
+@media (max-width: 900px) {
+  html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  html[data-hz8-page="home"] .hz8-home .hz8-faq { gap: 16px; padding-top: 6px; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin-bottom: 10px; font-size: 11px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 32px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__text { max-width: none; margin-top: 10px; font-size: 14.5px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__links { margin-top: 2px; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list { display: grid; gap: 8px; border-top: 0; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list details {
+    border: 1px solid rgba(160, 123, 76, .2); border-radius: 14px; background: rgba(255, 250, 242, .56);
+    box-shadow: 0 1px 2px rgba(45, 37, 24, .05);
+  }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 52px; padding: 12px 14px 12px 16px; border-radius: 13px; font-size: 15px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary:focus-visible { outline-offset: -2px; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { padding: 0 16px 16px; font-size: 14.5px !important; }
+}
+@media (min-width: 1600px) {
+  html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 52px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__text { font-size: 16.5px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__links a { font-size: 15.5px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 66px; font-size: 18px !important; }
+  html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { font-size: 16.5px !important; }
+}
+
 /* CSS-variabler för footerns färger (samma visuella resultat som förut
    -- bara namngivna, så hela paletten kan bytas på ett ställe senare
    utan att leta upp varje enskild hex-kod i markupen). */

@@ -219,3 +219,144 @@
   text-shadow: 0 1px 2px rgba(250, 242, 228, .8), 0 0 1px rgba(250, 242, 228, .6);
   -webkit-text-stroke: .3px currentColor;
 }
+
+/* ======================================================================
+   Kompakt feedbackkort (2026-12-02) -- används så länge 58-feedback.js
+   saknar mottagare (ENDPOINT = null). Formulärreglerna ovan (.hz8-fb)
+   gäller bara när formuläret visas och är vilande tills dess.
+   Ett taktilt vykort på samma sandyta som Trustpilot-kortet: varmt papper
+   med svag fiber, tunn papperskant, lätt lutning och kontaktskugga;
+   poststämpel i linjer (dekor). CTA:n leder till kontaktsidan och säger
+   det -- inget formulär som ser ut att skicka.
+   ====================================================================== */
+.hz8-fbc {
+  --fbc-paper: #f8ead2;
+  --fbc-paper-lo: #efd9b6;
+  --fbc-umber: 92, 60, 26;
+  /* Fin pappersgryn + långa, svaga fibrer (vågrät turbulens). */
+  --fbc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fbc-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0625 .25' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .16 0 0 0 .28 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --fbc-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='o' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0078125' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .44 0 0 0 0 .22 0 0 0 .34 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23o)'/%3E%3C/svg%3E");
+  position: relative; isolation: isolate; max-width: 600px; padding: 30px 36px 30px; border-radius: 4px;
+  color: var(--hz8-ink);
+  /* Varmt, lätt ojämnt papper: gryn, fibrer, ljus upptill vänster,
+     svaga mörkare partier nere till höger och mot kanterna. */
+  background:
+    var(--fbc-noise) 0 0 / 160px 160px,
+    var(--fbc-fiber) 0 0 / 512px 512px,
+    var(--fbc-mottle) 0 0 / 512px 512px,
+    radial-gradient(75% 70% at 16% 4%, rgba(255, 252, 240, .85), transparent 66%),
+    radial-gradient(55% 60% at 92% 96%, rgba(190, 140, 84, .26), transparent 70%),
+    radial-gradient(38% 46% at 34% 78%, rgba(214, 174, 116, .14), transparent 72%),
+    linear-gradient(172deg, var(--fbc-paper), var(--fbc-paper-lo));
+  background-blend-mode: soft-light, multiply, multiply, normal, normal, normal, normal;
+  /* Tunn papperskant, ljus upphöjd överkant, svag kantmörkning, liten
+     tät kontaktskugga och en bredare skugga ned/höger på sand och linne
+     (samma ljusriktning som olivglaset). */
+  box-shadow:
+    inset 0 0 0 1px rgba(150, 108, 58, .26),
+    inset 0 2px 0 rgba(255, 253, 246, .9),
+    inset 0 -1px 0 rgba(150, 108, 58, .3),
+    inset 0 0 26px rgba(170, 120, 60, .14),
+    0 1px 0 rgba(176, 136, 86, .7),
+    0 2px 2px -1px rgba(var(--fbc-umber), .38),
+    3px 8px 10px -6px rgba(var(--fbc-umber), .3),
+    16px 30px 42px -24px rgba(var(--fbc-umber), .5);
+  transform: rotate(-1.8deg);
+}
+/* Svag bladskugga som faller in över papperets högra del. */
+.hz8-fbc::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+}
+.hz8-rv.is-lit .hz8-fbc::after {
+  background: url("assets/landing-engangsvape/leaf-shadow-1600.webp") right -180px top -60px / 620px auto no-repeat;
+  mix-blend-mode: multiply; opacity: .16;
+  -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 80%); mask-image: linear-gradient(90deg, transparent 38%, #000 80%);
+}
+.hz8-fbc > * { position: relative; z-index: 1; }
+.hz8-fbc__paper { position: relative; }
+/* Poststämpeln tryckt i papperet: umbra färg, multiply, ojämn
+   färgåtergivning (brusmask) och en liten snedställning. */
+.hz8-fbc .hz8-fbc__mark {
+  position: absolute; top: -12px; right: -16px; width: 112px; color: #6f4a22; opacity: .6; pointer-events: none;
+  mix-blend-mode: multiply; transform: rotate(-7deg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 120px; mask-size: 120px 120px;
+}
+.hz8-fbc .hz8-fbc__postmark { display: block; width: 100%; height: auto; }
+.hz8-fbc .hz8-fbc__cta svg { width: 18px; height: 18px; flex: none; }
+.hz8-fbc .hz8-fbc__title { max-width: min(calc(100% - 110px), 9.5em); margin: 0; color: var(--hz8-ink) !important; font: 600 32px/1.08 "Iowan Old Style", Georgia, serif !important; }
+.hz8-fbc__lead { max-width: 38ch; margin: 12px 0 0; color: color-mix(in srgb, var(--hz8-cta) 30%, var(--hz8-ink)) !important; font: 400 15.5px/1.45 Arial, sans-serif !important; }
+.hz8-fbc__cta {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px; padding: 0 22px; border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hz8-cta) 88%, #f0a050), var(--hz8-cta));
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, .35), 0 6px 14px -8px rgba(150, 70, 10, .7);
+  color: #fff !important; font: 700 15px/1 Arial, sans-serif !important; text-decoration: none !important;
+  transition: background-color .18s var(--hz8-ease), transform .18s var(--hz8-ease);
+}
+@media (hover: hover) { .hz8-fbc__cta:hover { background: var(--hz8-cta-hover); } }
+.hz8-fbc__cta:focus-visible { outline: 2px solid var(--hz8-ink) !important; outline-offset: 3px; }
+/* Fristående (om omdömessektionen saknas): samma kort, egen luft. */
+section.hz8-fbc { margin: 0 auto 48px; transform: none; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hz8-fbc { padding: 24px 24px 24px; }
+  .hz8-fbc .hz8-fbc__mark { width: 84px; top: -10px; right: -10px; }
+  .hz8-fbc .hz8-fbc__title { max-width: calc(100% - 80px); font-size: 26px !important; }
+  .hz8-fbc__lead { font-size: 14.5px !important; }
+}
+@media (min-width: 1600px) {
+  .hz8-fbc { max-width: 660px; padding: 36px 42px; }
+  .hz8-fbc .hz8-fbc__title { font-size: 38px !important; }
+  .hz8-fbc__lead { font-size: 17px !important; }
+}
+@media (max-width: 767px) {
+  .hz8-fbc { max-width: none; padding: 20px 20px 22px; transform: none; }
+  .hz8-fbc .hz8-fbc__mark { width: 82px; top: -6px; right: -8px; }
+  .hz8-fbc .hz8-fbc__title { max-width: calc(100% - 78px); font-size: 25px !important; }
+  .hz8-fbc__lead { margin-top: 8px; font-size: 14.5px !important; }
+  .hz8-fbc__cta { margin-top: 14px; min-height: 44px; padding: 0 18px; font-size: 14.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hz8-fbc__cta { transition: none !important; } }
+
+/* ---- Desktop (från 1024 px): ETT fysiskt motiv -- vykortet vilar på en
+   bit linne på sandytan (fb-postcard-linen-desktop-v3-1681.webp, 1681x936,
+   transparent, med egen kontaktskugga). Bilden ankras mot viewportens
+   högra kant och fortsätter 40 px utanför den, så linnet kommer in från
+   skärmkanten och bara klipps där. Rubrik, brödtext, stämpel och CTA är
+   riktig HTML på papperets tomma yta, vridna som papperet (-3,8 grader).
+   Måtten (--fbw) och reserverad plats sätts på .hz8-rv__top i
+   55-reviews.css. ---- */
+@media (min-width: 1024px) {
+  .hz8-rv__top > .hz8-rv__fb-slot { position: static; }
+  .hz8-rv__fb-slot > .hz8-fbc {
+    position: absolute; z-index: 0; top: 50%; right: calc((100% - 100vw) / 2 - 40px);
+    width: var(--fbw); max-width: none; aspect-ratio: 1681 / 936; padding: 0; border-radius: 0;
+    background: none; box-shadow: none; transform: translateY(-50%);
+  }
+  .hz8-rv.is-lit .hz8-rv__fb-slot > .hz8-fbc { background: url("assets/home-sedu-2026-12/fb-postcard-linen-desktop-v3-1681.webp") 0 0 / 100% 100% no-repeat; }
+  /* Grenskuggans förlängning (2026-12-02): bildens inbrända grenskugga
+     slutar vid papperets över- och högerkant. fb-postcard-branch-shadow-
+     454.webp är SAMMA skugga, utläst ur bildens papper som alfakarta
+     (bildens x 55-100 %, full höjd) -- samma bladform, riktning, skärpa
+     och ljus. Två förskjutna kopior fortsätter grenen upp/höger på sanden
+     och över linnet; papperets yta maskas bort (ingen dubbel skugga där)
+     och lagret tonas ut från papperets övre högra hörn. Pseudon täcker
+     bildens x 55-110 % och y -40-100 %; förskjutningarna anges i --fbw. */
+  .hz8-rv__fb-slot > .hz8-fbc::after { display: none; }
+  .hz8-rv.is-lit .hz8-rv__fb-slot > .hz8-fbc::after {
+    display: block; inset: auto; left: 55%; top: -40%; width: 55%; height: 140%; border-radius: 0;
+    background:
+      url("assets/home-sedu-2026-12/fb-postcard-branch-shadow-454.webp") calc(var(--fbw) * .0203) calc(var(--fbw) * .1281) / 81.82% 71.43% no-repeat,
+      url("assets/home-sedu-2026-12/fb-postcard-branch-shadow-454.webp") calc(var(--fbw) * .1284) calc(var(--fbw) * .2497) / 81.82% 71.43% no-repeat;
+    filter: blur(1.2px); opacity: 1; mix-blend-mode: normal;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='.35'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpolygon points='-89.64,41.07 56.73,33.43 65.64,86.57 -84.36,94.21' fill='black' filter='url(%23b)'/%3E%3C/svg%3E"), radial-gradient(62% 50% at 57% 34%, #000 35%, transparent); -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-composite: source-in;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='.35'/%3E%3C/filter%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpolygon points='-89.64,41.07 56.73,33.43 65.64,86.57 -84.36,94.21' fill='black' filter='url(%23b)'/%3E%3C/svg%3E"), radial-gradient(62% 50% at 57% 34%, #000 35%, transparent); mask-size: 100% 100%; mask-repeat: no-repeat; mask-composite: intersect;
+  }
+  /* Papperets övre vänstra hörn ligger vid ca 6 % / 18 % av bilden och
+     dess överkant lutar ca -3,8 grader. */
+  .hz8-fbc .hz8-fbc__paper { position: absolute; left: 10.5%; top: 25%; width: 56%; transform: rotate(-3.8deg); transform-origin: 0 0; }
+  .hz8-fbc .hz8-fbc__mark { top: -10%; right: auto; left: calc(100% + 2%); width: 22%; }
+  .hz8-fbc .hz8-fbc__title { max-width: 9.6em; font-size: calc(var(--fbw) * .04) !important; }
+  .hz8-fbc__lead { max-width: 34ch; font-size: max(15px, calc(var(--fbw) * .019)) !important; }
+}

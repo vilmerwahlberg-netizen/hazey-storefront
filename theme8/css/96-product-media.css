@@ -26,14 +26,14 @@
 }
 
 /* ---------- 1. Bildytor i kort och rälsar ---------- */
-html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media):not(#hz8-media):not(#hz8-media) {
+html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-sedu-card__media):not(#hz8-media):not(#hz8-media) {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-html.hz8 :is(.hz8-bs-card__media, .hz8-pcard__media):not(#hz8-media):not(#hz8-media)::before,
+html.hz8 :is(.hz8-bs-card__media, .hz8-pcard__media, .hz8-sedu-card__media):not(#hz8-media):not(#hz8-media)::before,
 html.hz8 .hz8-pcard__media:not(#hz8-media):not(#hz8-media) .hz8-pcard__shadow { display: none !important; }
-html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media):not(#hz8-media):not(#hz8-media) img {
+html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-sedu-card__media):not(#hz8-media):not(#hz8-media) img {
   position: absolute !important;
   inset: var(--hz8-media-inset) !important;
   z-index: 1;
@@ -63,7 +63,7 @@ html.hz8 .hz8-spot__art:not(#hz8-media):not(#hz8-media) .hz8-spot__img {
 }
 
 /* ---------- 2. Bildtyp ---------- */
-html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-spot__art, .thumb)[data-hz8-media-fade]:not(#hz8-media):not(#hz8-media) img,
+html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-sedu-card__media, .hz8-spot__art, .thumb)[data-hz8-media-fade]:not(#hz8-media):not(#hz8-media) img,
 html.hz8 .product-detail__media[data-hz8-media-fade]:not(#hz8-media) #product-slides img {
   -webkit-mask-image:
     linear-gradient(to right, transparent 0, #000 var(--hz8-mf-l, 0%), #000 calc(100% - var(--hz8-mf-r, 0%)), transparent 100%),
@@ -75,7 +75,7 @@ html.hz8 .product-detail__media[data-hz8-media-fade]:not(#hz8-media) #product-sl
   mask-composite: intersect;
 }
 /* Miljöbild: hel bild med mjuk hörnradie, ingen ton och ingen mask. */
-html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-spot__art, .thumb)[data-hz8-media="environment"]:not(#hz8-media):not(#hz8-media) img { border-radius: var(--hz8-media-radius); }
+html.hz8 :is(.product-card__image, .hz8-bs-card__media, .hz8-pcard__media, .hz8-sedu-card__media, .hz8-spot__art, .thumb)[data-hz8-media="environment"]:not(#hz8-media):not(#hz8-media) img { border-radius: var(--hz8-media-radius); }
 
 /* ---------- 3. PDP-miniatyrer ---------- */
 /* Miniatyrerna ligger över scenens tonlager (::after, z-index 2). */
