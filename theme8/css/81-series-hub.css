@@ -959,9 +959,156 @@ html.hz8-sh-pilot .hz8-sh-end { height: 0; }
   :is(html.hz8-sh-pilot, html.hz8-pdp-pilot) .hz8-sh-more__t { font-size: 14px !important; }
   :is(html.hz8-sh-pilot, html.hz8-pdp-pilot) .hz8-sh-more__s { font-size: 11px !important; }
   :is(html.hz8-sh-pilot, html.hz8-pdp-pilot) .hz8-sh-more__region { padding: 0 14px 14px; }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce :is(.hz8-sh > .hz8-sh-nav, .hz8-sh-nav--dock) .hz8-sh-nav__list {
+    flex-wrap: wrap;
+    width: 100%;
+    margin-inline: 0;
+    overflow: visible;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce :is(.hz8-sh > .hz8-sh-nav, .hz8-sh-nav--dock) .hz8-sh-nav__list li {
+    flex: 1 0 auto;
+    min-width: 0;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce :is(.hz8-sh > .hz8-sh-nav, .hz8-sh-nav--dock) .hz8-sh-chip {
+    justify-content: center;
+    width: 100%;
+    padding-inline: 5px;
+  }
   html.hz8.hz8-sh-pilot .hz8-sh-after .hz8-rail--series .hz8-rail__item { min-height: 48px; }
   html.hz8.hz8-sh-pilot .hz8-sh-after .hz8-rail--series .hz8-rail__label { font-size: 16px !important; }
 }
+
+html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__btn {
+  min-height: 46px;
+  padding-block: 4px;
+}
+html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
+  width: 32px;
+  height: 32px;
+}
+
+/* Magic Sauce: en lodrät putskant bredvid texten på desktop. På mobil
+   ligger texten mot himlen och putskanten avslutar fotot nederst. */
+@media (min-width: 768px) {
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero {
+    --sh-clay-edge: min(calc(var(--sh-pe, 560px) + 50px), calc(100% - 90px));
+    --sh-clay-depth: clamp(170px, 15vw, 226px);
+    --sh-clay-front: calc(var(--sh-clay-edge) + var(--sh-clay-depth) * .58);
+    --sh-clay-backing: calc(var(--sh-clay-front) - var(--sh-clay-depth) * .73);
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    /* Skuggan läggs efter beskärningen så att den följer även urtagen. */
+    filter: drop-shadow(2px 1px 1.5px rgba(63, 39, 21, .46))
+      drop-shadow(4px 2px 4px rgba(63, 39, 21, .23));
+  }
+  /* Vänd en beskärning av det fotograferade brottet. Den lugnare delen
+     ligger överst och det större brottet svänger åt höger längst ner. */
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::before,
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::before,
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::after {
+    content: "";
+    position: absolute;
+    top: var(--sh-hh);
+    left: var(--sh-clay-front);
+    width: var(--sh-hh);
+    height: var(--sh-clay-depth);
+    pointer-events: none;
+    transform: rotate(90deg) scaleX(-1);
+    transform-origin: top left;
+    background: url("assets/category-vapes-hero-2026-10/category-mobile-plaster-edge-v3.webp") 33.333% 0 / 158% 100% no-repeat;
+    mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+    /* Tre asymmetriska brott. Koordinaterna följer den vridna kantbilden. */
+    clip-path: polygon(
+      0 0, 2.7% 0, 3.2% 30%, 4.1% calc(30% + 7px),
+      5.6% calc(30.5% + 9px), 6.8% calc(31% + 20px),
+      8.3% calc(31.5% + 16px), 9.1% calc(31.5% + 6px), 10.1% 0,
+      51.7% 0, 52.7% 52%, 54% calc(52% + 7px),
+      55.1% calc(53% + 7px), 57.3% calc(54.5% + 17px),
+      59.4% calc(56% + 12px), 60.2% calc(56% + 14px),
+      61.6% calc(57% + 7px), 63.6% 58%, 65% 0,
+      73.8% 0, 74.6% 61%, 75.8% calc(61% + 5px),
+      77.3% calc(61.8% + 12px), 78.3% calc(62% + 10px),
+      79.7% calc(62.5% + 4px), 80.4% 63%, 81% 0,
+      100% 0, 100% 100%, 0 100%
+    );
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::before {
+    z-index: 0;
+  }
+  /* Längs den vridna remsan går tunt, smulat gods över i djupare
+     fickor. Skuggorna följer de partier där väggens insida exponeras. */
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::before {
+    translate: 3px 1px;
+    filter: brightness(.8) saturate(1.23);
+    mask-image: linear-gradient(180deg, #000 80%, transparent 100%),
+      linear-gradient(90deg, #000, #000 10%, #0005 17%, transparent 24%,
+        #0008 40%, #000 57%, #000 65%, #0004 69%, transparent 72%,
+        #000 77%, #0008 81%, transparent 87%, #0007 95%, #000);
+    mask-composite: intersect;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::after {
+    z-index: -1;
+    translate: 10px 2px;
+    filter: brightness(.69) saturate(1.24);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 98%),
+      linear-gradient(90deg, transparent, #000 5%, #000c 8%, transparent 12%,
+        transparent 48%, #0005 51%, #000 56%, #000 59%, #0004 63%,
+        transparent 67%, transparent 73%, #0009 76%, #000d 78%, transparent 82%);
+    mask-composite: intersect;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster {
+    --pe: var(--sh-clay-edge);
+    z-index: -1;
+    -webkit-mask-image: none;
+    mask-image: none;
+    clip-path: inset(0 calc(100% - var(--sh-clay-backing)) 0 0);
+    background:
+      linear-gradient(0deg, var(--hz8-pilot-shop) 0, transparent 56px),
+      radial-gradient(48% 82% at calc(var(--sh-clay-edge) - 45px) 20%, rgba(244, 202, 132, .32), transparent 78%),
+      radial-gradient(38% 60% at 5% 70%, rgba(173, 120, 60, .12), transparent 76%),
+      var(--hz8-pilot-hero-paper);
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::before,
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::after {
+    mask-image: linear-gradient(to top, transparent, #000 52px);
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::after {
+    right: calc(100% - var(--sh-clay-front));
+    opacity: .74;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::before {
+    z-index: 1;
+  }
+}
+@media (max-width: 767px) {
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero {
+    --sh-hh: clamp(510px, 140vw, 612px);
+    --sh-scrim-a: .22;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__art img {
+    object-position: center 56%;
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__inner {
+    padding-bottom: clamp(76px, 22vw, 112px);
+  }
+  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(72px, 23vw, 124px);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, var(--hz8-pilot-shop), transparent 45%),
+      url("assets/category-vapes-hero-2026-10/category-mobile-plaster-edge-v3.webp") 50% calc(100% + clamp(31px, 11vw, 66px)) / 100% auto no-repeat;
+  }
+}
+
 /* Bred mobil/200 % zoom (480-767): mobilbilden blir så hög att en
    bottenförankrad crop bara visar förgrunden. Seriens egen fokus
    (SERIES_PILOTS hero.posTablet); utan värde oförändrat. */

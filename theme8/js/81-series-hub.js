@@ -282,10 +282,8 @@
          Medlemskap = plattformens Serie-attribut (verifierad relation),
          inte namn/varumärke/cannabinoidkategori. Tomt -> ingen rad. */
       siblings: [{ series: "D10", format: "vapes" },
-        /* TASK 25b: motsvarande ruta på Magic Sauce buds- och hasch-PDP:er
-           (HZ8.pdpSiblingShelves, anropas av 85-pdp-pilot.js). */
-        { series: "D10", format: "buds", on: ["pdp"] },
-        { series: "D10", format: "hasch", on: ["pdp"] }],
+        { series: "D10", format: "buds", on: ["hub", "pdp"] },
+        { series: "D10", format: "hasch", on: ["hub", "pdp"] }],
       guide: { title: "Hitta ditt format", text: "Samma serie – olika sätt att hitta rätt.", cta: "Utforska formaten" },
       seal: "MAGIC SAUCE · HAZEY.SE · MAGIC SAUCE ·",
       script: ["Sunsets &", "Higher Horizons"]
@@ -676,10 +674,10 @@
     shUid += 1;
     var base = "hz8-sh-more-" + shUid;
     var fmt = extra.format.label.toLowerCase();
-    var title = "Fler " + fmt + " från " + extra.brand;
+    var title = (opts.compact && fmt === "hasch" ? "Mer " : "Fler ") + fmt + " från " + extra.brand;
     var support = "Upptäck " + joinSv(extra.series) + "-serien från " + extra.brand + ".";
     /* Små seriemärken (t.ex. D10) bara för verkliga serier i datan. */
-    var tags = extra.series.slice(0, 2).map(function (n) { return '<span class="hz8-sh-more__tag">' + HZ8.esc(n) + "</span>"; }).join("");
+    var tags = opts.compact ? "" : extra.series.slice(0, 2).map(function (n) { return '<span class="hz8-sh-more__tag">' + HZ8.esc(n) + "</span>"; }).join("");
     var sec = document.createElement("section");
     sec.className = "hz8-sh-more";
     sec.setAttribute("aria-labelledby", base + "-t");
@@ -687,10 +685,11 @@
        finns verifierad). */
     var peek = extra.cards.slice(0, 1).map(function (c) { var s = firstImage(c.html); return s ? '<span class="hz8-sh-more__peek-i"><img src="' + HZ8.esc(s) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></span>' : ""; }).join("");
     sec.innerHTML =
-      '<h3 class="hz8-sh-more__h"><button type="button" class="hz8-sh-more__btn" aria-expanded="false" aria-controls="' + base + '" aria-labelledby="' + base + '-t" aria-describedby="' + base + '-s">' +
+      '<h3 class="hz8-sh-more__h"><button type="button" class="hz8-sh-more__btn" aria-expanded="false" aria-controls="' + base + '" aria-labelledby="' + base + '-t"' +
+        (opts.compact ? '>' : ' aria-describedby="' + base + '-s">') +
         (peek ? '<span class="hz8-sh-more__peek" aria-hidden="true">' + peek + "</span>" : "") +
         '<span class="hz8-sh-more__txt"><span class="hz8-sh-more__row"><span class="hz8-sh-more__t" id="' + base + '-t">' + HZ8.esc(title) + "</span>" + tags + "</span>" +
-          '<span class="hz8-sh-more__s" id="' + base + '-s">' + HZ8.esc(support) + '<span class="hz8-visually-hidden"> ' + HZ8.esc(HZ8.countLabel(extra.cards.length)) + ".</span></span></span>" +
+          (opts.compact ? "" : '<span class="hz8-sh-more__s" id="' + base + '-s">' + HZ8.esc(support) + '<span class="hz8-visually-hidden"> ' + HZ8.esc(HZ8.countLabel(extra.cards.length)) + ".</span></span>") + "</span>" +
         '<span class="hz8-sh-more__chev" aria-hidden="true">' + HZ8.icon("chevron") + "</span></button></h3>" +
       '<div class="hz8-sh-more__region" id="' + base + '" role="region" aria-labelledby="' + base + '-t" hidden></div>';
     var btn = sec.querySelector("button"), region = sec.querySelector(".hz8-sh-more__region"), built = false;
@@ -757,6 +756,8 @@
     var series = ctx.series;
     var html = document.documentElement;
     html.classList.add("hz8-sh-pilot");
+    var isMagicSauce = series.name === "Magic Sauce";
+    html.classList.toggle("hz8-sh-magic-sauce", isMagicSauce);
     HZ8.cardLabels = {
       add: "Lägg till", addShort: "Lägg till", variants: "Välj", variantsShort: "Välj", variantsAria: "Välj alternativ",
       addIcon: '<svg class="hz8-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>',
@@ -857,10 +858,10 @@
       hero.querySelector(".hz8-sh-hero__lead").textContent = cfg.lead.indexOf("{formats}") === -1 ? cfg.lead + " Utforska " + fl + "." :
         cfg.lead.replace("{formats}", cfg.lead.indexOf("{formats}") === 0 ? fl.charAt(0).toUpperCase() + fl.slice(1) : fl);
       var slug = (series.hub ? HZ8.path(series.hub).split("/").pop() : series.name.toLowerCase().replace(/\s+/g, "-"));
-      var items = [{ key: "all", id: "hz8-sh-shelves", label: "Alla", n: u.total }].concat(keys.map(function (k) { return { key: k, id: slug + "-" + k, label: fmtDef(k).label, n: u.byFormat[k].length }; }));
-      navItems(nav.querySelector("ul"), items);
-      /* Dockan: bara formaten (sidans egen rad har Alla). */
-      navItems(dock.querySelector("ul"), items.filter(function (it) { return it.key !== "all"; }));
+      var items = keys.map(function (k) { return { key: k, id: slug + "-" + k, label: fmtDef(k).label, n: u.byFormat[k].length }; });
+      var all = { key: "all", id: "hz8-sh-shelves", label: "Alla", n: u.total };
+      navItems(nav.querySelector("ul"), isMagicSauce ? items : [all].concat(items));
+      navItems(dock.querySelector("ul"), items);
       keys.forEach(function (k) {
         var f = fmtDef(k), route = series.routes[k];
         var rail = HZ8.productRail({
@@ -881,8 +882,9 @@
           slot.className = "hz8-sh-more-slot";
           shelves.appendChild(slot);
           siblingSeries(sb, u.raw[k] || [], u.paths).then(function (extra) {
-            if (extra) slot.appendChild(shMore(extra, series, function () { return stock; }));
-            else slot.remove();
+            if (!extra) { slot.remove(); return; }
+            if (isMagicSauce && k !== "vapes") extra.cards = extra.cards.map(lineCard);
+            slot.appendChild(shMore(extra, series, function () { return stock; }, { compact: isMagicSauce }));
           }).catch(function () { slot.remove(); });
         });
       });
@@ -919,7 +921,7 @@
         });
         /* Valt chip in i dockans synliga del -- bara vågrätt. */
         var list = dock.querySelector("ul"), chip = dock.querySelector('[data-sh="' + k + '"]');
-        if (list && chip) {
+        if (list && chip && !isMagicSauce) {
           var li = chip.parentNode, left = li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2;
           list.scrollTo({ left: Math.max(0, left), behavior: reduce.matches ? "auto" : "smooth" });
         }
