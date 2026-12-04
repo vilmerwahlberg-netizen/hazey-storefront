@@ -5,10 +5,28 @@ const terser = require("terser");
 const ROOT = path.join(__dirname, "theme8");
 const OUT = path.join(__dirname, "dist", "theme8");
 
-function concatDir(name, ext, transform) {
+/* Startsidans bundle (dev-loadern väljer den för / och /sv): hela temat
+   minus filer som bara gäller andra sidtyper. Uppmätt 2026-12-03 (theme8/
+   review/perf-2026-12/r2): inga regler i CSS-filerna nedan matchar på
+   startsidan, och JS-filernas moduler returnerar direkt när context.page
+   inte är deras sidtyp; ingen kvarvarande fil använder deras exporter på
+   startsidan. 85-pdp-pilot.js ligger kvar: varukorgen (84-cart.js) läser
+   paketregistret därifrån på alla sidor. Övriga sidor laddar hela bundlen. */
+const HOME_SKIP = new Set([
+  "80-category.css", "80b-series-format.css", "81-series-hub.css", "82-product.css",
+  "85-pdp-pilot.css", "85b-pdp-upsell.css", "85c-pdp-chapters.css", "85e-pdp-stage-authored.css",
+  "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "86-checkout.css",
+  "87-shop.css", "88a-bestsellers.css", "88b-landing.css", "88c-landing-format.css", "88d-landing-guide.css",
+  "88e-landing-atlas.css", "88f-landing-hub.css", "89-service.css", "90-blog.css",
+  "80-category.js", "81-series-hub.js", "82-product.js", "83-pdp-purchase.js", "85c-pdp-content.js",
+  "85d-pdp-chapters.js", "87-shop.js", "88a-bestsellers.js", "88b-landing.js", "88d-landing-guide.js",
+  "88e-landing-atlas.js", "88f-landing-hub.js", "89-service.js", "90-blog.js"
+]);
+
+function concatDir(name, ext, transform, skip) {
   const dir = path.join(ROOT, name);
   return fs.readdirSync(dir)
-    .filter((file) => file.endsWith(ext))
+    .filter((file) => file.endsWith(ext) && !(skip && skip.has(file)))
     .sort()
     .map((file) => { const t = fs.readFileSync(path.join(dir, file), "utf8"); return transform ? transform(file, t) : t; })
     .join("\n");
@@ -96,6 +114,26 @@ async function build() {
   fs.writeFileSync(path.join(OUT, "hazey-theme8.css"), css);
   fs.writeFileSync(path.join(OUT, "hazey-theme8.js"), js);
   fs.writeFileSync(path.join(OUT, "hazey-theme8.min.js"), minified.code);
+  /* Innehållsversion för dev-loadern: CSS/JS hämtas som ?v=<hash> och kan
+     därför cachas mellan besök; ett nytt bygge ger ny hash och ny URL. */
+  const homeCss = concatDir("css", ".css", siblingCardScope, HOME_SKIP);
+  const homeMin = await terser.minify(concatDir("js", ".js", null, HOME_SKIP), { compress: false, mangle: false, format: { comments: false } });
+  if (homeMin.error || !homeMin.code) throw homeMin.error || new Error("Theme 8 home bundle produced empty JavaScript");
+  fs.writeFileSync(path.join(OUT, "hazey-theme8-home.css"), homeCss);
+  fs.writeFileSync(path.join(OUT, "hazey-theme8-home.min.js"), homeMin.code);
+  const version = require("crypto").createHash("sha1").update(css).update(minified.code)
+    .update(homeCss).update(homeMin.code).digest("hex").slice(0, 12);
+  fs.writeFileSync(path.join(OUT, "build.json"), JSON.stringify({ v: version }) + "\n");
+  /* The existing dev Pages workflow copies theme8/assets recursively. Keep
+     the home bundle and version manifest there so no workflow edit is needed.
+     CSS URLs are relative to the generated stylesheet's own directory. */
+  const builtAssets = path.join(ROOT, "assets", "_built");
+  fs.mkdirSync(builtAssets, { recursive: true });
+  const publishedHomeCss = homeCss.replace(/url\(["']assets\//g, (match) => match.replace("assets/", "../"));
+  if (/url\(["']?assets\//.test(publishedHomeCss)) throw new Error("Unrebased home CSS asset URL");
+  fs.writeFileSync(path.join(builtAssets, "hazey-theme8-home.css"), publishedHomeCss);
+  fs.writeFileSync(path.join(builtAssets, "hazey-theme8-home.min.js"), homeMin.code);
+  fs.writeFileSync(path.join(builtAssets, "build.json"), JSON.stringify({ v: version }) + "\n");
   /* Kassan kör inte temats JS-loader -- den här filen är avsedd att
      klistras in i Theme 8:s CSS-fält (se theme8/blocks/CHECKOUT.md):
      bara tokens + kassans regler, med absoluta bild-URL:er eftersom

@@ -48,7 +48,7 @@
     var id = "hz8-guide-" + i;
     return '<li class="hz8-gd-card' + (i === 0 ? ' hz8-gd-card--lead' : '') + '" data-index="' + i + '" aria-label="Guide ' + (i + 1) + ' av ' + total + '">' +
       '<article aria-labelledby="' + id + '">' +
-      '<div class="hz8-gd-card__media"><img src="' + assetBase + g.asset + '" alt="" loading="lazy" decoding="async" width="' + g.w + '" height="' + g.h + '" style="object-position:' + g.pos + '"></div>' +
+      '<div class="hz8-gd-card__media"><img data-hz8-src="' + assetBase + g.asset + '" alt="" loading="lazy" decoding="async" width="' + g.w + '" height="' + g.h + '" style="object-position:' + g.pos + '"></div>' +
       '<div class="hz8-gd-card__body">' +
       '<p class="hz8-gd-card__tag">' + HZ8.esc(g.tag) + '</p>' +
       '<h3 class="hz8-gd-card__title" id="' + id + '">' + HZ8.esc(g.title) + '</h3>' +
@@ -270,6 +270,17 @@
       var section = insert(guidesHtml(list, context.assetBase));
       if (!preview) section.querySelectorAll("[data-hz8-pending-info-route]").forEach(function (a) { a.removeAttribute("data-hz8-pending-info-route"); });
       wireRail(section);
+      lazyMedia(section);
+    }
+    /* Guidebilderna sätts in medan sidan ovanför fortfarande byggs, så
+       Chromes egen lazy-gräns släppte dem direkt och de konkurrerade med
+       herobilden. src sätts nu först när sektionen är inom 800 px. */
+    function lazyMedia(section) {
+      var imgs = section.querySelectorAll("img[data-hz8-src]");
+      function go() { imgs.forEach(function (img) { img.src = img.getAttribute("data-hz8-src"); img.removeAttribute("data-hz8-src"); }); }
+      if (!("IntersectionObserver" in window)) return go();
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "800px 0px" });
+      io.observe(section);
     }
     if (preview) mountGuides(GUIDES);
     else verifiedGuides().then(function (list) { mountGuides(list); if (signupShown) { var nl = home.querySelector(".hz8-nl"); if (nl && footer) home.insertBefore(nl, footer); } });

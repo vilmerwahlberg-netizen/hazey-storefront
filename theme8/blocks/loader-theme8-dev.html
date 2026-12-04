@@ -5,12 +5,31 @@
 (function () {
   var html = document.documentElement;
   var BASE = "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/";
-  var BUST = "?t=" + Date.now();
 
   window.HZ8_ASSET_BASE = BASE + "assets/";
 
   if (document.querySelector("[data-hz8-dev-css]") || document.querySelector("[data-hz8-dev-js]")) {
     return;
+  }
+
+  /* Startsidans herobild förladdas så fort CSS:en har kommit (parallellt
+     med JS) i stället för först när JS har byggt heron. Mätt 2026-12-03:
+     mobil-LCP 23,2 -> 16,2 s. Samma bildval som css/10-hero.css; andra
+     sidor påverkas inte. */
+  /* Startsidan får en egen, mindre bundle (hela temat minus kod som bara
+     gäller andra sidtyper, se HOME_SKIP i build-theme8.js). Alla andra
+     sidor laddar hela bundlen som tidigare. */
+  var IS_HOME = /^\/(sv\/?)?$/.test(location.pathname);
+  var BUNDLE = IS_HOME ? "hazey-theme8-home" : "hazey-theme8";
+  var BUNDLE_BASE = IS_HOME ? BASE + "assets/_built/" : BASE;
+  var heroUrl = null;
+  if (IS_HOME && window.matchMedia) {
+    var mq = function (q) { return window.matchMedia(q).matches; };
+    var hero = mq("(max-width: 767px)") ? "hero-mobile-b5-green-sky-v1"
+      : mq("(max-width: 1179px)") ? (mq("(min-aspect-ratio: 3/2)") ? "hero-desktop-a-1440x900-v1" : "hero-desktop-a-1440x1080-v1")
+      : mq("(min-aspect-ratio: 17/10)") ? "hero-desktop-a-1920x1080-v1"
+      : mq("(min-aspect-ratio: 3/2)") ? "hero-desktop-a-1440x900-v1" : "hero-desktop-a-1440x1080-v1";
+    heroUrl = BASE + "assets/" + hero + ".webp";
   }
 
   /* Boot mask: Nyehandel shows <body> on DOMContentLoaded, long before
@@ -32,8 +51,17 @@
     if (document.querySelector("[data-hz8-dev-js]")) return;
     var script = document.createElement("script");
     script.setAttribute("data-hz8-dev-js", "1");
-    script.src = BASE + "hazey-theme8.min.js" + BUST;
+    script.src = BUNDLE_BASE + BUNDLE + ".min.js" + BUST;
     script.onload = function () {
+      /* Heroförladdning först när JS är hämtad: tidigare (vid CSS-onload)
+         konkurrerade bilden med JS-bundlen och gjorde temat ~0,5 s senare
+         synligt på strypt mobil (uppmätt, runda 2). Här: oförändrad
+         synlighet, LCP ~0,5 s tidigare. */
+      if (heroUrl) {
+        var pre = document.createElement("link");
+        pre.rel = "preload"; pre.as = "image"; pre.setAttribute("fetchpriority", "high");
+        pre.href = heroUrl; document.head.appendChild(pre);
+      }
       /* 00-bootstrap.js boots on DOMContentLoaded (or the next tick) and
          removes hz8-boot itself; if the bundle threw before that, release. */
       function check() { setTimeout(release, 100); }
@@ -50,17 +78,36 @@
     document.head.appendChild(script);
   }
 
-  var link = document.createElement("link");
-  link.setAttribute("data-hz8-dev-css", "1");
-  link.rel = "stylesheet";
-  link.href = BASE + "hazey-theme8.css" + BUST;
-  link.onload = loadScript;
-  link.onerror = function () {
-    /* Without its CSS, Theme 8 JS would inject unstyled markup on top of
-       the native page; show the plain native page instead. */
-    release();
-    console.error("[Hazey Theme 8] CSS could not be loaded; native page remains available.");
-  };
-  document.head.appendChild(link);
+  var BUST;
+  function start(v) {
+    if (BUST) return;
+    BUST = v ? "?v=" + v : "?t=" + Date.now();
+    var link = document.createElement("link");
+    link.setAttribute("data-hz8-dev-css", "1");
+    link.rel = "stylesheet";
+    link.href = BUNDLE_BASE + BUNDLE + ".css" + BUST;
+    link.onload = function () {
+      loadScript();
+    };
+    link.onerror = function () {
+      /* Without its CSS, Theme 8 JS would inject unstyled markup on top of
+         the native page; show the plain native page instead. */
+      release();
+      console.error("[Hazey Theme 8] CSS could not be loaded; native page remains available.");
+    };
+    document.head.appendChild(link);
+  }
+
+  /* Cache: build.json (bara bygghashen) frågas alltid om hos servern
+     (no-cache, normalt ett litet 304-svar). CSS/JS hämtas som ?v=<hash>
+     och återanvänds ur cache tills ett nytt bygge ger ny hash. Fel eller
+     timeout ger den gamla ?t=Date.now()-hämtningen. */
+  setTimeout(start, 2500);
+  try {
+    fetch(BASE + "assets/_built/build.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { start(j && /^[0-9a-f]{6,40}$/.test(j.v) ? j.v : null); },
+            function () { start(null); });
+  } catch (e) { start(null); }
 })();
 </script>
