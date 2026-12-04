@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  var HZ8 = window.HZ8;
+
   /* Startar den officiella TrustBoxen. Trustpilots bootstrap laddas av
      Head-fältet; finns den inte läggs samma officiella skript till.
      Laddar den aldrig syns fallback-länken "Omdömen på Trustpilot" utan
@@ -72,8 +74,8 @@
       + '      <a class="hz8-hero__tp-fallback" href="' + tpHref + '" target="_blank" rel="noopener">Omdömen på Trustpilot<span class="hz8-visually-hidden"> (öppnas i ny flik)</span></a>'
       + '    </div>'
       + '    <div class="hz8-hero__actions">'
-      + '      <a class="hz8-hero__primary" href="/sv/categories/thcb"><span>Handla THCA-B</span>' + arrow + '</a>'
-      + '      <a class="hz8-hero__secondary" href="/sv/categories/magic-sauce"><span>Upptäck Magic Sauce</span>' + arrow + '</a>'
+      + '      <a class="hz8-hero__primary" href="' + HZ8.esc(HZ8.link("/sv/categories/magic-sauce")) + '"><span>Handla Magic Sauce</span>' + arrow + '</a>'
+      + '      <a class="hz8-hero__secondary" href="' + HZ8.esc(HZ8.link("/sv/categories/nano-11")) + '"><span>Upptäck Nano-11</span>' + arrow + '</a>'
       + '    </div>'
       + '    <a class="hz8-hero__more" href="/sv/categories/alla-produkter">Populära serier</a>'
       /* Desktop (Concept B): tunn trustrad nere till vänster. Första

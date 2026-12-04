@@ -34,6 +34,59 @@
     } catch (e) { return href; }
   };
 
+  var RETIRED_NAME = /\bthca[\s\u2010-\u2015-]*b\b/i;
+  var RETIRED_CATEGORY = /\/categories\/(?:thca-b|thcab-vapes)\/?$/i;
+  var RETIRED_PRODUCT = /^(?:thca-?b(?:-|$)|(?:faraoh|startpaket)-thca-b-(?:50-|batteri$))/i;
+
+  function retiredPath(href) {
+    if (!href) return "";
+    try {
+      var url = new URL(href, location.origin);
+      return url.origin === location.origin ? decodeURIComponent(url.pathname) : "";
+    } catch (e) { return ""; }
+  }
+
+  HZ8.retiredCatalogRoute = function (href) {
+    var path = retiredPath(href);
+    if (RETIRED_CATEGORY.test(path)) return true;
+    var product = path.match(/\/products\/([^/]+)/);
+    return !!(product && RETIRED_PRODUCT.test(product[1]));
+  };
+
+  HZ8.retiredCatalogEntry = function (href, title) {
+    return HZ8.retiredCatalogRoute(href) || RETIRED_NAME.test(title || "");
+  };
+
+  HZ8.retiredProductCard = function (card) {
+    var a = card.querySelector('a[href*="/products/"]');
+    var title = card.querySelector(".details .name, .name");
+    return HZ8.retiredCatalogEntry(a && a.getAttribute("href"), title && title.textContent);
+  };
+
+  /* Nyehandels egna grids, rekommendationer och CMS-länkar kan fortfarande
+     leverera äldre innehåll tills posterna avpubliceras i katalogen. */
+  HZ8.register("retired-assortment", function (context) {
+    if (context.page === "checkout" || context.page === "account") return;
+    var root = document.getElementById("store-main");
+    if (!root) return;
+    function hideRetiredEntries() {
+      root.querySelectorAll(".product-card").forEach(function (card) {
+        card.classList.toggle("hz8-retired-entry", HZ8.retiredProductCard(card));
+      });
+      root.querySelectorAll('a[href*="/categories/"], a[href*="/products/"]').forEach(function (a) {
+        if (a.closest(".product-card")) return;
+        a.classList.toggle("hz8-retired-entry", HZ8.retiredCatalogRoute(a.getAttribute("href")));
+      });
+    }
+    hideRetiredEntries();
+    /* Vue byter sök- och filterträffar asynkront. Dölj dem före nästa
+       bildruta; den vanliga debouncade synken kan annars visa dem kort. */
+    new MutationObserver(hideRetiredEntries).observe(root, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ["href"]
+    });
+  });
+
   /* ---- Vue-re-render-bevakning ----
      Nyehandels Vue-app skriver om delar av DOM:en (filter, sortering,
      varukorg). Alla injektioner i Vue-ägda träd körs därför via EN
@@ -182,11 +235,12 @@
   /* Riktig kategoridata: antal (Nyehandels egen räknare) + första
      produktbild. Aldrig en gissning -- saknas räknaren returneras null. */
   HZ8.categoryInfo = {
-    key: "cat1",
+    key: "cat2",
     run: function (doc) {
       var counter = doc.querySelector("#products_count");
       var match = counter && counter.textContent.match(/(\d+)/);
-      var img = doc.querySelector(".product-card__image img");
+      var first = Array.prototype.find.call(doc.querySelectorAll(".product-card"), function (card) { return !HZ8.retiredProductCard(card); });
+      var img = first && first.querySelector(".product-card__image img");
       return {
         count: match ? parseInt(match[1], 10) : null,
         image: img ? img.getAttribute("src") : null,
@@ -199,18 +253,21 @@
      egen sortering "Mest populära" (?sort=popular) -- serverrenderade,
      samma markup som i gridet. */
   HZ8.popularCards = {
-    key: "pop1",
+    key: "pop2",
     run: function (doc) {
-      return Array.prototype.slice.call(doc.querySelectorAll("#category-products .product-card"), 0, 5)
-        .map(function (card) { return card.outerHTML; });
+      return Array.prototype.filter.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+        return !HZ8.retiredProductCard(card);
+      }).slice(0, 5).map(function (card) { return card.outerHTML; });
     }
   };
 
   /* Alla serverrenderade produktkort på en kategorisida (första sidan). */
   HZ8.categoryCards = {
-    key: "cards1",
+    key: "cards2",
     run: function (doc) {
-      return Array.prototype.map.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+      return Array.prototype.filter.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+        return !HZ8.retiredProductCard(card);
+      }).map(function (card) {
         return { html: card.outerHTML, sale: !!card.querySelector(".price.has-comparison, del.comparison") };
       });
     }

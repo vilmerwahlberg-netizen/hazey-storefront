@@ -33,9 +33,11 @@
   function key(href) { return HZ8.path(href).split("?")[0].replace(/\/\d+$/, ""); }
 
   var bestsellerCards = {
-    key: "bs-cards2",
+    key: "bs-cards3",
     run: function (doc) {
-      return Array.prototype.map.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+      return Array.prototype.filter.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+        return !HZ8.retiredProductCard(card);
+      }).map(function (card) {
         var link = card.querySelector("a[href*='/products/']");
         var img = card.querySelector(".product-card__image img");
         var price = card.querySelector(".price");

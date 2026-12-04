@@ -146,6 +146,11 @@
        så de no-opar korrekt på kategori-/produktsidor utan ändring. */
     html.classList.add("hz8");
     html.setAttribute("data-hz8-page", context.page);
+    if (window.HZ8.retiredCatalogRoute(location.href)) {
+      var locale = location.pathname.split("/")[1];
+      location.replace(window.HZ8.link("/" + locale + "/categories/magic-sauce"));
+      return;
+    }
     if (homepageRoot) homepageRoot.setAttribute("data-hz8-state", "native-safe");
 
     modules.forEach(function (module) {

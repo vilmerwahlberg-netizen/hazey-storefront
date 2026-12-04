@@ -15,7 +15,7 @@
      körning ur respektive sidas #products_count (HZ8.categoryInfo),
      tillverkare ur Nyehandels egen filterpanel (Varumärke) på sidan.
    - Taxonomierna hålls isär: FORMAT (vapes, carts, buds, hasch,
-     batterier), SERIE (Magic Sauce, THCaB, ...), TILLVERKARE (Varumärke).
+     batterier), SERIE (Magic Sauce, THCbA, ...), TILLVERKARE (Varumärke).
      Cannabinoid-/CBD-familjen (headerns "CBD"-grupp) är en egen dimension
      och ingår inte i format-/serienavigationen. */
 (function () {
@@ -50,9 +50,6 @@
        thcb, core, 10-oh-thc) och Serie-filtren finns inte kvar som
        kunddestinationer (tomma resp. borttagna). */
     { name: "Magic Sauce", attr: "Magic Sauce", hub: "magic-sauce", extra: { carts: "ms-carts" } },
-    /* THCaB = WooCommerce "THCA-B". Bara vape och cart finns; carten
-       ligger i thcab-vapes (ingen egen carts-kategori). */
-    { name: "THCaB", hub: "thca-b" },
     /* THCbA = WooCommerce "THCbA". thcb/thcb-vapes är den äldre
        THCB-serien och används inte. */
     { name: "THCbA", hub: "thcba" },

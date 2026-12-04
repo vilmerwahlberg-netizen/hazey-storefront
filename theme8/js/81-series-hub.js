@@ -238,7 +238,7 @@
   /* ======================================================================
      Seriehubb, ny riktning (pilot). Återanvändbar komponent som styrs av
      SERIES_PILOTS -- aktiv bara för serier som har en post där (i den här
-     rundan: Magic Sauce, THCaB, THCbA, Nano-11, Core). D10 och utvalda
+     rundan: Magic Sauce, THCbA, Nano-11, Core). D10 och utvalda
      cannabinoidkategorier använder samma mall via CATEGORY_HUBS.
 
      Data (inget hårdkodat): seriens produkter = union av seriens egen hubb
@@ -288,26 +288,6 @@
       guide: { title: "Hitta ditt format", text: "Samma serie – olika sätt att hitta rätt.", cta: "Utforska formaten" },
       seal: "MAGIC SAUCE · HAZEY.SE · MAGIC SAUCE ·",
       script: ["Sunsets &", "Higher Horizons"]
-    },
-    /* TASK 04C-B: samma komponent, egen hero och copy. Formaten visas
-       bara när riktiga produkter finns; ingen sigill/skript-dekor (bara
-       Magic Sauce har en godkänd). */
-    "THCaB": {
-      lead: "En serie. Flera format.",
-      hero: {
-        dir: "series-thcab-hero-2026-10/",
-        wide: ["thcab-hero-1920x744.webp", 1920, 744],
-        desk: ["thcab-hero-1512x664.webp", 1512, 664],
-        mobile: ["thcab-hero-mobile-900x1802.webp", 900, 1802],
-        /* Produkterna ligger högre i bilden än i Magic Sauce: vertikal
-           fokus på desktop/wide, och mobilingressen slutar före paketen
-           (uppmätt kontrast). */
-        pos: "50% 34%",
-        posTablet: "50% 68%",
-        leadMobile: "min(21ch, 46vw)"
-      },
-      formats: ["vapes", "carts", "buds", "hasch"],
-      guide: { title: "Hitta ditt format", text: "Samma serie – olika sätt att hitta rätt.", cta: "Utforska formaten" }
     },
     /* Ingressen namnger formaten ur livedatan ({formats}) -- aldrig en
        fast formatlista i copyn. */

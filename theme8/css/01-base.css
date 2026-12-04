@@ -513,3 +513,10 @@ html.hz8 footer.nh-footer { display: none !important; }
    marginaler är byggda mot. */
 html.hz8 .hz8-footer-shell { padding-inline: 24px; overflow-x: clip; }
 @media (max-width: 900px) { html.hz8 .hz8-footer-shell { padding-inline: 14px; } }
+
+
+/* Matcha kortreglernas specificitet så arkiverade poster aldrig tar plats. */
+html.hz8 #store-main :is(a.hz8-retired-entry, li:has(> .product-card.hz8-retired-entry), li:has(> a.hz8-retired-entry)),
+html.hz8[data-hz8-page] #store-main .product-card.hz8-retired-entry {
+  display: none !important;
+}

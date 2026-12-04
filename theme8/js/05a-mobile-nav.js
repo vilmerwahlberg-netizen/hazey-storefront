@@ -241,9 +241,11 @@
       chips(categories, "Bläddra") + extra + "</div>";
   }
   function resultsMarkup(q, d, max) {
-    var hits = (d.hits || []).slice(0, max || 5);
-    var cats = (d.categories || []).slice(0, 3);
-    var total = d.total_count || hits.length;
+    var productResults = d.hits || [];
+    var available = productResults.filter(function (h) { return !HZ8.retiredCatalogEntry(h.url, h.title); });
+    var hits = available.slice(0, max || 5);
+    var cats = (d.categories || []).filter(function (c) { return !HZ8.retiredCatalogEntry(c.url, c.name); }).slice(0, 3);
+    var total = Math.max(available.length, (d.total_count || productResults.length) - (productResults.length - available.length));
     if (!hits.length && !cats.length) {
       return { empty: true, total: 0, html: '<div class="hz8-msearch__empty"><p>Inga träffar för ”' + esc(q) + '”.</p><p>Kontrollera stavningen eller bläddra i <a href="' + esc(HZ8.link("/" + locale() + "/categories/alla-produkter")) + '">alla produkter</a>.</p></div>' };
     }

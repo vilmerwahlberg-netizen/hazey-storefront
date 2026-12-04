@@ -257,23 +257,6 @@
      utvald produkt -- HÄR, ingenstans annanstans (inte i CSS, inte i
      en andra JS-fil).
 
-     NAMNBYTE (uppdrag 2026-09-24 §1): "THCaB" är det NYA kundvända
-     namnet för det GAMLA/interna "THC-A"/"THCA" -- och "THCbA" för
-     det gamla/interna "THC-B"/"THCB". De interna Nyehandel-slugarna
-     (thca-vapes, thcb-vapes, osv) fortsätter använda de gamla
-     namnen; bara den kundvända etiketten här har bytts. "D10" är
-     Vilmers egna tidigare valda kundnamn -- dess enda verifierade
-     interna motsvarighet på plattformen är "10-OH-THC" (10-oh-thc-*),
-     inte bokstavligen "D10" någonstans i Nyehandels egen data.
-
-     STOR KORRIGERING 2026-09-24 (efter en andra, djupare research-
-     omgång): THCaB/THCbA/D10 trodddes tidigare sakna riktiga
-     destinationer helt. De gör INTE det för Vapes -- Nyehandel har
-     egna cannabinoid-nivå-kategorisidor (thca-vapes/thcb-vapes/
-     10-oh-thc-vapes) utöver Serie-filtret (Core/Magic Sauce). Kvar
-     som "kommer snart" ENDAST där en riktig destination verkligen
-     saknas per format (se kommentarer per länk).
-
      "product"-fältet per dropdown är headerns EGEN, centrala plats
      för "utvald produkt"-konfigurationen. badge är "POPULÄRAST"
      ENDAST när produkten är verifierad mot Nyehandels egen, riktiga
@@ -293,14 +276,12 @@
                -- ingen ny sida, canonical är fortfarande /alla-vapes. */
             /* TASK 17 (2026-11-03, efter migreringen): routes = de
                importerade kategorierna som speglar WooCommerce (ms-vapes,
-               thcab-vapes, thcba-vapes, core-vapes, d10-vapes). De gamla
+               thcba-vapes, core-vapes, d10-vapes). De gamla
                (m-s-vapes, thca-vapes, 10-oh-thc-vapes ...) finns kvar men
                är tomma, och Serie-/Varumärke-filtren finns inte längre
                (filterpanelen har bara Lagerstatus). Se
                theme8/review/catalog-reconciliation-2026-11/. */
             { label: "Magic Sauce", href: "https://hazeyse.nyehandel.se/sv/categories/ms-vapes", navHref: "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?serie=magic-sauce" },
-            /* THCaB = WooCommerce "THCA-B" (thca-b / thcab-vapes). */
-            { label: "THCaB", href: "https://hazeyse.nyehandel.se/sv/categories/thcab-vapes" },
             /* THCbA = WooCommerce "THCbA" (thcba-vapes). thcb-vapes är
                den äldre THCB-serien (legacy), inte THCbA. */
             { label: "THCbA", href: "https://hazeyse.nyehandel.se/sv/categories/thcba-vapes" },
@@ -357,10 +338,6 @@
           heading: "SERIER",
           links: [
             { label: "Magic Sauce", href: "https://hazeyse.nyehandel.se/sv/categories/ms-buds" },
-            /* TASK 17: THCaB finns bara som vape och cart efter
-               migreringen (thca-blommor är tom, inga THCA-B-buds i
-               WooCommerce). */
-            { label: "THCaB", href: null },
             /* THCbA/Core/D10: research hittade INGEN egen buds-
                destination för något av dessa tre (varken kategorisida
                eller Serie-filtervärde -- Buds egna Serie-facett
@@ -414,11 +391,9 @@
           heading: "SERIER",
           links: [
             /* TASK 17: Magic Sauce har en egen hasch-kategori (ms-hash);
-               Serie-filtret finns inte längre. THCaB-hasch finns inte
-               (thca-hash är tom). Core-familjens hasch (High Life + El
+               Serie-filtret finns inte längre. Core-familjens hasch (High Life + El
                Gringo) = high-life-hash, D10 = d10-hash. */
             { label: "Magic Sauce", href: "https://hazeyse.nyehandel.se/sv/categories/ms-hash" },
-            { label: "THCaB", href: null },
             { label: "THCbA", href: null },
             { label: "Core", href: "https://hazeyse.nyehandel.se/sv/categories/high-life-hash" },
             { label: "D10", href: "https://hazeyse.nyehandel.se/sv/categories/d10-hash" },
@@ -542,8 +517,6 @@
      Destinationer verifierade live 2026-11-12 i Theme 8-previewn
      (theme8/review/header-cannabinoids-search-2026-11/evidence/routes.json):
      alla HTTP 200 med egna produkter. Ingen "kommer snart" i headern.
-     - THCaB = THCA-B-hubben (thca-b). Sortimentet är KVAR synligt; inget
-       beslut om att dölja det (2026-11-12).
      - THCbA (thcba).
      - Serier och blandningar: Magic Sauce (magic-sauce), D10 (d10-1,
        Magic Farmers egen formula, aldrig 10-OH-THC), Nano-11 (nano-11).
@@ -557,7 +530,6 @@
     cbd: {
       groups: [
         { heading: "Cannabinoider", links: [
-          { label: "THCaB", href: "/sv/categories/thca-b" },
           { label: "THCbA", href: "/sv/categories/thcba" }
         ] },
         /* Serier/blandningar, inte enskilda cannabinoider (2026-11-12).

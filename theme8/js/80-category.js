@@ -3259,7 +3259,7 @@
   var SF_LOW = 3;           // 1-3 produkter = lågantalsläge (kontextpanel)
   /* R3: godkända seriebilder (assets/series-format-r3/) -- ren bildnyckel
      per verifierat serienamn. Serier utan post behåller produktbilden. */
-  var SF_SERIES_ART = { "Magic Sauce": "magic-sauce", "THCaB": "thcab", "THCbA": "thcba", "Core": "core", "Nano-11": "nano11", "THCV": "thcv" };
+  var SF_SERIES_ART = { "Magic Sauce": "magic-sauce", "THCbA": "thcba", "Core": "core", "Nano-11": "nano11", "THCV": "thcv" };
   function sfTitle(ctx) { return ctx.series.name + " " + ctx.format.label; }
   function sfFormats(ctx) {
     return HZ8.catalog.build().formats.filter(function (f) { return !f.seriesless && ctx.series.routes[f.key]; });
