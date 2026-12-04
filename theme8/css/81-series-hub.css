@@ -237,6 +237,7 @@ html.hz8 #store-main .hz8-more .hz8-more__shelf .hz8-prail__title { font-family:
 /* TASK 25c: samma tokens i tillverkarrutan på Magic Sauce-PDP:erna (hubbens
    kort i rutan, se theme8/tools/scope-sibling-cards.js). */
 html.hz8-sh-pilot,
+html.hz8-sh-masthead .hz8-sh-hero,
 html.hz8-pdp-pilot .hz8-pp-sibling {
   /* Materialförlopp (v2, ljusare): kalkputs -> formatband i papper ->
      varm sandfärgad butiksyta -> elfenbensbrunnar. Globala tokens rörs
@@ -270,13 +271,43 @@ html.hz8-sh-pilot:not(.hz8-hub-grid-open)[data-hz8-page="category"] .designer-ca
 html.hz8-sh-pilot.hz8-hub-grid-open[data-hz8-page="category"] .designer-category { margin-top: 28px; }
 html.hz8.hz8-sh-pilot[data-hz8-page="category"] #store-main .hz8-sh { grid-column: 1 / -1 !important; grid-row: 1 / 7; min-width: 0; }
 
+/* Byt endast mastheaden. Nyehandels filter, sortering och produktgrid
+   fortsätter använda kategorins befintliga CSS och bakgrund. */
+html.hz8-sh-masthead[data-hz8-page="category"] :is(.hz8-cat-hero, .designer-breadcrumbs, .hz8-cat-lead, .hz8-cat-actions, .hz8-masthead__rule) {
+  display: none !important;
+}
+html.hz8.hz8-sh-masthead[data-hz8-page="category"] #store-main .hz8-sh-hero {
+  --hz8-pilot-shop: var(--hz8-bg);
+  --sh-sun-x: 88%;
+  --hz8-content: min(var(--hz8-content-w, 1320px), 100% - 48px);
+  grid-column: 1 / -1;
+  grid-row: 1 / 5;
+}
+html.hz8.hz8-sh-masthead .hz8-sh-hero__inner {
+  padding-top: max(var(--sh-top, 104px), calc(var(--hz8-header-reserve, 80px) + 24px));
+}
+html.hz8-sh-masthead .hz8-sh-hero__lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+html.hz8-sh-masthead :is(.hz8-sh-hero__lead, .hz8-sh-hero__count):empty { display: none; }
+html.hz8-sh-masthead #hz8-sh-category-products { scroll-margin-top: calc(var(--hz8-header-reserve, 80px) + 18px); }
+@media (max-width: 767px) {
+  html.hz8.hz8-sh-masthead[data-hz8-page="category"] #store-main .hz8-sh-hero { --hz8-content: calc(100% - 32px); }
+  html.hz8.hz8-sh-masthead .hz8-sh-hero__inner {
+    padding-top: max(var(--sh-top, 88px), calc(var(--hz8-header-reserve, 72px) + 16px));
+  }
+}
+
 /* ---------- Hero: beskuren scen, fotot från y=0 bakom den delade headern ----------
    Ett asset per brytpunkt (<picture>): mobil <=767, 1512 768-1599, 1920
    >=1600. Höjden är en egen scenhöjd (inte bildens proportioner), fotot
    fyller med cover och är bottenförankrat så produktgruppen och
    kustlinjen bevaras. Bara texten får toppoffset (--sh-top = headerns
    underkant i vila + 24/16 px, mätt i JS; reservvärden 104/88). */
-html.hz8-sh-pilot .hz8-sh-hero {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero {
   --sh-hh: clamp(440px, 31vw, 480px);
   position: relative;
   isolation: isolate;
@@ -284,14 +315,14 @@ html.hz8-sh-pilot .hz8-sh-hero {
   min-height: var(--sh-hh);
   background: #d98a4b;
 }
-@media (min-width: 1600px) { html.hz8-sh-pilot .hz8-sh-hero { --sh-hh: clamp(500px, 27vw, 540px); } }
-@media (min-width: 768px) and (max-width: 1179px) { html.hz8-sh-pilot .hz8-sh-hero { --sh-hh: clamp(500px, 52vw, 560px); } }
-html.hz8-sh-pilot .hz8-sh-hero__art, html.hz8-sh-pilot .hz8-sh-hero__art img { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; }
-html.hz8-sh-pilot .hz8-sh-hero__art { overflow: hidden; }
+@media (min-width: 1600px) { html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero { --sh-hh: clamp(500px, 27vw, 540px); } }
+@media (min-width: 768px) and (max-width: 1179px) { html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero { --sh-hh: clamp(500px, 52vw, 560px); } }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__art, html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__art img { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__art { overflow: hidden; }
 /* Lägre scen -> produktgruppen förstoras lite (förankrad i produkternas
    hörn), samt en mycket svag tonkorrigering mot facit. */
-html.hz8-sh-pilot .hz8-sh-hero__art img { object-fit: cover; object-position: var(--sh-art-pos, 50% 100%); filter: saturate(.92) contrast(.98); transform: scale(1.08); transform-origin: 86% 96%; }
-html.hz8-sh-pilot .hz8-sh-hero__plaster {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__art img { object-fit: cover; object-position: var(--sh-art-pos, 50% 100%); filter: saturate(.92) contrast(.98); transform: scale(1.08); transform-origin: 86% 96%; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__plaster {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -316,8 +347,8 @@ html.hz8-sh-pilot .hz8-sh-hero__plaster {
 }
 /* Pigment, damm och hårfina sprickor (statiska SVG-lager, ingen
    animation). Sprickorna ligger var för sig, aldrig i ett mönster. */
-html.hz8-sh-pilot .hz8-sh-hero__scrim { display: none; }
-html.hz8-sh-pilot .hz8-sh-hero__plaster::before {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__scrim { display: none; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__plaster::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -327,7 +358,7 @@ html.hz8-sh-pilot .hz8-sh-hero__plaster::before {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E %3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .26 0 0 0 1.5 -.74'/%3E%3C/filter%3E %3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' seed='4' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .19 0 0 0 2.4 -1.5'/%3E%3C/filter%3E %3Crect width='480' height='480' filter='url(%23a)' opacity='.5'/%3E%3Crect width='480' height='480' filter='url(%23b)' opacity='.4'/%3E%3C/svg%3E") 0 0 / 480px 480px repeat;
   opacity: 1;
 }
-html.hz8-sh-pilot .hz8-sh-hero__plaster::after {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__plaster::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -337,21 +368,21 @@ html.hz8-sh-pilot .hz8-sh-hero__plaster::after {
   opacity: .64;
 }
 
-html.hz8-sh-pilot .hz8-sh-hero__inner {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__inner {
   position: relative;
   width: var(--hz8-content);
   min-height: var(--sh-hh);
   margin: 0 auto;
   padding: var(--sh-top, 104px) 0 clamp(32px, 3.2vw, 52px);
 }
-html.hz8-sh-pilot .hz8-sh-hero__copy { position: relative; z-index: 2; width: fit-content; max-width: min(560px, 100%); }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb { margin: 0; padding: 0; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb .container { width: auto; max-width: none; margin: 0; padding: 0; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb a { padding: 0 !important; color: var(--hz8-pilot-green) !important; font: 500 13px/1.4 var(--hz8-font-ui) !important; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb li.is-active a { color: var(--hz8-pilot-green) !important; font-weight: 700 !important; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero .breadcrumb li + li::before { color: color-mix(in srgb, var(--hz8-pilot-green) 55%, transparent) !important; }
-html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero h1 {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy { position: relative; z-index: 2; width: fit-content; max-width: min(560px, 100%); }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb { margin: 0; padding: 0; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb .container { width: auto; max-width: none; margin: 0; padding: 0; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb a { padding: 0 !important; color: var(--hz8-pilot-green) !important; font: 500 13px/1.4 var(--hz8-font-ui) !important; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb li.is-active a { color: var(--hz8-pilot-green) !important; font-weight: 700 !important; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero .breadcrumb li + li::before { color: color-mix(in srgb, var(--hz8-pilot-green) 55%, transparent) !important; }
+html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero h1 {
   max-width: none;
   margin: clamp(18px, 2vw, 32px) 0 14px !important;
   color: var(--hz8-pilot-green) !important;
@@ -359,20 +390,20 @@ html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero h1 {
   letter-spacing: -.035em !important;
   white-space: nowrap;
 }
-html.hz8-sh-pilot .hz8-sh-hero__lead { max-width: 31ch; margin: 0 0 12px !important; color: color-mix(in srgb, var(--hz8-pilot-green) 92%, #000) !important; font: 400 clamp(16px, 1.3vw, 20px)/1.42 var(--hz8-font-ui) !important; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__lead { max-width: 31ch; margin: 0 0 12px !important; color: color-mix(in srgb, var(--hz8-pilot-green) 92%, #000) !important; font: 400 clamp(16px, 1.3vw, 20px)/1.42 var(--hz8-font-ui) !important; }
 /* Mjuk, lokal ljuskontrast bakom brödtexten (ingen rektangel/fade). */
-html.hz8-sh-pilot :is(.hz8-sh-hero__lead, .hz8-sh-hero__count) { text-shadow: 0 0 14px rgba(252, 241, 222, .75), 0 0 3px rgba(252, 241, 222, .6); }
-html.hz8-sh-pilot .hz8-sh-hero__count { min-height: 1.4em; margin: 0 !important; color: color-mix(in srgb, var(--hz8-pilot-green) 84%, transparent) !important; font: 400 clamp(14.5px, 1.1vw, 17px)/1.4 var(--hz8-font-ui) !important; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) :is(.hz8-sh-hero__lead, .hz8-sh-hero__count) { text-shadow: 0 0 14px rgba(252, 241, 222, .75), 0 0 3px rgba(252, 241, 222, .6); }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__count { min-height: 1.4em; margin: 0 !important; color: color-mix(in srgb, var(--hz8-pilot-green) 84%, transparent) !important; font: 400 clamp(14.5px, 1.1vw, 17px)/1.4 var(--hz8-font-ui) !important; }
 /* Dekor vid putskanten (aria-hidden, aldrig klickbar), Hazey-grön och
    underordnad H1: sigillet hänger i putsens kant, inte fritt i fotot. */
-html.hz8-sh-pilot .hz8-sh-decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--hz8-pilot-green); }
-html.hz8-sh-pilot .hz8-sh-decor__seal { position: absolute; top: calc(var(--sh-top, 104px) - 8px); left: calc(var(--sh-pi, 500px) + 4px); width: 92px; height: 92px; opacity: .66; }
-html.hz8-sh-pilot .hz8-sh-decor__seal text { font-family: var(--hz8-font-ui); font-weight: 600; }
-html.hz8-sh-pilot .hz8-sh-decor__script { position: absolute; bottom: 26px; left: calc(var(--sh-pi, 500px) - 200px); margin: 0; color: var(--hz8-pilot-green); font: italic 400 22px/1.05 "Snell Roundhand", "Segoe Script", "Brush Script MT", "Apple Chancery", cursive !important; opacity: .64; transform: rotate(-8deg); transform-origin: left bottom; }
-@media (max-width: 1279px) { html.hz8-sh-pilot :is(.hz8-sh-decor__script, .hz8-sh-decor__seal) { display: none; } }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--hz8-pilot-green); }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__seal { position: absolute; top: calc(var(--sh-top, 104px) - 8px); left: calc(var(--sh-pi, 500px) + 4px); width: 92px; height: 92px; opacity: .66; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__seal text { font-family: var(--hz8-font-ui); font-weight: 600; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__script { position: absolute; bottom: 26px; left: calc(var(--sh-pi, 500px) - 200px); margin: 0; color: var(--hz8-pilot-green); font: italic 400 22px/1.05 "Snell Roundhand", "Segoe Script", "Brush Script MT", "Apple Chancery", cursive !important; opacity: .64; transform: rotate(-8deg); transform-origin: left bottom; }
+@media (max-width: 1279px) { html:is(.hz8-sh-pilot, .hz8-sh-masthead) :is(.hz8-sh-decor__script, .hz8-sh-decor__seal) { display: none; } }
 
 /* ---------- Quiz-/hjälpkort: rökt olivglas, kusten anas igenom ---------- */
-html.hz8-sh-pilot .hz8-sh-guide {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide {
   --sh-sun-edge: 100%;
   position: absolute;
   z-index: 3;
@@ -400,12 +431,12 @@ html.hz8-sh-pilot .hz8-sh-guide {
   color: #fffdf8;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html.hz8-sh-pilot .hz8-sh-guide { background: rgba(44, 54, 32, .88); }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide { background: rgba(44, 54, 32, .88); }
 }
 /* Serie med ett enda format: inget formatval i heron (81-series-hub.js). */
-html.hz8-sh-pilot .hz8-sh-guide[hidden] { display: none !important; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide[hidden] { display: none !important; }
 /* Varm gulgrön solreflex mot övre/högra kanten (inte en orange hinna). */
-html.hz8-sh-pilot .hz8-sh-guide::before {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide::before {
   content: "";
   position: absolute;
   inset: -1px;
@@ -418,7 +449,7 @@ html.hz8-sh-pilot .hz8-sh-guide::before {
     radial-gradient(52% 80% at var(--sh-sun-x) 0, rgba(226, 214, 120, .34), rgba(226, 214, 120, .11) 46%, rgba(226, 214, 120, 0) 76%),
     radial-gradient(30% 90% at var(--sh-sun-edge) 20%, rgba(226, 214, 120, .16), rgba(226, 214, 120, 0) 70%);
 }
-html.hz8-sh-pilot .hz8-sh-guide::after {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide::after {
   content: "";
   position: absolute;
   top: -1.5px;
@@ -431,7 +462,7 @@ html.hz8-sh-pilot .hz8-sh-guide::after {
   background: radial-gradient(closest-side, rgba(255, 250, 226, .92), rgba(246, 234, 178, 0));
   box-shadow: 0 0 12px 1px rgba(240, 222, 150, .34);
 }
-html.hz8-sh-pilot .hz8-sh-guide__emblem {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__emblem {
   grid-row: 1 / 4;
   align-self: center;
   display: grid;
@@ -444,14 +475,14 @@ html.hz8-sh-pilot .hz8-sh-guide__emblem {
   color: #f1d7a4;
   opacity: .9;
 }
-html.hz8-sh-pilot .hz8-sh-guide__emblem svg { width: 42px; height: 42px; }
-html.hz8-sh-pilot .hz8-sh-guide__body { display: contents; }
-html.hz8-sh-pilot .hz8-sh-guide__title { grid-column: 2; margin: 0; color: #fffdf8; font: 600 24px/1.15 var(--hz8-font-display) !important; letter-spacing: -.01em; white-space: nowrap; }
-html.hz8-sh-pilot .hz8-sh-guide__text { grid-column: 2; margin: 4px 0 0; color: rgba(250, 243, 233, .92); font: 400 13.5px/1.4 var(--hz8-font-ui) !important; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__emblem svg { width: 42px; height: 42px; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__body { display: contents; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__title { grid-column: 2; margin: 0; color: #fffdf8; font: 600 24px/1.15 var(--hz8-font-display) !important; letter-spacing: -.01em; white-space: nowrap; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__text { grid-column: 2; margin: 4px 0 0; color: rgba(250, 243, 233, .92); font: 400 13.5px/1.4 var(--hz8-font-ui) !important; }
 /* Orange CTA: grundfärgen är oförändrad token (--hz8-cta-fill, ~4,8:1
    mot vit text). Levande genom ljus: svag toppreflex, varm highlight
    från solens sida, låg varm skugga. Hover ökar bara reflexen. */
-html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta {
   --hz8-cta-light: .15;
   grid-column: 2;
   display: inline-flex;
@@ -475,13 +506,13 @@ html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta {
   box-shadow: inset 0 1px 0 rgba(255, 236, 205, .32), 0 8px 16px -10px rgba(120, 58, 12, .55);
   transition: box-shadow .16s var(--hz8-ease);
 }
-html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta:hover,
-html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta:active {
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta:hover,
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta:active {
   --hz8-cta-light: .26;
   box-shadow: inset 0 1px 0 rgba(255, 236, 205, .40), 0 10px 18px -10px rgba(120, 58, 12, .6);
 }
-html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta:focus-visible { outline: 2px solid #fffdf8 !important; outline-offset: 3px !important; }
-html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta .hz8-icon { width: 17px; height: 17px; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta:focus-visible { outline: 2px solid #fffdf8 !important; outline-offset: 3px !important; }
+html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta .hz8-icon { width: 17px; height: 17px; }
 
 /* ---------- Formatrad: varm glashylla (samma material som serie x
    format-hyllan, 80b-series-format.css --hz8-sf-glass-*; värdena
@@ -873,22 +904,22 @@ html.hz8-sh-pilot .hz8-sh-end { height: 0; }
 /* ---------- Mobil: fotot direkt, ingen puts ---------- */
 @media (max-width: 767px) {
   /* ~484 vid 393: hero + formatrad håller sig under ~550 px. */
-  html.hz8-sh-pilot .hz8-sh-hero { --sh-hh: clamp(460px, 123vw, 520px); }
-  html.hz8-sh-pilot .hz8-sh-hero__plaster { display: none; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero { --sh-hh: clamp(460px, 123vw, 520px); }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__plaster { display: none; }
   /* Beskärning: himmel + sol bakom texten, kust och produktgrupp ovanför
      quizkortet. Mobilassetet har produkterna på 65-88 % av höjden; vid
      65-70 % hamnade hela gruppen bakom kortet, bottenförankrat syns
      påsen och vapesens överdel ovanför glaset. */
-  html.hz8-sh-pilot .hz8-sh-hero__art img { object-position: 50% 100%; transform: none; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__art img { object-position: 50% 100%; transform: none; }
   /* Kontraststöd bara bakom textblocket (brödsmula, H1, ingress, antal):
      ett varmt, halvtransparent lager som följer textblockets egen ruta och
      tonar ut mot kanterna -- ingen bred hinna över fotot, produkterna
      eller guidekortet (som har egen mörk yta). Samma regel för alla
      seriehubbar; storleken följer texten, inte serien. Statiskt (ingen
      animation), så kall laddning visar aldrig en vit yta före fotot. */
-  html.hz8-sh-pilot .hz8-sh-hero__scrim { display: none; }
-  html.hz8-sh-pilot .hz8-sh-hero__copy::before,
-  html.hz8-sh-pilot .hz8-sh-hero__copy::after {
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__scrim { display: none; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy::before,
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -899,7 +930,7 @@ html.hz8-sh-pilot .hz8-sh-end { height: 0; }
   }
   /* Huvudlagret: ingressens radbredd (samma variabel som ingressen) +
      64 px utfasning -- slutar där motivet/produkterna börjar. */
-  html.hz8-sh-pilot .hz8-sh-hero__copy::before {
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy::before {
     bottom: -24px;
     left: -24px;
     width: calc(min(100%, var(--sh-lead-m, 33ch)) + 88px);
@@ -911,7 +942,7 @@ html.hz8-sh-pilot .hz8-sh-end { height: 0; }
   /* Brödsmulans rad (ofta bredare än ingressen): en tunn remsa från
      huvudlagrets utfasning till radens slut. Utfasningarna är
      komplementära (samma 64 px), så ingen ljusare skarv. */
-  html.hz8-sh-pilot .hz8-sh-hero__copy::after {
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy::after {
     top: -16px;
     height: 56px;
     left: min(100%, var(--sh-lead-m, 33ch));
@@ -923,23 +954,23 @@ html.hz8-sh-pilot .hz8-sh-end { height: 0; }
     mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(180deg, transparent, #000 40%, #000 60%, transparent);
     mask-composite: intersect;
   }
-  html.hz8-sh-pilot .hz8-sh-hero__inner { display: flex; flex-direction: column; padding-bottom: 14px; }
-  html.hz8-sh-pilot .hz8-sh-hero__copy { max-width: 100%; }
-  html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero h1 { margin: 16px 0 10px !important; font-size: clamp(40px, 11.7vw, 47px) !important; }
-  html.hz8-sh-pilot .hz8-sh-hero__lead { max-width: var(--sh-lead-m, 33ch); margin-bottom: 8px !important; font-size: 15px !important; }
-  html.hz8-sh-pilot .hz8-sh-hero__count { color: var(--hz8-pilot-green) !important; font-size: 14px !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__inner { display: flex; flex-direction: column; padding-bottom: 14px; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__copy { max-width: 100%; }
+  html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero h1 { margin: 16px 0 10px !important; font-size: clamp(40px, 11.7vw, 47px) !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__lead { max-width: var(--sh-lead-m, 33ch); margin-bottom: 8px !important; font-size: 15px !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__count { color: var(--hz8-pilot-green) !important; font-size: 14px !important; }
   /* Mobil: lite fylligare lokal ljuskontrast (fotot är ljusare bakom texten). */
-  html.hz8-sh-pilot :is(.hz8-sh-hero__lead, .hz8-sh-hero__count) { text-shadow: 0 0 12px rgba(252, 241, 222, .9), 0 0 4px rgba(252, 241, 222, .8), 0 0 1px rgba(252, 241, 222, .9); }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) :is(.hz8-sh-hero__lead, .hz8-sh-hero__count) { text-shadow: 0 0 12px rgba(252, 241, 222, .9), 0 0 4px rgba(252, 241, 222, .8), 0 0 1px rgba(252, 241, 222, .9); }
   /* Samma glyfnära halo på brödsmula och H1: text som löper utanför
      kontrastlagret behåller sin kontrast utan en hinna över fotot. */
-  html.hz8.hz8-sh-pilot #store-main .hz8-sh-hero :is(.breadcrumb a, .breadcrumb li + li::before, h1) { text-shadow: 0 0 12px rgba(252, 241, 222, .9), 0 0 4px rgba(252, 241, 222, .8), 0 0 1px rgba(252, 241, 222, .9) !important; }
+  html.hz8:is(.hz8-sh-pilot, .hz8-sh-masthead) #store-main .hz8-sh-hero :is(.breadcrumb a, .breadcrumb li + li::before, h1) { text-shadow: 0 0 12px rgba(252, 241, 222, .9), 0 0 4px rgba(252, 241, 222, .8), 0 0 1px rgba(252, 241, 222, .9) !important; }
   /* Quiz: symbol + rubrik + stödtext, bred CTA på egen rad. */
-  html.hz8-sh-pilot .hz8-sh-guide { position: relative; left: auto; bottom: auto; width: 100%; margin: auto 0 0; padding: 12px 14px 14px; grid-template-columns: 32px minmax(0, 1fr); gap: 0 10px; }
-  html.hz8-sh-pilot .hz8-sh-guide__emblem { grid-row: 1 / 3; width: 32px; height: 32px; }
-  html.hz8-sh-pilot .hz8-sh-guide__emblem svg { width: 31px; height: 31px; }
-  html.hz8-sh-pilot .hz8-sh-guide__title { font-size: 19px !important; }
-  html.hz8-sh-pilot .hz8-sh-guide__text { margin-top: 2px; font-size: 12.5px !important; line-height: 1.35 !important; }
-  html.hz8-sh-pilot .hz8-sh-guide .hz8-sh-cta { grid-column: 1 / -1; margin-top: 10px; min-height: 44px; padding: 0 16px; font-size: 15px !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide { position: relative; left: auto; bottom: auto; width: 100%; margin: auto 0 0; padding: 12px 14px 14px; grid-template-columns: 32px minmax(0, 1fr); gap: 0 10px; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__emblem { grid-row: 1 / 3; width: 32px; height: 32px; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__emblem svg { width: 31px; height: 31px; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__title { font-size: 19px !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide__text { margin-top: 2px; font-size: 12.5px !important; line-height: 1.35 !important; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide .hz8-sh-cta { grid-column: 1 / -1; margin-top: 10px; min-height: 44px; padding: 0 16px; font-size: 15px !important; }
   /* Glashyllan scrollar inuti sin egen rundade yta (dold scrollbar). */
   html.hz8-sh-pilot .hz8-sh > .hz8-sh-nav { min-height: 60px; padding: 7px 8px; border-radius: 18px; }
   html.hz8-sh-pilot .hz8-sh > .hz8-sh-nav .hz8-sh-nav__list { scroll-padding-inline: 8px; }
@@ -987,16 +1018,16 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
   height: 32px;
 }
 
-/* Magic Sauce: en lodrät putskant bredvid texten på desktop. På mobil
+/* Serie- och cannabinoidhero: en lodrät putskant bredvid texten på desktop. På mobil
    ligger texten mot himlen och putskanten avslutar fotot nederst. */
 @media (min-width: 768px) {
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero {
+  html.hz8 .hz8-sh-hero.hz8-sh-hero--clay {
     --sh-clay-edge: min(calc(var(--sh-pe, 560px) + 50px), calc(100% - 90px));
     --sh-clay-depth: clamp(170px, 15vw, 226px);
     --sh-clay-front: calc(var(--sh-clay-edge) + var(--sh-clay-depth) * .58);
     --sh-clay-backing: calc(var(--sh-clay-front) - var(--sh-clay-depth) * .73);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim {
     display: block;
     position: absolute;
     inset: 0;
@@ -1008,9 +1039,9 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
   }
   /* Vänd en beskärning av det fotograferade brottet. Den lugnare delen
      ligger överst och det större brottet svänger åt höger längst ner. */
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::before,
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::before,
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::after {
+  html.hz8 .hz8-sh-hero.hz8-sh-hero--clay::before,
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::before,
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::after {
     content: "";
     position: absolute;
     top: var(--sh-hh);
@@ -1037,12 +1068,12 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
       100% 0, 100% 100%, 0 100%
     );
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::before {
+  html.hz8 .hz8-sh-hero.hz8-sh-hero--clay::before {
     z-index: 0;
   }
   /* Längs den vridna remsan går tunt, smulat gods över i djupare
      fickor. Skuggorna följer de partier där väggens insida exponeras. */
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::before {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::before {
     translate: 3px 1px;
     filter: brightness(.8) saturate(1.23);
     mask-image: linear-gradient(180deg, #000 80%, transparent 100%),
@@ -1051,7 +1082,7 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
         #000 77%, #0008 81%, transparent 87%, #0007 95%, #000);
     mask-composite: intersect;
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__scrim::after {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::after {
     z-index: -1;
     translate: 10px 2px;
     filter: brightness(.69) saturate(1.24);
@@ -1061,7 +1092,7 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
         transparent 67%, transparent 73%, #0009 76%, #000d 78%, transparent 82%);
     mask-composite: intersect;
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__plaster {
     --pe: var(--sh-clay-edge);
     z-index: -1;
     -webkit-mask-image: none;
@@ -1073,31 +1104,31 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
       radial-gradient(38% 60% at 5% 70%, rgba(173, 120, 60, .12), transparent 76%),
       var(--hz8-pilot-hero-paper);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::before,
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::after {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__plaster::before,
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__plaster::after {
     mask-image: linear-gradient(to top, transparent, #000 52px);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::after {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__plaster::after {
     right: calc(100% - var(--sh-clay-front));
     opacity: .74;
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__plaster::before {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__plaster::before {
     z-index: 1;
   }
 }
 @media (max-width: 767px) {
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero {
+  html.hz8 .hz8-sh-hero.hz8-sh-hero--clay {
     --sh-hh: clamp(510px, 140vw, 612px);
     --sh-scrim-a: .22;
     background: var(--hz8-pilot-shop);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__art img {
-    object-position: center 56%;
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__art img {
+    object-position: var(--sh-art-pos-clay-m, center 56%);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__inner {
+  html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__inner {
     padding-bottom: clamp(76px, 22vw, 112px);
   }
-  html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero::after {
+  html.hz8 .hz8-sh-hero.hz8-sh-hero--clay::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -1114,7 +1145,7 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
    bottenförankrad crop bara visar förgrunden. Seriens egen fokus
    (SERIES_PILOTS hero.posTablet); utan värde oförändrat. */
 @media (min-width: 480px) and (max-width: 767px) {
-  html.hz8-sh-pilot .hz8-sh-hero__art img { object-position: var(--sh-art-pos-t, 50% 100%); }
+  html.hz8 .hz8-sh-hero--clay { --sh-art-pos-clay-m: var(--sh-art-pos-t, center 56%); }
 }
 @media (max-width: 359px) {
   /* Smal telefon: ~1,85 kort per vy så att pris + köpknapp får plats. */
@@ -1124,6 +1155,6 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
 }
 /* Platta och smal desktop: kortet under texten i stället för bredvid. */
 @media (min-width: 768px) and (max-width: 1179px) {
-  html.hz8-sh-pilot .hz8-sh-hero__inner { display: flex; flex-direction: column; }
-  html.hz8-sh-pilot .hz8-sh-guide { position: relative; left: auto; bottom: auto; width: min(432px, 100%); margin: auto 0 0; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__inner { display: flex; flex-direction: column; }
+  html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide { position: relative; left: auto; bottom: auto; width: min(432px, 100%); margin: auto 0 0; }
 }

@@ -536,10 +536,10 @@
 
   function assetUrl(file) { return (window.HZ8_ASSET_BASE || "") + file; }
 
-  function shHero(root, series, cfg, union, formats) {
+  function shHero(root, cfg) {
     var h = cfg.hero;
     var hero = document.createElement("section");
-    hero.className = "hz8-sh-hero";
+    hero.className = "hz8-sh-hero hz8-sh-hero--clay";
     hero.setAttribute("data-hz8-tone", "light");
     hero.setAttribute("aria-labelledby", "hz8-sh-h1");
     hero.innerHTML =
@@ -555,7 +555,7 @@
         '<aside class="hz8-sh-guide" aria-labelledby="hz8-sh-guide-title"><span class="hz8-sh-guide__emblem" aria-hidden="true">' + LEAF_SVG + "</span>" +
           '<div class="hz8-sh-guide__body"><p class="hz8-sh-guide__title" id="hz8-sh-guide-title">' + HZ8.esc(cfg.guide.title) + "</p>" +
           '<p class="hz8-sh-guide__text">' + HZ8.esc(cfg.guide.text) + "</p>" +
-          '<a class="hz8-sh-cta" href="#hz8-sh-nav"><span>' + HZ8.esc(cfg.guide.cta) + "</span>" + ARROW_SVG + "</a></div></aside>" +
+          '<a class="hz8-sh-cta" href="' + HZ8.esc(cfg.guide.href || "#hz8-sh-nav") + '"><span>' + HZ8.esc(cfg.guide.cta) + "</span>" + ARROW_SVG + "</a></div></aside>" +
         /* Dekor (sigill + skript) bara för serier med godkänd sådan. */
         (cfg.seal && cfg.script ? '<div class="hz8-sh-decor" aria-hidden="true">' +
           '<svg class="hz8-sh-decor__seal" viewBox="0 0 120 120" focusable="false"><defs><path id="hz8-sh-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>' +
@@ -567,6 +567,7 @@
     /* Valfri seriespecifik bildfokus och mobil ingressbredd (data, inte
        en CSS-fork); utan värden gäller Magic Sauce-standarden. */
     if (h.pos) hero.style.setProperty("--sh-art-pos", h.pos);
+    if (h.posMobile) hero.style.setProperty("--sh-art-pos-clay-m", h.posMobile);
     if (h.posTablet) hero.style.setProperty("--sh-art-pos-t", h.posTablet);
     if (h.leadMobile) hero.style.setProperty("--sh-lead-m", h.leadMobile);
     var copy = hero.querySelector(".hz8-sh-hero__copy");
@@ -752,6 +753,83 @@
     cap = window.setTimeout(stop, 8000);
   }
 
+  function fitSeriesHero(hero) {
+    /* Putsens kant följer textkolumnens verkliga högerkant (mätt), inte
+       fotots crop. */
+    var copy = hero.querySelector(".hz8-sh-hero__copy");
+    function syncPlaster() {
+      var hr = hero.getBoundingClientRect();
+      var right = 0;
+      copy.querySelectorAll(":scope > *").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (el.offsetParent && r.width) right = Math.max(right, r.left + (el.tagName === "H1" ? Math.min(r.width, el.scrollWidth) : r.width));
+      });
+      /* H1:ans text kan vara smalare än blocket: mät textens egen bredd. */
+      var h1 = copy.querySelector("h1");
+      if (h1) { var rg = document.createRange(); rg.selectNodeContents(h1); var tr = rg.getBoundingClientRect(); right = Math.max(right, tr.right); }
+      var lead = copy.querySelector(".hz8-sh-hero__lead");
+      if (lead) { var rg2 = document.createRange(); rg2.selectNodeContents(lead); right = Math.max(right, rg2.getBoundingClientRect().right); }
+      hero.style.setProperty("--sh-pe", Math.round(right - hr.left) + "px");
+      /* Samma kant relativt den centrerade innerytan (dekor och quizkort
+         positioneras där; --sh-pe gäller putsen som täcker hela heron). */
+      var inner = hero.querySelector(".hz8-sh-hero__inner");
+      if (inner) hero.style.setProperty("--sh-pi", Math.round(right - inner.getBoundingClientRect().left) + "px");
+      /* Säker zon under den delade headern: headerns underkant i vila + luft. */
+      var m = document.querySelector("#store-header .main");
+      if (m && window.scrollY < 4) {
+        var gap = window.matchMedia("(max-width: 767px)").matches ? 16 : 24;
+        hero.style.setProperty("--sh-top", Math.round(m.getBoundingClientRect().bottom - hr.top + gap) + "px");
+      }
+    }
+    syncPlaster();
+    window.requestAnimationFrame(syncPlaster);
+    window.addEventListener("load", syncPlaster);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { window.requestAnimationFrame(syncPlaster); }).observe(copy);
+    window.addEventListener("resize", function () { window.requestAnimationFrame(syncPlaster); }, { passive: true });
+  }
+
+  /* Dessa katalogsidor behåller sina rälsar, filter och produktgrid.
+     Alla Vapes kustmotiv är neutralt och innehåller inga produkter. */
+  var CATEGORY_SERIES_HEROES = {
+    "/sv/categories/d10-1": "Upptäck D10",
+    "/sv/categories/cbd": "Upptäck CBD",
+    "/sv/categories/h4cbd": "Upptäck H4CBD",
+    "/sv/categories/cbn": "Upptäck CBN"
+  };
+  var COAST_HERO = {
+    dir: "category-vapes-hero-2026-10/",
+    wide: ["category-vapes-sunset-v4-1920.webp", 1920, 640],
+    desk: ["category-vapes-sunset-v4-1512.webp", 1512, 560],
+    mobile: ["category-vapes-sunset-v4-mobile.webp", 900, 1600],
+    pos: "50% 30%",
+    posMobile: "50% 18%"
+  };
+
+  HZ8.categorySeriesHero = function (root) {
+    var title = CATEGORY_SERIES_HEROES[location.pathname.replace(/\/$/, "")];
+    if (!title) return;
+    var catalog = root.querySelector(".hz8-hub") || document.getElementById("category-products");
+    if (!catalog) return;
+    if (!catalog.id) catalog.id = "hz8-sh-category-products";
+    var originalLead = root.querySelector(".hz8-cat-lead");
+    var hero = shHero(root, {
+      hero: COAST_HERO,
+      lead: originalLead ? originalLead.textContent.trim() : "",
+      guide: { title: title, text: "Se sortimentet i den här kategorin.", cta: "Visa produkterna", href: "#" + catalog.id }
+    });
+    document.documentElement.classList.add("hz8-sh-masthead");
+    root.insertBefore(hero, root.firstChild);
+    fitSeriesHero(hero);
+
+    var count = hero.querySelector(".hz8-sh-hero__count");
+    HZ8.watch(function () {
+      var source = document.getElementById("products_count");
+      var current = source && source.textContent.match(/\d+/);
+      var label = current ? HZ8.countLabel(+current[0]) : "";
+      if (count.textContent !== label) count.textContent = label;
+    });
+  };
+
   function seriesHubPilot(root, ctx, cfg) {
     var series = ctx.series;
     var html = document.documentElement;
@@ -767,7 +845,7 @@
 
     var wrap = document.createElement("div");
     wrap.className = "hz8-sh";
-    var hero = shHero(root, series, cfg);
+    var hero = shHero(root, cfg);
     wrap.appendChild(hero);
     /* Formatraden finns från start (reserverad höjd); chippen fylls när
        datan finns. */
@@ -804,38 +882,7 @@
     dock.inert = true;
     document.body.appendChild(dock);
 
-    /* Putsens kant följer textkolumnens verkliga högerkant (mätt), inte
-       fotots crop. */
-    var copy = hero.querySelector(".hz8-sh-hero__copy");
-    function syncPlaster() {
-      var hr = hero.getBoundingClientRect();
-      var right = 0;
-      copy.querySelectorAll(":scope > *").forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (el.offsetParent && r.width) right = Math.max(right, r.left + (el.tagName === "H1" ? Math.min(r.width, el.scrollWidth) : r.width));
-      });
-      /* H1:ans text kan vara smalare än blocket: mät textens egen bredd. */
-      var h1 = copy.querySelector("h1");
-      if (h1) { var rg = document.createRange(); rg.selectNodeContents(h1); var tr = rg.getBoundingClientRect(); right = Math.max(right, tr.right); }
-      var lead = copy.querySelector(".hz8-sh-hero__lead");
-      if (lead) { var rg2 = document.createRange(); rg2.selectNodeContents(lead); right = Math.max(right, rg2.getBoundingClientRect().right); }
-      hero.style.setProperty("--sh-pe", Math.round(right - hr.left) + "px");
-      /* Samma kant relativt den centrerade innerytan (dekor och quizkort
-         positioneras där; --sh-pe gäller putsen som täcker hela heron). */
-      var inner = hero.querySelector(".hz8-sh-hero__inner");
-      if (inner) hero.style.setProperty("--sh-pi", Math.round(right - inner.getBoundingClientRect().left) + "px");
-      /* Säker zon under den delade headern: headerns underkant i vila + luft. */
-      var m = document.querySelector("#store-header .main");
-      if (m && window.scrollY < 4) {
-        var gap = window.matchMedia("(max-width: 767px)").matches ? 16 : 24;
-        hero.style.setProperty("--sh-top", Math.round(m.getBoundingClientRect().bottom - hr.top + gap) + "px");
-      }
-    }
-    syncPlaster();
-    window.requestAnimationFrame(syncPlaster);
-    window.addEventListener("load", syncPlaster);
-    if ("ResizeObserver" in window) new ResizeObserver(function () { window.requestAnimationFrame(syncPlaster); }).observe(copy);
-    window.addEventListener("resize", function () { window.requestAnimationFrame(syncPlaster); }, { passive: true });
+    fitSeriesHero(hero);
 
     var stock = null;
     seriesUnion(series).then(function (u) {
