@@ -1089,6 +1089,7 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
   html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero {
     --sh-hh: clamp(510px, 140vw, 612px);
     --sh-scrim-a: .22;
+    background: var(--hz8-pilot-shop);
   }
   html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-hero__art img {
     object-position: center 56%;
@@ -1104,7 +1105,7 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(to top, var(--hz8-pilot-shop), transparent 45%),
+      linear-gradient(to top, var(--hz8-pilot-shop) 6px, transparent 45%),
       url("assets/category-vapes-hero-2026-10/category-mobile-plaster-edge-v3.webp") 50% calc(100% + clamp(31px, 11vw, 66px)) / 100% auto no-repeat;
   }
 }
