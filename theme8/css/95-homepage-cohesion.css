@@ -54,8 +54,9 @@ html[data-hz8-page="home"] .hz8-series-card { box-shadow: var(--hz8-co-shadow-co
 html[data-hz8-page="home"] .hz8-rv { margin-bottom: 0; }
 
 
-/* ---- Feedback -> FAQ -> footer: FAQ på varm elfenben i full bredd
-   (inga hårda vita skivor), kort förankring mot footerns oliv. ---- */
+/* ---- Feedback -> FAQ: FAQ på varm elfenben i full bredd (inga hårda
+   vita skivor). Ingen egen toning mot footern (2026-12-04, runda 2):
+   footern börjar som en rak, solid olivkant efter nyhetsbrevet. ---- */
 html[data-hz8-page="home"] .hz8-faq { position: relative; isolation: isolate; }
 html[data-hz8-page="home"] .hz8-faq::before {
   content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
@@ -63,9 +64,7 @@ html[data-hz8-page="home"] .hz8-faq::before {
   /* Toppen tonas in över 90 px (2026-12-02) så att omdömenas sand glider
      över i FAQ:s elfenben utan kant. */
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px); mask-image: linear-gradient(180deg, transparent 0, #000 90px);
-  /* elfenben hela vägen, och en kort varm förankring (ca 44 px) som
-     slutar nära footerns oliv -- tydlig kapitelgräns utan skugglinje. */
-  background: linear-gradient(180deg, var(--hz8-co-faq) 0, var(--hz8-co-faq) calc(100% - 40px), #ddd5c0 calc(100% - 24px), #9d9878 calc(100% - 8px), #5d6247 100%);
+  background: var(--hz8-co-faq);
 }
 html[data-hz8-page="home"] .hz8-faq__card { box-shadow: var(--hz8-co-shadow-card); }
 html[data-hz8-page="home"] .hz8-footer { position: relative; }

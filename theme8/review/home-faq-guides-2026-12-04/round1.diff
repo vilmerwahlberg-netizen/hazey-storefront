@@ -1,0 +1,483 @@
+diff --git a/theme8/css/60-social-footer.css b/theme8/css/60-social-footer.css
+index 941cb20..bfb4ea5 100644
+--- a/theme8/css/60-social-footer.css
++++ b/theme8/css/60-social-footer.css
+@@ -26,18 +26,26 @@
+    newsletter.css. ---- */
+ html[data-hz8-page="home"] .hz8-home .hz8-faq {
+   --faq-ink: #23231d; --faq-muted: #5f5848; --faq-rust: #a5582a; --faq-line: rgba(120, 84, 40, .22);
+-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 96px); align-items: start;
++  grid-template-columns: minmax(0, 340px) minmax(0, 1fr); grid-template-areas: "intro list" "intro more"; gap: 0 clamp(40px, 6vw, 96px); align-items: start;
+   padding-top: 14px; color: var(--faq-ink);
+ }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__intro { grid-area: intro; }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__list { grid-area: list; }
++/* Vägen vidare under listan (2026-12-04): hela FAQ-sidan som huvudväg med
++   pil, kundtjänst som lugn rad bredvid. */
++html[data-hz8-page="home"] .hz8-home .hz8-faq__more { grid-area: more; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 30px; margin-top: 14px; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin: 0 0 12px; color: var(--faq-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__title { margin: 0; color: var(--faq-ink) !important; font: 600 44px/1.02 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; }
+-html[data-hz8-page="home"] .hz8-home .hz8-faq__text { max-width: 30ch; margin: 14px 0 0; color: var(--faq-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
+-html[data-hz8-page="home"] .hz8-home .hz8-faq__links { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 6px 0 0; }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__text { margin: 0; color: var(--faq-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq a {
+   color: var(--faq-ink) !important; text-decoration: underline !important; text-decoration-color: color-mix(in srgb, var(--faq-rust) 70%, transparent) !important;
+   text-decoration-thickness: 1px !important; text-underline-offset: 4px;
+ }
+-html[data-hz8-page="home"] .hz8-home .hz8-faq__links a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14.5px/1.2 Arial, sans-serif !important; }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__text a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-weight: 700 !important; }
++html[data-hz8-page="home"] .hz8-home a.hz8-faq__all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 15.5px/1.2 Arial, sans-serif !important; text-underline-offset: 6px; }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__all svg { width: 17px; height: 17px; flex: none; color: var(--faq-rust); transition: transform .16s var(--hz8-ease); }
++@media (hover: hover) { html[data-hz8-page="home"] .hz8-home a.hz8-faq__all:hover svg { transform: translateX(3px); } }
++html[data-hz8-page="home"] .hz8-home .hz8-faq a:focus-visible { outline: 2px solid var(--faq-rust) !important; outline-offset: 3px; border-radius: 3px; }
+ @media (hover: hover) { html[data-hz8-page="home"] .hz8-home .hz8-faq a:hover { text-decoration-color: currentColor !important; } }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list { border-top: 1px solid var(--faq-line); }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list details { padding: 0; border-bottom: 1px solid var(--faq-line); }
+@@ -56,17 +64,18 @@ html[data-hz8-page="home"] .hz8-home .hz8-faq__list details[open] summary::after
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary:focus-visible { outline: 2px solid var(--faq-rust) !important; outline-offset: 2px; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { max-width: 66ch; margin: -2px 0 0; padding: 0 48px 20px 4px; color: var(--faq-muted) !important; font: 400 15px/1.6 Arial, sans-serif !important; }
+ @media (prefers-reduced-motion: reduce) {
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary, html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary::after { transition: none; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary, html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary::after, html[data-hz8-page="home"] .hz8-home .hz8-faq__all svg { transition: none; }
+ }
+ @media (max-width: 900px) {
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 1fr); }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "list" "more"; gap: 18px; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__more { margin-top: -4px; }
+ }
+ @media (max-width: 767px) {
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq { gap: 16px; padding-top: 6px; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq { gap: 14px; padding-top: 6px; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin-bottom: 10px; font-size: 11px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 32px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__text { max-width: none; margin-top: 10px; font-size: 14.5px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__links { margin-top: 2px; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__more { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 0; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__text { font-size: 14px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__list { display: grid; gap: 8px; border-top: 0; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__list details {
+     border: 1px solid rgba(160, 123, 76, .2); border-radius: 14px; background: rgba(255, 250, 242, .56);
+@@ -80,7 +89,7 @@ html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { max-width: 66ch; margin: -2
+   html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 52px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__text { font-size: 16.5px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__links a { font-size: 15.5px !important; }
++  html[data-hz8-page="home"] .hz8-home a.hz8-faq__all { font-size: 17px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 66px; font-size: 18px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { font-size: 16.5px !important; }
+ }
+diff --git a/theme8/css/62-guides-newsletter.css b/theme8/css/62-guides-newsletter.css
+index f545954..361be6b 100644
+--- a/theme8/css/62-guides-newsletter.css
++++ b/theme8/css/62-guides-newsletter.css
+@@ -23,35 +23,69 @@ html[data-hz8-page="home"] .hz8-home .hz8-faq:has(+ .hz8-gd)::before {
+   background: var(--hz8-gd-sand);
+ }
+ 
+-/* ---------- Guider ---------- */
+-.hz8-gd { position: relative; isolation: isolate; padding-top: 30px; color: var(--hz8-gd-ink); }
++/* ---------- Guider (2026-12-04) ----------
++   Samma tvåspalt som FAQ:n ovanför (rubrikspalt + innehåll) så att FAQ och
++   guider läses som ett kapitel: rubrik, ingress och bibliotekslänk till
++   vänster, EN verklig artikel till höger mellan tunna linjer -- inga kort-
++   lådor. Sanden fortsätter från FAQ:n; ett varmt ljus och en svag
++   bladskugga (befintlig asset) löper över skarven. */
++.hz8-gd {
++  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 96px); align-items: center;
++  padding-top: 46px; padding-bottom: 46px; color: var(--hz8-gd-ink);
++}
+ .hz8-gd::before {
+-  content: ""; position: absolute; z-index: -1; top: 0; bottom: -8px; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+-  background: var(--hz8-gd-sand);
++  content: ""; position: absolute; z-index: -2; top: 0; bottom: -8px; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
++  background:
++    radial-gradient(38% 62% at 74% 46%, rgba(255, 236, 198, .5), transparent 72%),
++    var(--hz8-gd-sand);
+ }
+-.hz8-gd__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 8px 36px; margin-bottom: 22px; }
+-.hz8-gd__kicker { margin: 0 0 10px; color: var(--hz8-gd-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
+-.hz8-gd__title { margin: 0; color: var(--hz8-gd-ink) !important; font: 600 50px/1 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.015em; }
+-.hz8-gd__lead { margin: 0 0 6px; color: var(--hz8-gd-ink) !important; font: 400 17px/1.45 Arial, sans-serif !important; }
+-.hz8-gd a.hz8-gd__all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--hz8-gd-ink) !important; font: 700 15px/1 Arial, sans-serif !important; text-decoration: underline !important; text-decoration-color: var(--hz8-gd-rust) !important; text-underline-offset: 6px; }
+-.hz8-gd svg { width: 17px; height: 17px; flex: none; color: var(--hz8-gd-rust); }
++/* Bladskuggan fyller rubrikspaltens tomrum under "Har du frågor?" och
++   löper över skarven FAQ -> guider; den når aldrig frågelistan eller
++   artikeln (masken tonar ut åt höger). */
++.hz8-gd::after {
++  content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); top: -380px; height: 500px; width: min(44vw, 660px);
++  background: url("assets/landing-engangsvape/leaf-shadow-1600.webp") left -120px top 0 / 820px auto no-repeat;
++  mix-blend-mode: multiply; opacity: .26;
++  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 70%, transparent 100%), linear-gradient(90deg, #000 0, #000 45%, transparent 92%);
++  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 70%, transparent 100%), linear-gradient(90deg, #000 0, #000 45%, transparent 92%);
++  -webkit-mask-composite: source-in; mask-composite: intersect;
++}
++.hz8-gd--solo { grid-template-columns: minmax(0, 1fr); }
++.hz8-gd__kicker { margin: 0 0 12px; color: var(--hz8-gd-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
++.hz8-gd__title { margin: 0; color: var(--hz8-gd-ink) !important; font: 600 44px/1.02 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; }
++.hz8-gd__lead { max-width: 32ch; margin: 14px 0 0; color: var(--hz8-gd-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
++/* Kapitlets huvudväg till kunskap: kompakt olivknapp (orange är köp). */
++.hz8-gd a.hz8-gd__all {
++  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px; padding: 0 18px; border-radius: 4px;
++  background: var(--hz8-olive); color: #fbf6ec !important; font: 700 14.5px/1 Arial, sans-serif !important; text-decoration: none !important;
++  box-shadow: 0 2px 5px rgba(40, 36, 25, .14); transition: background-color .16s var(--hz8-ease);
++}
++.hz8-gd a.hz8-gd__all svg { color: currentColor; }
++@media (hover: hover) { .hz8-gd a.hz8-gd__all:hover { background: color-mix(in srgb, var(--hz8-olive) 86%, #000); } }
++.hz8-gd svg { width: 17px; height: 17px; flex: none; color: var(--hz8-gd-rust); transition: transform .16s var(--hz8-ease); }
++@media (hover: hover) { .hz8-gd a.hz8-gd__all:hover svg, .hz8-gd-feature:hover .hz8-gd-feature__cta svg { transform: translateX(3px); } }
++.hz8-gd a:focus-visible { outline: 2px solid var(--hz8-cta) !important; outline-offset: 3px; }
+ 
+-.hz8-gd__rail { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
+-.hz8-gd-card { min-width: 0; margin: 0; }
+-.hz8-gd-card article { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--hz8-gd-edge); border-radius: 8px; background: var(--hz8-gd-paper); box-shadow: var(--hz8-gd-shadow-card); }
+-.hz8-gd-card__media { position: relative; height: clamp(190px, 15.5vw, 290px); overflow: hidden; background: color-mix(in srgb, var(--hz8-beige) 50%, #fff); }
+-.hz8-home .hz8-gd-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+-.hz8-gd-card__body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag tag" "title title" "text cta"; align-items: end; column-gap: 18px; flex: 1; padding: 18px 22px 18px; border-top: 1px solid var(--hz8-gd-edge); }
+-.hz8-gd-card__tag { grid-area: tag; justify-self: start; margin: 0 0 10px; padding: 5px 8px; border-radius: 3px; background: color-mix(in srgb, #8f9b6c 28%, var(--hz8-gd-paper)); color: #3a4128 !important; font: 700 11px/1 Arial, sans-serif !important; letter-spacing: .14em; text-transform: uppercase; }
+-.hz8-gd-card:nth-child(2) .hz8-gd-card__tag { background: color-mix(in srgb, #d9a66a 30%, var(--hz8-gd-paper)); color: #5b3a17 !important; }
+-.hz8-gd-card__title { grid-area: title; margin: 0 0 6px; color: var(--hz8-gd-ink) !important; font: 600 26px/1.15 "Iowan Old Style", Georgia, serif !important; }
+-.hz8-gd-card--lead .hz8-gd-card__title { font-size: 32px !important; }
+-.hz8-gd-card__text { grid-area: text; margin: 0; color: var(--hz8-gd-muted) !important; font: 400 15px/1.45 Arial, sans-serif !important; }
+-.hz8-gd .hz8-gd-card__cta { grid-area: cta; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; color: var(--hz8-gd-ink) !important; font: 700 14.5px/1 Arial, sans-serif !important; text-decoration: underline !important; text-decoration-color: var(--hz8-gd-rust) !important; text-underline-offset: 6px; }
+-@media (hover: hover) { .hz8-gd .hz8-gd-card__cta:hover svg, .hz8-gd a.hz8-gd__all:hover svg { transform: translateX(3px); } }
+-.hz8-gd svg { transition: transform .16s var(--hz8-ease); }
+-.hz8-gd a:focus-visible, .hz8-gd__rail:focus-visible { outline: 2px solid var(--hz8-cta) !important; outline-offset: 3px; border-radius: 4px; }
+-.hz8-gd__dots { display: none; }
++/* Artikelplatsen: reserverad höjd medan artikeln verifieras. */
++.hz8-gd__slot { min-width: 0; }
++.hz8-gd__slot[data-hz8-loading] { min-height: 300px; }
++.hz8-gd-feature {
++  position: relative; display: grid; grid-template-columns: clamp(200px, 18vw, 260px) minmax(0, 1fr); gap: 0 34px; align-items: center;
++  padding: 24px 0 0; border-top: 1px solid rgba(120, 84, 40, .22);
++}
++.hz8-gd-feature__media { aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: #e4d3c2; box-shadow: var(--hz8-gd-shadow-card); }
++.hz8-home .hz8-gd-feature__media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
++.hz8-gd-feature__body { min-width: 0; }
++.hz8-gd-feature__meta { margin: 0 0 10px; color: var(--hz8-gd-muted) !important; font: 700 12px/1.3 Arial, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; }
++.hz8-gd-feature__title { margin: 0; font: 600 34px/1.1 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.005em; }
++.hz8-gd .hz8-gd-feature__title a { color: var(--hz8-gd-ink) !important; text-decoration: none !important; transition: color .16s var(--hz8-ease); }
++/* Hela raden är klickbar via rubriklänken (en länk, ett fokusstopp). */
++.hz8-gd .hz8-gd-feature__title a::after { content: ""; position: absolute; inset: 0; }
++.hz8-gd .hz8-gd-feature__title a:focus-visible { outline: none !important; }
++.hz8-gd-feature:has(.hz8-gd-feature__title a:focus-visible) { outline: 2px solid var(--hz8-cta); outline-offset: 6px; border-radius: 4px; }
++@media (hover: hover) { .hz8-gd-feature:hover .hz8-gd-feature__title a { color: var(--hz8-gd-rust) !important; } }
++.hz8-gd-feature__text { max-width: 54ch; margin: 12px 0 0; color: var(--hz8-gd-muted) !important; font: 400 16px/1.55 Arial, sans-serif !important; }
++.hz8-gd-feature__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--hz8-gd-ink); font: 700 15px/1 Arial, sans-serif !important; text-decoration: underline; text-decoration-color: var(--hz8-gd-rust); text-underline-offset: 6px; }
+ 
+ /* ---------- Desktop-signup ---------- */
+ .hz8-nl { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 24px 48px; margin-bottom: 0; padding: 40px 0 58px 12px; }
+@@ -102,31 +136,29 @@ html[data-hz8-page="home"] .hz8-home .hz8-faq:has(+ .hz8-gd)::before {
+ .hz8-nl-sticky { display: none; }
+ 
+ @media (min-width: 768px) and (max-width: 1023px) {
+-  .hz8-gd__head { grid-template-columns: minmax(0, 1fr) auto; }
+-  .hz8-gd__lead { grid-column: 1 / -1; grid-row: 2; }
+-  .hz8-gd__rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+-  .hz8-gd-card__body { grid-template-areas: "tag tag" "title title" "text text" "cta cta"; padding: 16px; }
+-  .hz8-gd-card__title, .hz8-gd-card--lead .hz8-gd-card__title { font-size: 22px !important; }
++  .hz8-gd { grid-template-columns: minmax(0, 1fr); gap: 24px; }
++  .hz8-gd-feature__title { font-size: 28px !important; }
+   .hz8-nl { grid-template-columns: minmax(0, 1fr); }
+ }
+ 
+ @media (max-width: 767px) {
+-  .hz8-gd { padding-top: 26px; padding-bottom: 34px; }
+-  .hz8-gd::before { background: linear-gradient(180deg, var(--hz8-gd-sand) 0, var(--hz8-gd-sand) calc(100% - 60px), #c9b48f calc(100% - 34px), #6f6d4d calc(100% - 12px), var(--hz8-olive) 100%); }
+-  .hz8-gd__head { display: block; margin-bottom: 16px; }
+-  .hz8-gd__title { font-size: 38px !important; }
+-  .hz8-gd__lead { margin: 10px 0 0; font-size: 16px !important; }
+-  /* Räls: ett helt kort + ca 15 % av nästa. */
+-  .hz8-gd__rail { display: flex; gap: 12px; margin: 0 -14px; padding: 4px 14px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; overscroll-behavior-x: contain; scrollbar-width: none; position: relative; }
+-  .hz8-gd__rail::-webkit-scrollbar { display: none; }
+-  .hz8-gd-card { flex: 0 0 85%; scroll-snap-align: start; }
+-  .hz8-gd-card__media { height: auto; aspect-ratio: 16 / 10; }
+-  .hz8-gd-card__body { grid-template-areas: "tag" "title" "text" "cta"; grid-template-columns: minmax(0, 1fr); padding: 16px 16px 10px; }
+-  .hz8-gd-card__title, .hz8-gd-card--lead .hz8-gd-card__title { font-size: 24px !important; }
+-  .hz8-gd .hz8-gd-card__cta { justify-self: start; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--hz8-gd-edge); width: 100%; }
+-  .hz8-gd__dots { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+-  .hz8-gd__dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(138, 122, 98, .45); transition: width .2s var(--hz8-ease), background-color .2s var(--hz8-ease); }
+-  .hz8-gd__dots span.is-on { width: 22px; background: var(--hz8-olive); }
++  .hz8-gd { display: block; padding-top: 34px; padding-bottom: 64px; }
++  .hz8-gd::before { background: radial-gradient(70% 40% at 80% 58%, rgba(255, 236, 198, .45), transparent 72%), linear-gradient(180deg, var(--hz8-gd-sand) 0, var(--hz8-gd-sand) calc(100% - 60px), #c9b48f calc(100% - 34px), #6f6d4d calc(100% - 12px), var(--hz8-olive) 100%); }
++  .hz8-gd::after { left: auto; right: calc(50% - 50vw); top: -150px; height: 300px; width: 70vw; background-size: 520px auto; background-position: left 0 top 0; transform: scaleX(-1); opacity: .16; }
++  .hz8-gd__kicker { margin-bottom: 10px; font-size: 11px !important; }
++  .hz8-gd__title { font-size: 32px !important; }
++  .hz8-gd__lead { max-width: none; margin-top: 10px; font-size: 14.5px !important; }
++  /* Mobil: bibliotekslänken som lätt textlänk under ingressen. */
++  .hz8-gd a.hz8-gd__all { min-height: 44px; margin: 2px 0 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--hz8-gd-ink) !important; font-size: 15px !important; text-decoration: underline !important; text-decoration-color: var(--hz8-gd-rust) !important; text-underline-offset: 6px; }
++  .hz8-gd a.hz8-gd__all svg { color: var(--hz8-gd-rust); }
++  @media (hover: hover) { .hz8-gd a.hz8-gd__all:hover { background: none; } }
++  .hz8-gd__slot { margin-top: 14px; }
++  .hz8-gd__slot[data-hz8-loading] { min-height: 150px; }
++  .hz8-gd-feature { grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid rgba(120, 84, 40, .22); }
++  .hz8-gd-feature__meta { margin-bottom: 6px; font-size: 11px !important; letter-spacing: .14em; }
++  .hz8-gd-feature__title { font-size: 21px !important; line-height: 1.15 !important; }
++  .hz8-gd-feature__text { display: -webkit-box; margin-top: 6px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 14px !important; line-height: 1.45 !important; }
++  .hz8-gd-feature__cta { margin-top: 10px; font-size: 14px !important; }
+   .hz8-nl { display: none; }
+ 
+   .hz8-nl-sticky { display: block; }
+@@ -161,15 +193,17 @@ html[data-hz8-page="home"] .hz8-home .hz8-faq:has(+ .hz8-gd)::before {
+   .hz8-nl-form--sheet .hz8-nl-form__submit { width: 100%; }
+ }
+ @media (min-width: 1600px) {
+-  .hz8-gd__title { font-size: 62px !important; }
+-  .hz8-gd__lead { font-size: 20px !important; }
+-  .hz8-gd-card__title { font-size: 30px !important; }
+-  .hz8-gd-card--lead .hz8-gd-card__title { font-size: 38px !important; }
+-  .hz8-gd-card__text { font-size: 17px !important; }
++  .hz8-gd { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
++  .hz8-gd__title { font-size: 52px !important; }
++  .hz8-gd__lead { font-size: 16.5px !important; }
++  .hz8-gd a.hz8-gd__all { min-height: 50px; font-size: 16px !important; }
++  .hz8-gd-feature { grid-template-columns: 290px minmax(0, 1fr); }
++  .hz8-gd-feature__title { font-size: 40px !important; }
++  .hz8-gd-feature__text { font-size: 17.5px !important; }
++  .hz8-gd-feature__cta { font-size: 16px !important; }
+   .hz8-nl__title { font-size: 44px !important; }
+   .hz8-nl__text { font-size: 18px !important; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+-  .hz8-gd svg, .hz8-gd__dots span, .hz8-nl-form__submit, .hz8-nl-sheet__backdrop, .hz8-nl-sheet__panel { transition: none !important; }
+-  .hz8-gd__rail { scroll-behavior: auto !important; }
++  .hz8-gd svg, .hz8-gd a.hz8-gd__all, .hz8-gd-feature__title a, .hz8-nl-form__submit, .hz8-nl-sheet__backdrop, .hz8-nl-sheet__panel { transition: none !important; }
+ }
+diff --git a/theme8/js/60-social-footer.js b/theme8/js/60-social-footer.js
+index 742d964..9476ad9 100644
+--- a/theme8/js/60-social-footer.js
++++ b/theme8/js/60-social-footer.js
+@@ -77,9 +77,13 @@
+       ["Hur betalar jag?", "Du betalar tryggt och enkelt med Swish direkt i kassan."],
+       ["Kan jag ångra mitt köp eller returnera en vara?", 'Kontakta oss på <a href="mailto:Hej@hazey.se">Hej@hazey.se</a> så hjälper vi dig. Detaljer om ångerrätt och retur hittar du i våra <a href="/sv/page/kop-och-leveransvillkor">köp- och leveransvillkor</a>.']
+     ];
+-    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title">Har du frågor?</h2><p class="hz8-faq__text">Kontakta vår kundtjänst så får du snabbt och personligt svar.</p><p class="hz8-faq__links"><a href="/sv/page/kontakt">Kontakta oss</a><a href="/sv/page/faq">Alla vanliga frågor</a></p></div><div class="hz8-faq__list">' +
++    /* Ordning (2026-12-04): rubrik -> frågor -> vägen vidare, så att
++       mobilen visar svaren direkt under rubriken. Hela FAQ-sidan är
++       huvudvägen (pil), kundtjänst sekundär. */
++    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
++    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title">Har du frågor?</h2></div><div class="hz8-faq__list">' +
+       FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><div class="hz8-faq__a"><p>' + f[1] + '</p></div></details>'; }).join("") +
+-      '</div></section>'
++      '</div><div class="hz8-faq__more"><a class="hz8-faq__all" href="' + window.HZ8.esc(window.HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor' + ARROW + '</a><p class="hz8-faq__text">Kontakta vår kundtjänst så får du snabbt och personligt svar. <a href="' + window.HZ8.esc(window.HZ8.link("/sv/page/kontakt")) + '">Kontakta oss</a></p></div></section>'
+       /* Footer kompletterad (2026-09-25) med innehåll som redan finns på
+          Theme 6/livesajten (hämtat READ-ONLY från https://hazeyse.
+          nyehandel.se/, inget ändrat där) -- ansvarstext, utökad
+diff --git a/theme8/js/62-guides-newsletter.js b/theme8/js/62-guides-newsletter.js
+index a4823e5..495ab82 100644
+--- a/theme8/js/62-guides-newsletter.js
++++ b/theme8/js/62-guides-newsletter.js
+@@ -1,14 +1,18 @@
+ /* "Guider & aktuellt" + nyhetsbrev (2026-10-08). Startsidan, efter FAQ och
+    före footern. Referens: theme8/review/guides-newsletter-concepts-2026-10/.
+ 
+-   ÄRLIGT LÄGE (kontrollerat 2026-10-08, read-only):
+-   - Guidesidorna /sv/page/{vad-ar-thcab, vapes-carts-eller-buds,
+-     sa-arbetar-vi-med-analyser} ger 404, och ingen guideöversikt finns
+-     (/sv/posts är en tom blogg). Korten märks data-hz8-pending-info-route.
+-     I Theme 8-previewn visas de som designfacit; utanför previewn visas
+-     bara kort vars sida svarar som en riktig sida, och hela kapitlet
+-     döljs om ingen gör det. "Visa alla guider" visas bara när GUIDES_INDEX
+-     är satt till en verifierad översikt.
++   GUIDER (omgjort 2026-12-04, kontrollerat read-only samma dag):
++   - De tre planerade guidesidorna /sv/page/{vad-ar-thcab, vapes-carts-
++     eller-buds, sa-arbetar-vi-med-analyser} ger fortfarande 404 och visas
++     inte längre, inte heller i previewn. Kapitlet länkar i stället till
++     det riktiga artikelbiblioteket (/sv/posts, "Guider & fördjupning")
++     och lyfter EN redan publicerad artikel.
++   - ARTICLES är ett redaktionellt urval (endast artiklar som innehålls-
++     granskningen theme8/review/blog-seo-2026-11/CONTENT-DECISIONS.md
++     märkt KLAR, utan hälso- eller sortimentsflaggor). Titel, ingress
++     (meta description), bild (og:image) och datum läses från artikelns
++     egen sida när kapitlet närmar sig; svarar sidan inte som en riktig
++     artikel visas bara bibliotekslänken. Ingen egen artikeltext här.
+    - Nyhetsbrev: Nyehandels nyhetsbrevskomponent är inte aktiverad för
+      Theme 8, samtycket är inte verifierat (kassans ruta är förkryssad,
+      ADMIN-TODO 8) och ingen rabattkod eller verifierade 10 %-villkor
+@@ -23,12 +27,10 @@
+   "use strict";
+ 
+   var HZ8 = window.HZ8;
+-  var GUIDES_INDEX = null;
+-  var GUIDES = [
+-    { tag: "Guide", title: "Vad är THCaB?", text: "En tydlig genomgång av serien, innehållet och hur produkterna skiljer sig.", route: "/sv/page/vad-ar-thcab", asset: "series-thcab-v1.webp", w: 1600, h: 1067, pos: "62% 50%" },
+-    { tag: "Välj rätt", title: "Vapes, carts eller buds?", text: "Så hittar du formatet som passar det du söker.", route: "/sv/page/vapes-carts-eller-buds", asset: "series-magic-sauce-v1.webp", w: 1600, h: 1067, pos: "60% 58%" },
+-    { tag: "Trygghet", title: "Så arbetar vi med analyser", text: "Om transparens, innehåll och svensk lagstiftning.", route: "/sv/page/sa-arbetar-vi-med-analyser", asset: "checkout-stockholm.webp", w: 1600, h: 625, pos: "72% 50%" }
+-  ];
++  var LIBRARY = "/sv/posts";
++  var ARTICLES = ["/sv/post/ar-nano-11-lagligt"];
++  var ARTICLE_KEY = "hz8-gd-article-v1";
++  var MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+   /* Riktig integration: sätt endpoint + verifieringsflaggor. */
+   var NEWSLETTER = { endpoint: null, consentVerified: false, offerVerified: false, termsUrl: null, privacyUrl: "/sv/page/integritetspolicy" };
+   var DEV_MESSAGE = "Nyhetsbrevet och rabattkoden kopplas innan publicering. Din e-postadress har inte skickats.";
+@@ -44,79 +46,80 @@
+   }
+ 
+   /* ---------- Guider ---------- */
+-  function cardHtml(g, i, total, assetBase) {
+-    var id = "hz8-guide-" + i;
+-    return '<li class="hz8-gd-card' + (i === 0 ? ' hz8-gd-card--lead' : '') + '" data-index="' + i + '" aria-label="Guide ' + (i + 1) + ' av ' + total + '">' +
+-      '<article aria-labelledby="' + id + '">' +
+-      '<div class="hz8-gd-card__media"><img data-hz8-src="' + assetBase + g.asset + '" alt="" loading="lazy" decoding="async" width="' + g.w + '" height="' + g.h + '" style="object-position:' + g.pos + '"></div>' +
+-      '<div class="hz8-gd-card__body">' +
+-      '<p class="hz8-gd-card__tag">' + HZ8.esc(g.tag) + '</p>' +
+-      '<h3 class="hz8-gd-card__title" id="' + id + '">' + HZ8.esc(g.title) + '</h3>' +
+-      '<p class="hz8-gd-card__text">' + HZ8.esc(g.text) + '</p>' +
+-      '<a class="hz8-gd-card__cta" href="' + HZ8.esc(HZ8.link(g.route)) + '" data-hz8-pending-info-route="' + HZ8.esc(g.route) + '" aria-label="Läs guiden: ' + HZ8.esc(g.title) + '">Läs guiden' + ARROW + '</a>' +
+-      '</div></article></li>';
+-  }
+-
+-  function guidesHtml(list, assetBase) {
++  /* Rubrikspalt + bibliotekslänk direkt; artikeln fylls i när den är
++     verifierad. Platsen är reserverad under laddning (ingen hoppande
++     layout nära vyn) och tas bort om ingen artikel svarar. */
++  function guidesHtml() {
+     return '<section class="hz8-home__section hz8-gd" aria-labelledby="hz8-gd-title">' +
+-      '<div class="hz8-gd__head"><div class="hz8-gd__intro">' +
++      '<div class="hz8-gd__intro">' +
+       '<p class="hz8-gd__kicker">Kunskap &amp; inspiration</p>' +
+-      '<h2 class="hz8-gd__title" id="hz8-gd-title">Guider &amp; aktuellt</h2></div>' +
+-      '<p class="hz8-gd__lead">Lär dig mer om produkter, analyser och vad som gäller i Sverige.</p>' +
+-      (GUIDES_INDEX ? '<a class="hz8-gd__all" href="' + HZ8.esc(HZ8.link(GUIDES_INDEX)) + '">Visa alla guider' + ARROW + '</a>' : '') +
++      '<h2 class="hz8-gd__title" id="hz8-gd-title">Guider &amp; aktuellt</h2>' +
++      '<p class="hz8-gd__lead">Artiklar om cannabinoider och vad som gäller i Sverige, samlade i vår kunskapsbank.</p>' +
++      '<a class="hz8-gd__all" href="' + HZ8.esc(HZ8.link(LIBRARY)) + '">Alla guider &amp; artiklar' + ARROW + '</a>' +
+       '</div>' +
+-      '<ul class="hz8-gd__rail" aria-label="Guider">' + list.map(function (g, i) { return cardHtml(g, i, list.length, assetBase); }).join("") + '</ul>' +
+-      '<div class="hz8-gd__dots" aria-hidden="true">' + list.map(function () { return "<span></span>"; }).join("") + '</div>' +
+-      '<p class="hz8-visually-hidden" data-hz8-gd-status aria-live="polite"></p>' +
++      '<div class="hz8-gd__slot" data-hz8-loading></div>' +
+       '</section>';
+   }
+ 
+-  /* Mobilräls: scroll-snap (swipe/styrplatta), piltangenter när rälsen
+-     har fokus, fokus rullar in hela kortet, indikatorerna följer. */
+-  function wireRail(section) {
+-    var rail = section.querySelector(".hz8-gd__rail");
+-    var cards = rail.querySelectorAll(".hz8-gd-card");
+-    var dots = section.querySelectorAll(".hz8-gd__dots span");
+-    var status = section.querySelector("[data-hz8-gd-status]");
+-    var mq = window.matchMedia("(max-width: 767px)");
+-    var last = -1;
+-    function index() {
+-      var best = 0, dist = Infinity;
+-      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - rail.offsetLeft - rail.scrollLeft); if (d < dist) { dist = d; best = i; } });
+-      return best;
+-    }
+-    function paint(announce) {
+-      var i = index();
+-      dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
+-      if (mq.matches && announce && i !== last) status.textContent = "Guide " + (i + 1) + " av " + cards.length + ": " + cards[i].querySelector("h3").textContent;
+-      last = i;
+-    }
+-    function go(i) {
+-      var c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+-      rail.scrollTo({ left: c.offsetLeft - rail.offsetLeft, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
++  function featureHtml(a) {
++    return '<article class="hz8-gd-feature" aria-labelledby="hz8-gd-feature-title">' +
++      (a.img ? '<div class="hz8-gd-feature__media"><img src="' + HZ8.esc(a.img) + '" alt="" loading="lazy" decoding="async" width="800" height="800"></div>' : '') +
++      '<div class="hz8-gd-feature__body">' +
++      '<p class="hz8-gd-feature__meta">Artikel' + (a.date ? ' · <time datetime="' + a.date.iso + '">' + a.date.label + '</time>' : '') + '</p>' +
++      '<h3 class="hz8-gd-feature__title" id="hz8-gd-feature-title"><a href="' + HZ8.esc(HZ8.link(a.route)) + '">' + HZ8.esc(a.title) + '</a></h3>' +
++      (a.text ? '<p class="hz8-gd-feature__text">' + HZ8.esc(a.text) + '</p>' : '') +
++      '<span class="hz8-gd-feature__cta" aria-hidden="true">Läs artikeln' + ARROW + '</span>' +
++      '</div></article>';
++  }
++
++  /* Hämtar artikelns egen sida: 200, samma sökväg efter ev. omdirigering
++     och en riktig rubrik krävs -- annars null. */
++  function readArticle(route) {
++    return fetch(route, { credentials: "same-origin" }).then(function (r) {
++      if (r.status !== 200 || HZ8.path(r.url).split("?")[0].replace(/\/$/, "") !== route) return null;
++      return r.text().then(function (t) {
++        var doc = new DOMParser().parseFromString(t, "text/html");
++        var h1 = doc.querySelector("h1");
++        var title = h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "";
++        if (!title || /hittades inte/i.test(title)) return null;
++        var meta = function (sel) { var m = doc.querySelector(sel); return m ? (m.getAttribute("content") || "").trim() : ""; };
++        var img = meta('meta[property="og:image"]');
++        var d = (doc.body ? doc.body.textContent : "").match(/Publicerad\s+(\d{4})-(\d{2})-(\d{2})/);
++        return {
++          route: route, title: title, text: meta('meta[name="description"]'),
++          img: /^https:\/\//.test(img) ? img : "",
++          date: d ? { iso: d[1] + "-" + d[2] + "-" + d[3], label: +d[3] + " " + MONTHS[+d[2] - 1] + " " + d[1] } : null
++        };
++      });
++    }).catch(function () { return null; });
++  }
++
++  function firstArticle() {
++    try { var c = JSON.parse(sessionStorage.getItem(ARTICLE_KEY) || "null"); if (c && c.route && ARTICLES.indexOf(c.route) !== -1) return Promise.resolve(c); } catch (e) { /* privat läge */ }
++    var i = 0;
++    function next() {
++      if (i >= ARTICLES.length) return Promise.resolve(null);
++      return readArticle(ARTICLES[i++]).then(function (a) { return a || next(); });
+     }
+-    if (mq.matches) rail.setAttribute("tabindex", "0");
+-    rail.addEventListener("keydown", function (e) {
+-      if (!mq.matches || e.target !== rail || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+-      e.preventDefault(); go(index() + (e.key === "ArrowRight" ? 1 : -1));
++    return next().then(function (a) {
++      if (a) { try { sessionStorage.setItem(ARTICLE_KEY, JSON.stringify(a)); } catch (e) { /* privat läge */ } }
++      return a;
+     });
+-    rail.addEventListener("focusin", function (e) {
+-      var card = e.target.closest(".hz8-gd-card");
+-      if (!card || !mq.matches) return;
+-      var left = card.offsetLeft - rail.offsetLeft;
+-      if (left < rail.scrollLeft || left + card.offsetWidth > rail.scrollLeft + rail.clientWidth) rail.scrollTo({ left: left, behavior: "auto" });
+-    });
+-    var raf = 0;
+-    rail.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { paint(true); }); }, { passive: true });
+-    paint(false);
+   }
+ 
+-  function verifiedGuides() {
+-    return Promise.all(GUIDES.map(function (g) {
+-      return fetch(g.route, { credentials: "same-origin", redirect: "manual" })
+-        .then(function (r) { if (r.status !== 200) return null; return r.text().then(function (t) { return /hittades inte|main-container category/i.test(t) ? null : g; }); })
+-        .catch(function () { return null; });
+-    })).then(function (list) { return list.filter(Boolean); });
++  function fillFeature(section) {
++    var slot = section.querySelector(".hz8-gd__slot");
++    var started = false;
++    function run() {
++      if (started) return; started = true;
++      firstArticle().then(function (a) {
++        if (a) { slot.innerHTML = featureHtml(a); slot.removeAttribute("data-hz8-loading"); }
++        else { slot.parentNode.removeChild(slot); section.classList.add("hz8-gd--solo"); }
++      });
++    }
++    if (!("IntersectionObserver" in window)) return run();
++    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); run(); } }, { rootMargin: "1400px 0px" });
++    io.observe(section);
+   }
+ 
+   /* ---------- Nyhetsbrev (delad formulärfabrik) ---------- */
+@@ -265,25 +268,7 @@
+       if (footer) home.insertBefore(el, footer); else home.appendChild(el);
+       return el;
+     }
+-    function mountGuides(list) {
+-      if (!list.length) return;
+-      var section = insert(guidesHtml(list, context.assetBase));
+-      if (!preview) section.querySelectorAll("[data-hz8-pending-info-route]").forEach(function (a) { a.removeAttribute("data-hz8-pending-info-route"); });
+-      wireRail(section);
+-      lazyMedia(section);
+-    }
+-    /* Guidebilderna sätts in medan sidan ovanför fortfarande byggs, så
+-       Chromes egen lazy-gräns släppte dem direkt och de konkurrerade med
+-       herobilden. src sätts nu först när sektionen är inom 800 px. */
+-    function lazyMedia(section) {
+-      var imgs = section.querySelectorAll("img[data-hz8-src]");
+-      function go() { imgs.forEach(function (img) { img.src = img.getAttribute("data-hz8-src"); img.removeAttribute("data-hz8-src"); }); }
+-      if (!("IntersectionObserver" in window)) return go();
+-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "800px 0px" });
+-      io.observe(section);
+-    }
+-    if (preview) mountGuides(GUIDES);
+-    else verifiedGuides().then(function (list) { mountGuides(list); if (signupShown) { var nl = home.querySelector(".hz8-nl"); if (nl && footer) home.insertBefore(nl, footer); } });
++    fillFeature(insert(guidesHtml()));
+ 
+     var signupShown = preview || newsletterLive();
+     if (!signupShown) return;

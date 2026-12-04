@@ -1,0 +1,7 @@
+import { launch, ctxFor, openHome, sleep } from "../../home-bestsellers-row-2026-12/lib.mjs";
+const b = await launch(); const ctx = await ctxFor(b, 393, 852, "after"); const p = await openHome(ctx);
+await p.evaluate(() => { for (const el of document.querySelectorAll("body *")) { if (getComputedStyle(el).position === "fixed" && /Vi använder cookies/.test(el.textContent || "") && el.textContent.length < 600) el.style.setProperty("display", "none", "important"); } });
+await p.evaluate(() => document.querySelector(".hz8-gd").scrollIntoView({ block: "center" })); await p.waitForSelector(".hz8-gd-card--article"); await sleep(800);
+await p.evaluate(() => document.querySelector(".hz8-gd-card--article h3 a").focus()); await p.keyboard.press("Tab"); await sleep(300); console.log("t1", await p.evaluate(() => document.activeElement.textContent)); await p.keyboard.press("Tab");
+for (const t of [150, 600, 1200]) { await sleep(t); console.log(t, await p.evaluate(() => { const a = document.activeElement; const cc = a.closest(".hz8-gd-card"); if (!cc) return a.outerHTML.slice(0, 120); const c = cc.getBoundingClientRect(); const r = a.getBoundingClientRect(); return { kind: cc.className, txt: a.textContent, a: [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom)], card: [Math.round(c.left), Math.round(c.right)], ih: innerHeight, sl: document.querySelector(".hz8-gd__cards").scrollLeft }; })); }
+await p.screenshot({ path: "shots/focus-library-393.png" }); await b.close();

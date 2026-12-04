@@ -1,0 +1,519 @@
+--- theme8/review/home-faq-guides-2026-12-04/round2/before/src/60-social-footer.css	2026-12-04 11:34:16
++++ theme8/css/60-social-footer.css	2026-12-04 11:39:41
+@@ -36,6 +36,7 @@
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__more { grid-area: more; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 30px; margin-top: 14px; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin: 0 0 12px; color: var(--faq-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__title { margin: 0; color: var(--faq-ink) !important; font: 600 44px/1.02 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; }
++html[data-hz8-page="home"] .hz8-home .hz8-faq__t-narrow { display: none; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__text { margin: 0; color: var(--faq-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq a {
+   color: var(--faq-ink) !important; text-decoration: underline !important; text-decoration-color: color-mix(in srgb, var(--faq-rust) 70%, transparent) !important;
+@@ -50,7 +51,7 @@
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list { border-top: 1px solid var(--faq-line); }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list details { padding: 0; border-bottom: 1px solid var(--faq-line); }
+ html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary {
+-  min-height: 58px; padding: 14px 4px; border-radius: 6px; color: var(--faq-ink) !important; font: 700 16px/1.35 Arial, sans-serif !important;
++  min-height: 54px; padding: 12px 4px; border-radius: 6px; color: var(--faq-ink) !important; font: 700 16px/1.35 Arial, sans-serif !important;
+   transition: color .16s var(--hz8-ease);
+ }
+ /* Plus -> minus: två tunna streck, det lodräta fälls ihop när svaret öppnas. */
+@@ -70,27 +71,30 @@
+   html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "list" "more"; gap: 18px; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__more { margin-top: -4px; }
+ }
++/* Mobil (runda 2, 2026-12-04): enkel rubrik "Vanliga frågor", låga
++   rader (46 px) med 3 px mellanrum, plusikonen på samma x, och två små
++   länkar efter listan -- inget separat textblock. */
+ @media (max-width: 767px) {
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq { gap: 14px; padding-top: 6px; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker { margin-bottom: 10px; font-size: 11px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 32px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__more { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 0; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__text { font-size: 14px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__list { display: grid; gap: 8px; border-top: 0; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__list details {
+-    border: 1px solid rgba(160, 123, 76, .2); border-radius: 14px; background: rgba(255, 250, 242, .56);
+-    box-shadow: 0 1px 2px rgba(45, 37, 24, .05);
+-  }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 52px; padding: 12px 14px 12px 16px; border-radius: 13px; font-size: 15px !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq { gap: 12px; padding-top: 6px; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__kicker, html[data-hz8-page="home"] .hz8-home .hz8-faq__t-wide, html[data-hz8-page="home"] .hz8-home .hz8-faq__help { display: none; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__t-narrow { display: inline; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 26px !important; line-height: 1.1 !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__more { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: -4px; }
++  html[data-hz8-page="home"] .hz8-home a.hz8-faq__all, html[data-hz8-page="home"] .hz8-home .hz8-faq__text a { font-size: 14.5px !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__text a { margin: 0; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list { display: grid; gap: 3px; border-top: 0; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list details { border: 1px solid rgba(160, 123, 76, .14); border-radius: 7px; background: rgba(255, 250, 242, .6); }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 46px; padding: 9px 10px 9px 14px; border-radius: 6px; font-size: 14.5px !important; line-height: 1.3 !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary::after { width: 20px; height: 20px; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary:focus-visible { outline-offset: -2px; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { padding: 0 16px 16px; font-size: 14.5px !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { padding: 0 14px 14px; font-size: 14.5px !important; }
+ }
+ @media (min-width: 1600px) {
+   html[data-hz8-page="home"] .hz8-home .hz8-faq { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__title { font-size: 52px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__text { font-size: 16.5px !important; }
+   html[data-hz8-page="home"] .hz8-home a.hz8-faq__all { font-size: 17px !important; }
+-  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 66px; font-size: 18px !important; }
++  html[data-hz8-page="home"] .hz8-home .hz8-faq__list summary { min-height: 60px; font-size: 18px !important; }
+   html[data-hz8-page="home"] .hz8-home .hz8-faq__a p { font-size: 16.5px !important; }
+ }
+ 
+--- theme8/review/home-faq-guides-2026-12-04/round2/before/src/60-social-footer.js	2026-12-04 11:34:16
++++ theme8/js/60-social-footer.js	2026-12-04 11:39:28
+@@ -81,9 +81,9 @@
+        mobilen visar svaren direkt under rubriken. Hela FAQ-sidan är
+        huvudvägen (pil), kundtjänst sekundär. */
+     var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+-    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title">Har du frågor?</h2></div><div class="hz8-faq__list">' +
++    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title"><span class="hz8-faq__t-wide">Har du frågor?</span><span class="hz8-faq__t-narrow">Vanliga frågor</span></h2></div><div class="hz8-faq__list">' +
+       FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><div class="hz8-faq__a"><p>' + f[1] + '</p></div></details>'; }).join("") +
+-      '</div><div class="hz8-faq__more"><a class="hz8-faq__all" href="' + window.HZ8.esc(window.HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor' + ARROW + '</a><p class="hz8-faq__text">Kontakta vår kundtjänst så får du snabbt och personligt svar. <a href="' + window.HZ8.esc(window.HZ8.link("/sv/page/kontakt")) + '">Kontakta oss</a></p></div></section>'
++      '</div><div class="hz8-faq__more"><a class="hz8-faq__all" href="' + window.HZ8.esc(window.HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor' + ARROW + '</a><p class="hz8-faq__text"><span class="hz8-faq__help">Kontakta vår kundtjänst så får du snabbt och personligt svar. </span><a href="' + window.HZ8.esc(window.HZ8.link("/sv/page/kontakt")) + '">Kontakta oss</a></p></div></section>'
+       /* Footer kompletterad (2026-09-25) med innehåll som redan finns på
+          Theme 6/livesajten (hämtat READ-ONLY från https://hazeyse.
+          nyehandel.se/, inget ändrat där) -- ansvarstext, utökad
+--- theme8/review/home-faq-guides-2026-12-04/round2/before/src/62-guides-newsletter.css	2026-12-04 11:34:16
++++ theme8/css/62-guides-newsletter.css	2026-12-04 11:43:24
+@@ -1,8 +1,8 @@
+ /* "Guider & aktuellt" + nyhetsbrev (62-guides-newsletter.js, 2026-10-08).
+-   Följer cohesion-lagret (95-homepage-cohesion.css): FAQ:s elfenben ->
+-   varm redaktionell sand -> (desktop) signup i samma materialvärld med
+-   kontrollerat solnedgångsljus -> footerns oliv. Bakgrunder i full bredd
+-   via pseudo-element (#store-main klipper sidled, ingen sidscroll). */
++   Runda 2 (2026-12-04): FAQ:s sand fortsätter rent och varmt genom
++   guiderna och nyhetsbrevsraden; footern börjar därefter som en rak,
++   solid olivyta (ingen toning, ingen bildplatta). Bakgrunder i full
++   bredd via pseudo-element (#store-main klipper sidled, ingen sidscroll). */
+ /* Sticky-etiketten och sheetet ligger direkt i body (utanför .hz8-home)
+    och behöver samma tokens. */
+ html[data-hz8-page="home"] .hz8-home, .hz8-nl-sticky {
+@@ -23,15 +23,13 @@
+   background: var(--hz8-gd-sand);
+ }
+ 
+-/* ---------- Guider (2026-12-04) ----------
+-   Samma tvåspalt som FAQ:n ovanför (rubrikspalt + innehåll) så att FAQ och
+-   guider läses som ett kapitel: rubrik, ingress och bibliotekslänk till
+-   vänster, EN verklig artikel till höger mellan tunna linjer -- inga kort-
+-   lådor. Sanden fortsätter från FAQ:n; ett varmt ljus och en svag
+-   bladskugga (befintlig asset) löper över skarven. */
++/* ---------- Guider (runda 2, 2026-12-04) ----------
++   Rubrikspalt till vänster (samma spalt som FAQ:n), två redaktionella kort
++   till höger: den verifierade artikeln och samlingssidan. Korten är
++   papper med bild överst och ett varmt, lätt skugglager. */
+ .hz8-gd {
+   position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 96px); align-items: center;
+-  padding-top: 46px; padding-bottom: 46px; color: var(--hz8-gd-ink);
++  padding-top: 18px; padding-bottom: 40px; color: var(--hz8-gd-ink);
+ }
+ .hz8-gd::before {
+   content: ""; position: absolute; z-index: -2; top: 0; bottom: -8px; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+@@ -41,7 +39,7 @@
+ }
+ /* Bladskuggan fyller rubrikspaltens tomrum under "Har du frågor?" och
+    löper över skarven FAQ -> guider; den når aldrig frågelistan eller
+-   artikeln (masken tonar ut åt höger). */
++   korten (masken tonar ut åt höger). */
+ .hz8-gd::after {
+   content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); top: -380px; height: 500px; width: min(44vw, 660px);
+   background: url("assets/landing-engangsvape/leaf-shadow-1600.webp") left -120px top 0 / 820px auto no-repeat;
+@@ -50,82 +48,82 @@
+   mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 70%, transparent 100%), linear-gradient(90deg, #000 0, #000 45%, transparent 92%);
+   -webkit-mask-composite: source-in; mask-composite: intersect;
+ }
+-.hz8-gd--solo { grid-template-columns: minmax(0, 1fr); }
+ .hz8-gd__kicker { margin: 0 0 12px; color: var(--hz8-gd-muted) !important; font: 700 12px/1 Arial, sans-serif !important; letter-spacing: .22em; text-transform: uppercase; }
+ .hz8-gd__title { margin: 0; color: var(--hz8-gd-ink) !important; font: 600 44px/1.02 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.01em; }
+ .hz8-gd__lead { max-width: 32ch; margin: 14px 0 0; color: var(--hz8-gd-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
+-/* Kapitlets huvudväg till kunskap: kompakt olivknapp (orange är köp). */
+-.hz8-gd a.hz8-gd__all {
+-  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px; padding: 0 18px; border-radius: 4px;
+-  background: var(--hz8-olive); color: #fbf6ec !important; font: 700 14.5px/1 Arial, sans-serif !important; text-decoration: none !important;
+-  box-shadow: 0 2px 5px rgba(40, 36, 25, .14); transition: background-color .16s var(--hz8-ease);
+-}
+-.hz8-gd a.hz8-gd__all svg { color: currentColor; }
+-@media (hover: hover) { .hz8-gd a.hz8-gd__all:hover { background: color-mix(in srgb, var(--hz8-olive) 86%, #000); } }
+ .hz8-gd svg { width: 17px; height: 17px; flex: none; color: var(--hz8-gd-rust); transition: transform .16s var(--hz8-ease); }
+-@media (hover: hover) { .hz8-gd a.hz8-gd__all:hover svg, .hz8-gd-feature:hover .hz8-gd-feature__cta svg { transform: translateX(3px); } }
+-.hz8-gd a:focus-visible { outline: 2px solid var(--hz8-cta) !important; outline-offset: 3px; }
+ 
+-/* Artikelplatsen: reserverad höjd medan artikeln verifieras. */
+-.hz8-gd__slot { min-width: 0; }
+-.hz8-gd__slot[data-hz8-loading] { min-height: 300px; }
+-.hz8-gd-feature {
+-  position: relative; display: grid; grid-template-columns: clamp(200px, 18vw, 260px) minmax(0, 1fr); gap: 0 34px; align-items: center;
+-  padding: 24px 0 0; border-top: 1px solid rgba(120, 84, 40, .22);
++.hz8-gd__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; min-width: 0; }
++.hz8-gd__slot[data-hz8-loading] { min-height: 360px; border-radius: 10px; background: rgba(251, 246, 236, .45); }
++.hz8-gd-card {
++  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
++  border: 1px solid var(--hz8-gd-edge); border-radius: 10px; background: var(--hz8-gd-paper);
++  box-shadow: 0 2px 5px rgba(70, 48, 22, .07), 0 14px 30px rgba(120, 82, 36, .11);
++  transition: box-shadow .2s var(--hz8-ease);
+ }
+-.hz8-gd-feature__media { aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: #e4d3c2; box-shadow: var(--hz8-gd-shadow-card); }
+-.hz8-home .hz8-gd-feature__media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+-.hz8-gd-feature__body { min-width: 0; }
+-.hz8-gd-feature__meta { margin: 0 0 10px; color: var(--hz8-gd-muted) !important; font: 700 12px/1.3 Arial, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; }
+-.hz8-gd-feature__title { margin: 0; font: 600 34px/1.1 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.005em; }
+-.hz8-gd .hz8-gd-feature__title a { color: var(--hz8-gd-ink) !important; text-decoration: none !important; transition: color .16s var(--hz8-ease); }
+-/* Hela raden är klickbar via rubriklänken (en länk, ett fokusstopp). */
+-.hz8-gd .hz8-gd-feature__title a::after { content: ""; position: absolute; inset: 0; }
+-.hz8-gd .hz8-gd-feature__title a:focus-visible { outline: none !important; }
+-.hz8-gd-feature:has(.hz8-gd-feature__title a:focus-visible) { outline: 2px solid var(--hz8-cta); outline-offset: 6px; border-radius: 4px; }
+-@media (hover: hover) { .hz8-gd-feature:hover .hz8-gd-feature__title a { color: var(--hz8-gd-rust) !important; } }
+-.hz8-gd-feature__text { max-width: 54ch; margin: 12px 0 0; color: var(--hz8-gd-muted) !important; font: 400 16px/1.55 Arial, sans-serif !important; }
+-.hz8-gd-feature__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--hz8-gd-ink); font: 700 15px/1 Arial, sans-serif !important; text-decoration: underline; text-decoration-color: var(--hz8-gd-rust); text-underline-offset: 6px; }
++@media (hover: hover) { .hz8-gd-card:hover { box-shadow: 0 3px 7px rgba(70, 48, 22, .09), 0 18px 36px rgba(120, 82, 36, .15); } }
++.hz8-gd-card__media { aspect-ratio: 2 / 1; overflow: hidden; background: #e4d3c2; }
++.hz8-home .hz8-gd-card__media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
++/* Nano 11-bilden: förpackningarna sitter till höger i originalet. */
++.hz8-home .hz8-gd-card--article .hz8-gd-card__media img { object-position: 82% 62%; }
++.hz8-home .hz8-gd-card--library .hz8-gd-card__media img { object-position: 70% 60%; }
++.hz8-gd-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 18px 22px 22px; }
++.hz8-gd-card__meta { margin: 0 0 8px; color: var(--hz8-gd-muted) !important; font: 700 11.5px/1.3 Arial, sans-serif !important; letter-spacing: .14em; text-transform: uppercase; }
++.hz8-gd-card__title { margin: 0; font: 600 26px/1.12 "Iowan Old Style", Georgia, serif !important; letter-spacing: -.005em; }
++.hz8-gd .hz8-gd-card__title a { color: var(--hz8-gd-ink) !important; text-decoration: none !important; transition: color .16s var(--hz8-ease); }
++/* Hela kortet är klickbart via rubriklänken (en länk, ett fokusstopp). */
++.hz8-gd .hz8-gd-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
++.hz8-gd .hz8-gd-card__title a:focus-visible { outline: none !important; }
++.hz8-gd-card:has(.hz8-gd-card__title a:focus-visible) { outline: 2px solid var(--hz8-cta); outline-offset: 3px; }
++@media (hover: hover) { .hz8-gd-card:hover .hz8-gd-card__title a { color: var(--hz8-gd-rust) !important; } }
++.hz8-gd-card__text { display: -webkit-box; margin: 8px 0 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: var(--hz8-gd-muted) !important; font: 400 15px/1.5 Arial, sans-serif !important; }
++.hz8-gd-card__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: var(--hz8-gd-ink); font: 700 14.5px/1 Arial, sans-serif !important; text-decoration: underline; text-decoration-color: var(--hz8-gd-rust); text-underline-offset: 6px; }
++/* Kunskapsbanken: samma oliv som footern (orange är köp). */
++.hz8-gd-card--library .hz8-gd-card__cta {
++  min-height: 42px; padding: 0 16px; border-radius: 4px; background: var(--hz8-olive); color: #fbf6ec;
++  text-decoration: none; box-shadow: 0 2px 5px rgba(40, 36, 25, .14); transition: background-color .16s var(--hz8-ease);
++}
++.hz8-gd-card--library .hz8-gd-card__text { margin-bottom: 16px; }
++.hz8-gd-card--library .hz8-gd-card__cta svg { color: currentColor; }
++@media (hover: hover) {
++  .hz8-gd-card--library:hover .hz8-gd-card__cta { background: color-mix(in srgb, var(--hz8-olive) 86%, #000); }
++  .hz8-gd-card:hover .hz8-gd-card__cta svg { transform: translateX(3px); }
++}
+ 
+-/* ---------- Desktop-signup ---------- */
+-.hz8-nl { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 24px 48px; margin-bottom: 0; padding: 40px 0 58px 12px; }
++/* ---------- Nyhetsbrev (runda 2): låg, sammanhållen rad på sanden ---------- */
++.hz8-nl { position: relative; isolation: isolate; margin-bottom: 0; padding-top: 4px; padding-bottom: 48px; }
+ .hz8-nl::before {
+   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+-  background:
+-    /* tunn linje från guiderna, tonar ut mot kanterna */
+-    linear-gradient(90deg, transparent 8%, rgba(160, 123, 76, .28) 30%, rgba(160, 123, 76, .28) 70%, transparent 92%) top / 100% 1px no-repeat,
+-    /* överkant: sanden från guiderna löses mjukt upp i kustljuset (ingen bildkant) */
+-    linear-gradient(180deg, var(--hz8-gd-sand) 0, color-mix(in srgb, var(--hz8-gd-sand) 60%, transparent) 34px, transparent 90px),
+-    /* nederkant: sand -> oliv in i footern */
+-    linear-gradient(180deg, transparent calc(100% - 70px), #c9b48f calc(100% - 44px), #6f6d4d calc(100% - 16px), var(--hz8-olive) 100%),
+-    /* kontrollerat solnedgångsljus från höger (befintlig kustbild, tonad) */
+-    linear-gradient(90deg, var(--hz8-gd-sand) 0, var(--hz8-gd-sand) 52%, color-mix(in srgb, var(--hz8-gd-sand) 72%, transparent) 70%, color-mix(in srgb, var(--hz8-gd-sand) 30%, transparent) 100%),
+-    var(--hz8-nl-plate, none) 70% 62% / cover no-repeat,
+-    var(--hz8-gd-sand);
++  background: var(--hz8-gd-sand);
+ }
+-.hz8-nl.is-lit { --hz8-nl-plate: url("assets/service-coast-desktop-v1.webp"); }
++.hz8-nl__card {
++  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 16px 40px; padding: 20px 26px;
++  border: 1px solid var(--hz8-gd-edge); border-radius: 12px; background: color-mix(in srgb, var(--hz8-gd-paper) 82%, transparent);
++  box-shadow: 0 2px 5px rgba(70, 48, 22, .06), 0 12px 28px rgba(120, 82, 36, .09);
++}
+ .hz8-nl + .hz8-footer, .hz8-gd + .hz8-footer { margin-top: 0; }
+-.hz8-nl__offer { display: flex; align-items: center; gap: 26px; }
++.hz8-nl__offer { display: flex; align-items: center; gap: 18px; }
++/* Erbjudandet syns som en liten stämpel -- underordnad rubrik och formulär. */
+ .hz8-nl__badge {
+-  flex: none; display: grid; place-items: center; width: 132px; height: 92px; margin: 0; transform: rotate(-4deg);
+-  border: 1px dashed rgba(120, 90, 50, .45); outline: 6px solid #f7ecda; outline-offset: -1px; border-radius: 3px;
+-  background: #f7ecda; color: var(--hz8-gd-ink); box-shadow: 0 3px 7px rgba(45, 37, 24, .14), 0 10px 22px rgba(45, 37, 24, .08);
+-  font: 600 44px/1 "Iowan Old Style", Georgia, serif !important;
++  flex: none; display: grid; place-items: center; width: 64px; height: 46px; margin: 0; transform: rotate(-3deg);
++  border: 1px dashed rgba(120, 90, 50, .45); outline: 4px solid #f7ecda; outline-offset: -1px; border-radius: 3px;
++  background: #f7ecda; color: var(--hz8-gd-ink); box-shadow: 0 2px 5px rgba(45, 37, 24, .12);
++  font: 600 21px/1 "Iowan Old Style", Georgia, serif !important;
+ }
+-.hz8-nl__title { margin: 0; color: var(--hz8-gd-ink) !important; font: 600 36px/1.05 "Iowan Old Style", Georgia, serif !important; }
+-.hz8-nl__text { margin: 8px 0 0; max-width: 40ch; color: var(--hz8-gd-ink) !important; font: 400 16px/1.45 Arial, sans-serif !important; }
++.hz8-nl__title { margin: 0; color: var(--hz8-gd-ink) !important; font: 600 26px/1.1 "Iowan Old Style", Georgia, serif !important; }
++.hz8-nl__text { margin: 5px 0 0; max-width: 46ch; color: var(--hz8-gd-muted) !important; font: 400 14.5px/1.45 Arial, sans-serif !important; }
+ .hz8-nl-form { margin: 0; }
+ .hz8-nl-form__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+-.hz8-nl-form__input { width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 16px; border: 1px solid rgba(120, 90, 50, .35); border-radius: 4px; background: #fffdf8; color: var(--hz8-gd-ink) !important; font: 400 16px/1 Arial, sans-serif !important; box-shadow: inset 0 2px 3px rgba(90, 61, 28, .1); }
++.hz8-nl-form__input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 16px; border: 1px solid rgba(120, 90, 50, .35); border-radius: 4px; background: #fffdf8; color: var(--hz8-gd-ink) !important; font: 400 16px/1 Arial, sans-serif !important; box-shadow: inset 0 2px 3px rgba(90, 61, 28, .1); }
+ .hz8-nl-form__input::placeholder { color: rgba(35, 35, 29, .55); }
+ .hz8-nl-form__input[aria-invalid="true"] { border-color: #a3341f; box-shadow: inset 0 0 0 1px #a3341f; }
+-.hz8-nl-form__submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--hz8-cta); color: #fff !important; cursor: pointer; font: 700 16px/1 Arial, sans-serif !important; box-shadow: 0 2px 5px rgba(40, 36, 25, .16); transition: background-color .16s var(--hz8-ease); }
++.hz8-nl-form__submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--hz8-cta); color: #fff !important; cursor: pointer; font: 700 15.5px/1 Arial, sans-serif !important; box-shadow: 0 2px 5px rgba(40, 36, 25, .16); transition: background-color .16s var(--hz8-ease); }
+ .hz8-nl-form__submit svg { width: 18px; height: 18px; color: currentColor; }
+ @media (hover: hover) { .hz8-nl-form__submit:not(:disabled):hover { background: var(--hz8-cta-hover); } }
+ .hz8-nl-form__submit[aria-busy="true"] { cursor: progress; opacity: .85; }
+ .hz8-nl-form__input:focus-visible, .hz8-nl-form__submit:focus-visible, .hz8-nl-form a:focus-visible { outline: 2px solid var(--hz8-olive) !important; outline-offset: 2px; }
+ .hz8-nl-form__error { margin: 6px 0 0; color: #8a2a17 !important; font: 700 13px/1.35 Arial, sans-serif !important; }
+-.hz8-nl-form__terms { margin: 8px 0 0; color: var(--hz8-gd-muted) !important; font: 400 12.5px/1.4 Arial, sans-serif !important; }
++.hz8-nl-form__terms { margin: 6px 0 0; color: var(--hz8-gd-muted) !important; font: 400 12px/1.4 Arial, sans-serif !important; }
+ .hz8-nl-form__terms a { display: inline-flex; align-items: center; min-height: 44px; margin: -15px 0; color: var(--hz8-gd-ink) !important; text-decoration: underline !important; text-underline-offset: 2px; }
+ .hz8-nl-form__status:empty { display: none; }
+ .hz8-nl-form__status { margin: 10px 0 0; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--hz8-gd-edge); border-left: 3px solid #b8865a; background: #fbf6ec; color: var(--hz8-gd-ink) !important; font: 600 13.5px/1.45 Arial, sans-serif !important; }
+@@ -137,30 +135,53 @@
+ 
+ @media (min-width: 768px) and (max-width: 1023px) {
+   .hz8-gd { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+-  .hz8-gd-feature__title { font-size: 28px !important; }
+-  .hz8-nl { grid-template-columns: minmax(0, 1fr); }
++  .hz8-gd-card__title { font-size: 23px !important; }
++  .hz8-nl__card { grid-template-columns: minmax(0, 1fr); }
+ }
+ 
+ @media (max-width: 767px) {
+-  .hz8-gd { display: block; padding-top: 34px; padding-bottom: 64px; }
+-  .hz8-gd::before { background: radial-gradient(70% 40% at 80% 58%, rgba(255, 236, 198, .45), transparent 72%), linear-gradient(180deg, var(--hz8-gd-sand) 0, var(--hz8-gd-sand) calc(100% - 60px), #c9b48f calc(100% - 34px), #6f6d4d calc(100% - 12px), var(--hz8-olive) 100%); }
++  .hz8-gd { display: block; padding-top: 8px; padding-bottom: 26px; }
++  .hz8-gd::before { background: radial-gradient(70% 40% at 80% 58%, rgba(255, 236, 198, .45), transparent 72%), var(--hz8-gd-sand); }
+   .hz8-gd::after { left: auto; right: calc(50% - 50vw); top: -150px; height: 300px; width: 70vw; background-size: 520px auto; background-position: left 0 top 0; transform: scaleX(-1); opacity: .16; }
+-  .hz8-gd__kicker { margin-bottom: 10px; font-size: 11px !important; }
+-  .hz8-gd__title { font-size: 32px !important; }
+-  .hz8-gd__lead { max-width: none; margin-top: 10px; font-size: 14.5px !important; }
+-  /* Mobil: bibliotekslänken som lätt textlänk under ingressen. */
+-  .hz8-gd a.hz8-gd__all { min-height: 44px; margin: 2px 0 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--hz8-gd-ink) !important; font-size: 15px !important; text-decoration: underline !important; text-decoration-color: var(--hz8-gd-rust) !important; text-underline-offset: 6px; }
+-  .hz8-gd a.hz8-gd__all svg { color: var(--hz8-gd-rust); }
+-  @media (hover: hover) { .hz8-gd a.hz8-gd__all:hover { background: none; } }
+-  .hz8-gd__slot { margin-top: 14px; }
+-  .hz8-gd__slot[data-hz8-loading] { min-height: 150px; }
+-  .hz8-gd-feature { grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid rgba(120, 84, 40, .22); }
+-  .hz8-gd-feature__meta { margin-bottom: 6px; font-size: 11px !important; letter-spacing: .14em; }
+-  .hz8-gd-feature__title { font-size: 21px !important; line-height: 1.15 !important; }
+-  .hz8-gd-feature__text { display: -webkit-box; margin-top: 6px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 14px !important; line-height: 1.45 !important; }
+-  .hz8-gd-feature__cta { margin-top: 10px; font-size: 14px !important; }
+-  .hz8-nl { display: none; }
++  /* Samma enkla rubrikform som "Vanliga frågor" ovanför. */
++  .hz8-gd__kicker { display: none; }
++  .hz8-gd__title { font-size: 26px !important; line-height: 1.1 !important; }
++  .hz8-gd__lead { max-width: none; margin-top: 8px; font-size: 14.5px !important; }
++  /* Två sammanhängande kort i en svepbar rad; nästa kort kikar in. */
++  .hz8-gd__cards {
++    display: flex; gap: 12px; margin: 16px calc(-1 * var(--hz8-gd-bleed, 14px)) 0; padding: 4px var(--hz8-gd-bleed, 14px) 14px;
++    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--hz8-gd-bleed, 14px); scrollbar-width: none;
++  }
++  .hz8-gd__cards::-webkit-scrollbar { display: none; }
++  .hz8-gd__cards > * { flex: 0 0 84%; scroll-snap-align: start; }
++  .hz8-gd__cards > :only-child { flex-basis: 100%; }
++  .hz8-gd__slot[data-hz8-loading] { min-height: 300px; }
++  .hz8-gd-card { border-radius: 9px; box-shadow: 0 2px 4px rgba(70, 48, 22, .07), 0 8px 18px rgba(120, 82, 36, .1); }
++  .hz8-gd-card__media { aspect-ratio: 16 / 9; }
++  .hz8-gd-card__body { padding: 14px 16px 16px; }
++  .hz8-gd-card__meta { margin-bottom: 6px; font-size: 10.5px !important; }
++  .hz8-gd-card__title { font-size: 21px !important; line-height: 1.15 !important; }
++  .hz8-gd-card__text { margin-top: 6px; font-size: 14px !important; line-height: 1.45 !important; }
++  .hz8-gd-card__cta { padding-top: 12px; font-size: 14px !important; }
++  .hz8-gd-card--library .hz8-gd-card__cta { min-height: 40px; padding-top: 0; }
++  .hz8-gd-card--library .hz8-gd-card__text { margin-bottom: 12px; }
+ 
++  /* Nyhetsbrevet i flödet, direkt före footern. */
++  .hz8-nl { padding-top: 0; padding-bottom: 30px; }
++  .hz8-nl__card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; border-radius: 10px; }
++  .hz8-nl__offer { gap: 12px; align-items: flex-start; }
++  .hz8-nl__badge { width: 48px; height: 36px; margin-top: 2px; font-size: 16px !important; }
++  .hz8-nl__title { font-size: 21px !important; }
++  .hz8-nl__text { margin-top: 3px; font-size: 13.5px !important; }
++  .hz8-nl-form__input, .hz8-nl-form__submit { min-height: 46px; }
++  .hz8-nl-form__submit { padding: 0 16px; font-size: 15px !important; }
++}
++@media (max-width: 379px) {
++  .hz8-nl-form__row { grid-template-columns: minmax(0, 1fr); }
++  .hz8-nl-form__submit { width: 100%; }
++}
++@media (max-width: 767px) {
++
+   .hz8-nl-sticky { display: block; }
+   .hz8-nl-tab {
+     position: fixed; z-index: 60; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: stretch;
+@@ -196,14 +217,15 @@
+   .hz8-gd { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+   .hz8-gd__title { font-size: 52px !important; }
+   .hz8-gd__lead { font-size: 16.5px !important; }
+-  .hz8-gd a.hz8-gd__all { min-height: 50px; font-size: 16px !important; }
+-  .hz8-gd-feature { grid-template-columns: 290px minmax(0, 1fr); }
+-  .hz8-gd-feature__title { font-size: 40px !important; }
+-  .hz8-gd-feature__text { font-size: 17.5px !important; }
+-  .hz8-gd-feature__cta { font-size: 16px !important; }
+-  .hz8-nl__title { font-size: 44px !important; }
+-  .hz8-nl__text { font-size: 18px !important; }
++  .hz8-gd__cards { gap: 28px; }
++  .hz8-gd-card__body { padding: 20px 26px 26px; }
++  .hz8-gd-card__title { font-size: 30px !important; }
++  .hz8-gd-card__text { font-size: 16px !important; }
++  .hz8-gd-card__cta { font-size: 15.5px !important; }
++  .hz8-nl__card { padding: 22px 30px; }
++  .hz8-nl__title { font-size: 30px !important; }
++  .hz8-nl__text { font-size: 15.5px !important; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+-  .hz8-gd svg, .hz8-gd a.hz8-gd__all, .hz8-gd-feature__title a, .hz8-nl-form__submit, .hz8-nl-sheet__backdrop, .hz8-nl-sheet__panel { transition: none !important; }
++  .hz8-gd svg, .hz8-gd-card, .hz8-gd-card__title a, .hz8-gd-card__cta, .hz8-nl-form__submit, .hz8-nl-sheet__backdrop, .hz8-nl-sheet__panel { transition: none !important; }
+ }
+--- theme8/review/home-faq-guides-2026-12-04/round2/before/src/62-guides-newsletter.js	2026-12-04 11:34:16
++++ theme8/js/62-guides-newsletter.js	2026-12-04 11:59:12
+@@ -30,6 +30,12 @@
+   var LIBRARY = "/sv/posts";
+   var ARTICLES = ["/sv/post/ar-nano-11-lagligt"];
+   var ARTICLE_KEY = "hz8-gd-article-v1";
++  /* Redaktionell bild per artikel: befintliga, godkända miljöbilder ur
++     theme8/assets (Nano 11-seriens hero, används på serie-hubben). Saknas
++     en rad används artikelns egen og:image. Kunskapsbankens kort använder
++     kustljuset från kunskapshubben (knowledge-hub/README.md). */
++  var ARTICLE_MEDIA = { "/sv/post/ar-nano-11-lagligt": "series-nano11-hero-2026-10/nano11-hero-1512x664.webp" };
++  var LIBRARY_MEDIA = "knowledge-hub/kustljus-1100.webp";
+   var MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+   /* Riktig integration: sätt endpoint + verifieringsflaggor. */
+   var NEWSLETTER = { endpoint: null, consentVerified: false, offerVerified: false, termsUrl: null, privacyUrl: "/sv/page/integritetspolicy" };
+@@ -46,32 +52,51 @@
+   }
+ 
+   /* ---------- Guider ---------- */
+-  /* Rubrikspalt + bibliotekslänk direkt; artikeln fylls i när den är
+-     verifierad. Platsen är reserverad under laddning (ingen hoppande
+-     layout nära vyn) och tas bort om ingen artikel svarar. */
++  /* Rubrikspalt + två redaktionella kort: den verifierade artikeln (fylls
++     i när den svarat) och en tydligt märkt ingång till samlingssidan
++     /sv/posts. Artikelplatsen är reserverad under laddning och tas bort om
++     ingen artikel svarar -- då står kunskapsbankens kort ensamt. */
++  function asset(file) { return (window.HZ8_ASSET_BASE || "") + file; }
++
++  function cardHtml(c) {
++    return '<article class="hz8-gd-card hz8-gd-card--' + c.kind + '" aria-labelledby="hz8-gd-' + c.kind + '-title">' +
++      (c.img ? '<div class="hz8-gd-card__media"><img src="' + HZ8.esc(c.img) + '" alt="" loading="lazy" decoding="async" width="' + c.w + '" height="' + c.h + '"></div>' : '') +
++      '<div class="hz8-gd-card__body">' +
++      '<p class="hz8-gd-card__meta">' + c.meta + '</p>' +
++      '<h3 class="hz8-gd-card__title" id="hz8-gd-' + c.kind + '-title"><a href="' + HZ8.esc(HZ8.link(c.route)) + '">' + HZ8.esc(c.title) + '</a></h3>' +
++      (c.text ? '<p class="hz8-gd-card__text">' + HZ8.esc(c.text) + '</p>' : '') +
++      '<span class="hz8-gd-card__cta" aria-hidden="true">' + c.cta + ARROW + '</span>' +
++      '</div></article>';
++  }
++
++  function articleCard(a) {
++    var own = ARTICLE_MEDIA[a.route];
++    return cardHtml({
++      kind: "article", route: a.route, title: a.title, text: a.text, cta: "Läs artikeln",
++      img: own ? asset(own) : a.img, w: own ? 1512 : 800, h: own ? 664 : 800,
++      meta: "Artikel" + (a.date ? ' · <time datetime="' + a.date.iso + '">' + a.date.label + '</time>' : "")
++    });
++  }
++
++  function libraryCard() {
++    return cardHtml({
++      kind: "library", route: LIBRARY, title: "Guider & fördjupning", cta: "Till kunskapsbanken",
++      meta: "Samlingssida · Kunskapsbanken", text: "Alla publicerade guider och artiklar, samlade på ett ställe.",
++      img: asset(LIBRARY_MEDIA), w: 1100, h: 620
++    });
++  }
++
+   function guidesHtml() {
+     return '<section class="hz8-home__section hz8-gd" aria-labelledby="hz8-gd-title">' +
+       '<div class="hz8-gd__intro">' +
+       '<p class="hz8-gd__kicker">Kunskap &amp; inspiration</p>' +
+       '<h2 class="hz8-gd__title" id="hz8-gd-title">Guider &amp; aktuellt</h2>' +
+       '<p class="hz8-gd__lead">Artiklar om cannabinoider och vad som gäller i Sverige, samlade i vår kunskapsbank.</p>' +
+-      '<a class="hz8-gd__all" href="' + HZ8.esc(HZ8.link(LIBRARY)) + '">Alla guider &amp; artiklar' + ARROW + '</a>' +
+       '</div>' +
+-      '<div class="hz8-gd__slot" data-hz8-loading></div>' +
++      '<div class="hz8-gd__cards"><div class="hz8-gd__slot" data-hz8-loading></div>' + libraryCard() + '</div>' +
+       '</section>';
+   }
+ 
+-  function featureHtml(a) {
+-    return '<article class="hz8-gd-feature" aria-labelledby="hz8-gd-feature-title">' +
+-      (a.img ? '<div class="hz8-gd-feature__media"><img src="' + HZ8.esc(a.img) + '" alt="" loading="lazy" decoding="async" width="800" height="800"></div>' : '') +
+-      '<div class="hz8-gd-feature__body">' +
+-      '<p class="hz8-gd-feature__meta">Artikel' + (a.date ? ' · <time datetime="' + a.date.iso + '">' + a.date.label + '</time>' : '') + '</p>' +
+-      '<h3 class="hz8-gd-feature__title" id="hz8-gd-feature-title"><a href="' + HZ8.esc(HZ8.link(a.route)) + '">' + HZ8.esc(a.title) + '</a></h3>' +
+-      (a.text ? '<p class="hz8-gd-feature__text">' + HZ8.esc(a.text) + '</p>' : '') +
+-      '<span class="hz8-gd-feature__cta" aria-hidden="true">Läs artikeln' + ARROW + '</span>' +
+-      '</div></article>';
+-  }
+-
+   /* Hämtar artikelns egen sida: 200, samma sökväg efter ev. omdirigering
+      och en riktig rubrik krävs -- annars null. */
+   function readArticle(route) {
+@@ -113,7 +138,7 @@
+     function run() {
+       if (started) return; started = true;
+       firstArticle().then(function (a) {
+-        if (a) { slot.innerHTML = featureHtml(a); slot.removeAttribute("data-hz8-loading"); }
++        if (a) { slot.outerHTML = articleCard(a); }
+         else { slot.parentNode.removeChild(slot); section.classList.add("hz8-gd--solo"); }
+       });
+     }
+@@ -174,11 +199,11 @@
+   }
+ 
+   function signupHtml() {
+-    return '<section class="hz8-home__section hz8-nl" aria-labelledby="hz8-nl-title">' +
++    return '<section class="hz8-home__section hz8-nl" aria-labelledby="hz8-nl-title"><div class="hz8-nl__card">' +
+       '<div class="hz8-nl__offer"><p class="hz8-nl__badge" aria-hidden="true">10 %</p>' +
+       '<div><h2 class="hz8-nl__title" id="hz8-nl-title">10 % på din första order</h2>' +
+       '<p class="hz8-nl__text">Få produktnyheter, guider och utvalda lanseringar – utan onödigt brus.</p></div></div>' +
+-      formHtml("inline") + '</section>';
++      formHtml("inline") + '</div></section>';
+   }
+ 
+   /* Mobil: liten sticky etikett -> tillgängligt bottom sheet. */
+@@ -268,17 +293,24 @@
+       if (footer) home.insertBefore(el, footer); else home.appendChild(el);
+       return el;
+     }
+-    fillFeature(insert(guidesHtml()));
++    var guides = insert(guidesHtml());
++    /* Mobilens svepbara kortrad: Chrome rullar inte raden när fokus når
++       ett delvis synligt kort -- rulla kortet in i raden vid tangentfokus. */
++    guides.querySelector(".hz8-gd__cards").addEventListener("focusin", function (e) {
++      var rail = e.currentTarget, card = e.target.closest(".hz8-gd-card");
++      if (!card || rail.scrollWidth <= rail.clientWidth) return;
++      var pad = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
++      rail.scrollLeft += card.getBoundingClientRect().left - rail.getBoundingClientRect().left - pad;
++    });
++    fillFeature(guides);
+ 
+     var signupShown = preview || newsletterLive();
+     if (!signupShown) return;
++    /* Signupen ligger i flödet direkt före footern på alla bredder
++       (runda 2, 2026-12-04). Startsidan monterar därför inte längre den
++       mobila sticky-etiketten (mountSticky) -- två konkurrerande vägar
++       till samma erbjudande. Funktionen finns kvar för en ev. annan sida. */
+     var nl = insert(signupHtml());
+     wireForm(nl.querySelector("form"));
+-    /* Kustbilden bakom signupen laddas först när den närmar sig (desktop). */
+-    if ("IntersectionObserver" in window) {
+-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && window.matchMedia("(min-width: 768px)").matches) { io.disconnect(); nl.classList.add("is-lit"); } }, { rootMargin: "600px 0px" });
+-      io.observe(nl);
+-    }
+-    mountSticky(home);
+   });
+ })();
+--- theme8/review/home-faq-guides-2026-12-04/round2/before/src/95-homepage-cohesion.css	2026-12-04 11:34:16
++++ theme8/css/95-homepage-cohesion.css	2026-12-04 11:39:46
+@@ -54,8 +54,9 @@
+ html[data-hz8-page="home"] .hz8-rv { margin-bottom: 0; }
+ 
+ 
+-/* ---- Feedback -> FAQ -> footer: FAQ på varm elfenben i full bredd
+-   (inga hårda vita skivor), kort förankring mot footerns oliv. ---- */
++/* ---- Feedback -> FAQ: FAQ på varm elfenben i full bredd (inga hårda
++   vita skivor). Ingen egen toning mot footern (2026-12-04, runda 2):
++   footern börjar som en rak, solid olivkant efter nyhetsbrevet. ---- */
+ html[data-hz8-page="home"] .hz8-faq { position: relative; isolation: isolate; }
+ html[data-hz8-page="home"] .hz8-faq::before {
+   content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
+@@ -63,9 +64,7 @@
+   /* Toppen tonas in över 90 px (2026-12-02) så att omdömenas sand glider
+      över i FAQ:s elfenben utan kant. */
+   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px); mask-image: linear-gradient(180deg, transparent 0, #000 90px);
+-  /* elfenben hela vägen, och en kort varm förankring (ca 44 px) som
+-     slutar nära footerns oliv -- tydlig kapitelgräns utan skugglinje. */
+-  background: linear-gradient(180deg, var(--hz8-co-faq) 0, var(--hz8-co-faq) calc(100% - 40px), #ddd5c0 calc(100% - 24px), #9d9878 calc(100% - 8px), #5d6247 100%);
++  background: var(--hz8-co-faq);
+ }
+ html[data-hz8-page="home"] .hz8-faq__card { box-shadow: var(--hz8-co-shadow-card); }
+ html[data-hz8-page="home"] .hz8-footer { position: relative; }

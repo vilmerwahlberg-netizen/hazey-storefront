@@ -77,9 +77,13 @@
       ["Hur betalar jag?", "Du betalar tryggt och enkelt med Swish direkt i kassan."],
       ["Kan jag ångra mitt köp eller returnera en vara?", 'Kontakta oss på <a href="mailto:Hej@hazey.se">Hej@hazey.se</a> så hjälper vi dig. Detaljer om ångerrätt och retur hittar du i våra <a href="/sv/page/kop-och-leveransvillkor">köp- och leveransvillkor</a>.']
     ];
-    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title">Har du frågor?</h2><p class="hz8-faq__text">Kontakta vår kundtjänst så får du snabbt och personligt svar.</p><p class="hz8-faq__links"><a href="/sv/page/kontakt">Kontakta oss</a><a href="/sv/page/faq">Alla vanliga frågor</a></p></div><div class="hz8-faq__list">' +
+    /* Ordning (2026-12-04): rubrik -> frågor -> vägen vidare, så att
+       mobilen visar svaren direkt under rubriken. Hela FAQ-sidan är
+       huvudvägen (pil), kundtjänst sekundär. */
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+    wrapper.innerHTML = '<section class="hz8-home__section hz8-faq" aria-labelledby="hz8-faq-title"><div class="hz8-faq__intro"><p class="hz8-faq__kicker">Vanliga frågor</p><h2 class="hz8-faq__title" id="hz8-faq-title"><span class="hz8-faq__t-wide">Har du frågor?</span><span class="hz8-faq__t-narrow">Vanliga frågor</span></h2></div><div class="hz8-faq__list">' +
       FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><div class="hz8-faq__a"><p>' + f[1] + '</p></div></details>'; }).join("") +
-      '</div></section>'
+      '</div><div class="hz8-faq__more"><a class="hz8-faq__all" href="' + window.HZ8.esc(window.HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor' + ARROW + '</a><p class="hz8-faq__text"><span class="hz8-faq__help">Kontakta vår kundtjänst så får du snabbt och personligt svar. </span><a href="' + window.HZ8.esc(window.HZ8.link("/sv/page/kontakt")) + '">Kontakta oss</a></p></div></section>'
       /* Footer kompletterad (2026-09-25) med innehåll som redan finns på
          Theme 6/livesajten (hämtat READ-ONLY från https://hazeyse.
          nyehandel.se/, inget ändrat där) -- ansvarstext, utökad

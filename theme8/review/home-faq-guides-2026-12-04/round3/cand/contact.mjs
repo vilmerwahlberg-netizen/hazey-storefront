@@ -1,0 +1,8 @@
+import { chromium } from "playwright"; import fs from "node:fs"; import path from "node:path";
+const A = "/Users/wahlberg/HZY/hemsidor/hazey-storefront-home-bestsellers/theme8/assets/", I = "/Users/wahlberg/HZY/design/homepage-bc-direction-2026-11-12/implementation-assets-2026-12-02/";
+const files = [A+"knowledge-thcb/umbel-coast-1100.webp", A+"landing-thcx/plaster-leaf-900.webp", A+"landing-thcx/olive-branch-768.webp", I+"olive-canopy-v1.webp", A+"landing-thcx/coast-editorial-900.webp", A+"landing-engangsvape/coast-boardwalk-900.webp", A+"category-vapes-hero-2026-10/category-vapes-sunset-v4-1512.webp", A+"knowledge-hub/kustljus-1100.webp", A+"hero-venice-background.webp", A+"knowledge-hhc/coast-slope-932.webp", A+"knowledge-thch/olive-plaster-960.webp", A+"service-coast-desktop-v1.webp"];
+const html = files.map(f => '<figure><img src="data:image/webp;base64,' + fs.readFileSync(f).toString("base64") + '"><figcaption>' + f.replace(A, "assets/").replace(I, "impl-assets/") + '</figcaption></figure>').join("");
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1500, height: 800 } });
+await p.setContent('<style>body{margin:0;padding:14px;background:#222;color:#eee;font:13px Arial;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0}img{width:100%;height:200px;object-fit:cover;display:block}</style>' + html);
+await p.waitForTimeout(800); await p.screenshot({ path: "/Users/wahlberg/HZY/hemsidor/hazey-storefront-home-bestsellers/theme8/review/home-faq-guides-2026-12-04/round3/cand/all-candidates.png", fullPage: true });
+const dims = await p.evaluate(() => [...document.images].map(i => i.naturalWidth + "x" + i.naturalHeight)); console.log(dims.join(" ")); await b.close();
