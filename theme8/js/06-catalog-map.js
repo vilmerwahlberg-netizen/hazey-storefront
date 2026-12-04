@@ -55,9 +55,7 @@
     { name: "THCbA", hub: "thcba" },
     /* Core-familjen = WooCommerce "Hero Vapes" (Core-vapen, High Life,
        El Gringo). Den gamla /core-kategorin är tom. */
-    /* TASK 26k: High Life buds (high-life-buds) listas inte i headern men
-       är familjens buds-kategori (high-life-hash kommer från headern). */
-    { name: "Core", attr: "Core", hub: "hero-vapes", extra: { buds: "high-life-buds" } },
+    { name: "Core", attr: "Core", hub: "hero-vapes" },
     /* D10 = Magic Farmers egen formula, egen serie (d10-1 = importerad
        "D10"). Aldrig 10-OH-THC: den gamla 10-oh-thc-kopplingen är borttagen. */
     { name: "D10", hub: "d10-1" },

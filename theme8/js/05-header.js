@@ -338,38 +338,17 @@
           heading: "SERIER",
           links: [
             { label: "Magic Sauce", href: "https://hazeyse.nyehandel.se/sv/categories/ms-buds" },
-            /* THCbA/Core/D10: research hittade INGEN egen buds-
-               destination för något av dessa tre (varken kategorisida
-               eller Serie-filtervärde -- Buds egna Serie-facett
-               innehåller bara Nano11 och Magic Sauce). D10 och THCbA
-               visas ändå (uppdraget kräver att de finns under Buds
-               även om ofullständiga) som "kommer snart". Core
-               utelämnas INTE heller (samma minimilista), samma status. */
-            /* TASK 17: Core-familjens buds (High Life) är bara sökbara i
-               WooCommerce (high-life-buds visar inga egna produkter) --
-               ägarbeslut, ingen länk tills de listas. D10 buds: d10-buds. */
-            { label: "THCbA", href: null },
-            { label: "Core", href: null },
-            { label: "D10", href: "https://hazeyse.nyehandel.se/sv/categories/d10-buds" },
-            { label: "Nano11", href: "https://hazeyse.nyehandel.se/sv/categories/nano11-blommor" },
-            /* Extra aktiva serier/cannabinoider hittade utöver
-               minimilistan -- båda egna kategorisidor, verifierade live. */
-            { label: "HHCPM", href: "https://hazeyse.nyehandel.se/sv/categories/hhcpm-blommor" },
-            { label: "THCNM", href: "https://hazeyse.nyehandel.se/sv/categories/thcnm-blommor" }
+            { label: "Core", href: "/sv/categories/high-life-buds" },
+            { label: "D10", href: "/sv/categories/d10-buds" },
+            { label: "Nano11", href: "/sv/categories/nano11-blommor" }
           ]
         },
         {
           heading: "FORMAT",
           links: [
             { label: "Buds/Blommor", href: "https://hazeyse.nyehandel.se/sv/categories/blommor-buds" },
-            /* Pre-rolls: finns nu (Magic Sauce, Nano11, CBD), men varken
-               WooCommerce eller Nyehandel har en pre-roll-kategori --
-               adminåtgärd (ADMIN-CATEGORY-ACTIONS.md), ingen gissad länk. */
-            { label: "Pre-rolls", href: null }
-            /* Flerpack/Bundles: uppdraget bad om detta ENDAST "om en
-               riktig aktiv destination finns" -- ingen hittades, så
-               utelämnas helt (villkorad, till skillnad från D10/THCbA
-               som uttryckligen ska finnas kvar oavsett). */
+            { label: "Pre-rolls – Magic Sauce", href: "/sv/categories/magic-sauce#magic-sauce-prerolls" },
+            { label: "Pre-rolls – Nano-11", href: "/sv/categories/nano-11#nano-11-prerolls" }
           ]
         }
       ],
@@ -394,16 +373,8 @@
                Serie-filtret finns inte längre. Core-familjens hasch (High Life + El
                Gringo) = high-life-hash, D10 = d10-hash. */
             { label: "Magic Sauce", href: "https://hazeyse.nyehandel.se/sv/categories/ms-hash" },
-            { label: "THCbA", href: null },
-            { label: "Core", href: "https://hazeyse.nyehandel.se/sv/categories/high-life-hash" },
-            { label: "D10", href: "https://hazeyse.nyehandel.se/sv/categories/d10-hash" },
-            /* Extra: THCNM har en egen hasch-kategorisida (thcnm-hash,
-               4 produkter) -- verifierad live. Nano11/Nano-11
-               UTELÄMNAS helt här (inte "kommer snart") -- uppdraget
-               bad om Nano11 under Hasch bara "om serien har aktuella
-               haschprodukter", och ingen sådan destination hittades
-               (Hasch egen Serie-facett innehåller bara Magic Sauce). */
-            { label: "THCNM", href: "https://hazeyse.nyehandel.se/sv/categories/thcnm-hash" }
+            { label: "Core", href: "/sv/categories/high-life-hash" },
+            { label: "D10", href: "/sv/categories/d10-hash" }
           ]
         }
         /* Inget eget Format-behov hittat under Hasch -- research fann
@@ -431,10 +402,6 @@
     },
     cbd: {
       groups: [
-        /* KORRIGERING 2026-09-24: föregående version hade CBD/CBG
-           helt utelämnade. Uppdraget kräver nu uttryckligen att alla
-           tre (CBD/CBG/CBN) visas -- CBG som "kommer snart" om ingen
-           destination finns, ALDRIG helt dold. */
         {
           heading: "CANNABINOIDER",
           links: [
@@ -446,11 +413,6 @@
             /* TASK 17: en riktig CBD-kategori finns nu (cbd, WooCommerce
                "CBD"); h4cbd är H4CBD-familjen. */
             { label: "CBD", href: "https://hazeyse.nyehandel.se/sv/categories/cbd" },
-            /* CBG: research bekräftade NOLL produkter/kategorier för
-               CBG någonstans i sortimentet. Visas ändå (uppdragets
-               minimilista är ovillkorad för CBD/CBG/CBN) som
-               "kommer snart", inte dold. */
-            { label: "CBG", href: null },
             { label: "CBN", href: "https://hazeyse.nyehandel.se/sv/categories/cbn" }
           ]
         },
@@ -466,19 +428,8 @@
             /* h4cbd-hasch: enda produkten där är en riktig, verifierad
                bästsäljare ("Hash – H4CBD 20% + CBN 20% – H-Bomb"). */
             { label: "Hasch", href: "https://hazeyse.nyehandel.se/sv/categories/h4cbd-hasch" },
-            /* Pre-rolls finns inte alls i sortimentet (se Buds-
-               kommentaren ovan) -- gäller alla format, inklusive CBD. */
-            { label: "Pre-rolls", href: null },
-            /* KORRIGERING: tidigare pekade detta på "cbd-group", en
-               2-produkters VARUMÄRKES-sida (bekräftat i Vapes egen
-               Varumärke-filterfacett), inte en CBD-vapes-kategori.
-               Rätt destination är "h4cbd-vape" (18 produkter). */
-            /* TASK 17: importerad CBD Vapes (cbd-vapes, inkl. 1+1 ml). */
-            { label: "Vapes", href: "https://hazeyse.nyehandel.se/sv/categories/cbd-vapes" },
-            /* Riktiga CBD-carts-produkter existerar (t.ex. "Cart - CBD
-               60% - Tatra Hemp"), men ingen egen, filtrerad
-               kategorisida hittades för dem. */
-            { label: "Carts", href: null }
+            { label: "Pre-rolls", href: "/sv/categories/cbd#cbd-prerolls" },
+            { label: "Vapes", href: "/sv/categories/cbd-vapes" }
           ]
         }
       ],
@@ -577,18 +528,6 @@
     return '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
-  /* Länkar utan bekräftad destination (href:null) renderas som INAKTIV
-     text, inte klickbara och inte href="#" -- uppdraget förbjuder
-     uttryckligen båda. En liten "(kommer snart)"-etikett gör det
-     tydligt att det INTE är ett fel, bara ännu inte kopplat. */
-  function renderDropdownLink(link, listClass) {
-    if (!link.href) {
-      return '<li><span class="' + listClass + '__missing" aria-disabled="true">'
-        + link.label + ' <em>(kommer snart)</em></span></li>';
-    }
-    return '<li><a href="' + (link.navHref || link.href) + '">' + link.label + '</a></li>';
-  }
-
   function renderProductCard(product, variant) {
     if (!product || !product.name) return "";
     var cls = variant === "mobile" ? "hz8-mobile-accordion__product" : "hz8-dropdown__product";
@@ -632,11 +571,14 @@
     var listClass = variant === "mobile" ? "hz8-mobile-accordion__list" : "hz8-dropdown__list";
     var ctaClass = variant === "mobile" ? "hz8-mobile-accordion__cta" : "hz8-dropdown__cta";
     var groupsHtml = content.groups.map(function (group) {
-      if (!group.links.length) return "";
+      var links = group.links.filter(function (link) { return !!link.href; });
+      if (!links.length) return "";
       return '<div class="' + groupClass + '">'
         + '<h3 class="' + headingClass + '">' + group.heading + '</h3>'
         + '<ul class="' + listClass + '">'
-        + group.links.map(function (l) { return renderDropdownLink(l, listClass); }).join("")
+        + links.map(function (l) {
+          return '<li><a href="' + (l.navHref || l.href) + '">' + l.label + '</a></li>';
+        }).join("")
         + '</ul>'
         + '</div>';
     }).join("");
