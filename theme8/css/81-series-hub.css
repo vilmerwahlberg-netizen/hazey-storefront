@@ -283,7 +283,7 @@ html.hz8.hz8-sh-masthead[data-hz8-page="category"] #store-main .hz8-sh-hero {
   grid-column: 1 / -1;
   grid-row: 1 / 5;
 }
-html.hz8.hz8-sh-masthead .hz8-sh-hero__inner {
+html.hz8:is(.hz8-sh-masthead, .hz8-sh-category-hub) .hz8-sh-hero__inner {
   padding-top: max(var(--sh-top, 104px), calc(var(--hz8-header-reserve, 80px) + 24px));
 }
 html.hz8-sh-masthead .hz8-sh-hero__lead {
@@ -296,7 +296,7 @@ html.hz8-sh-masthead :is(.hz8-sh-hero__lead, .hz8-sh-hero__count):empty { displa
 html.hz8-sh-masthead #hz8-sh-category-products { scroll-margin-top: calc(var(--hz8-header-reserve, 80px) + 18px); }
 @media (max-width: 767px) {
   html.hz8.hz8-sh-masthead[data-hz8-page="category"] #store-main .hz8-sh-hero { --hz8-content: calc(100% - 32px); }
-  html.hz8.hz8-sh-masthead .hz8-sh-hero__inner {
+  html.hz8:is(.hz8-sh-masthead, .hz8-sh-category-hub) .hz8-sh-hero__inner {
     padding-top: max(var(--sh-top, 88px), calc(var(--hz8-header-reserve, 72px) + 16px));
   }
 }

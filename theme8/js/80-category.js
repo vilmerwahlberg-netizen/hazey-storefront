@@ -3907,9 +3907,12 @@
     /* Portalen (Hybrid C) slutar med formatvägar, kategoritext och footer
        -- inget kundserviceband. */
     if (!isPortal(ctx)) buildGuide(root, h1Text);
-    if (ctx && ctx.type === "series-hub" && HZ8.seriesHub) HZ8.seriesHub(root, ctx, h1Text);
-    else if (!isPilot(ctx) && !sfMode) buildPopular(root, h1Text);
-    if (HZ8.categorySeriesHero) HZ8.categorySeriesHero(root);
+    var categoryHub = HZ8.categorySeriesHub && HZ8.categorySeriesHub(root, ctx);
+    if (!categoryHub) {
+      if (ctx && ctx.type === "series-hub" && HZ8.seriesHub) HZ8.seriesHub(root, ctx, h1Text);
+      else if (!isPilot(ctx) && !sfMode) buildPopular(root, h1Text);
+      if (HZ8.categorySeriesHero) HZ8.categorySeriesHero(root);
+    }
 
     /* Nyehandel byter filter-URL med pushState men ritar inte om vid
        bakåt/framåt -- då laddas sidan om så att resultat och URL alltid

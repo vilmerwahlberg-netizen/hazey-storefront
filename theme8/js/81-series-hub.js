@@ -238,7 +238,8 @@
   /* ======================================================================
      Seriehubb, ny riktning (pilot). Återanvändbar komponent som styrs av
      SERIES_PILOTS -- aktiv bara för serier som har en post där (i den här
-     rundan: Magic Sauce, THCaB, THCbA, Nano-11, Core). Övriga seriehubbar använder HZ8.seriesHub ovan.
+     rundan: Magic Sauce, THCaB, THCbA, Nano-11, Core). D10 och utvalda
+     cannabinoidkategorier använder samma mall via CATEGORY_HUBS.
 
      Data (inget hårdkodat): seriens produkter = union av seriens egen hubb
      (alla sidor) och alla serie x format-routes i relationskartan,
@@ -324,8 +325,8 @@
       formats: ["vapes", "carts"],
       guide: { title: "Hitta ditt format", text: "Utforska serien efter format.", cta: "Utforska formaten" }
     },
-    /* Avsett sortiment: 5 g buds + pre-rolls. Bara format med riktiga
-       produkter visas; med ett enda format döljs guidekortet. */
+    /* Bara format med riktiga produkter visas; med ett enda format
+       döljs guidekortet. */
     "Nano-11": {
       lead: "{formats} från Nano-11-serien.",
       hero: {
@@ -337,7 +338,7 @@
         posTablet: "50% 78%",
         leadMobile: "min(21ch, 46vw)"
       },
-      formats: ["buds", "prerolls"],
+      formats: ["buds", "hasch", "prerolls"],
       guide: { title: "Upptäck serien", text: "Hela Nano-11 samlat efter format.", cta: "Se produkterna" }
     },
     /* Core-familjen: Core-vapes och familjens buds/hasch i Nyehandels
@@ -383,7 +384,13 @@
     for (var j = 0; j < FORMAT_WORDS.length; j++) if (FORMAT_WORDS[j].test.test(n)) return FORMAT_WORDS[j].key;
     return "";
   }
-  function fmtDef(key) { return FORMAT_TYPES.filter(function (f) { return f.key === key; })[0]; }
+  var CATEGORY_EXTRA_FORMATS = [
+    { key: "isolat", label: "Isolat" },
+    { key: "other", label: "Övriga produkter" }
+  ];
+  function fmtDef(key) {
+    return FORMAT_TYPES.concat(CATEGORY_EXTRA_FORMATS).filter(function (f) { return f.key === key; })[0];
+  }
   /* Delas med serie x format-mallen (80-category.js): produkttyp ur
      produktnamnet och seriens godkända formatrad ("Våra vapes i
      {s}-serien.") -- en källa, ingen andra lista. */
@@ -610,7 +617,10 @@
       card.querySelectorAll("img[alt], img[title], [aria-label]").forEach(function (el) { ["alt", "title", "aria-label"].forEach(function (a) { var v = el.getAttribute(a); if (v && v.indexOf("&amp;") !== -1) el.setAttribute(a, decode(v)); }); });
       var name = nameEl ? nameEl.textContent : "";
       if (!details.querySelector(".hz8-pcardchips")) {
-        var f = fmtDef(typeOf(name)), size = sizeOf(name);
+        var shelf = card.closest(".hz8-sh-category-hub .hz8-sh-shelf[data-sh]");
+        var f = fmtDef(shelf ? shelf.dataset.sh : typeOf(name));
+        var product = shelf && nameEl && nameEl.getAttribute("data-hz8-product");
+        var size = sizeOf(product || name);
         var chips = [f && f.one, size].filter(Boolean);
         var row = document.createElement("p");
         row.className = "hz8-pcardchips";
@@ -788,13 +798,14 @@
     window.addEventListener("resize", function () { window.requestAnimationFrame(syncPlaster); }, { passive: true });
   }
 
-  /* Dessa katalogsidor behåller sina rälsar, filter och produktgrid.
-     Alla Vapes kustmotiv är neutralt och innehåller inga produkter. */
-  var CATEGORY_SERIES_HEROES = {
-    "/sv/categories/d10-1": "Upptäck D10",
-    "/sv/categories/cbd": "Upptäck CBD",
-    "/sv/categories/h4cbd": "Upptäck H4CBD",
-    "/sv/categories/cbn": "Upptäck CBN"
+  /* Hubbar som återanvänder Alla Vapes produktfria kustmotiv. CBD:s
+     budskategori bekräftar även medlemskap för produkter utan typ i namn
+     eller länk. Den ger inga extra produkter till CBD-hubbens sortiment. */
+  var CATEGORY_HUBS = {
+    "/sv/categories/d10-1": { name: "D10" },
+    "/sv/categories/cbd": { name: "CBD", buds: "/sv/categories/cbd-buds-1" },
+    "/sv/categories/h4cbd": { name: "H4CBD" },
+    "/sv/categories/cbn": { name: "CBN" }
   };
   var COAST_HERO = {
     dir: "category-vapes-hero-2026-10/",
@@ -805,9 +816,65 @@
     posMobile: "50% 18%"
   };
 
+  /* Cannabinoidkategorier har ett eget verifierat sortiment men ingen
+     serie i relationskartan. Utgå bara från deras egna produktkort.
+     Typen på en verklig variant går före grundproduktens etikett. */
+  function categoryUnion(series, config) {
+    return Promise.all([
+      allPages(series.hub),
+      config.buds ? allPages(config.buds) : []
+    ]).then(function (lists) {
+      var seen = {}, buds = {};
+      (lists[1] || []).forEach(function (c) { buds[productPath(c.html)] = true; });
+      var base = (lists[0] || []).filter(function (card) {
+        var path = productPath(card.html);
+        if (!validCard(card) || seen[path]) return false;
+        seen[path] = true;
+        return true;
+      });
+      return HZ8.variantCards.expand(base).then(function (cards) {
+        var byFormat = {};
+        cards.forEach(function (card) {
+          var path = card.path || productPath(card.html);
+          var name = card.product || cardName(card.html);
+          var slug = path.split("/").pop();
+          var key = (card.variant && card.variant.format) || typeOf(name) || typeOf(slug);
+          if (!key && /\b(isolat|isolate)\b/i.test(name + " " + slug)) key = "isolat";
+          if (!key) key = buds[path] ? "buds" : "other";
+          (byFormat[key] = byFormat[key] || []).push(card);
+        });
+        Object.keys(byFormat).forEach(function (key) { byFormat[key] = HZ8.variantCards.settle(byFormat[key], ""); });
+        return { byFormat: byFormat, hubSet: seen, total: cards.length };
+      });
+    });
+  }
+
+  HZ8.categorySeriesHub = function (root, ctx) {
+    var path = location.pathname.replace(/\/$/, "");
+    var config = CATEGORY_HUBS[path];
+    if (!config) return false;
+    var search = new URLSearchParams(location.search);
+    if (!["filters", "sort", "page"].some(function (key) { return search.has(key); })) {
+      var existing = ctx && ctx.type === "series-hub" && ctx.series;
+      var series = existing || { name: config.name, hub: path, routes: {} };
+      seriesHubPilot(root, series, {
+        hero: COAST_HERO,
+        lead: "{formats} i kategorin " + config.name + ".",
+        guide: { title: "Upptäck " + config.name, text: "Se sortimentet efter format.", cta: "Utforska formaten" },
+        formats: FORMAT_TYPES.concat(CATEGORY_EXTRA_FORMATS).map(function (f) { return f.key; }),
+        categoryHub: true,
+        nativeCategory: existing ? null : config
+      });
+      return true;
+    }
+    return false;
+  };
+
+  /* Befintliga filter-, sorterings- och sidlänkar visar fortfarande
+     Nyehandels riktiga resultat med samma fristående hero. */
   HZ8.categorySeriesHero = function (root) {
-    var title = CATEGORY_SERIES_HEROES[location.pathname.replace(/\/$/, "")];
-    if (!title) return;
+    var config = CATEGORY_HUBS[location.pathname.replace(/\/$/, "")];
+    if (!config) return;
     var catalog = root.querySelector(".hz8-hub") || document.getElementById("category-products");
     if (!catalog) return;
     if (!catalog.id) catalog.id = "hz8-sh-category-products";
@@ -815,7 +882,7 @@
     var hero = shHero(root, {
       hero: COAST_HERO,
       lead: originalLead ? originalLead.textContent.trim() : "",
-      guide: { title: title, text: "Se sortimentet i den här kategorin.", cta: "Visa produkterna", href: "#" + catalog.id }
+      guide: { title: "Upptäck " + config.name, text: "Se sortimentet i den här kategorin.", cta: "Visa produkterna", href: "#" + catalog.id }
     });
     document.documentElement.classList.add("hz8-sh-masthead");
     root.insertBefore(hero, root.firstChild);
@@ -830,10 +897,10 @@
     });
   };
 
-  function seriesHubPilot(root, ctx, cfg) {
-    var series = ctx.series;
+  function seriesHubPilot(root, series, cfg) {
     var html = document.documentElement;
     html.classList.add("hz8-sh-pilot");
+    if (cfg.categoryHub) html.classList.add("hz8-sh-category-hub");
     var isMagicSauce = series.name === "Magic Sauce";
     html.classList.toggle("hz8-sh-magic-sauce", isMagicSauce);
     HZ8.cardLabels = {
@@ -884,13 +951,26 @@
 
     fitSeriesHero(hero);
 
+    function showNativeCatalog() {
+      if (!cfg.categoryHub || !document.getElementById("category-products")) return false;
+      html.classList.add("hz8-hub-grid-open");
+      shelves.remove();
+      nav.remove();
+      hero.querySelector(".hz8-sh-guide").hidden = true;
+      hero.querySelector(".hz8-sh-hero__lead").textContent = "";
+      return true;
+    }
+
     var stock = null;
-    seriesUnion(series).then(function (u) {
+    var assortment = cfg.nativeCategory ? categoryUnion(series, cfg.nativeCategory) : seriesUnion(series);
+    assortment.then(function (u) {
       shelves.removeAttribute("aria-busy");
       shelves.classList.remove("is-loading");
+      if (u.failed && showNativeCatalog()) return;
       var keys = cfg.formats.filter(function (k) { return (u.byFormat[k] || []).length; });
       var count = hero.querySelector(".hz8-sh-hero__count");
       if (!keys.length) {
+        if (showNativeCatalog()) return;
         shelves.innerHTML = '<p class="hz8-state hz8-state--error">Produkterna kunde inte laddas just nu. <a href="' + HZ8.esc(HZ8.link(series.hub || location.pathname)) + '">Ladda om sidan</a></p>';
         nav.hidden = true;
         return;
@@ -917,12 +997,12 @@
           title: series.name + " " + f.label,
           href: route ? HZ8.link(route) : null,
           cards: u.byFormat[k],
-          limit: 30,
+          limit: cfg.nativeCategory ? u.byFormat[k].length : 30,
           eager: true
         });
         rail.setAttribute("data-sh", k);
         var t = rail.querySelector(".hz8-prail__title");
-        if (t && f.sub) t.insertAdjacentHTML("afterend", '<p class="hz8-sh-shelf__sub">' + HZ8.esc(f.sub.replace("{s}", series.name)) + "</p>");
+        if (t && f.sub && !cfg.nativeCategory) t.insertAdjacentHTML("afterend", '<p class="hz8-sh-shelf__sub">' + HZ8.esc(f.sub.replace("{s}", series.name)) + "</p>");
         shelves.appendChild(rail);
         (cfg.siblings || []).filter(function (sb) { return sb.format === k && siblingOn(sb, "hub"); }).forEach(function (sb) {
           var slot = document.createElement("div");
@@ -950,6 +1030,7 @@
     }).catch(function () {
       shelves.removeAttribute("aria-busy");
       shelves.classList.remove("is-loading");
+      if (showNativeCatalog()) return;
       shelves.innerHTML = '<p class="hz8-state hz8-state--error">Produkterna kunde inte laddas just nu.</p>';
     });
 
@@ -1037,7 +1118,7 @@
 
   HZ8.seriesHub = function (root, ctx) {
     var series = ctx.series;
-    if (SERIES_PILOTS[series.name]) { seriesHubPilot(root, ctx, SERIES_PILOTS[series.name]); return; }
+    if (SERIES_PILOTS[series.name]) { seriesHubPilot(root, series, SERIES_PILOTS[series.name]); return; }
     var map = HZ8.catalog.build();
     document.documentElement.classList.add("hz8-series-hub");
     /* Masthead: kategoritoppen (80-category.js) i seriens mörka uttryck;
