@@ -109,7 +109,51 @@
     return "other";
   }
 
+  /* ---- Designerns hjälpklasser även på aktivt tema (2026-12-09) ----
+     Nyehandel skriver ut hjälpklasserna nedan BARA när sidan visas i
+     temadesignerns förhandsvisning (?preview=). På det publicerade
+     temat saknas de, fast markupen i övrigt är densamma (jämfört
+     2026-12-09 på start-, kategori-, mall-, produkt-, sök-, sid- och
+     bloggsidor). Theme 8:s CSS/JS använder flera av dem, t.ex.
+     .designer-category som fäste för serie x format-gridet och
+     .designer-breadcrumbs för brödsmulorna. Här sätts samma klasser på
+     samma element utan preview, före modulerna och synkront efter varje
+     omritning. I förhandsvisningen finns de redan och inget ändras. */
+  var DESIGNER_HOOKS = [
+    ["#store-header .topbar", "designer-topbar"],
+    ["#store-header .brand", "header-logo"],
+    ["#store-header #search-container", "header-search"],
+    ["#store-header .main .right .actions", "account-basket"],
+    ["#store-header nav.navbar", "main-navbar"],
+    ["#store-main > div:not(#skip-to-main-content)", "designer-breadcrumbs"]
+  ];
+  function designerHooks() {
+    DESIGNER_HOOKS.forEach(function (hook) {
+      var el = document.querySelector(hook[0]);
+      if (el && !el.classList.contains(hook[1])) el.classList.add(hook[1]);
+    });
+    /* Kategorins produktblock: standardblocket (config) heter
+       .designer-category, en mallkomponent (t.ex. Alla produkter) heter
+       .category-content. Utan preview skiljer bara placeringen dem åt
+       efter Vue: mallkomponenten följs av fler mallsektioner, standard-
+       blocket är sist (stämde på alla 51 kategorier 2026-12-09). Theme 8:s
+       egna inlagda sektioner (hz8-*) räknas inte. */
+    var cat = document.querySelector("#skip-to-main-content > div.container");
+    if (cat && !cat.classList.contains("designer-category") && !cat.classList.contains("category-content")) {
+      var next = cat.nextElementSibling;
+      while (next && /(^|\s)hz8-/.test(next.className || "")) next = next.nextElementSibling;
+      cat.classList.add(next || cat.hasAttribute("style") ? "category-content" : "designer-category");
+    }
+  }
+  function watchDesignerHooks() {
+    designerHooks();
+    if (/[?&]preview=/.test(location.search) || !window.MutationObserver) return;
+    var root = document.getElementById("store-instance") || document.body;
+    new MutationObserver(designerHooks).observe(root, { childList: true, subtree: true });
+  }
+
   function boot() {
+    watchDesignerHooks();
     html.classList.add("hz8-settling");
     window.setTimeout(function () { reveal("cap"); }, READY_CAP);
     var homepageRoot = first(HOME_SELECTORS);
