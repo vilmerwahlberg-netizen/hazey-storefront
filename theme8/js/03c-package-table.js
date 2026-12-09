@@ -41,13 +41,14 @@
       { kind: "strain", qty: 5, packageId: 271, route: "/sv/products/d10-2ml-5-pack-blandbart", verified: true, display: "upsell" }
     ] },
     /* TASK 26: 5 g-familjebaser (en bas per familj, strains som varianter,
-       blandning bara inom familjen). Alla baser och paket är UTKAST i
-       Nyehandel: product/state och paketsidan svarar inte förrän de
-       aktiveras, och då visas inget paketval (loadPackages ger null).
-       Korgtestade med tillfälligt lager 2026-11-17/24 och 2026-12-01
-       (5g-variant-migration-2026-11/pilot/klart/RESULTAT.md). Paketpriser
-       läses från Nyehandel; inga belopp hårdkodas här. Lagerdrag vid en
-       faktisk paketorder är INTE provat. */
+       blandning bara inom familjen). Skarp övergång 2026-12-09: saldot är
+       flyttat från de fristående 5 g-produkterna till basernas varianter,
+       de gamla är inaktiva och 278-289 är aktiva ("Sökbar" av). El Gringo
+       (148) är fristående, annan blend. Se review/5g-overgang-2026-12-09/.
+       Paketpriser läses från Nyehandel; inga belopp hårdkodas här.
+       Servern spärrar inte samma strain på fler platser än lagret --
+       HZ8.packageStock är spärren i Theme 8. Lagerdrag vid en faktisk
+       paketorder är INTE provat. */
     278: { home: "/sv/products/magic-sauce-50-5g", label: "Magic Sauce 50\u00a0% 5\u00a0g", packs: [
       { kind: "strain", qty: 3, packageId: 279, route: "/sv/products/magic-sauce-50-5g-3-pack-blandbart", verified: true, display: "upsell" },
       { kind: "strain", qty: 5, packageId: 280, route: "/sv/products/magic-sauce-50-5g-5-pack-blandbart", verified: true, display: "upsell" }
