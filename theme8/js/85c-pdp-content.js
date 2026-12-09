@@ -387,12 +387,14 @@
          hazey.se, men de flesta pekade på FEL strain (t.ex. La Chupacabra
          -> Samurai Jacks rapport). Här står bara de sju filer vars filnamn
          är strainens eget, kontrollerade 2026-12-09 (HTTP 200,
-         application/pdf). Innehållet (datum, batch, format) är inte
-         granskat här -- se RAPPORT.md. Ytan visar bara dokument vars strain
+         application/pdf). Innehållet lästes 2026-12-09
+         (5g-utrullning-2026-12/RAPPORT.md): provnamnet är strainens
+         ("Samourai Jack" i rapporten), provtyp blomma, Cannabis Analysis,
+         ett batchnummer per rapport. Fem av sju anger inget MS-värde. Ytan visar bara dokument vars strain
          finns bland basens varianter. */
       analysis: {
         h: "Labbrapporter",
-        text: "Det här är de {docs} labbrapporter (PDF) som finns för Magic Sauce 50\u00a0% och är namngivna efter strain. Varje rapport gäller den strain den heter.",
+        text: "Det här är de {docs} labbrapporter (PDF) som finns för Magic Sauce 50\u00a0% – 5\u00a0g. Varje rapport är märkt med strainens namn och ett batchnummer och gäller den batch som analyserades.",
         docs: [
           { strain: "Yoda Ice Cream", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Yoda-Ice-Cream-50-MS_1160_A7W3N6C4.pdf" },
           { strain: "Gorilla Cookies", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Gorilla-Cookies-50-MS_1160_F6D1R5Y1.pdf" },
@@ -441,7 +443,240 @@
         sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
         preferBrand: true,
         exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        /* Pre-rolls och isolat ligger också i buds-kategorin men hör inte
+           till rubriken: bara kort med formatet buds eller hasch. */
+        formats: ["buds", "hasch"],
         all: { href: "/sv/categories/blommor-buds", label: "Alla buds" },
+        limit: 10
+      },
+      reviews: { h: "Kundomdömen" }
+    },
+    /* 7 % Nano11 – 5 g (Tatra Hemp). Basens text: två meningar. Labbrapport:
+       ingen. De gamla Woo-texterna länkade samma PDF (A14589, DEST1) från
+       alla strains; den är ett namnlöst destillattest (SFP, 2025-10) utan
+       strain och används inte här. */
+    281: {
+      trust: "terms",
+      summary: {
+        h: "Vad är 7\u00a0% Nano11?",
+        text: "7\u00a0% Nano11 – 5\u00a0g är en serie från {brand} i påsar om 5\u00a0g, i {count} strains: {formatcount}. Välj en strain eller blanda fritt i ett paket i köpdelen ovan."
+      },
+      cues: ["formats", "size", "brand", "strains"],
+      strains: {
+        h: "Strains och analys",
+        lead: "Alla strains i 7\u00a0% Nano11 – 5\u00a0g. Välj en för att gå till köpdelen.",
+        formats: true
+      },
+      analysis: {
+        h: "Labbrapporter",
+        none: "Det finns ingen labbrapport för 7\u00a0% Nano11 – 5\u00a0g på sidan just nu.",
+        docs: []
+      },
+      chapter: {
+        h: "Om 7\u00a0% Nano11 – 5\u00a0g",
+        specsH: "Specifikationer",
+        fullH: "Full produktinformation",
+        fullNote: "Produkttexten i butiken",
+        image: { desktop: "knowledge-hub/kustljus-1100.webp", mobile: "knowledge-hub/kustljus-band-932.webp", w: 1100, h: 619 },
+        blocks: [
+          { col: "a", h: "Buds och hasch i samma serie", text: "7\u00a0% Nano11 – 5\u00a0g finns som buds och hasch: {formatcount}. Formatet står vid varje strain, både här och i köpdelen. {?unitline}{?fmtprices}" },
+          { col: "a", h: "Så fungerar blandpaketen", text: "Välj 3-pack eller 5-pack och sedan en strain för varje plats. Du kan blanda buds och hasch och välja samma strain flera gånger så länge lagret räcker. Strains från andra serier ingår inte. Paketet hamnar som en rad i varukorgen med dina val. {?packprices}" }
+        ],
+        sections: []
+      },
+      specs: [],
+      specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
+      faq: {
+        h: "Vanliga frågor om 7\u00a0% Nano11 – 5\u00a0g",
+        items: [
+          { q: "Vilka strains finns i 7\u00a0% Nano11 – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
+          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i 7\u00a0% Nano11 – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
+          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
+          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
+          { q: "Finns det labbrapporter för 7\u00a0% Nano11 – 5\u00a0g?", a: "{analysis}" },
+          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
+        ]
+      },
+      more: {
+        h: "Upptäck fler buds och hasch",
+        sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
+        preferBrand: true,
+        exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        formats: ["buds", "hasch"],
+        all: { href: "/sv/categories/blommor-buds", label: "Alla buds" },
+        limit: 10
+      },
+      reviews: { h: "Kundomdömen" }
+    },
+    /* D10 – 5 g (Magic Farmers). Labbrapporter: de åtta COA-filer som de
+       gamla Woo-produkterna länkade, en per strain. Lästa 2026-12-09:
+       provnamn = strain, buds "Hemp Flowers" ~50 % D10, hasch "Hemp
+       Extract" ~60 % D10 (Cannabis Analysis). 50/60 % står också i basens
+       produkttext. Ingen Magic Farmers-copy här (bara {brand}). */
+    284: {
+      trust: "terms",
+      summary: {
+        h: "Vad är D10 – 5\u00a0g?",
+        text: "D10 – 5\u00a0g är en serie från {brand} i påsar om 5\u00a0g, i {count} strains: {formatcount}. Välj en strain eller blanda fritt i ett paket i köpdelen ovan."
+      },
+      cues: ["formats", "size", "brand", "strains"],
+      strains: {
+        h: "Strains och analys",
+        lead: "Alla strains i D10 – 5\u00a0g. Välj en för att gå till köpdelen.",
+        formats: true
+      },
+      analysis: {
+        h: "Labbrapporter",
+        text: "Det här är de {docs} labbrapporter (PDF) som finns för D10 – 5\u00a0g. Varje rapport är märkt med strainens namn och ett batchnummer och gäller den batch som analyserades.",
+        docs: [
+          { strain: "Cosmic Trip", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Cosmic-Trip-50-D10_1190_R8A0Z6V9.pdf" },
+          { strain: "Porn Star OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Porn-Star-OG-50-D10_1190_D7X9L1S8.pdf" },
+          { strain: "Skywalker OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Skywalker-OG-50-D10_1190_U2M4T5N3.pdf" },
+          { strain: "White Widow", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_White-Widow-50-D10_1190_I3W6L1C2.pdf" },
+          { strain: "Blue Diamond", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Blue-Diamond-60-D10_1194_T8Y0M7A3.pdf" },
+          { strain: "Purple Storm", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Purple-Storm-60-D10_1194_D5M4I1N6.pdf" },
+          { strain: "Rosinella", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Rosinella-60-D10_1190_M7L5P0D2.pdf" },
+          { strain: "Silk Road", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Silk-Road-60-D10_1194_U3S8V1L4.pdf" }
+        ]
+      },
+      chapter: {
+        h: "Om D10 – 5\u00a0g",
+        specsH: "Specifikationer",
+        fullH: "Full produktinformation",
+        fullNote: "Produkttexten i butiken",
+        image: { desktop: "knowledge-hub/kustljus-1100.webp", mobile: "knowledge-hub/kustljus-band-932.webp", w: 1100, h: 619 },
+        blocks: [
+          { col: "a", h: "Buds och hasch i samma serie", text: "D10 – 5\u00a0g finns som buds och hasch: {formatcount}. Enligt produktbeskrivningen har buds 50\u00a0% D10 och hasch 60\u00a0% D10. Formatet står vid varje strain, både här och i köpdelen. {?unitline}{?fmtprices}" },
+          { col: "a", h: "Så fungerar blandpaketen", text: "Välj 3-pack eller 5-pack och sedan en strain för varje plats. Du kan blanda buds och hasch och välja samma strain flera gånger så länge lagret räcker. Strains från andra serier ingår inte. Paketet hamnar som en rad i varukorgen med dina val. {?packprices}" }
+        ],
+        sections: []
+      },
+      specs: [],
+      specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
+      faq: {
+        h: "Vanliga frågor om D10 – 5\u00a0g",
+        items: [
+          { q: "Vilka strains finns i D10 – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
+          { q: "Vad är D10?", a: "Enligt produktbeskrivningen är D10 Magic Farmers namn på sin egen cannabinoidformula och inte samma sak som delta-10-THC." },
+          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i D10 – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
+          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
+          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
+          { q: "Finns det labbrapporter för D10 – 5\u00a0g?", a: "{analysis}" },
+          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
+        ]
+      },
+      more: {
+        h: "Upptäck fler buds och hasch",
+        sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
+        preferBrand: true,
+        exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        formats: ["buds", "hasch"],
+        all: { href: "/sv/categories/blommor-buds", label: "Alla buds" },
+        limit: 10
+      },
+      reviews: { h: "Kundomdömen" }
+    },
+    /* High Life – 5 g (Hero). Hasch och buds har olika styckpris
+       ({fmtprices}). Labbrapporter: Malaga Magic och Northern Lights
+       (PharmaHemp, 2025-12 resp. 2026-07, inget batchnummer). Rapporterna
+       nämner inte High Life-blenden -- texten säger det rakt ut. */
+    287: {
+      trust: "terms",
+      summary: {
+        h: "Vad är High Life – 5\u00a0g?",
+        text: "High Life – 5\u00a0g är en serie från {brand} i påsar om 5\u00a0g, i {count} strains: {formatcount}. Välj en strain eller blanda fritt i ett paket i köpdelen ovan."
+      },
+      cues: ["formats", "size", "brand", "strains"],
+      strains: {
+        h: "Strains och analys",
+        lead: "Alla strains i High Life – 5\u00a0g. Välj en för att gå till köpdelen.",
+        formats: true
+      },
+      analysis: {
+        h: "Labbrapporter",
+        text: "Det här är de {docs} labbrapporter (PDF) som finns för High Life – 5\u00a0g. De är märkta med strainens namn men nämner inte High Life, och redovisar naturliga cannabinoider som CBD.",
+        docs: [
+          { strain: "Malaga Magic", href: "https://www.hazey.se/wp-content/uploads/2026/07/Malaga-Magic-Hash-CoA.pdf" },
+          { strain: "Northern Lights", href: "https://www.hazey.se/wp-content/uploads/2026/07/Northern-Lights-CoA.pdf" }
+        ]
+      },
+      chapter: {
+        h: "Om High Life – 5\u00a0g",
+        specsH: "Specifikationer",
+        fullH: "Full produktinformation",
+        fullNote: "Produkttexten i butiken",
+        image: { desktop: "knowledge-hub/kustljus-1100.webp", mobile: "knowledge-hub/kustljus-band-932.webp", w: 1100, h: 619 },
+        blocks: [
+          { col: "a", h: "Buds och hasch i samma serie", text: "High Life – 5\u00a0g finns som buds och hasch: {formatcount}. Formatet står vid varje strain, både här och i köpdelen. {?unitline}{?fmtprices}" },
+          { col: "a", h: "Så fungerar blandpaketen", text: "Välj 3-pack eller 5-pack och sedan en strain för varje plats. Du kan blanda buds och hasch och välja samma strain flera gånger så länge lagret räcker. Strains från andra serier ingår inte. Paketet hamnar som en rad i varukorgen med dina val. {?packprices}" }
+        ],
+        sections: []
+      },
+      specs: [],
+      specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
+      faq: {
+        h: "Vanliga frågor om High Life – 5\u00a0g",
+        items: [
+          { q: "Vilka strains finns i High Life – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
+          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i High Life – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
+          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
+          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
+          { q: "Finns det labbrapporter för High Life – 5\u00a0g?", a: "{analysis}" },
+          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
+        ]
+      },
+      more: {
+        h: "Upptäck fler buds och hasch",
+        sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
+        preferBrand: true,
+        exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        formats: ["buds", "hasch"],
+        all: { href: "/sv/categories/blommor-buds", label: "Alla buds" },
+        limit: 10
+      },
+      reviews: { h: "Kundomdömen" }
+    },
+    /* EL Gringo – Strawberry Shortcake – 5 g (Hero): fristående produkt
+       med en variant -- ingen strainrad, inga paket. Produkttexten står
+       kvar; bara beskrivningsstycket visas öppet, påståenden om laglighet,
+       ursprung och blend ligger kvar i Full produktinformation och lyfts
+       inte till fakta eller FAQ. Ingen labbrapport finns. */
+    148: {
+      trust: "terms",
+      summary: {
+        h: "Vad är Strawberry Shortcake?",
+        text: "EL Gringo – Strawberry Shortcake är hasch från {brand}, 5\u00a0g per förpackning. Hela produkttexten finns längre ned under Full produktinformation."
+      },
+      cues: ["type", "size", "brand"],
+      analysis: {
+        h: "Labbrapporter",
+        none: "Det finns ingen labbrapport för EL Gringo – Strawberry Shortcake på sidan just nu.",
+        docs: []
+      },
+      chapter: {
+        h: "Om EL Gringo – Strawberry Shortcake",
+        specsH: "Specifikationer",
+        fullH: "Full produktinformation",
+        fullNote: "Hela produkttexten i butiken",
+        image: { desktop: "knowledge-hub/kustljus-1100.webp", mobile: "knowledge-hub/kustljus-band-932.webp", w: 1100, h: 619 },
+        sections: [{ match: [/^Strawberry Shortcake Hash/i], col: "a" }],
+        specsCol: "a"
+      },
+      specs: ["Produkttyp", "Strain", "Innehåll"],
+      faq: {
+        h: "Vanliga frågor om EL Gringo – Strawberry Shortcake",
+        items: [
+          { q: "Finns det en labbrapport?", a: "{analysis}" },
+          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
+        ]
+      },
+      more: {
+        h: "Upptäck mer hasch och buds",
+        sources: ["/sv/categories/hasch", "/sv/categories/blommor-buds"],
+        preferBrand: true,
+        exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        formats: ["buds", "hasch"],
+        all: { href: "/sv/categories/hasch", label: "Allt hasch" },
         limit: 10
       },
       reviews: { h: "Kundomdömen" }

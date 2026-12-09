@@ -235,13 +235,15 @@
   /* Riktig kategoridata: antal (Nyehandels egen räknare) + första
      produktbild. Aldrig en gissning -- saknas räknaren returneras null. */
   HZ8.categoryInfo = {
-    key: "cat2",
+    key: "cat3",
     run: function (doc) {
       var counter = doc.querySelector("#products_count");
       var match = counter && counter.textContent.match(/(\d+)/);
       var first = Array.prototype.find.call(doc.querySelectorAll(".product-card"), function (card) { return !HZ8.retiredProductCard(card); });
       var img = first && first.querySelector(".product-card__image img");
+      var h1 = doc.querySelector("h1");
       return {
+        title: h1 ? h1.textContent.replace(/\s+/g, " ").trim() : "",
         count: match ? parseInt(match[1], 10) : null,
         image: img ? img.getAttribute("src") : null,
         imageAlt: img ? img.getAttribute("alt") : ""
@@ -306,7 +308,7 @@
   var stateInflight = {};
   HZ8.productState = function (productUrl) {
     if (!productUrl) return Promise.reject(new Error("no product url"));
-    var key = "state8:" + HZ8.path(productUrl);
+    var key = "state9:" + HZ8.path(productUrl);
     var cached = cacheGet(key);
     if (cached) return Promise.resolve(cached);
     var priority = userInitiated();
@@ -373,7 +375,14 @@
           var format = tv ? formatOf(tv.name) : null, type = tv ? tv.name : null;
           var pm = !typeOpt && strainLike && ov.length === 1 ? PREFIX.exec(name) : null;
           if (pm) { type = pm[1]; format = formatOf(pm[1]); name = pm[2].trim(); }
-          return { id: v.id, name: name, type: type, format: format, image: v.image_id ? thumbOf(v.image_id) : null, orderable: HZ8.variantOrderable(v), price: v.price ? v.price.formatted_price : "" };
+          /* Innehållets format som suffix i variantnamnet ("Go Fast (Hash)",
+             "Crazy Dog (Buds)" -- pre-rolls). Produkten behåller sin egen
+             typ (pre-roll); `kind` används bara när en buds-/haschsida
+             väljer varianter, så att en haschvariant inte följer med till
+             Buds och tvärtom. Namnet visas oförändrat. */
+          var sm = !format ? /\((buds|blommor|hasch|hash)\)\s*$/i.exec(name) : null;
+          var kind = sm ? formatOf(sm[1]) : null;
+          return { id: v.id, name: name, type: type, format: format, kind: kind, image: v.image_id ? thumbOf(v.image_id) : null, orderable: HZ8.variantOrderable(v), price: v.price ? v.price.formatted_price : "" };
         }).filter(function (v) { return v.name; });
         var value = {
           productId: product.id || null,

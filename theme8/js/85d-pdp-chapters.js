@@ -19,6 +19,9 @@
 
   HZ8.pdpChapters = function (host, C, k) {
     var esc = k.esc, node = k.node, ICON = k.ICON, S = k.S;
+    /* C.strains saknas = ingen strainrad (en enda variant, t.ex. en
+       fristående 5 g-produkt). Modulen byggs inte in på sidan alls. */
+    var CS = C.strains || {};
     var article = document.querySelector("#product-information article.product-description");
     var brandA = document.querySelector(".product-detail__information .brand a[href]");
     var brand = brandA ? brandA.textContent.trim() : "";
@@ -76,8 +79,8 @@
       return named ? ss.filter(function (s) { return have.indexOf(s.name.toLowerCase()) === -1; }).map(function (s) { return s.name; }) : [];
     }
     function analysisHtml() {
-      if (!docs.length) return 'Labbrapporter finns inte i produktbeskrivningen just nu – <a href="' + esc(contactHref()) + '">kontakta kundservice</a> om du vill ha underlag.';
-      var where = ' under <a href="#hz8-pcx-strains">' + esc(C.strains.h) + "</a>.";
+      if (!docs.length) return noneHtml() || 'Labbrapporter finns inte i produktbeskrivningen just nu – <a href="' + esc(contactHref()) + '">kontakta kundservice</a> om du vill ha underlag.';
+      var where = ' under <a href="#hz8-pcx-strains">' + esc(CS.h) + "</a>.";
       /* "Namngivna efter strain" bara när minst ett dokumentnamn faktiskt
          är en strain; annars beskrivs dokumenten med sina egna länktexter,
          utan påstående om vad de gäller. */
@@ -85,6 +88,12 @@
       if (!named) return (docs[0].authored ? "Här finns " : "Produktbeskrivningen länkar till ") + (docs.length === 1 ? "ett analysdokument (PDF): " : docs.length + " analysdokument (PDF): ") + esc(list(docs.map(function (d) { return d.text; }))) + ". " + (docs.length === 1 ? "Det" : "De") + " finns" + where;
       return (docs[0].authored ? "Det finns " : "I produktbeskrivningen finns ") + docs.length + " labbrapporter (PDF) som är namngivna efter strain: " + esc(list(docs.map(function (d) { return d.name; }))) + ". De listas" + where +
         (docsMissing().length ? ' För övriga strains finns ingen egen rapport här – <a href="' + esc(contactHref()) + '">kontakta kundservice</a> om du vill ha underlag.' : "");
+    }
+    /* Innehållspostens eget besked när det saknas underlag (C.analysis.none):
+       ett sakligt konstaterande + kontaktlänk, inget löfte om dokument. */
+    function noneHtml() {
+      var A0 = C.analysis || {};
+      return A0.none ? esc(A0.none) + ' <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du har frågor om analyser.' : "";
     }
     function packsHtml() {
       var unit = k.tierUnit(k.currentVariant(), 1); if (unit == null) unit = k.commonUnit();
@@ -116,7 +125,7 @@
         count: ss.length ? String(ss.length) : "",
         some: esc(list(names.slice(0, 3))), all: esc(list(names)),
         /* "Buds: A, B och C. Hasch: D och E." (5 g-familjebaser). */
-        allbyformat: formats().length > 1 ? esc(formats().map(function (f) { return f[0] + ": " + list(ss.filter(function (s) { return s.fmt === f[0]; }).map(function (s) { return s.name; })) + "."; }).join(" ")) : "",
+        allbyformat: formats().length > 1 ? esc(formats().map(function (f) { return (f[0] + ": " + list(ss.filter(function (s) { return s.fmt === f[0]; }).map(function (s) { return s.name; })) + ".").replace(/\.\.$/, "."); }).join(" ")) : "",
         instock: !known ? "" : inStock.length ? esc("Just nu i lager: " + list(inStock) + ".") : "Just nu är alla strains slutsålda.",
         compare: C.compare ? '<a href="' + esc(HZ8.link(C.compare.href)) + '">' + esc(C.compare.label) + "</a>" : "",
         allvapes: '<a href="' + esc(HZ8.link("/sv/categories/alla-vapes")) + '">alla vapes</a>',
@@ -129,7 +138,18 @@
         /* 5 g-familjer: format ur variantprefixen, styckpris och paketsteg. */
         formatcount: esc(list(formats().map(function (f) { return f[1] + " " + f[0].toLowerCase(); }))),
         unitline: (function () { var u = k.commonUnit(); return u == null ? "" : "Alla strains kostar " + esc(k.kr(u)) + " styck, oavsett format."; })(),
-        packprices: (function () { var u = k.commonUnit(), z = (k.packSizes() || []).filter(function (s) { return s.verified && s.price != null; }); return u == null || !z.length ? "" : esc("Just nu kostar 1 st " + k.kr(u) + ", " + list(z.map(function (s) { return s.qty + "-pack " + (s.formatted || k.kr(s.price)); })) + ".").replace(/(\d) kr\b/g, "$1&nbsp;kr"); })(),
+        packprices: (function () { var u = k.commonUnit(), z = (k.packSizes() || []).filter(function (s) { return s.verified && s.price != null; }); if (!z.length) return ""; var pz = z.map(function (s) { return s.qty + "-pack " + (s.formatted || k.kr(s.price)); }); return esc("Just nu kostar " + (u == null ? list(pz) : "1 st " + k.kr(u) + ", " + list(pz)) + ".").replace(/(\d) kr\b/g, "$1&nbsp;kr"); })(),
+        /* Styckpris per format när formaten kostar olika (men lika inom
+           formatet): "Hasch kostar 590 kr och buds 675 kr styck." */
+        fmtprices: (function () {
+          if (k.commonUnit() != null || formats().length < 2) return "";
+          var parts = formats().map(function (f) {
+            var us = ss.filter(function (s) { return s.fmt === f[0] && s.v; }).map(function (s) { return k.tierUnit(s.v, 1); });
+            return us.length && us.every(function (u) { return u != null && u === us[0]; }) ? [f[0], k.kr(us[0])] : null;
+          });
+          if (parts.some(function (x) { return !x; })) return "";
+          return esc(list(parts.map(function (x, i) { return (i ? x[0].toLowerCase() : x[0] + " kostar") + " " + x[1]; })) + " styck.").replace(/(\d) kr\b/g, "$1&nbsp;kr");
+        })(),
         packlist: (function () { var z = (k.packSizes() || []).filter(function (s) { return s.verified && s.price != null; }); return z.length ? esc(list(["1 st"].concat(z.map(function (s) { return s.qty + "-pack"; })))) : ""; })()
       };
       var missing = false;
@@ -155,7 +175,7 @@
       if (p.__h !== t) { p.innerHTML = t; p.__h = t; p.hidden = !t; }
       var nm = k.nameParts(k.productName()), ss = strains();
       var cue = {
-        type: ["pen", (spec(/produkttyp/i) || nm.type || "").split("/")[0].trim()],
+        type: (function (t) { return /^(hash|hasch)$/i.test(t) ? ["bud", "Hasch"] : /^(buds?|blommor)$/i.test(t) ? ["bud", "Buds"] : ["pen", t]; })((spec(/produkttyp/i) || nm.type || "").split("/")[0].trim()),
         size: (function (z) { return [/\bg$/i.test(z) ? "scale" : "drop", z]; })(spec(/innehållsmängd|volym/i) || nm.size),
         /* "Buds och hasch" ur variantprefixen (5 g-familjebaser). */
         formats: ["bud", (function (f) { var t = list(f.map(function (x) { return x[0].toLowerCase(); })); return t.charAt(0).toUpperCase() + t.slice(1); })(formats())],
@@ -178,10 +198,10 @@
     var sa = node("section", "hz8-pcx hz8-pcx-sa");
     sa.id = "hz8-pcx-strains"; sa.setAttribute("aria-labelledby", "hz8-pcx-sa-h");
     var A = C.analysis || {};
-    var FMT = !!C.strains.formats;
+    var FMT = !!CS.formats;
     /* Sidklass för formatsidornas egna justeringar (85i-css). */
     if (FMT) document.documentElement.classList.add("hz8-pdp-formats");
-    sa.innerHTML = '<div class="hz8-pcx-sa__head"><h2 id="hz8-pcx-sa-h">' + esc(C.strains.h) + '</h2><p>' + esc(C.strains.lead) + "</p>" +
+    sa.innerHTML = '<div class="hz8-pcx-sa__head"><h2 id="hz8-pcx-sa-h">' + esc(CS.h) + '</h2><p>' + esc(CS.lead) + "</p>" +
       (FMT ? '<div class="hz8-pcx-sa__fmt" role="group" aria-label="Visa strains efter format" hidden></div>' : "") + "</div>" +
       '<div class="hz8-pcx-sa__grid"><div class="hz8-pcx-sa__strip" role="group" aria-roledescription="karusell" aria-label="Strains, tre åt gången">' +
       '<button type="button" class="hz8-pcx-sa__arrow" data-dir="-1" aria-controls="hz8-pcx-sa-list" aria-label="Föregående tre strains">' + ICONS.prev + "</button>" +
@@ -189,7 +209,7 @@
       '<button type="button" class="hz8-pcx-sa__arrow" data-dir="1" aria-controls="hz8-pcx-sa-list" aria-label="Nästa tre strains">' + ICONS.next + "</button>" +
       '<p class="hz8-pcx-sa__pos" aria-live="polite"></p></div>' +
       '<aside class="hz8-pcx-ana" aria-labelledby="hz8-pcx-ana-h"><h3 id="hz8-pcx-ana-h">' + esc(A.h || "Labbrapporter") + '</h3><p class="hz8-pcx-ana__lead"></p><ul class="hz8-pcx-ana__docs" role="list">' + docsHtml() + '</ul><p class="hz8-pcx-ana__note"></p></aside></div>';
-    host.appendChild(sa);
+    if (C.strains) host.appendChild(sa);
     function docsHtml() {
       return docs.map(function (d) { return '<li><a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + ICONS.doc + '<span class="hz8-pcx-ana__t">' + esc(d.text) + '</span><span class="hz8-pcx-ana__m">PDF<span class="hz8-visually-hidden"> (öppnas i ny flik)</span></span>' + ICONS.ext + "</a></li>"; }).join("");
     }
@@ -278,7 +298,7 @@
       var dh = docsHtml(), dl = sa.querySelector(".hz8-pcx-ana__docs");
       if (dl.__h !== dh) { dl.innerHTML = dh; dl.__h = dh; dl.hidden = !dh; }
       var miss = docsMissing(), lead = docs.length ? fill(A.text || "") : "", note;
-      note = !docs.length ? 'Det finns inga labbrapporter i produktbeskrivningen just nu. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.'
+      note = !docs.length ? noneHtml() || 'Det finns inga labbrapporter i produktbeskrivningen just nu. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.'
         : miss.length && ss.length ? "Ingen egen rapport här för " + esc(list(miss)) + '. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.' : "";
       var lp = sa.querySelector(".hz8-pcx-ana__lead"), np = sa.querySelector(".hz8-pcx-ana__note");
       if (lp.__h !== lead) { lp.innerHTML = lead; lp.__h = lead; lp.hidden = !lead; }
@@ -537,6 +557,14 @@
             var href = a.getAttribute("href"), p = pathOf(href), name = decode(nameEl.textContent);
             if (taken[p] || packRoutes[p] || /\b\d+\s*[-‑]?\s*pack\b|paket|frakt|avgift|presentkort/i.test(name)) return;
             if (M.exclude && M.exclude.test(name)) return;
+            /* M.formats: bara kort vars format hör till rubriken. Samma
+               klassning som seriehubben (81: namn, sedan adress; isolat
+               egen typ). Utan typord gäller källkategorins format. */
+            if (M.formats) {
+              var slug = p.split("/").pop(), key = HZ8.cardTypeOf ? HZ8.cardTypeOf(name) || HZ8.cardTypeOf(slug) : "";
+              if (!key && /\b(isolat|isolate)\b/i.test(name + " " + slug)) return;
+              if (key && M.formats.indexOf(key) === -1) return;
+            }
             taken[p] = true;
             ok.push({ href: href, name: name, brand: decode((d.querySelector(".brand") || {}).textContent), price: decode(price.textContent), img: img ? img.getAttribute("src") || img.getAttribute("data-src") || "" : "" });
           });

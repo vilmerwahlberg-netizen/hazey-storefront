@@ -129,7 +129,7 @@
           if (inK.length) weights[path + "|" + k] = { all: inK.length, inStock: inK.filter(function (v) { return v.orderable; }).length };
         });
         /* Sidans format: varianter av annat format visas inte här. */
-        if (fmt) ordered = ordered.filter(function (v) { return !v.format || v.format === fmt; });
+        if (fmt) ordered = ordered.filter(function (v) { return (!v.format || v.format === fmt) && (!v.kind || v.kind === fmt); });
         if (opts.inStockOnly) ordered = ordered.filter(function (v) { return v.orderable; });
         return ordered.map(function (v) {
           var out = {};

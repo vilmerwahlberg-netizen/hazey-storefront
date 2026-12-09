@@ -2667,3 +2667,11 @@ html .hz8-xd[hidden] { display: none !important; }
    tom och osynlig, ingen påhittad text -- så att hero, guidekort, hylla
    och gridstart hamnar på samma höjd som Alla Vapes/Allt Hasch. */
 html.hz8-cat-pilot[data-hz8-shell="broad"]:not(.hz8-cat-portal)[data-hz8-page="category"] .hz8-cat-lead[hidden] { display: block !important; visibility: hidden; min-height: 2lh; }
+
+/* Alla produkter (portalen, 2026-12-09): Nyehandels kategoritaggar
+   (.tags.is-hidden-desktop: D10, Bundles, Alla Liquids, THCX ...) gav en
+   extra rad vita snabbval under rutnätets rubrik på mobil, under både
+   formatflikarna och "Filter & sortera". Raden döljs bara här; samma
+   destinationer nås via formatflikarna, filterpanelen och menyn.
+   Relaterade kategorier på produktsidor berörs inte. */
+html.hz8.hz8-cat-portal #store-main .tags.is-hidden-desktop:not(.related-categories .tags) { display: none !important; }
