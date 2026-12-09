@@ -846,6 +846,11 @@ body.checkout-page .checkout-items-summary .item__package h5 { display: none !im
 body.checkout-page .checkout-items-summary .item__package__items { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
 body.checkout-page .checkout-items-summary .item__package__items > div { margin: 0 !important; padding: 0 !important; border: 0 !important; font: 400 11.5px/1.4 var(--hz8-font-ui) !important; color: var(--co-muted); }
 body.checkout-page .checkout-items-summary .item__package__items > div :is(a, .option) { margin: 0 !important; font: inherit !important; color: inherit !important; }
+/* Paketrutan (genererad ur 03c, sist i bygget): långa serienamn ("Magic Sauce 50 % 5 g")
+   går på tre rader i 62 px-rutan och krockade med "3×". Siffran hålls i övre halvan,
+   namnet nedtill. !important eftersom de genererade reglerna kommer efter och är mer specifika. */
+body.checkout-page .checkout-items-summary article.item:has(.item__package) .media::after { inset: 0 0 50% 0 !important; padding-top: 4px; font-size: 22px !important; }
+body.checkout-page .checkout-items-summary article.item:has(.item__package) .media::before { inset: auto 2px 6% 2px !important; line-height: 1.15 !important; letter-spacing: .05em !important; }
 
 /* Antal: små runda stegknappar (ringen ritas i bakgrunden, tryckytan är hela knappen). */
 body.checkout-page .checkout-items-summary .item-amount { grid-column: 2; grid-row: 2; align-self: end; margin: 10px 0 0 !important; }
@@ -1006,6 +1011,7 @@ body.checkout-page #checkout-overlay { background: color-mix(in srgb, #fff 60%, 
   body.checkout-page .checkout-items-summary::before { margin-bottom: 26px; font-size: 34px; }
   body.checkout-page .checkout-items-summary article.item { grid-template-columns: 78px minmax(0, 1fr) auto; column-gap: 17px; padding: 18px 0 !important; }
   body.checkout-page .checkout-items-summary article.item .media { width: 78px !important; height: 92px !important; }
+  body.checkout-page .checkout-items-summary article.item:has(.item__package) .media::after { inset: 0 0 45% 0 !important; font-size: 26px !important; }
   body.checkout-page .checkout-items-summary .totals { padding-top: 22px !important; }
   body.checkout-page .checkout-items-summary .totals .row { font-size: 16px !important; }
   body.checkout-page .checkout-items-summary .totals .total-sum > span:first-child, body.checkout-page .checkout-items-summary .checkout-total { font-size: 21px !important; }
