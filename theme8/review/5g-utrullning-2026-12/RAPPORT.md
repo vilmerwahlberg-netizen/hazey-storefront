@@ -152,4 +152,18 @@ Skript i den här mappen och i `../ms5g-pdp-pilot-2026-12/`. Loggar i `logs/`, r
 
 ## Lokalt / pushat / externt
 
-Fylls i nedan efter push.
+| Steg | Status |
+|---|---|
+| Lokalt testat (lokal build injicerad i previewn) | Allt i avsnitt 6 |
+| Pushat | `dev` 30426d1 → **42f7a22** (fast-forward via 9d69bf7, ingen force). Avstämt med kassasessionen, som har bekräftat att kassans CSS från 42f7a22 är byte för byte identisk med den i admin |
+| Publicerat | GitHub Pages `theme8/hazey-theme8.min.js` och `.css` innehåller 42f7a22 |
+| **Verifierat i den externa previewn utan override** | Serie × format-navigering MS Buds vid 393/768/1440/1920 samt D10 Buds och Core Hasch vid 1440: PASS. Verktygsraden, mittlinje 342/342/342: ✓. PDP ×5 + 2 ml vid 4 bredder: 0 fel, 0 sidledsscroll, rätt flikar, docs och FAQ. Kapiteltestet vid 4 bredder: PASS. Köpdelen MS/Nano11/D10/HL vid 1440 och 393: alla PASS (lagerspärren N/A för Nano11/D10/HL, som ovan), 48/48 korgar tömda. Alla produkter: pillerraden dold, "Sök bland 167 produkter" |
+
+Previewlänkar (inaktiva Theme 8):
+- https://hazeyse.nyehandel.se/sv/products/magic-sauce-50-5g?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/products/nano11-5g?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/products/d10-5g?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/products/high-life-5g?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/products/el-gringo-hash-strawberry-shortcake-5g?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/categories/alla-produkter?preview=v9kzdmqz4w60l5n
+- https://hazeyse.nyehandel.se/sv/categories/ms-buds?preview=v9kzdmqz4w60l5n (och ms-carts, ms-hash, d10-buds, high-life-hash)
