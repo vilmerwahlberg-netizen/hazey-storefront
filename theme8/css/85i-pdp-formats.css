@@ -1,0 +1,43 @@
+/* Format i strainraden (MS 5 g-piloten 2026-12-09).
+   Gäller bara författade PDP:er vars innehållspost slår på formatväljaren
+   (85c: strains.formats) -- markupen finns inte på andra sidor. Samma
+   material som 2 ml-referensen; ingen ny palett.
+   - .hz8-pcx-sa__fmt: Alla / Buds / Hasch som kompakta textflikar med
+     antal (inga stora piller, ingen ljus verktygsrad).
+   - .hz8-pcx-sa__kind: formatetikett ovanför strainnamnet på kortet.
+     Buds = oliv, hasch = terrakotta, så att formaten skiljs åt även
+     när korten står bredvid varandra i en blandad grupp. */
+html.hz8-pdp-authored .hz8-pcx-sa__head:has(.hz8-pcx-sa__fmt:not([hidden])) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 24px; }
+html.hz8-pdp-authored .hz8-pcx-sa__head:has(.hz8-pcx-sa__fmt:not([hidden])) > :is(h2, p) { grid-column: 1; }
+html.hz8-pdp-authored .hz8-pcx-sa__fmt { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: flex; gap: 2px; margin: 0; padding: 0; border-bottom: 1px solid rgba(110, 84, 52, .22); }
+html.hz8-pdp-authored .hz8-pcx-sa__fmt[hidden] { display: none !important; }
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-pcx-sa__fbtn {
+  position: relative; display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; margin: 0 0 -1px; padding: 9px 12px 8px !important;
+  border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  color: var(--pp-muted) !important; font: 600 14px/1.2 var(--hz8-font-ui) !important; letter-spacing: 0 !important; cursor: pointer;
+  transition: color .18s var(--hz8-ease), border-color .18s var(--hz8-ease);
+}
+html.hz8-pdp-authored .hz8-pcx-sa__fbtn:hover { color: var(--pp-green) !important; }
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-pcx-sa__fbtn[aria-pressed="true"] { color: var(--pp-green) !important; border-bottom-color: var(--pp-green) !important; }
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-pcx-sa__fbtn[data-kind="hasch"][aria-pressed="true"] { color: #7a4f26 !important; border-bottom-color: #9a6236 !important; }
+html.hz8-pdp-authored .hz8-pcx-sa__fbtn:focus-visible { outline: 2px solid var(--hz8-focus) !important; outline-offset: -2px; }
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-pcx-sa__fn { color: inherit !important; font: 400 12px/1 var(--hz8-font-ui) !important; opacity: .75; font-variant-numeric: tabular-nums; }
+
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__kind {
+  display: block; margin: 2px 0 -2px; color: #3f5530 !important; font: 700 10.5px/1.2 var(--hz8-font-ui) !important; letter-spacing: .09em !important; text-transform: uppercase;
+}
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__kind[data-kind="hasch"] { color: #8a5528 !important; }
+html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__item.is-out .hz8-pcx-sa__kind { color: #6a6052 !important; }
+
+/* Mobil: flikarna under rubriken, i full bredd. */
+@media (max-width: 767px) {
+  html.hz8-pdp-authored .hz8-pcx-sa__head:has(.hz8-pcx-sa__fmt:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  html.hz8-pdp-authored .hz8-pcx-sa__fmt { grid-column: 1; grid-row: auto; margin-top: 12px; }
+  html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-pcx-sa__fbtn { flex: 1 1 0; justify-content: center; min-height: 44px; padding: 10px 6px 9px !important; }
+  html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__kind { font-size: 9.5px !important; letter-spacing: .07em !important; }
+}
+
+/* Mobilens fasta köprad på PDP:er med formatväljare: knappen på en rad; ett
+   långt strainnamn kortas med … i stället för att trycka ihop knappen. */
+html.hz8-pdp-formats .hz8-pp-sticky__cta { white-space: nowrap; }
+html.hz8-pdp-formats .hz8-pp-sticky__sel { max-width: 30vw; }

@@ -15,7 +15,7 @@ const OUT = path.join(__dirname, "dist", "theme8");
 const HOME_SKIP = new Set([
   "80-category.css", "80b-series-format.css", "81-series-hub.css", "82-product.css",
   "85-pdp-pilot.css", "85b-pdp-upsell.css", "85c-pdp-chapters.css", "85e-pdp-stage-authored.css",
-  "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "86-checkout.css",
+  "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "85i-pdp-formats.css", "86-checkout.css",
   "87-shop.css", "88a-bestsellers.css", "88b-landing.css", "88c-landing-format.css", "88d-landing-guide.css",
   "88e-landing-atlas.css", "88f-landing-hub.css", "89-service.css", "90-blog.css",
   "80-category.js", "81-series-hub.js", "82-product.js", "83-pdp-purchase.js", "85c-pdp-content.js",

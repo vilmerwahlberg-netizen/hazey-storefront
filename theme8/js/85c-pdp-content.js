@@ -357,6 +357,94 @@
         limit: 10
       },
       reviews: { h: "Kundomdömen" }
+    },
+
+    /* Magic Sauce 50 % – 5 g (pilot 2026-12-09). Familjebas: strains som
+       varianter med formatet först ("Buds – Yoda Ice Cream", "Hasch –
+       KitKat"), blandbara 3- och 5-pack (03c-package-table.js). Egen copy;
+       inget från vape-posterna. Basens produkttext i Nyehandel är två
+       meningar och saknar specifikationsrader, tillverkartext och PDF:er --
+       därför bygger kapitlet på live-data (strains, format, lager, priser,
+       paket) och korta författade block utan påståenden om sammansättning,
+       laglighet, testning eller effekt. Underlag och luckor:
+       theme8/review/ms5g-pdp-pilot-2026-12/RAPPORT.md. */
+    278: {
+      trust: "terms",
+      summary: {
+        h: "Vad är Magic Sauce 50\u00a0%?",
+        text: "Magic Sauce 50\u00a0% – 5\u00a0g är en serie från {brand} i påsar om 5\u00a0g. Den finns i {count} strains – {formatcount} – bland annat {some}. Välj en strain eller blanda fritt i ett paket i köpdelen ovan."
+      },
+      cues: ["formats", "size", "brand", "strains"],
+      strains: {
+        h: "Strains och analys",
+        lead: "Alla strains i Magic Sauce 50\u00a0% – 5\u00a0g. Välj en för att gå till köpdelen.",
+        /* Formatväljare (Alla / Buds / Hasch) och formatetikett på korten,
+           ur variantnamnens prefix. */
+        formats: true
+      },
+      /* Labbrapporter: basens produkttext har inga. De gamla fristående
+         5\u00a0g-produkterna (inaktiva sedan 2026-12-09) länkade COA-filer på
+         hazey.se, men de flesta pekade på FEL strain (t.ex. La Chupacabra
+         -> Samurai Jacks rapport). Här står bara de sju filer vars filnamn
+         är strainens eget, kontrollerade 2026-12-09 (HTTP 200,
+         application/pdf). Innehållet (datum, batch, format) är inte
+         granskat här -- se RAPPORT.md. Ytan visar bara dokument vars strain
+         finns bland basens varianter. */
+      analysis: {
+        h: "Labbrapporter",
+        text: "Det här är de {docs} labbrapporter (PDF) som finns för Magic Sauce 50\u00a0% och är namngivna efter strain. Varje rapport gäller den strain den heter.",
+        docs: [
+          { strain: "Yoda Ice Cream", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Yoda-Ice-Cream-50-MS_1160_A7W3N6C4.pdf" },
+          { strain: "Gorilla Cookies", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Gorilla-Cookies-50-MS_1160_F6D1R5Y1.pdf" },
+          { strain: "Tinky Winky", href: "https://www.hazey.se/wp-content/uploads/2025/07/COA_Tinky-Winky-50-MS_1160_N2I7S7A1.pdf" },
+          { strain: "Samurai Jack", href: "https://www.hazey.se/wp-content/uploads/2025/08/COA_Samourai-Jack-50-MS_1160_U8F7J3X6.pdf" },
+          { strain: "Khalifa Kush", href: "https://www.hazey.se/wp-content/uploads/2025/10/COA_Khalifa-Kush-50-MS_1160_I8Z6M0V2.pdf" },
+          { strain: "Donny Burger", href: "https://www.hazey.se/wp-content/uploads/2025/12/COA_Donny-Burger-50-MS_1160_R7S1Y8D4.pdf" },
+          { strain: "Crazy Dog", href: "https://www.hazey.se/wp-content/uploads/2026/02/COA_Crazy-Dog-50-MS_1160_U1A3S8G7.pdf" }
+        ]
+      },
+      chapter: {
+        h: "Om Magic Sauce 50\u00a0% – 5\u00a0g",
+        specsH: "Specifikationer",
+        fullH: "Full produktinformation",
+        fullNote: "Produkttexten i butiken",
+        image: { desktop: "knowledge-hub/kustljus-1100.webp", mobile: "knowledge-hub/kustljus-band-932.webp", w: 1100, h: 619 },
+        /* Författade block (fylls med live-data). Basens egen text ligger
+           kvar oförändrad i Full produktinformation. */
+        blocks: [
+          { col: "a", h: "Buds och hasch i samma serie", text: "Magic Sauce 50\u00a0% – 5\u00a0g finns som buds och hasch: {formatcount}. Formatet står vid varje strain, både här och i köpdelen. {?unitline}" },
+          { col: "a", h: "Så fungerar blandpaketen", text: "Välj 3-pack eller 5-pack och sedan en strain för varje plats. Du kan blanda buds och hasch och välja samma strain flera gånger så länge lagret räcker. Strains från andra serier ingår inte. Paketet hamnar som en rad i varukorgen med dina val. {?packprices}" },
+          { col: "b", h: "Om Magic Farmers", text: "Magic Sauce 50\u00a0% – 5\u00a0g kommer från {brand}. Fler produkter från samma tillverkare finns bland {brandlink}." }
+        ],
+        sections: [],
+        /* Specifikationerna under de författade blocken (vänster), så att
+           uppslaget blir balanserat när produkttexten är kort. */
+        specsCol: "a"
+      },
+      specs: [],
+      /* Specifikationsrader ur live-data (basens text har inga). */
+      specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
+      faq: {
+        h: "Vanliga frågor om Magic Sauce 50\u00a0% – 5\u00a0g",
+        items: [
+          { q: "Vilka strains finns i Magic Sauce 50\u00a0% – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
+          { q: "Vad är skillnaden mellan buds och hasch här?", a: "Det är två format i samma serie: {formatcount}. Formatet står vid varje strain. {?unitline}" },
+          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i Magic Sauce 50\u00a0% – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
+          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
+          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
+          { q: "Finns det labbrapporter för Magic Sauce 50\u00a0% – 5\u00a0g?", a: "{analysis}" },
+          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
+        ]
+      },
+      more: {
+        h: "Upptäck fler buds och hasch",
+        sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
+        preferBrand: true,
+        exclude: /\bTHCA-?B\b|\bTHCaB\b/i,
+        all: { href: "/sv/categories/blommor-buds", label: "Alla buds" },
+        limit: 10
+      },
+      reviews: { h: "Kundomdömen" }
     }
   };
 })();

@@ -1586,7 +1586,10 @@
     var parts = [];
     if (packMode()) parts.push(packWord(UPS.qty) + ", " + UPS.qty + " st");
     else {
-      if (S.values.length > 1 && !(builderActive() && packState().mixed)) parts.push(valueName(builderActive() && packState().single ? packState().single : currentValue()));
+      /* Författade PDP:er (85c) med formatprefix ("Buds – Yoda Ice Cream"):
+         bara strainnamnet, som på 2 ml-referensen -- annars trycks
+         knappen till två rader på mobil. Övriga PDP:er oförändrade. */
+      if (S.values.length > 1 && !(builderActive() && packState().mixed)) { var vn = valueName(builderActive() && packState().single ? packState().single : currentValue()); parts.push(authored() && formatPrefix(vn) ? formatPrefix(vn)[0] : vn); }
       if (builderActive() ? B.pack > 1 : B.qty > 1) parts.push((builderActive() ? B.pack : B.qty) + " st");
     }
     var sel = parts.join(" · "), se = sticky.querySelector(".hz8-pp-sticky__sel");
