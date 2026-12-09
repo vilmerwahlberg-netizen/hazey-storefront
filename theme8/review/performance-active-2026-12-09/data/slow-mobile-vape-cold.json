@@ -1,0 +1,3422 @@
+{
+  "mode": "slow",
+  "profile": "mobile",
+  "name": "vape",
+  "warm": false,
+  "wall": 16415,
+  "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml/454",
+  "title": "Magic Sauce 3.0 Vape 2ml - Magic Farmers Cannabinoidblend",
+  "ttfb": 355.89999985694885,
+  "dcl": 9259,
+  "fcp": 9256,
+  "lcp": {
+    "t": 9256,
+    "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWdvcmlsbGEtMDQ4YTY0MzIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+    "el": ""
+  },
+  "visible": 13890.700000047684,
+  "cls": 0.04106515359568922,
+  "long": [
+    {
+      "t": 3918.5999999046326,
+      "d": 62
+    },
+    {
+      "t": 8745.200000047684,
+      "d": 488
+    },
+    {
+      "t": 12159.799999952316,
+      "d": 286
+    }
+  ],
+  "diag": {
+    "version": "0.3.0-modular",
+    "homepageDetected": false,
+    "page": "product",
+    "nativeHeaderDetected": true,
+    "nativeHeroDetected": false,
+    "nativeProductCount": 12,
+    "bootMs": 12162,
+    "assetBase": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/",
+    "modules": [
+      "retired-assortment",
+      "product-cards",
+      "product-media",
+      "header",
+      "homepage-hero",
+      "homepage-shell",
+      "homepage-bestsellers",
+      "homepage-catalog",
+      "homepage-series-education",
+      "homepage-reviews",
+      "homepage-feedback",
+      "homepage-social-footer",
+      "global-footer",
+      "homepage-guides-newsletter",
+      "homepage-motion",
+      "category",
+      "product",
+      "pdp-purchase",
+      "cart",
+      "pdp-pilot",
+      "shop-portal",
+      "content-pages",
+      "utility-pages",
+      "bestsellers-page",
+      "landing",
+      "landing-guide",
+      "landing-atlas",
+      "landing-hub",
+      "blog",
+      "seo-hygiene"
+    ],
+    "readyMs": 13855,
+    "readyReason": "settled"
+  },
+  "resources": [
+    {
+      "url": "https://hazeyse.nyehandel.se/modules/connectors/pulse-analytics/config",
+      "start": 377.59999990463257,
+      "end": 593,
+      "d": 215.40000009536743,
+      "size": 464,
+      "body": 164,
+      "type": "fetch"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap",
+      "start": 377.7000000476837,
+      "end": 543.0999999046326,
+      "d": 165.39999985694885,
+      "size": 940,
+      "body": 640,
+      "type": "link"
+    },
+    {
+      "url": "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "start": 378.59999990463257,
+      "end": 765.2000000476837,
+      "d": 386.60000014305115,
+      "size": 0,
+      "body": 0,
+      "type": "script"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/css/foundation.css?id=a314dbbf5b91019e5d2930dd667e5c8a",
+      "start": 385.7000000476837,
+      "end": 3889.7000000476837,
+      "d": 3504,
+      "size": 95624,
+      "body": 95324,
+      "type": "link"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css",
+      "start": 385.7999999523163,
+      "end": 607,
+      "d": 221.20000004768372,
+      "size": 1771,
+      "body": 1471,
+      "type": "link"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Nunito:wght@400;700&display=swap",
+      "start": 385.7999999523163,
+      "end": 615.2999999523163,
+      "d": 229.5,
+      "size": 2031,
+      "body": 1731,
+      "type": "link"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/mini-header-hazey-49d6a763.webp",
+      "start": 466.2999999523163,
+      "end": 830.2000000476837,
+      "d": 363.90000009536743,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWdvcmlsbGEtMDQ4YTY0MzIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 473.39999985694885,
+      "end": 2531.7999999523163,
+      "d": 2058.4000000953674,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXNhbXVyYWktOGZmYjc3NTUud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482,
+      "end": 2340.0999999046326,
+      "d": 1858.0999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWNyYXp5LWRvZy03MGUzMDQ4NC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4MDAsImhlaWdodCI6ODAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 482,
+      "end": 2375.2000000476837,
+      "d": 1893.2000000476837,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzOC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLW5hY2hvLWxpYnJlLTZhOWU3YTU4LndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 482,
+      "end": 2589.0999999046326,
+      "d": 2107.0999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXlvZGEtOGUwYTAzMDYud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482.09999990463257,
+      "end": 2288.5,
+      "d": 1806.4000000953674,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWxvbmRvbi1sb2JzdGVyLTcwZDMzZThjLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 482.09999990463257,
+      "end": 2504.899999856949,
+      "d": 2022.7999999523163,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWJydWNlLWJhbm5lci1vZy0xOTcxYTcyOC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4MDAsImhlaWdodCI6ODAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 482.09999990463257,
+      "end": 4169.5,
+      "d": 3687.4000000953674,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWtvd2EtYnVuZ2EtODYxYTIwMTIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482.09999990463257,
+      "end": 4241.5,
+      "d": 3759.4000000953674,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWNyYXp5LWRvZy03MGUzMDQ4NC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 482.2000000476837,
+      "end": 3468.0999999046326,
+      "d": 2985.899999856949,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWdvcmlsbGEtMDQ4YTY0MzIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482.2000000476837,
+      "end": 3489.7999999523163,
+      "d": 3007.5999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzOC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLW5hY2hvLWxpYnJlLTZhOWU3YTU4LndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 482.2000000476837,
+      "end": 3611.2999999523163,
+      "d": 3129.0999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXRpbmt5LXdpbmt5LTQzMzBkNjgwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 482.2000000476837,
+      "end": 4019.0999999046326,
+      "d": 3536.899999856949,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXNhbXVyYWktOGZmYjc3NTUud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482.2000000476837,
+      "end": 4348.399999856949,
+      "d": 3866.199999809265,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXlvZGEtOGUwYTAzMDYud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 482.89999985694885,
+      "end": 4390.700000047684,
+      "d": 3907.800000190735,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWxvbmRvbi1sb2JzdGVyLTcwZDMzZThjLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 483,
+      "end": 4519.200000047684,
+      "d": 4036.2000000476837,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWtvd2EtYnVuZ2EtODYxYTIwMTIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 483,
+      "end": 5215.5,
+      "d": 4732.5,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWJydWNlLWJhbm5lci1vZy0xOTcxYTcyOC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 483,
+      "end": 5258.299999952316,
+      "d": 4775.299999952316,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXRpbmt5LXdpbmt5LTQzMzBkNjgwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 483,
+      "end": 5270.200000047684,
+      "d": 4787.200000047684,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDIxMC1tYWdpYy1mYXJtZXJzLWNiZC1jYm4tdmFwZS1wZW4tN2UzY2IyNDgucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 486.2000000476837,
+      "end": 5458.099999904633,
+      "d": 4971.899999856949,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDExNC1tYWdpYy1mYXJtZXJzLWRlbHRhMTAtdmFwZS1wZW4tY2hlcnJ5LWE2NGFlYmQ5LnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 486.2000000476837,
+      "end": 5464.899999856949,
+      "d": 4978.699999809265,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEyMi1tYWdpYy1mYXJtZXJzLW1hZ2ljLXNhdWNlLXZhcGUta2FydG9uZy04ZTI2NmE0YS53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 486.2000000476837,
+      "end": 5878.700000047684,
+      "d": 5392.5,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvaDRjYmQtYnVkcy0zMC1tYWdpYy1mYXJtZXJzLWg0LWNiZC1idWRzLWxhZ2xpZy1jYW5uYWJpcy1pLXN2ZXJpZ2UtNWctYTZlYWNlYTYucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 486.2000000476837,
+      "end": 6331.799999952316,
+      "d": 5845.599999904633,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvaDRjYmQtaGFzaC0yMC1jYm4taGFzaC0yMC1tYWdpYy1mYXJtZXJzLWJ1ZHMtbGFnbGlnLWNhbm5hYmlzLWktc3ZlcmlnZS01Zy1oYW1wYS0tNmU0ZmYwZTkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 493.7000000476837,
+      "end": 6186.700000047684,
+      "d": 5693,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY2JuLWJ1ZHMtMzAtbWFnaWMtZmFybWVycy1idWRzLWxhZ2xpZy1jYW5uYWJpcy1pLXN2ZXJpZ2UtNWctY2JuLWxhZ2xpZy1oYW1wYS1idWQtNzE4ZWUzM2QucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 493.7999999523163,
+      "end": 6279.5,
+      "d": 5785.700000047684,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7",
+      "start": 955.2000000476837,
+      "end": 8733.200000047684,
+      "d": 7778,
+      "size": 634243,
+      "body": 633943,
+      "type": "script"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-solid-900.woff2?1551f4f60c37af51121f106501f69b80",
+      "start": 3936.0999999046326,
+      "end": 6501.399999856949,
+      "d": 2565.2999999523163,
+      "size": 80600,
+      "body": 80300,
+      "type": "css"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/261/collections",
+      "start": 9231.899999856949,
+      "end": 9390.200000047684,
+      "d": 158.30000019073486,
+      "size": 331,
+      "body": 31,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/visitors/viewed",
+      "start": 9232.799999952316,
+      "end": 9399.799999952316,
+      "d": 167,
+      "size": 320,
+      "body": 20,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/cart",
+      "start": 9232.899999856949,
+      "end": 9411.299999952316,
+      "d": 178.40000009536743,
+      "size": 1295,
+      "body": 995,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 9232.899999856949,
+      "end": 9683.299999952316,
+      "d": 450.40000009536743,
+      "size": 2773,
+      "body": 2473,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/build.json",
+      "start": 9253.899999856949,
+      "end": 9468.399999856949,
+      "d": 214.5,
+      "size": 0,
+      "body": 0,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/visitors/vp",
+      "start": 9258.299999952316,
+      "end": 9462.299999952316,
+      "d": 204,
+      "size": 553,
+      "body": 253,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-regular-400.woff2?7a3337626410ca2f40718481c755640f",
+      "start": 9421,
+      "end": 9714.299999952316,
+      "d": 293.2999999523163,
+      "size": 13848,
+      "body": 13548,
+      "type": "css"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/hazey-theme8.css?v=2811118ea39f",
+      "start": 9469.799999952316,
+      "end": 10900.399999856949,
+      "d": 1430.5999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "link"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/hazey-theme8.min.js?v=2811118ea39f",
+      "start": 10958.200000047684,
+      "end": 12143.5,
+      "d": 1185.2999999523163,
+      "size": 0,
+      "body": 0,
+      "type": "script"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 12317.399999856949,
+      "end": 12486.5,
+      "d": 169.10000014305115,
+      "size": 2773,
+      "body": 2473,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/ms-vapes",
+      "start": 12368.099999904633,
+      "end": 15026.299999952316,
+      "d": 2658.2000000476837,
+      "size": 47358,
+      "body": 47058,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes",
+      "start": 12368.099999904633,
+      "end": 15285,
+      "d": 2916.9000000953674,
+      "size": 51214,
+      "body": 50914,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product-reviews/261?offset=0",
+      "start": 12368.899999856949,
+      "end": 12536.799999952316,
+      "d": 167.90000009536743,
+      "size": 322,
+      "body": 22,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 12442.200000047684,
+      "end": 13004.099999904633,
+      "d": 561.8999998569489,
+      "size": 2773,
+      "body": 2473,
+      "type": "fetch"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hazey-logo.webp",
+      "start": 12445.899999856949,
+      "end": 13824,
+      "d": 1378.1000001430511,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtYnVkcy10aGNhLWJ1ZHMteW9kYS1pY2UtY3JlYW0tbWFnaWMtZmFybWVycy10aGMtYnVkcy1pLXN2ZXJpZ2UtY2RjYmQyYzQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 12464.700000047684,
+      "end": 14284.799999952316,
+      "d": 1820.0999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtdmFwZXMtZXJzYXR0LXRoY2EtMm1sLW1hZ2ljLWZhcm1lcnMtY2Y1YjA3ZmUuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 12464.700000047684,
+      "end": 14811.099999904633,
+      "d": 2346.399999856949,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY29va2llcy1jYmQtYnVkcy10ZXF1aWxhLXN1bnJpc2UtY2FubmFiaXMtaW5kdXN0cmktaGFtcGEtOGE5YmRkMDAucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 12464.799999952316,
+      "end": 13767.799999952316,
+      "d": 1303,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtMzAtaGFzaC1raXRrYXQtbWFnaWMtZmFybWVycy10aGNhLWhhc2gtc3ZlcmlnZS03Y2ZkMjkzZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 12464.799999952316,
+      "end": 13948,
+      "d": 1483.2000000476837,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 13013.299999952316,
+      "end": 13417.700000047684,
+      "d": 404.40000009536743,
+      "size": 1262,
+      "body": 962,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 13013.5,
+      "end": 13410.099999904633,
+      "d": 396.59999990463257,
+      "size": 1256,
+      "body": 956,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-30-2ml-3-pack-blandbart",
+      "start": 13013.5,
+      "end": 15442.599999904633,
+      "d": 2429.0999999046326,
+      "size": 46947,
+      "body": 46647,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-30-2ml-5-pack-blandbart",
+      "start": 13014.5,
+      "end": 15478.799999952316,
+      "d": 2464.2999999523163,
+      "size": 47027,
+      "body": 46727,
+      "type": "fetch"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvdGFuZ2llLWNoZXJyeS1mYXJhb2gtdmFwZS1kODliNGIzMS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 15309.299999952316,
+      "end": 15847.799999952316,
+      "d": 538.5,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/images/no-image.png",
+      "start": 15309.299999952316,
+      "end": 15854.899999856949,
+      "d": 545.5999999046326,
+      "size": 6565,
+      "body": 6265,
+      "type": "img"
+    }
+  ],
+  "scripts": [
+    "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+    "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/hazey-theme8.min.js?v=2811118ea39f",
+    "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7"
+  ],
+  "h1": "Magic Sauce 3.0 - 2ml",
+  "links": [
+    {
+      "text": "Hoppa till innehåll",
+      "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml/454#skip-to-main-content"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Bästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?serie=magic-sauce"
+    },
+    {
+      "text": "THCbA",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcba-vapes"
+    },
+    {
+      "text": "Core",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/core-vapes"
+    },
+    {
+      "text": "D10",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-vapes"
+    },
+    {
+      "text": "THCV",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv-vape"
+    },
+    {
+      "text": "HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-vapes"
+    },
+    {
+      "text": "1 ml engångsvapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?typ=vapes&volym=1ml"
+    },
+    {
+      "text": "2 ml engångsvapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?typ=vapes&volym=2ml"
+    },
+    {
+      "text": "5 ml engångsvapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?typ=vapes&volym=5ml"
+    },
+    {
+      "text": "Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges"
+    },
+    {
+      "text": "510-batterier & tillbehör",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor"
+    },
+    {
+      "text": "Refill/Liquid 10 ml",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-liquids"
+    },
+    {
+      "text": "Alla vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "UTVALD PRODUKTMagic Sauce 3.0 - 2ml575 k",
+      "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml"
+    },
+    {
+      "text": "Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/ms-buds"
+    },
+    {
+      "text": "Core",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/high-life-buds"
+    },
+    {
+      "text": "D10",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-buds"
+    },
+    {
+      "text": "Nano11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano11-blommor"
+    },
+    {
+      "text": "Buds/Blommor",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "Alla Pre-rolls",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/prerolled"
+    },
+    {
+      "text": "Alla buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "UTVALD PRODUKTMagic Sauce 50% – Yoda Ice",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-buds-yoda-ice-cream-5-gram"
+    },
+    {
+      "text": "Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/ms-hash"
+    },
+    {
+      "text": "Core",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/high-life-hash"
+    },
+    {
+      "text": "D10",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-hash"
+    },
+    {
+      "text": "Allt hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "UTVALD PRODUKTMagic Sauce 50% – KitKat –",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-hash-kitkat-5g"
+    },
+    {
+      "text": "THCbA",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcba"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "D10",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-1"
+    },
+    {
+      "text": "Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "CBD",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd"
+    },
+    {
+      "text": "H4CBD",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd"
+    },
+    {
+      "text": "CBN",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbn"
+    },
+    {
+      "text": "Buds/Blommor",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-buds-1"
+    },
+    {
+      "text": "Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-hasch"
+    },
+    {
+      "text": "Pre-rolls",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd#cbd-prerolls"
+    },
+    {
+      "text": "Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-vapes"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "UTVALD PRODUKTCBD 30% – Tequila Sunrise ",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-tequila-sunrise-35-gram"
+    },
+    {
+      "text": "Kampanjer",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kampanjer"
+    },
+    {
+      "text": "Visa alla sökträffar",
+      "url": "https://hazeyse.nyehandel.se/sv/search?query="
+    },
+    {
+      "text": "Hem",
+      "url": "https://hazeyse.nyehandel.se/"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "THCB Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-carts"
+    },
+    {
+      "text": "THCB Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-vapes"
+    },
+    {
+      "text": "10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "10-OH-THC Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc-vapes"
+    },
+    {
+      "text": "HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    },
+    {
+      "text": "HHCPM Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-vapes"
+    },
+    {
+      "text": "HHCPM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-blommor"
+    },
+    {
+      "text": "THC-NM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm"
+    },
+    {
+      "text": "THCNM Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-hash"
+    },
+    {
+      "text": "THCNM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-blommor"
+    },
+    {
+      "text": "Hero Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hero-vapes"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "M.S Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-vapes"
+    },
+    {
+      "text": "M.S Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-buds"
+    },
+    {
+      "text": "Faraoh",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/faraoh"
+    },
+    {
+      "text": "Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "Nano11 Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano11-blommor"
+    },
+    {
+      "text": "THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "THCA Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-hash"
+    },
+    {
+      "text": "THCA Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-carts"
+    },
+    {
+      "text": "THCA Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-vapes"
+    },
+    {
+      "text": "THCA Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-blommor"
+    },
+    {
+      "text": "Alla Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges"
+    },
+    {
+      "text": "Tatra Hemp",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/tatra-hemp"
+    },
+    {
+      "text": "Pennor/Batteri",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor"
+    },
+    {
+      "text": "Allt Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-farmers"
+    },
+    {
+      "text": "Alla Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "THC-V",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv"
+    },
+    {
+      "text": "THCV Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv-carts"
+    },
+    {
+      "text": "THCV Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv-vape"
+    },
+    {
+      "text": "CBN",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbn"
+    },
+    {
+      "text": "CBN Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbn-vapes"
+    },
+    {
+      "text": "Merch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/merch"
+    },
+    {
+      "text": "CBD Group",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-group"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "H4CBD",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd"
+    },
+    {
+      "text": "H4CBD Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-vape"
+    },
+    {
+      "text": "H4CBD Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-hasch"
+    },
+    {
+      "text": "H4CBD Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-buds"
+    },
+    {
+      "text": "CBD Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-buds"
+    },
+    {
+      "text": "Butik",
+      "url": "https://hazeyse.nyehandel.se/sv/page/butik"
+    },
+    {
+      "text": "Kampanjer",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kampanjer"
+    },
+    {
+      "text": "Våra bästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Alla Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Kontakt",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Hem",
+      "url": "https://hazeyse.nyehandel.se/sv"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Magic Sauce 3.0 - 2ml",
+      "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/brand/magic-farmers"
+    },
+    {
+      "text": "MAGIC FARMERS",
+      "url": "https://hazeyse.nyehandel.se/sv/brand/magic-farmers"
+    },
+    {
+      "text": "Läs mer",
+      "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml/454#product-information"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/brand/magic-farmers"
+    },
+    {
+      "text": "LABBTEST Gorilla Cookies\nPDF\n(öppnas i n",
+      "url": "https://www.hazey.se/wp-content/uploads/2025/10/COA_Disposable-Vape-pen-Gorilla-Cookies-99-MS_1180_Y5E2S8J2.pdf"
+    },
+    {
+      "text": "LABBTEST Crazy Dog\nPDF\n(öppnas i ny flik",
+      "url": "https://www.hazey.se/wp-content/uploads/2025/10/COA_Disposable-Vape-pen-Crazy-Dog-99-MS_1180_U2H9C2M6.pdf"
+    },
+    {
+      "text": "LABBTEST High Pepito\nPDF\n(öppnas i ny fl",
+      "url": "https://www.hazey.se/wp-content/uploads/2025/10/COA_Disposable-Vape-pen-High-Pepito-99-MS_1180_P8L7U2C4.pdf"
+    },
+    {
+      "text": "LABBTEST Samurai Jack\nPDF\n(öppnas i ny f",
+      "url": "https://www.hazey.se/wp-content/uploads/2025/10/COA_Disposable-Vape-pen-Samurai-Jack-99-MS_1180_O8T4F2N1.pdf"
+    },
+    {
+      "text": "LABBTEST Yoda Ice Cream\nPDF\n(öppnas i ny",
+      "url": "https://www.hazey.se/wp-content/uploads/2025/10/COA_Disposable-Vape-pen-Yoda-Ice-Cream-99-MS_1180_D4A1K3S9.pdf"
+    },
+    {
+      "text": "Kontakta kundservice",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/brand/magic-farmers"
+    },
+    {
+      "text": "Alla vanliga frågor",
+      "url": "https://hazeyse.nyehandel.se/sv/page/faq"
+    },
+    {
+      "text": "Alla vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Magic Sauce 3.0 - 5ml\nMagic Farmers\n1 19",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-vape-5ml"
+    },
+    {
+      "text": "CBD 25% + CBN 35% - 2ml\nMagic Farmers\n47",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-vape-cbn-vape-magic-farmers"
+    },
+    {
+      "text": "D10 - 2ml\nMagic Farmers\n595 kr",
+      "url": "https://hazeyse.nyehandel.se/sv/products/d10-vape-magic-farmers"
+    },
+    {
+      "text": "Hero's Core - 2ml\nHero\n675 kr",
+      "url": "https://hazeyse.nyehandel.se/sv/products/thc-x-vape-hero-core-2ml"
+    },
+    {
+      "text": "CBD 56% - Cereal Milk + London P.C. - 1+",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-dual-chamber-cbd-vape-cereal-milk-london-pound-cake"
+    },
+    {
+      "text": "H4CBD 97% - 2ml\nCBD Group\n395 kr",
+      "url": "https://hazeyse.nyehandel.se/sv/products/h4cbd-vape-cbd-group-2ml"
+    },
+    {
+      "text": "CBD 57% - Adios M.F. + Miami Mint - 1+1m",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-adios-mother-f-miami-mint"
+    },
+    {
+      "text": "CBD 56% - Triple Scoop + Apples & Banana",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-dual-chamber-triple-scoop-apples-bananas"
+    },
+    {
+      "text": "Vape - THC-B 35% - Faraoh - 1ml\nFaraoh\n4",
+      "url": "https://hazeyse.nyehandel.se/sv/products/thc-b-vape-faraoh-1ml"
+    },
+    {
+      "text": "THCbA 47% - Faraoh - 2ml\nFaraoh\n745 kr",
+      "url": "https://hazeyse.nyehandel.se/sv/products/thcba-vape-faraoh-2ml"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-farmers"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "MS Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/ms-vapes"
+    },
+    {
+      "text": "Alla produkter från Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/brand/magic-farmers"
+    },
+    {
+      "text": "Vanliga frågor",
+      "url": "https://hazeyse.nyehandel.se/sv/page/faq"
+    },
+    {
+      "text": "Kontakta oss",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Finns i flera varianter",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-vape-5ml"
+    },
+    {
+      "text": "Magic Sauce 3.0 - 5ml",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-vape-5ml"
+    },
+    {
+      "text": "Välj variantVälj",
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-vape-5ml"
+    },
+    {
+      "text": "Finns i flera varianter",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-vape-cbn-vape-magic-farmers"
+    },
+    {
+      "text": "CBD 25% + CBN 35% - 2ml",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-vape-cbn-vape-magic-farmers"
+    },
+    {
+      "text": "Välj variantVälj",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-vape-cbn-vape-magic-farmers"
+    },
+    {
+      "text": "Finns i flera varianter",
+      "url": "https://hazeyse.nyehandel.se/sv/products/d10-vape-magic-farmers"
+    },
+    {
+      "text": "D10 - 2ml",
+      "url": "https://hazeyse.nyehandel.se/sv/products/d10-vape-magic-farmers"
+    },
+    {
+      "text": "Välj variantVälj",
+      "url": "https://hazeyse.nyehandel.se/sv/products/d10-vape-magic-farmers"
+    },
+    {
+      "text": "Buds – H4CBD 30% – Kusher Kush – 5 gram",
+      "url": "https://hazeyse.nyehandel.se/sv/products/h4cbd-buds-30-kusher-kush-magic-farmers-5-gram"
+    },
+    {
+      "text": "Hash – H4CBD 20% + CBN 20% – H-Bomb - 5 ",
+      "url": "https://hazeyse.nyehandel.se/sv/products/hash-h4cbd-20-cbn-20-h-bomb-5-gram"
+    },
+    {
+      "text": "Buds – CBN+ 30% – Malibu Skittelz - 5 gr",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbn-buds-malibu-skittelz"
+    },
+    {
+      "text": "Hem",
+      "url": "https://hazeyse.nyehandel.se/"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Visa alla i Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "Visa alla i THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "THCB Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-carts"
+    },
+    {
+      "text": "THCB Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-vapes"
+    },
+    {
+      "text": "10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "Visa alla i 10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "10-OH-THC Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc-vapes"
+    },
+    {
+      "text": "HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    },
+    {
+      "text": "Visa alla i HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    }
+  ],
+  "reqs": [
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml",
+      "type": "Document",
+      "status": 200,
+      "bytes": 1334,
+      "cache": false,
+      "t": {
+        "requestTime": 1124021.9749,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.211,
+        "sendEnd": 0.315,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 354.726,
+        "receiveHeadersEnd": 355.473
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 765,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.352091,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.073,
+        "sendEnd": 0.217,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 13.623,
+        "receiveHeadersEnd": 164.318
+      }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 1545,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.35965,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.295,
+        "sendEnd": 0.386,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 3.704,
+        "receiveHeadersEnd": 179.517
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Nunito:wght@400;700&display=swap",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 1833,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.359831,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.144,
+        "sendEnd": 0.206,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 14.044,
+        "receiveHeadersEnd": 185.88
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/css/foundation.css?id=a314dbbf5b91019e5d2930dd667e5c8a",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 95566,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.359573,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.114,
+        "sendEnd": 0.463,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 27.416,
+        "receiveHeadersEnd": 194.771
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/modules/connectors/pulse-analytics/config",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1243,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.351658,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.543,
+        "sendEnd": 0.651,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 172.303,
+        "receiveHeadersEnd": 214.686
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/mini-header-hazey-49d6a763.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 5013,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.44026,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.096,
+        "sendEnd": 0.256,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 76.428,
+        "receiveHeadersEnd": 176.692
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWdvcmlsbGEtMDQ4YTY0MzIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 52209,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.447439,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.172,
+        "sendEnd": 0.313,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 74.301,
+        "receiveHeadersEnd": 183.365
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWNyYXp5LWRvZy03MGUzMDQ4NC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4MDAsImhlaWdodCI6ODAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 45302,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.455812,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.453,
+        "sendEnd": 1.133,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 66.173,
+        "receiveHeadersEnd": 190.051
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzOC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLW5hY2hvLWxpYnJlLTZhOWU3YTU4LndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 52832,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.455993,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.44,
+        "sendEnd": 1.048,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 66.127,
+        "receiveHeadersEnd": 198.449
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXNhbXVyYWktOGZmYjc3NTUud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 44045,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.456087,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.425,
+        "sendEnd": 1.005,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 67.04,
+        "receiveHeadersEnd": 203.464
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXlvZGEtOGUwYTAzMDYud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 43050,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.456171,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.418,
+        "sendEnd": 0.997,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 67.267,
+        "receiveHeadersEnd": 211.087
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "type": "Script",
+      "status": 200,
+      "bytes": 8953,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.352484,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.043,
+        "sendEnd": 0.083,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.288,
+        "receiveHeadersEnd": 156.754
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWxvbmRvbi1sb2JzdGVyLTcwZDMzZThjLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 41351,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.804147,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.122,
+        "sendEnd": 0.195,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.51,
+        "receiveHeadersEnd": 206.555
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWtvd2EtYnVuZ2EtODYxYTIwMTIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6ODAwLCJoZWlnaHQiOjgwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 53689,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.262645,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.761,
+        "sendEnd": 0.943,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.127,
+        "receiveHeadersEnd": 185.828
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWJydWNlLWJhbm5lci1vZy0xOTcxYTcyOC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4MDAsImhlaWdodCI6ODAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 49326,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.314108,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.151,
+        "sendEnd": 0.47,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.667,
+        "receiveHeadersEnd": 197.468
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXRpbmt5LXdpbmt5LTQzMzBkNjgwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgwMCwiaGVpZ2h0Ijo4MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 42226,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.349059,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.142,
+        "sendEnd": 0.33,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.276,
+        "receiveHeadersEnd": 199.274
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWdvcmlsbGEtMDQ4YTY0MzIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 22178,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.478865,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.169,
+        "sendEnd": 0.343,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.973,
+        "receiveHeadersEnd": 192.287
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWNyYXp5LWRvZy03MGUzMDQ4NC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 20595,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.505704,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.103,
+        "sendEnd": 0.17,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.861,
+        "receiveHeadersEnd": 199.949
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzOC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLW5hY2hvLWxpYnJlLTZhOWU3YTU4LndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 23155,
+      "cache": false,
+      "t": {
+        "requestTime": 1124024.563123,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.147,
+        "sendEnd": 0.316,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 53.476,
+        "receiveHeadersEnd": 201.365
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXNhbXVyYWktOGZmYjc3NTUud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 20726,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.442138,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.919,
+        "sendEnd": 1.18,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 7.599,
+        "receiveHeadersEnd": 194.186
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzNi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXlvZGEtOGUwYTAzMDYud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 19626,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.463909,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.277,
+        "sendEnd": 0.555,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 9.595,
+        "receiveHeadersEnd": 199.822
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMy1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWxvbmRvbi1sb2JzdGVyLTcwZDMzZThjLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 19646,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.585276,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.178,
+        "sendEnd": 0.398,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 76.29,
+        "receiveHeadersEnd": 202.858
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMi1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWtvd2EtYnVuZ2EtODYxYTIwMTIud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 23049,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.993006,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.081,
+        "sendEnd": 0.259,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 66.359,
+        "receiveHeadersEnd": 214.745
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMS1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLWJydWNlLWJhbm5lci1vZy0xOTcxYTcyOC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 20458,
+      "cache": false,
+      "t": {
+        "requestTime": 1124026.14335,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.09,
+        "sendEnd": 0.239,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 46.01,
+        "receiveHeadersEnd": 215.245
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEzMC1tYWdpYy1mYXJtZXJzLXZhcGUtcGVuLXRpbmt5LXdpbmt5LTQzMzBkNjgwLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 18821,
+      "cache": false,
+      "t": {
+        "requestTime": 1124026.215341,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.125,
+        "sendEnd": 0.178,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.806,
+        "receiveHeadersEnd": 206.807
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDEyMi1tYWdpYy1mYXJtZXJzLW1hZ2ljLXNhdWNlLXZhcGUta2FydG9uZy04ZTI2NmE0YS53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 31761,
+      "cache": false,
+      "t": {
+        "requestTime": 1124026.322306,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.091,
+        "sendEnd": 0.265,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.358,
+        "receiveHeadersEnd": 213.401
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDIxMC1tYWdpYy1mYXJtZXJzLWNiZC1jYm4tdmFwZS1wZW4tN2UzY2IyNDgucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 19883,
+      "cache": false,
+      "t": {
+        "requestTime": 1124026.364656,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.137,
+        "sendEnd": 0.288,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.752,
+        "receiveHeadersEnd": 214.069
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDExNC1tYWdpYy1mYXJtZXJzLWRlbHRhMTAtdmFwZS1wZW4tY2hlcnJ5LWE2NGFlYmQ5LnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 18007,
+      "cache": false,
+      "t": {
+        "requestTime": 1124026.493156,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.186,
+        "sendEnd": 0.34,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.547,
+        "receiveHeadersEnd": 221.96
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvaDRjYmQtYnVkcy0zMC1tYWdpYy1mYXJtZXJzLWg0LWNiZC1idWRzLWxhZ2xpZy1jYW5uYWJpcy1pLXN2ZXJpZ2UtNWctYTZlYWNlYTYucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 33585,
+      "cache": false,
+      "t": {
+        "requestTime": 1124027.189415,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.264,
+        "sendEnd": 0.609,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 50.132,
+        "receiveHeadersEnd": 205.931
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvaDRjYmQtaGFzaC0yMC1jYm4taGFzaC0yMC1tYWdpYy1mYXJtZXJzLWJ1ZHMtbGFnbGlnLWNhbm5hYmlzLWktc3ZlcmlnZS01Zy1oYW1wYS0tNmU0ZmYwZTkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 25114,
+      "cache": false,
+      "t": {
+        "requestTime": 1124027.232585,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.195,
+        "sendEnd": 0.544,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.51,
+        "receiveHeadersEnd": 212.184
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY2JuLWJ1ZHMtMzAtbWFnaWMtZmFybWVycy1idWRzLWxhZ2xpZy1jYW5uYWJpcy1pLXN2ZXJpZ2UtNWctY2JuLWxhZ2xpZy1oYW1wYS1idWQtNzE4ZWUzM2QucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 29549,
+      "cache": false,
+      "t": {
+        "requestTime": 1124027.244122,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.138,
+        "sendEnd": 0.492,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.726,
+        "receiveHeadersEnd": 214.569
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+      "type": "Font",
+      "status": 200,
+      "bytes": 37605,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.956354,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.329,
+        "sendEnd": 0.601,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 11.199,
+        "receiveHeadersEnd": 208.421
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2",
+      "type": "Font",
+      "status": 200,
+      "bytes": 39236,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.956555,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.204,
+        "sendEnd": 0.4,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 15.18,
+        "receiveHeadersEnd": 215.012
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-solid-900.woff2?1551f4f60c37af51121f106501f69b80",
+      "type": "Font",
+      "status": 200,
+      "bytes": 80480,
+      "cache": false,
+      "t": {
+        "requestTime": 1124025.956229,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.186,
+        "sendEnd": 0.725,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.54,
+        "receiveHeadersEnd": 200.489
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7",
+      "type": "Script",
+      "status": 200,
+      "bytes": 634851,
+      "cache": false,
+      "t": {
+        "requestTime": 1124022.929253,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.111,
+        "sendEnd": 0.208,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 12.091,
+        "receiveHeadersEnd": 209.356
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/261/collections",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 1119,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.205848,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.104,
+        "sendEnd": 0.248,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 92.538,
+        "receiveHeadersEnd": 157.594
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/visitors/viewed",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 1144,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.206568,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.146,
+        "sendEnd": 0.425,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 91.862,
+        "receiveHeadersEnd": 166.487
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/cart",
+      "type": "XHR",
+      "status": 201,
+      "bytes": 2098,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.206756,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.116,
+        "sendEnd": 0.137,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 102.427,
+        "receiveHeadersEnd": 171.201
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/visitors/vp",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 1349,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.232139,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.075,
+        "sendEnd": 2.442,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 197.187,
+        "receiveHeadersEnd": 203.337
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/build.json",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 414,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.227853,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.256,
+        "sendEnd": 0.354,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 201.518,
+        "receiveHeadersEnd": 214.037
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/hazey-theme8.css?v=2811118ea39f",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 255312,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.443678,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.074,
+        "sendEnd": 0.189,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 9.764,
+        "receiveHeadersEnd": 156.808
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 3582,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.206676,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.111,
+        "sendEnd": 2.733,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 389.715,
+        "receiveHeadersEnd": 408.835
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-regular-400.woff2?7a3337626410ca2f40718481c755640f",
+      "type": "Font",
+      "status": 200,
+      "bytes": 13659,
+      "cache": false,
+      "t": {
+        "requestTime": 1124031.396782,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.082,
+        "sendEnd": 0.19,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 39.488,
+        "receiveHeadersEnd": 167.389
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/hazey-theme8.min.js?v=2811118ea39f",
+      "type": "Script",
+      "status": 200,
+      "bytes": 214879,
+      "cache": false,
+      "t": {
+        "requestTime": 1124032.932091,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.223,
+        "sendEnd": 0.294,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 71.765,
+        "receiveHeadersEnd": 161.998
+      }
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 1.6 -1.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E %3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='1' seed='6' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 2 -1.28'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)' opacity='.16'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 3544,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.291284,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.115,
+        "sendEnd": 3.157,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 153.716,
+        "receiveHeadersEnd": 154.555
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-botanical-composites-2026-10/pdp-media-light-shadow-runtime-v1.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 192303,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.306269,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.192,
+        "sendEnd": 0.313,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 138.762,
+        "receiveHeadersEnd": 161.476
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/ms-vapes",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 48516,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.341971,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.172,
+        "sendEnd": 0.486,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 120.641,
+        "receiveHeadersEnd": 161.202
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product-reviews/261?offset=0",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1142,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.342758,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.056,
+        "sendEnd": 0.129,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 102.2,
+        "receiveHeadersEnd": 167.434
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-paper-mobile-v2-rim.svg",
+      "type": "Image",
+      "status": 200,
+      "bytes": 2811,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.354387,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.146,
+        "sendEnd": 0.313,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 120.75,
+        "receiveHeadersEnd": 179.793
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-paper-mobile-v2.svg",
+      "type": "Image",
+      "status": 200,
+      "bytes": 2692,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.354771,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.313,
+        "sendEnd": 0.4,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 120.391,
+        "receiveHeadersEnd": 185.855
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-paper-mobile-v2-shadow.svg",
+      "type": "Image",
+      "status": 200,
+      "bytes": 2711,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.354296,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.154,
+        "sendEnd": 0.403,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 134.582,
+        "receiveHeadersEnd": 192.968
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-tropical-leaf-l-600.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 68743,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.354966,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.164,
+        "sendEnd": 0.206,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 135.154,
+        "receiveHeadersEnd": 198.772
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 52329,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.342091,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.147,
+        "sendEnd": 0.368,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 231.527,
+        "receiveHeadersEnd": 275.662
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-tropical-leaf-shadow-l-600.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 28945,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.354874,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.238,
+        "sendEnd": 0.298,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 218.898,
+        "receiveHeadersEnd": 270.831
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hazey-logo.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 19305,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.423793,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.122,
+        "sendEnd": 0.226,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 150.51,
+        "receiveHeadersEnd": 208.941
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-tropical-leaf-shadow-r-600.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 26122,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.378737,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.118,
+        "sendEnd": 0.328,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 196.513,
+        "receiveHeadersEnd": 261.916
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/pdp-ms2ml-2026-11/ms2ml-tropical-leaf-r-600.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 48024,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.378806,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.132,
+        "sendEnd": 0.259,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 196.477,
+        "receiveHeadersEnd": 268.277
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtdmFwZXMtZXJzYXR0LXRoY2EtMm1sLW1hZ2ljLWZhcm1lcnMtY2Y1YjA3ZmUuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 38731,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.438745,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.415,
+        "sendEnd": 0.875,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 22.066,
+        "receiveHeadersEnd": 215.215
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtYnVkcy10aGNhLWJ1ZHMteW9kYS1pY2UtY3JlYW0tbWFnaWMtZmFybWVycy10aGMtYnVkcy1pLXN2ZXJpZ2UtY2RjYmQyYzQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 26436,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.438888,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.359,
+        "sendEnd": 0.733,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 22.372,
+        "receiveHeadersEnd": 223.64
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtMzAtaGFzaC1raXRrYXQtbWFnaWMtZmFybWVycy10aGNhLWhhc2gtc3ZlcmlnZS03Y2ZkMjkzZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 20864,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.438971,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.322,
+        "sendEnd": 0.65,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 22.781,
+        "receiveHeadersEnd": 230.915
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY29va2llcy1jYmQtYnVkcy10ZXF1aWxhLXN1bnJpc2UtY2FubmFiaXMtaW5kdXN0cmktaGFtcGEtOGE5YmRkMDAucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 18009,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.439058,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.288,
+        "sendEnd": 0.564,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 23.347,
+        "receiveHeadersEnd": 237.914
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 3556,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.416151,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.169,
+        "sendEnd": 1.189,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 286.675,
+        "receiveHeadersEnd": 375.055
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-30-2ml-5-pack-blandbart",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 48161,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.988374,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.05,
+        "sendEnd": 0.184,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 125.684,
+        "receiveHeadersEnd": 240.333
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/magic-sauce-30-2ml-3-pack-blandbart",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 48070,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.987574,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.366,
+        "sendEnd": 0.449,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 128.785,
+        "receiveHeadersEnd": 246.897
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2042,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.987358,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.301,
+        "sendEnd": 4.185,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 174.705,
+        "receiveHeadersEnd": 281.529
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2073,
+      "cache": false,
+      "t": {
+        "requestTime": 1124034.987191,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.241,
+        "sendEnd": 1.905,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 176.843,
+        "receiveHeadersEnd": 289.659
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/knowledge-hub/kustljus-band-932.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 123321,
+      "cache": false,
+      "t": {
+        "requestTime": 1124035.797834,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.177,
+        "sendEnd": 0.42,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 158.083,
+        "receiveHeadersEnd": 236.558
+      }
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/images/no-image.png",
+      "type": "Image",
+      "status": 200,
+      "bytes": 6408,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.283858,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.636,
+        "sendEnd": 0.721,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 22.421,
+        "receiveHeadersEnd": 232.868
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE1Ni1jb3JlLXZhcGUtZ2VsYXRvLTQ5ZTMwODQyLnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 21990,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.282363,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.247,
+        "sendEnd": 0.387,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 17.428,
+        "receiveHeadersEnd": 191.447
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAwNi1jb29raWVzLTJnLXZhcGUtaGVtcC1mb3JwYWNrbmluZy02YzJiZjhlZS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 22803,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.283086,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.509,
+        "sendEnd": 1.444,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 16.876,
+        "receiveHeadersEnd": 197.046
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE4Mi1oNGNiZC1wcmVtaXVtLXZhcGUtY2JkLWdyb3VwLWJjM2UxZTBlLndlYnAiLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 22826,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.28326,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.658,
+        "sendEnd": 1.271,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 20.335,
+        "receiveHeadersEnd": 204.677
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAwOC1jb29raWVzLTJnLXZhcGUtaGVtcC1mb3JwYWNrbmluZy0yYjQyNDYxZS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 22534,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.283362,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.805,
+        "sendEnd": 1.17,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 20.601,
+        "receiveHeadersEnd": 209.289
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAwNy1jb29raWVzLTJnLXZhcGUtaGVtcC1mb3JwYWNrbmluZy1jMGM3YzYwYS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 25166,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.283452,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.808,
+        "sendEnd": 1.081,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 21.209,
+        "receiveHeadersEnd": 217.642
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvdGFuZ2llLWNoZXJyeS1mYXJhb2gtdmFwZS1kODliNGIzMS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 6528,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.283541,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.785,
+        "sendEnd": 0.993,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 21.513,
+        "receiveHeadersEnd": 225.133
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDA5Ni1yb3lhbC10cmVhc3VyZS1yb3Npbi1kaXNwb3NhYmxlLXZhcGUtZm9ycGFja25pbmctOTJjNDYxY2Mud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 23094,
+      "cache": false,
+      "t": {
+        "requestTime": 1124037.821754,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.196,
+        "sendEnd": 0.341,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 6.242,
+        "receiveHeadersEnd": 203.223
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,4489 @@
+{
+  "mode": "baseline",
+  "profile": "desktop",
+  "name": "home",
+  "warm": false,
+  "wall": 4085,
+  "url": "https://hazeyse.nyehandel.se/",
+  "title": "Måbroberg AB (NDA)",
+  "ttfb": 350,
+  "dcl": 813.5999999046326,
+  "fcp": 824,
+  "lcp": {
+    "t": 1584,
+    "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hero-desktop-a-1440x1080-v1.webp",
+    "el": "hz8-hero__background"
+  },
+  "visible": 1532.8999998569489,
+  "cls": 0,
+  "long": [
+    {
+      "t": 691.5999999046326,
+      "d": 114
+    },
+    {
+      "t": 1284.0999999046326,
+      "d": 63
+    }
+  ],
+  "diag": {
+    "version": "0.3.0-modular",
+    "homepageDetected": true,
+    "page": "home",
+    "nativeHeaderDetected": true,
+    "nativeHeroDetected": true,
+    "nativeProductCount": 0,
+    "bootMs": 1285,
+    "assetBase": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/",
+    "modules": [
+      "retired-assortment",
+      "product-cards",
+      "product-media",
+      "header",
+      "homepage-hero",
+      "homepage-shell",
+      "homepage-bestsellers",
+      "homepage-catalog",
+      "homepage-series-education",
+      "homepage-reviews",
+      "homepage-feedback",
+      "homepage-social-footer",
+      "global-footer",
+      "homepage-guides-newsletter",
+      "homepage-motion",
+      "cart",
+      "pdp-pilot",
+      "content-pages",
+      "utility-pages",
+      "seo-hygiene"
+    ],
+    "readyMs": 1516,
+    "readyReason": "settled"
+  },
+  "resources": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap",
+      "start": 360.89999985694885,
+      "end": 457.59999990463257,
+      "d": 96.70000004768372,
+      "size": 940,
+      "body": 640,
+      "type": "link"
+    },
+    {
+      "url": "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "start": 361.2000000476837,
+      "end": 411.2000000476837,
+      "d": 50,
+      "size": 0,
+      "body": 0,
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css",
+      "start": 361.39999985694885,
+      "end": 410.2000000476837,
+      "d": 48.80000019073486,
+      "size": 1771,
+      "body": 1471,
+      "type": "link"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/css/foundation.css?id=a314dbbf5b91019e5d2930dd667e5c8a",
+      "start": 361.39999985694885,
+      "end": 415.2000000476837,
+      "d": 53.80000019073486,
+      "size": 95624,
+      "body": 95324,
+      "type": "link"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Nunito:wght@400;700&display=swap",
+      "start": 361.5,
+      "end": 455.59999990463257,
+      "d": 94.09999990463257,
+      "size": 2031,
+      "body": 1731,
+      "type": "link"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/modules/connectors/pulse-analytics/config",
+      "start": 368.2000000476837,
+      "end": 500.89999985694885,
+      "d": 132.69999980926514,
+      "size": 464,
+      "body": 164,
+      "type": "fetch"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/mini-header-hazey-49d6a763.webp",
+      "start": 376.89999985694885,
+      "end": 425.2999999523163,
+      "d": 48.40000009536743,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/hazey-i-hazeys-fabrik-ai-0123e787.webp",
+      "start": 379.89999985694885,
+      "end": 541.0999999046326,
+      "d": 161.20000004768372,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/8cfef4ea8bf5be4d5e44011a2c80cd981b44dff6-eb7b13f9.png",
+      "start": 379.89999985694885,
+      "end": 1096.3999998569489,
+      "d": 716.5,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7",
+      "start": 386.2999999523163,
+      "end": 685,
+      "d": 298.7000000476837,
+      "size": 634243,
+      "body": 633943,
+      "type": "script"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/thca-landscape-laglig-cannabis-sverige-2279bbe7-919f873c.webp",
+      "start": 463.59999990463257,
+      "end": 1096.7999999523163,
+      "d": 633.2000000476837,
+      "size": 0,
+      "body": 0,
+      "type": "css"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/thca-landscape-laglig-cannabis-sverige-2279bbe7-d1e95574.webp",
+      "start": 463.7000000476837,
+      "end": 1113.7999999523163,
+      "d": 650.0999999046326,
+      "size": 0,
+      "body": 0,
+      "type": "css"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-solid-900.woff2?1551f4f60c37af51121f106501f69b80",
+      "start": 465.09999990463257,
+      "end": 557.5999999046326,
+      "d": 92.5,
+      "size": 80600,
+      "body": 80300,
+      "type": "css"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/cart",
+      "start": 805.8999998569489,
+      "end": 913.3999998569489,
+      "d": 107.5,
+      "size": 1295,
+      "body": 995,
+      "type": "xmlhttprequest"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/build.json",
+      "start": 811.5999999046326,
+      "end": 847.7000000476837,
+      "d": 36.10000014305115,
+      "size": 0,
+      "body": 0,
+      "type": "fetch"
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/53aa8807dec7e10d38f59f32/index.html?templateId=53aa8807dec7e10d38f59f32&businessunitId=6479dc28f0b041b3c79af588#locale=sv-SE&styleHeight=150px&styleWidth=100%25&token=001d3cd4-33be-4f9f-a0fc-cae19915097c",
+      "start": 812.7999999523163,
+      "end": 868.2999999523163,
+      "d": 55.5,
+      "size": 0,
+      "body": 0,
+      "type": "iframe"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/hazey-theme8-home.css?v=2811118ea39f",
+      "start": 848,
+      "end": 1111.2999999523163,
+      "d": 263.2999999523163,
+      "size": 0,
+      "body": 0,
+      "type": "link"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-regular-400.woff2?7a3337626410ca2f40718481c755640f",
+      "start": 916.5,
+      "end": 941.5,
+      "d": 25,
+      "size": 13848,
+      "body": 13548,
+      "type": "css"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/hazey-theme8-home.min.js?v=2811118ea39f",
+      "start": 1116.8999998569489,
+      "end": 1279.2999999523163,
+      "d": 162.40000009536743,
+      "size": 0,
+      "body": 0,
+      "type": "script"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hero-desktop-a-1440x1080-v1.webp",
+      "start": 1283.8999998569489,
+      "end": 1487.5999999046326,
+      "d": 203.70000004768372,
+      "size": 0,
+      "body": 0,
+      "type": "link"
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b637fa0340045cd0c936/index.html?templateId=5419b637fa0340045cd0c936&businessunitId=6479dc28f0b041b3c79af588#locale=sv-SE&styleHeight=24px&styleWidth=100%25&theme=dark",
+      "start": 1323.3999998569489,
+      "end": 1402,
+      "d": 78.60000014305115,
+      "size": 0,
+      "body": 0,
+      "type": "iframe"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare",
+      "start": 1325,
+      "end": 1471.3999998569489,
+      "d": 146.39999985694885,
+      "size": 48148,
+      "body": 47848,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds?sort=popular",
+      "start": 1325.8999998569489,
+      "end": 1528.2000000476837,
+      "d": 202.30000019073486,
+      "size": 51407,
+      "body": 51107,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter?sort=popular",
+      "start": 1325.8999998569489,
+      "end": 1594.5,
+      "d": 268.60000014305115,
+      "size": 52982,
+      "body": 52682,
+      "type": "fetch"
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hazey-logo.webp",
+      "start": 1347,
+      "end": 1372.5,
+      "d": 25.5,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtdmFwZXMtZXJzYXR0LXRoY2EtMm1sLW1hZ2ljLWZhcm1lcnMtY2Y1YjA3ZmUuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 1355.2999999523163,
+      "end": 1401.7000000476837,
+      "d": 46.40000009536743,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY29va2llcy1jYmQtYnVkcy10ZXF1aWxhLXN1bnJpc2UtY2FubmFiaXMtaW5kdXN0cmktaGFtcGEtOGE5YmRkMDAucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 1355.3999998569489,
+      "end": 1393.0999999046326,
+      "d": 37.700000047683716,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtMzAtaGFzaC1raXRrYXQtbWFnaWMtZmFybWVycy10aGNhLWhhc2gtc3ZlcmlnZS03Y2ZkMjkzZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 1355.3999998569489,
+      "end": 1395.0999999046326,
+      "d": 39.700000047683716,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtYnVkcy10aGNhLWJ1ZHMteW9kYS1pY2UtY3JlYW0tbWFnaWMtZmFybWVycy10aGMtYnVkcy1pLXN2ZXJpZ2UtY2RjYmQyYzQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 1355.3999998569489,
+      "end": 1398.5999999046326,
+      "d": 43.200000047683716,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch?sort=popular",
+      "start": 1474.8999998569489,
+      "end": 1756.0999999046326,
+      "d": 281.2000000476837,
+      "size": 50078,
+      "body": 49778,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges?sort=popular",
+      "start": 1531.7999999523163,
+      "end": 1755.2999999523163,
+      "d": 223.5,
+      "size": 48977,
+      "body": 48677,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?sort=popular",
+      "start": 1600.3999998569489,
+      "end": 1858.7999999523163,
+      "d": 258.40000009536743,
+      "size": 51198,
+      "body": 50898,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor?sort=popular",
+      "start": 1758.0999999046326,
+      "end": 1958.5999999046326,
+      "d": 200.5,
+      "size": 47957,
+      "body": 47657,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor",
+      "start": 1760.7999999523163,
+      "end": 1898.2000000476837,
+      "d": 137.40000009536743,
+      "size": 47964,
+      "body": 47664,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes",
+      "start": 1862,
+      "end": 2164.5,
+      "d": 302.5,
+      "size": 51215,
+      "body": 50915,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges",
+      "start": 1900.7999999523163,
+      "end": 2165.2999999523163,
+      "d": 264.5,
+      "size": 48977,
+      "body": 48677,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-liquids",
+      "start": 1961.2000000476837,
+      "end": 2168.5999999046326,
+      "d": 207.39999985694885,
+      "size": 47015,
+      "body": 46715,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-triple-scoop-cookies-cannabis",
+      "start": 1961.5999999046326,
+      "end": 2166.399999856949,
+      "d": 204.79999995231628,
+      "size": 52359,
+      "body": 52059,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds",
+      "start": 2167.7000000476837,
+      "end": 2377.5,
+      "d": 209.79999995231628,
+      "size": 51416,
+      "body": 51116,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch",
+      "start": 2170.899999856949,
+      "end": 2386.0999999046326,
+      "d": 215.20000004768372,
+      "size": 50055,
+      "body": 49755,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2173.2999999523163,
+      "end": 2274.0999999046326,
+      "d": 100.79999995231628,
+      "size": 1589,
+      "body": 1289,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/prerolled",
+      "start": 2175.5999999046326,
+      "end": 2314.0999999046326,
+      "d": 138.5,
+      "size": 47501,
+      "body": 47201,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/el-gringo-hash-strawberry-shortcake-5g",
+      "start": 2275.899999856949,
+      "end": 2653.7000000476837,
+      "d": 377.80000019073486,
+      "size": 51321,
+      "body": 51021,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cannabis-buds-cbd-cereal-milk-35-gram",
+      "start": 2389.2999999523163,
+      "end": 2590.7000000476837,
+      "d": 201.40000009536743,
+      "size": 52656,
+      "body": 52356,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-cookies-adios-m-f",
+      "start": 2389.2999999523163,
+      "end": 2728.7000000476837,
+      "d": 339.40000009536743,
+      "size": 52027,
+      "body": 51727,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-30-long-island-35g",
+      "start": 2389.399999856949,
+      "end": 2659.899999856949,
+      "d": 270.5,
+      "size": 51952,
+      "body": 51652,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-buds-cbd-hawaiian-rain",
+      "start": 2389.399999856949,
+      "end": 2731.5999999046326,
+      "d": 342.2000000476837,
+      "size": 51972,
+      "body": 51672,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-adios-mother-f-miami-mint",
+      "start": 2389.399999856949,
+      "end": 2824,
+      "d": 434.60000014305115,
+      "size": 51559,
+      "body": 51259,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-dual-chamber-triple-scoop-apples-bananas",
+      "start": 2389.5,
+      "end": 2682.0999999046326,
+      "d": 292.59999990463257,
+      "size": 51490,
+      "body": 51190,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-tequila-sunrise-35-gram",
+      "start": 2389.5999999046326,
+      "end": 2641.5,
+      "d": 251.90000009536743,
+      "size": 52590,
+      "body": 52290,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/7-nano11-prerolled-1-gram",
+      "start": 2389.7000000476837,
+      "end": 2640.7999999523163,
+      "d": 251.09999990463257,
+      "size": 51345,
+      "body": 51045,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/h4cbd-vape-cbd-group-2ml",
+      "start": 2389.7999999523163,
+      "end": 2572,
+      "d": 182.20000004768372,
+      "size": 52885,
+      "body": 52585,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-dual-chamber-cbd-vape-cereal-milk-london-pound-cake",
+      "start": 2389.899999856949,
+      "end": 2594.2999999523163,
+      "d": 204.40000009536743,
+      "size": 51515,
+      "body": 51215,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-c-bite-buds-tray",
+      "start": 2389.899999856949,
+      "end": 2823.5999999046326,
+      "d": 433.7000000476837,
+      "size": 50422,
+      "body": 50122,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-original-snapback",
+      "start": 2390,
+      "end": 2644,
+      "d": 254,
+      "size": 50463,
+      "body": 50163,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-original-beanie",
+      "start": 2390,
+      "end": 2727.0999999046326,
+      "d": 337.09999990463257,
+      "size": 50486,
+      "body": 50186,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-v2-large-stackables",
+      "start": 2390,
+      "end": 2821.899999856949,
+      "d": 431.89999985694885,
+      "size": 50578,
+      "body": 50278,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-medium-metal-tray",
+      "start": 2390.0999999046326,
+      "end": 2638.899999856949,
+      "d": 248.79999995231628,
+      "size": 50445,
+      "body": 50145,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-buds-blue-raz",
+      "start": 2390.0999999046326,
+      "end": 2672.399999856949,
+      "d": 282.2999999523163,
+      "size": 52691,
+      "body": 52391,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-hash-london-pound-cake-100g",
+      "start": 2390.0999999046326,
+      "end": 2730.399999856949,
+      "d": 340.2999999523163,
+      "size": 51506,
+      "body": 51206,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-hollywood",
+      "start": 2390.0999999046326,
+      "end": 2829.399999856949,
+      "d": 439.2999999523163,
+      "size": 52341,
+      "body": 52041,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2575.2999999523163,
+      "end": 2809.5,
+      "d": 234.20000004768372,
+      "size": 1860,
+      "body": 1560,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2593.5,
+      "end": 2810.0999999046326,
+      "d": 216.59999990463257,
+      "size": 1585,
+      "body": 1285,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2598.2000000476837,
+      "end": 2706.7000000476837,
+      "d": 108.5,
+      "size": 1599,
+      "body": 1299,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2642.7000000476837,
+      "end": 2902.899999856949,
+      "d": 260.19999980926514,
+      "size": 1742,
+      "body": 1442,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2645.899999856949,
+      "end": 2820.2000000476837,
+      "d": 174.30000019073486,
+      "size": 1574,
+      "body": 1274,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2648.2000000476837,
+      "end": 2787.7000000476837,
+      "d": 139.5,
+      "size": 1605,
+      "body": 1305,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2651.2000000476837,
+      "end": 2862.5,
+      "d": 211.29999995231628,
+      "size": 1536,
+      "body": 1236,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2657.399999856949,
+      "end": 2786.2999999523163,
+      "d": 128.90000009536743,
+      "size": 1618,
+      "body": 1318,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2663.2000000476837,
+      "end": 2808.899999856949,
+      "d": 145.69999980926514,
+      "size": 1587,
+      "body": 1287,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2676.0999999046326,
+      "end": 2852.399999856949,
+      "d": 176.29999995231628,
+      "size": 1581,
+      "body": 1281,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2685.2999999523163,
+      "end": 2844.5,
+      "d": 159.20000004768372,
+      "size": 1607,
+      "body": 1307,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2729.7999999523163,
+      "end": 2904,
+      "d": 174.20000004768372,
+      "size": 1543,
+      "body": 1243,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2732.5,
+      "end": 2900.0999999046326,
+      "d": 167.59999990463257,
+      "size": 1584,
+      "body": 1284,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2735.2999999523163,
+      "end": 2893.5999999046326,
+      "d": 158.29999995231628,
+      "size": 1595,
+      "body": 1295,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2737.2999999523163,
+      "end": 2945.2000000476837,
+      "d": 207.90000009536743,
+      "size": 1598,
+      "body": 1298,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-510-cart-cookies-1ml",
+      "start": 2786.899999856949,
+      "end": 3192.399999856949,
+      "d": 405.5,
+      "size": 53510,
+      "body": 53210,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2824.7000000476837,
+      "end": 2941.5,
+      "d": 116.79999995231628,
+      "size": 1546,
+      "body": 1246,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2827.5999999046326,
+      "end": 2941.5999999046326,
+      "d": 114,
+      "size": 1552,
+      "body": 1252,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2829.5999999046326,
+      "end": 2941.899999856949,
+      "d": 112.29999995231628,
+      "size": 1600,
+      "body": 1300,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 2831.899999856949,
+      "end": 2941.0999999046326,
+      "d": 109.20000004768372,
+      "size": 1581,
+      "body": 1281,
+      "type": "fetch"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAxNC1jb29raWVzLXRyaXBsZS1zY29vcC1wYXNlLWJ1ZHMtYWU4YjdmOTcucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 2962.5,
+      "end": 3003.7999999523163,
+      "d": 41.299999952316284,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE3OS1jb29raWVzLWdsYXNhc2tmYXQtYjkwYTEyNTkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "start": 2962.5999999046326,
+      "end": 2999.5999999046326,
+      "d": 37,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAxNi1jb29raWVzLWNlcmVhbC1taWxrLXBhc2UtYnVkcy00MTA4OWRmOS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 2962.5999999046326,
+      "end": 3004.2999999523163,
+      "d": 41.700000047683716,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAwOC1jb29raWVzLTJnLXZhcGUtaGVtcC1mb3JwYWNrbmluZy0yYjQyNDYxZS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 2962.5999999046326,
+      "end": 3005,
+      "d": 42.40000009536743,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE2OS1lbC1ncmluZ28tc3RyYXdiZXJyeS1zaG9ydGNha2UtaGFzY2gtcGFzZS04NjgwOWM1Yi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "start": 2962.5999999046326,
+      "end": 3005.5999999046326,
+      "d": 43,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 3196.5999999046326,
+      "end": 3394.2999999523163,
+      "d": 197.70000004768372,
+      "size": 2191,
+      "body": 1891,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/ccell-m4-penna",
+      "start": 3395.2999999523163,
+      "end": 3589.2999999523163,
+      "d": 194,
+      "size": 51707,
+      "body": 51407,
+      "type": "fetch"
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "start": 3592.7999999523163,
+      "end": 3834.7000000476837,
+      "d": 241.90000009536743,
+      "size": 1915,
+      "body": 1615,
+      "type": "fetch"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDA1MS1jb29raWVzLWNiZC1jYXJ0cmlkZ2UtdHJpcGxlLXNjb29wLWMzY2ZhYjA3LnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 3864.5999999046326,
+      "end": 3895.5999999046326,
+      "d": 31,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE3MS1jY2VsbC1tNC12aXQtMjc3ZmJjMGMud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "start": 3864.7000000476837,
+      "end": 3894.7999999523163,
+      "d": 30.09999990463257,
+      "size": 0,
+      "body": 0,
+      "type": "img"
+    }
+  ],
+  "scripts": [
+    "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+    "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/hazey-theme8-home.min.js?v=2811118ea39f",
+    "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7"
+  ],
+  "h1": "Sveriges #1 för lagliga cannabinoider",
+  "links": [
+    {
+      "text": "Hoppa till innehåll",
+      "url": "https://hazeyse.nyehandel.se/#skip-to-main-content"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Bästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "Kampanjer",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kampanjer"
+    },
+    {
+      "text": "Visa alla sökträffar",
+      "url": "https://hazeyse.nyehandel.se/sv/search?query="
+    },
+    {
+      "text": "Hem",
+      "url": "https://hazeyse.nyehandel.se/"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "THCB Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-carts"
+    },
+    {
+      "text": "THCB Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-vapes"
+    },
+    {
+      "text": "10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "10-OH-THC Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc-vapes"
+    },
+    {
+      "text": "HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    },
+    {
+      "text": "HHCPM Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-vapes"
+    },
+    {
+      "text": "HHCPM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-blommor"
+    },
+    {
+      "text": "THC-NM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm"
+    },
+    {
+      "text": "THCNM Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-hash"
+    },
+    {
+      "text": "THCNM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-blommor"
+    },
+    {
+      "text": "Hero Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hero-vapes"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "M.S Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-vapes"
+    },
+    {
+      "text": "M.S Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-buds"
+    },
+    {
+      "text": "Faraoh",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/faraoh"
+    },
+    {
+      "text": "Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "Nano11 Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano11-blommor"
+    },
+    {
+      "text": "THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "THCA Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-hash"
+    },
+    {
+      "text": "THCA Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-carts"
+    },
+    {
+      "text": "THCA Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-vapes"
+    },
+    {
+      "text": "THCA Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-blommor"
+    },
+    {
+      "text": "Alla Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges"
+    },
+    {
+      "text": "Tatra Hemp",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/tatra-hemp"
+    },
+    {
+      "text": "Pennor/Batteri",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor"
+    },
+    {
+      "text": "Allt Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-farmers"
+    },
+    {
+      "text": "Alla Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "THC-V",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv"
+    },
+    {
+      "text": "THCV Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv-carts"
+    },
+    {
+      "text": "THCV Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcv-vape"
+    },
+    {
+      "text": "CBN",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbn"
+    },
+    {
+      "text": "CBN Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbn-vapes"
+    },
+    {
+      "text": "Merch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/merch"
+    },
+    {
+      "text": "CBD Group",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-group"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "H4CBD",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd"
+    },
+    {
+      "text": "H4CBD Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-vape"
+    },
+    {
+      "text": "H4CBD Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-hasch"
+    },
+    {
+      "text": "H4CBD Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/h4cbd-buds"
+    },
+    {
+      "text": "CBD Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd-buds"
+    },
+    {
+      "text": "Butik",
+      "url": "https://hazeyse.nyehandel.se/sv/page/butik"
+    },
+    {
+      "text": "Kampanjer",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kampanjer"
+    },
+    {
+      "text": "Våra bästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "Alla Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Alla Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Kontakt",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Omdömen på Trustpilot (öppnas i ny flik)",
+      "url": "https://se.trustpilot.com/review/hazey.se"
+    },
+    {
+      "text": "Handla Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Upptäck Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "Populära serier",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Visa alla\nbästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "CBD 30% – Triple Scoop\n– 3,5g",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-triple-scoop-cookies-cannabis"
+    },
+    {
+      "text": "CBD 30% – Cereal Milk\n– 3,5g",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cannabis-buds-cbd-cereal-milk-35-gram"
+    },
+    {
+      "text": "CBD 57% - Adios M.F. + Miami Mint\n– 1+1m",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-adios-mother-f-miami-mint"
+    },
+    {
+      "text": "EL Gringo – Strawberry Shortcake\n– 5g",
+      "url": "https://hazeyse.nyehandel.se/sv/products/el-gringo-hash-strawberry-shortcake-5g"
+    },
+    {
+      "text": "Cookies C-Bite - Buds Tray",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-c-bite-buds-tray"
+    },
+    {
+      "text": "Till Utvalda serier",
+      "url": "https://hazeyse.nyehandel.se/#hz8-sedu-title"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Hero’s Core",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hero-vapes"
+    },
+    {
+      "text": "D10",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-1"
+    },
+    {
+      "text": "THCbA",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcba"
+    },
+    {
+      "text": "Visa alla produkter\n→",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "CBD 30% – Triple Scoop",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-triple-scoop-cookies-cannabis"
+    },
+    {
+      "text": "EL Gringo – Strawberry Shortcake",
+      "url": "https://hazeyse.nyehandel.se/sv/products/el-gringo-hash-strawberry-shortcake-5g"
+    },
+    {
+      "text": "CBD 60% – Cookies",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-510-cart-cookies-1ml"
+    },
+    {
+      "text": "Välj alternativ\n→",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-510-cart-cookies-1ml"
+    },
+    {
+      "text": "CBD 57% – Adios M.F. + Miami Mint – 1+1m",
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-adios-mother-f-miami-mint"
+    },
+    {
+      "text": "CCELL M4 – Vape Batteri – 510",
+      "url": "https://hazeyse.nyehandel.se/sv/products/ccell-m4-penna"
+    },
+    {
+      "text": "Välj alternativ\n→",
+      "url": "https://hazeyse.nyehandel.se/sv/products/ccell-m4-penna"
+    },
+    {
+      "text": "Visa alla produkter →",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Utforska serien",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Visa produkten",
+      "url": "https://hazeyse.nyehandel.se/sv/products/thc-x-vape-hero-core-2ml"
+    },
+    {
+      "text": "Utforska serien",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/d10-1"
+    },
+    {
+      "text": "Utforska serien",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcba"
+    },
+    {
+      "text": "Se Hazeys betyg på Trustpilot\n(öppnas i ",
+      "url": "https://se.trustpilot.com/review/hazey.se"
+    },
+    {
+      "text": "Läs alla omdömen\npå Trustpilot\n(öppnas i",
+      "url": "https://se.trustpilot.com/review/hazey.se"
+    },
+    {
+      "text": "Läs omdömen på Trustpilot (öppnas i ny f",
+      "url": "https://se.trustpilot.com/review/hazey.se"
+    },
+    {
+      "text": "Skriv ett omdöme\npå Trustpilot\n(öppnas i",
+      "url": "https://se.trustpilot.com/evaluate/hazey.se"
+    },
+    {
+      "text": "Gå till kontaktsidan",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Alla vanliga frågor",
+      "url": "https://hazeyse.nyehandel.se/sv/page/faq"
+    },
+    {
+      "text": "Kontakta oss",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Guider & fördjupning",
+      "url": "https://hazeyse.nyehandel.se/sv/posts"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Bästsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare"
+    },
+    {
+      "text": "Om oss",
+      "url": "https://hazeyse.nyehandel.se/sv/page/om-oss"
+    },
+    {
+      "text": "Kontakta oss",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt"
+    },
+    {
+      "text": "Vanliga frågor",
+      "url": "https://hazeyse.nyehandel.se/sv/page/faq"
+    },
+    {
+      "text": "Köp- & leveransvillkor",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kop-och-leveransvillkor"
+    },
+    {
+      "text": "Integritets- & cookiepolicy",
+      "url": "https://hazeyse.nyehandel.se/sv/page/integritetspolicy"
+    },
+    {
+      "text": "Bli återförsäljare",
+      "url": "https://hazeyse.nyehandel.se/sv/page/kontakt#aterforsaljare"
+    },
+    {
+      "text": "Mitt konto",
+      "url": "https://hazeyse.nyehandel.se/sv/account"
+    },
+    {
+      "text": "Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes"
+    },
+    {
+      "text": "Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    },
+    {
+      "text": "Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "CBD",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/cbd"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Instagram",
+      "url": "https://www.instagram.com/hazey.se/"
+    },
+    {
+      "text": "Hej@hazey.se",
+      "url": "mailto:Hej@hazey.se"
+    },
+    {
+      "text": "Butik@hazey.se (återförsäljare)",
+      "url": "mailto:Butik@hazey.se"
+    },
+    {
+      "text": "Visa",
+      "url": "https://hazeyse.nyehandel.se/#"
+    },
+    {
+      "text": "Visa",
+      "url": "https://hazeyse.nyehandel.se/#"
+    },
+    {
+      "text": "Visa",
+      "url": "https://hazeyse.nyehandel.se/#"
+    },
+    {
+      "text": "Visa",
+      "url": "https://hazeyse.nyehandel.se/#"
+    },
+    {
+      "text": "Till butiken",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Alla artiklar",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Till Butiken",
+      "url": "https://hazeyse.nyehandel.se/bestsellers"
+    },
+    {
+      "text": "Hem",
+      "url": "https://hazeyse.nyehandel.se/"
+    },
+    {
+      "text": "Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "Visa alla i Alla produkter",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter"
+    },
+    {
+      "text": "THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "Visa alla i THC-B",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb"
+    },
+    {
+      "text": "THCB Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-carts"
+    },
+    {
+      "text": "THCB Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcb-vapes"
+    },
+    {
+      "text": "10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "Visa alla i 10-OH-THC",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc"
+    },
+    {
+      "text": "10-OH-THC Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/10-oh-thc-vapes"
+    },
+    {
+      "text": "HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    },
+    {
+      "text": "Visa alla i HHCPM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm"
+    },
+    {
+      "text": "HHCPM Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-vapes"
+    },
+    {
+      "text": "HHCPM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hhcpm-blommor"
+    },
+    {
+      "text": "THC-NM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm"
+    },
+    {
+      "text": "Visa alla i THC-NM",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm"
+    },
+    {
+      "text": "THCNM Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-hash"
+    },
+    {
+      "text": "THCNM Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thcnm-blommor"
+    },
+    {
+      "text": "Hero Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hero-vapes"
+    },
+    {
+      "text": "Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "Visa alla i Magic Sauce",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-sauce"
+    },
+    {
+      "text": "M.S Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-vapes"
+    },
+    {
+      "text": "M.S Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/m-s-buds"
+    },
+    {
+      "text": "Faraoh",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/faraoh"
+    },
+    {
+      "text": "Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "Visa alla i Nano-11",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano-11"
+    },
+    {
+      "text": "Nano11 Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/nano11-blommor"
+    },
+    {
+      "text": "THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "Visa alla i THC-A",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca"
+    },
+    {
+      "text": "THCA Hash",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-hash"
+    },
+    {
+      "text": "THCA Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-carts"
+    },
+    {
+      "text": "THCA Vapes",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-vapes"
+    },
+    {
+      "text": "THCA Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/thca-blommor"
+    },
+    {
+      "text": "Alla Carts",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges"
+    },
+    {
+      "text": "Tatra Hemp",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/tatra-hemp"
+    },
+    {
+      "text": "Pennor/Batteri",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor"
+    },
+    {
+      "text": "Allt Hasch",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch"
+    },
+    {
+      "text": "Magic Farmers",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/magic-farmers"
+    },
+    {
+      "text": "Alla Buds",
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds"
+    }
+  ],
+  "reqs": [
+    {
+      "url": "https://hazeyse.nyehandel.se/",
+      "type": "Document",
+      "status": 200,
+      "bytes": 11195,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.512809,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.307,
+        "dnsEnd": 4.135,
+        "connectStart": 4.177,
+        "connectEnd": 189.459,
+        "sslStart": 56.001,
+        "sslEnd": 189.446,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 189.637,
+        "sendEnd": 189.775,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 349.371,
+        "receiveHeadersEnd": 351.17
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/css/foundation.css?id=a314dbbf5b91019e5d2930dd667e5c8a",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 59199,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.88224,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.868,
+        "sendEnd": 3.312,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 16.178,
+        "receiveHeadersEnd": 23.522
+      }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 1928,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.884306,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.04,
+        "dnsEnd": 3.007,
+        "connectStart": 3.019,
+        "connectEnd": 16.446,
+        "sslStart": 10.967,
+        "sslEnd": 16.444,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 16.493,
+        "sendEnd": 16.537,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 30.682,
+        "receiveHeadersEnd": 37.15
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "type": "Script",
+      "status": 200,
+      "bytes": 8954,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.881957,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.129,
+        "dnsEnd": 3.513,
+        "connectStart": 3.78,
+        "connectEnd": 17.495,
+        "sslStart": 10.974,
+        "sslEnd": 17.492,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 17.569,
+        "sendEnd": 17.614,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 29.619,
+        "receiveHeadersEnd": 38.083
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/mini-header-hazey-49d6a763.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 2850,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.889513,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.115,
+        "dnsEnd": 1.454,
+        "connectStart": 1.477,
+        "connectEnd": 16.054,
+        "sslStart": 6.591,
+        "sslEnd": 16.052,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 16.198,
+        "sendEnd": 16.544,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 43.516,
+        "receiveHeadersEnd": 44.163
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/hazey-i-hazeys-fabrik-ai-0123e787.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 550,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.892664,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 13.301,
+        "sendEnd": 13.394,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 43.708,
+        "receiveHeadersEnd": 44.505
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Nunito:wght@400;700&display=swap",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 1823,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.884639,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.073,
+        "dnsEnd": 0.076,
+        "connectStart": 0.076,
+        "connectEnd": 48.775,
+        "sslStart": 12.758,
+        "sslEnd": 48.773,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 48.855,
+        "sendEnd": 49.095,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 81.598,
+        "receiveHeadersEnd": 82.25
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 714,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.874242,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 59.359,
+        "sendEnd": 59.556,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 93.903,
+        "receiveHeadersEnd": 94.419
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/8cfef4ea8bf5be4d5e44011a2c80cd981b44dff6-eb7b13f9.png",
+      "type": "Image",
+      "status": 200,
+      "bytes": 16384,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.892323,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 13.674,
+        "sendEnd": 13.735,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 92.955,
+        "receiveHeadersEnd": 93.753
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/modules/connectors/pulse-analytics/config",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1248,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.885278,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.215,
+        "sendEnd": 0.862,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 126.66,
+        "receiveHeadersEnd": 127.387
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-solid-900.woff2?1551f4f60c37af51121f106501f69b80",
+      "type": "Font",
+      "status": 200,
+      "bytes": 14338,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.99554,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.291,
+        "sendEnd": 0.876,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 26.17,
+        "receiveHeadersEnd": 26.853
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+      "type": "Font",
+      "status": 200,
+      "bytes": 3280,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.995702,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.054,
+        "dnsEnd": 1.3,
+        "connectStart": 1.529,
+        "connectEnd": 59.331,
+        "sslStart": 33.145,
+        "sslEnd": 59.329,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 59.412,
+        "sendEnd": 59.783,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 87.283,
+        "receiveHeadersEnd": 87.892
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/thca-landscape-laglig-cannabis-sverige-2279bbe7-919f873c.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 548,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.976167,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.351,
+        "sendEnd": 0.669,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 144.841,
+        "receiveHeadersEnd": 145.765
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/themes/foundation/js/foundation.js?id=10a4484f7db331b1f531c264127951e7",
+      "type": "Script",
+      "status": 200,
+      "bytes": 14264,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.898914,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.129,
+        "sendEnd": 0.3,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 31.462,
+        "receiveHeadersEnd": 31.622
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/store_183a511a-0ded-44c9-829d-21099b0158f9/images/thca-landscape-laglig-cannabis-sverige-2279bbe7-d1e95574.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 548,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.976421,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.243,
+        "sendEnd": 0.416,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 144.614,
+        "receiveHeadersEnd": 145.837
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2",
+      "type": "Font",
+      "status": 200,
+      "bytes": 1486,
+      "cache": false,
+      "t": {
+        "requestTime": 1123777.995934,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 59.454,
+        "sendEnd": 59.582,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 113.151,
+        "receiveHeadersEnd": 114.226
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/53aa8807dec7e10d38f59f32/index.html?templateId=53aa8807dec7e10d38f59f32&businessunitId=6479dc28f0b041b3c79af588",
+      "type": "Document",
+      "status": 200,
+      "bytes": 3999,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.326893,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.175,
+        "sendEnd": 0.297,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.276,
+        "receiveHeadersEnd": 21.229
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/build.json",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 437,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.324117,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.072,
+        "dnsEnd": 2.07,
+        "connectStart": 2.198,
+        "connectEnd": 13.428,
+        "sslStart": 5.662,
+        "sslEnd": 13.425,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 13.503,
+        "sendEnd": 13.553,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 19.915,
+        "receiveHeadersEnd": 35.207
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/53aa8807dec7e10d38f59f32/main.js",
+      "type": "Script",
+      "status": 200,
+      "bytes": 28520,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.351426,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.342,
+        "sendEnd": 0.49,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 7.439,
+        "receiveHeadersEnd": 21.534
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustbox-data/53aa8807dec7e10d38f59f32?businessUnitId=6479dc28f0b041b3c79af588&locale=sv-SE",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 1089,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.382078,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.197,
+        "sendEnd": 0.283,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 4.856,
+        "receiveHeadersEnd": 24.4
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/stats/TrustboxImpression?locale=sv-SE&styleHeight=150px&styleWidth=100%25&token=001d3cd4-33be-4f9f-a0fc-cae19915097c&url=https%3A%2F%2Fhazeyse.nyehandel.se%2F&referrer=&userAgent=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010_15_7)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20HeadlessChrome%2F151.0.7922.34%20Safari%2F537.36&language=en-US&platform=MacIntel&nosettings=1&businessUnitId=6479dc28f0b041b3c79af588&widgetId=53aa8807dec7e10d38f59f32",
+      "type": "XHR",
+      "status": 204,
+      "bytes": 307,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.382214,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.095,
+        "sendEnd": 0.148,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 41.068,
+        "receiveHeadersEnd": 41.452
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/cart",
+      "type": "XHR",
+      "status": 201,
+      "bytes": 2075,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.318433,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.11,
+        "sendEnd": 0.22,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 105.775,
+        "receiveHeadersEnd": 106.041
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/fonts/vendor/@fortawesome/fontawesome-free/webfa-regular-400.woff2?7a3337626410ca2f40718481c755640f",
+      "type": "Font",
+      "status": 200,
+      "bytes": 13651,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.429806,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.081,
+        "sendEnd": 0.17,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.67,
+        "receiveHeadersEnd": 21.271
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/hazey-theme8-home.css?v=2811118ea39f",
+      "type": "Stylesheet",
+      "status": 200,
+      "bytes": 33185,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.360364,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": 0.077,
+        "dnsEnd": 0.08,
+        "connectStart": 0.08,
+        "connectEnd": 12.48,
+        "sslStart": 5.35,
+        "sslEnd": 12.479,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 12.522,
+        "sendEnd": 12.581,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 231.465,
+        "receiveHeadersEnd": 232.205
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/_built/hazey-theme8-home.min.js?v=2811118ea39f",
+      "type": "Script",
+      "status": 200,
+      "bytes": 64875,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.630233,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.355,
+        "sendEnd": 0.635,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 138.909,
+        "receiveHeadersEnd": 139.376
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b637fa0340045cd0c936/index.html?templateId=5419b637fa0340045cd0c936&businessunitId=6479dc28f0b041b3c79af588",
+      "type": "Document",
+      "status": 200,
+      "bytes": 3405,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.837653,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.085,
+        "sendEnd": 0.239,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 11.584,
+        "receiveHeadersEnd": 22.16
+      }
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E",
+      "type": "Image",
+      "status": 200,
+      "bytes": 0,
+      "cache": false
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hazey-logo.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 19244,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.859414,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.097,
+        "sendEnd": 0.16,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 15.628,
+        "receiveHeadersEnd": 21.539
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtdmFwZXMtZXJzYXR0LXRoY2EtMm1sLW1hZ2ljLWZhcm1lcnMtY2Y1YjA3ZmUuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 38737,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.867785,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.242,
+        "sendEnd": 0.379,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 14.28,
+        "receiveHeadersEnd": 21.187
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtYnVkcy10aGNhLWJ1ZHMteW9kYS1pY2UtY3JlYW0tbWFnaWMtZmFybWVycy10aGMtYnVkcy1pLXN2ZXJpZ2UtY2RjYmQyYzQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 26436,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.867887,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.167,
+        "sendEnd": 0.277,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 16.914,
+        "receiveHeadersEnd": 21.328
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtMzAtaGFzaC1raXRrYXQtbWFnaWMtZmFybWVycy10aGNhLWhhc2gtc3ZlcmlnZS03Y2ZkMjkzZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 20873,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.867936,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.135,
+        "sendEnd": 0.229,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 16.917,
+        "receiveHeadersEnd": 21.634
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY29va2llcy1jYmQtYnVkcy10ZXF1aWxhLXN1bnJpc2UtY2FubmFiaXMtaW5kdXN0cmktaGFtcGEtOGE5YmRkMDAucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 18009,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.86798,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.104,
+        "sendEnd": 0.185,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 17.895,
+        "receiveHeadersEnd": 21.854
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b637fa0340045cd0c936/main.js",
+      "type": "Script",
+      "status": 200,
+      "bytes": 26682,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.870804,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.062,
+        "sendEnd": 0.112,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 18.233,
+        "receiveHeadersEnd": 21.299
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustbox-data/5419b637fa0340045cd0c936?businessUnitId=6479dc28f0b041b3c79af588&locale=sv-SE",
+      "type": "XHR",
+      "status": 200,
+      "bytes": 954,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.915392,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.288,
+        "sendEnd": 0.421,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 19.367,
+        "receiveHeadersEnd": 21.073
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hero-desktop-a-1440x1080-v1.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 65149,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.796405,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.476,
+        "sendEnd": 0.763,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 152.189,
+        "receiveHeadersEnd": 152.616
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/page/vara-bastsaljare",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1377,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.837455,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.328,
+        "sendEnd": 0.438,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 114.963,
+        "receiveHeadersEnd": 115.296
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/stats/TrustboxImpression?locale=sv-SE&styleHeight=24px&styleWidth=100%25&theme=dark&url=https%3A%2F%2Fhazeyse.nyehandel.se%2F&referrer=&userAgent=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010_15_7)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20HeadlessChrome%2F151.0.7922.34%20Safari%2F537.36&language=en-US&platform=MacIntel&nosettings=1&businessUnitId=6479dc28f0b041b3c79af588&widgetId=5419b637fa0340045cd0c936",
+      "type": "XHR",
+      "status": 204,
+      "bytes": 308,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.915531,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.177,
+        "sendEnd": 0.283,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 59.9,
+        "receiveHeadersEnd": 60.702
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/stats/TrustboxView?locale=sv-SE&styleHeight=24px&styleWidth=100%25&theme=dark&url=https%3A%2F%2Fhazeyse.nyehandel.se%2F&referrer=&userAgent=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010_15_7)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20HeadlessChrome%2F151.0.7922.34%20Safari%2F537.36&language=en-US&platform=MacIntel&nosettings=1&businessUnitId=6479dc28f0b041b3c79af588&widgetId=5419b637fa0340045cd0c936",
+      "type": "XHR",
+      "status": 204,
+      "bytes": 308,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.915624,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.106,
+        "sendEnd": 0.19,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 59.842,
+        "receiveHeadersEnd": 61.499
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/landing-engangsvape/leaf-shadow-1600.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 16558,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.840748,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.083,
+        "sendEnd": 0.232,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 158.297,
+        "receiveHeadersEnd": 158.615
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1288,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.838368,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.134,
+        "sendEnd": 0.183,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 173.975,
+        "receiveHeadersEnd": 174.452
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/landing-thcx/olive-branch-768.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 16552,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.875356,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.073,
+        "sendEnd": 0.103,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 160.111,
+        "receiveHeadersEnd": 160.914
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/home-series-strip-2026-12/series-coast-desktop-v2.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 31546,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.875846,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.035,
+        "sendEnd": 0.064,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 163.883,
+        "receiveHeadersEnd": 164.974
+      }
+    },
+    {
+      "url": "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/landing-engangsvape/leaf-shadow-800.webp",
+      "type": "Image",
+      "status": 200,
+      "bytes": 15384,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.875276,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.132,
+        "sendEnd": 0.182,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 165.889,
+        "receiveHeadersEnd": 166.697
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-produkter?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1310,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.838258,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.211,
+        "sendEnd": 0.292,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 257.134,
+        "receiveHeadersEnd": 257.507
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 50182,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.045351,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.167,
+        "sendEnd": 0.407,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 202.883,
+        "receiveHeadersEnd": 203.077
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 41834,
+      "cache": false,
+      "t": {
+        "requestTime": 1123778.987408,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.128,
+        "sendEnd": 0.321,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 260.927,
+        "receiveHeadersEnd": 261.414
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1310,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.113696,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.108,
+        "sendEnd": 0.484,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 245.853,
+        "receiveHeadersEnd": 246.004
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1412,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.273286,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.132,
+        "sendEnd": 0.243,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 125.695,
+        "receiveHeadersEnd": 125.91
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/pennor?sort=popular",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1289,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.270734,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.195,
+        "sendEnd": 0.45,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 188.363,
+        "receiveHeadersEnd": 188.852
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-vapes",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 52322,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.374386,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.114,
+        "sendEnd": 0.209,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 266.917,
+        "receiveHeadersEnd": 267.409
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-triple-scoop-cookies-cannabis",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 53552,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.47401,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.078,
+        "sendEnd": 0.137,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 167.689,
+        "receiveHeadersEnd": 168.212
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-cartridges",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 4194,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.413161,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.168,
+        "sendEnd": 0.331,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 228.583,
+        "receiveHeadersEnd": 229.478
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/alla-liquids",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 40438,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.473589,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.113,
+        "sendEnd": 0.253,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 177.244,
+        "receiveHeadersEnd": 178.183
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2456,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.68582,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.164,
+        "sendEnd": 1.612,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 99.159,
+        "receiveHeadersEnd": 99.471
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/prerolled",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1312,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.688019,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.167,
+        "sendEnd": 0.28,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 126.018,
+        "receiveHeadersEnd": 126.472
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/blommor-buds",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1309,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.680044,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.308,
+        "sendEnd": 0.602,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 195.669,
+        "receiveHeadersEnd": 195.895
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/categories/hasch",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1389,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.683353,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.133,
+        "sendEnd": 0.354,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 201.774,
+        "receiveHeadersEnd": 202.347
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/h4cbd-vape-cbd-group-2ml",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1304,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903638,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.757,
+        "sendEnd": 0.986,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 166.195,
+        "receiveHeadersEnd": 166.533
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cannabis-buds-cbd-cereal-milk-35-gram",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1312,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.90169,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.5,
+        "sendEnd": 2.696,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 180.797,
+        "receiveHeadersEnd": 181.364
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-dual-chamber-cbd-vape-cereal-milk-london-pound-cake",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1387,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903701,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.715,
+        "sendEnd": 0.924,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 178.859,
+        "receiveHeadersEnd": 179.944
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-medium-metal-tray",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1304,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.904328,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.286,
+        "sendEnd": 0.345,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 202.838,
+        "receiveHeadersEnd": 202.949
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/7-nano11-prerolled-1-gram",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1307,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903043,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.329,
+        "sendEnd": 1.581,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 205.688,
+        "receiveHeadersEnd": 205.98
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-tequila-sunrise-35-gram",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1385,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.902868,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.366,
+        "sendEnd": 1.756,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 205.898,
+        "receiveHeadersEnd": 206.869
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-original-snapback",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1304,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903953,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.581,
+        "sendEnd": 0.718,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 207.167,
+        "receiveHeadersEnd": 207.772
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/el-gringo-hash-strawberry-shortcake-5g",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1311,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.788379,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.109,
+        "sendEnd": 0.178,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 342.011,
+        "receiveHeadersEnd": 343.253
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-30-long-island-35g",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1388,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.902112,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.808,
+        "sendEnd": 2.275,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 248.41,
+        "receiveHeadersEnd": 250.148
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-buds-blue-raz",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1306,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.904193,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.387,
+        "sendEnd": 0.479,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 265.822,
+        "receiveHeadersEnd": 266.034
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-dual-chamber-triple-scoop-apples-bananas",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1312,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.902676,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.366,
+        "sendEnd": 1.947,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 278.721,
+        "receiveHeadersEnd": 279.069
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-cookies-adios-m-f",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1390,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.901903,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.728,
+        "sendEnd": 2.484,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 297.891,
+        "receiveHeadersEnd": 298.063
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-original-beanie",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1310,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903873,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.645,
+        "sendEnd": 0.798,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 296.005,
+        "receiveHeadersEnd": 296.722
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-hash-london-pound-cake-100g",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1307,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.904131,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.434,
+        "sendEnd": 0.541,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 299.08,
+        "receiveHeadersEnd": 299.224
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-buds-cbd-hawaiian-rain",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1385,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.902356,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.384,
+        "sendEnd": 2.266,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 304.644,
+        "receiveHeadersEnd": 305.663
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2366,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.110561,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.15,
+        "sendEnd": 2.61,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 105.591,
+        "receiveHeadersEnd": 106.876
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-v2-large-stackables",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 51694,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.904007,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.542,
+        "sendEnd": 0.665,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 392.574,
+        "receiveHeadersEnd": 392.958
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2465,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.169874,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.212,
+        "sendEnd": 3.578,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 126.807,
+        "receiveHeadersEnd": 127.432
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-cbd-vape-adios-mother-f-miami-mint",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 52620,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.902585,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 1.325,
+        "sendEnd": 2.038,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 394.645,
+        "receiveHeadersEnd": 395.307
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2394,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.160498,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.163,
+        "sendEnd": 2.7,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 136.759,
+        "receiveHeadersEnd": 137.609
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-hollywood",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1401,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.904274,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.321,
+        "sendEnd": 0.399,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 393.137,
+        "receiveHeadersEnd": 394.562
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cookies-c-bite-buds-tray",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 20133,
+      "cache": false,
+      "t": {
+        "requestTime": 1123779.903794,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.708,
+        "sendEnd": 0.877,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 393.639,
+        "receiveHeadersEnd": 395.43
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2383,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.175566,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.069,
+        "sendEnd": 1.438,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 142.25,
+        "receiveHeadersEnd": 143.415
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2715,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.087639,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.134,
+        "sendEnd": 2.339,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 230.212,
+        "receiveHeadersEnd": 231.847
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2337,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.106034,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.268,
+        "sendEnd": 2.536,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 211.872,
+        "receiveHeadersEnd": 214.079
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2364,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.158232,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.113,
+        "sendEnd": 2.783,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 171.432,
+        "receiveHeadersEnd": 172.749
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1157,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.197708,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.141,
+        "sendEnd": 2.552,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 157.998,
+        "receiveHeadersEnd": 158.442
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2335,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.188434,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.194,
+        "sendEnd": 2.259,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 174.391,
+        "receiveHeadersEnd": 174.532
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2301,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.163761,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.301,
+        "sendEnd": 1.879,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 209.559,
+        "receiveHeadersEnd": 209.809
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2468,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.247642,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.132,
+        "sendEnd": 2.368,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 156.352,
+        "receiveHeadersEnd": 156.51
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2334,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.244866,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.075,
+        "sendEnd": 0.577,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 166.262,
+        "receiveHeadersEnd": 166.429
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2499,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.155112,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.257,
+        "sendEnd": 1.32,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 259.132,
+        "receiveHeadersEnd": 259.444
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2415,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.242218,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.091,
+        "sendEnd": 0.948,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 172.689,
+        "receiveHeadersEnd": 173.395
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1037,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.344295,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.116,
+        "sendEnd": 2.165,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 106.585,
+        "receiveHeadersEnd": 106.736
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1053,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.337027,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.071,
+        "sendEnd": 3.91,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 113.915,
+        "receiveHeadersEnd": 114.728
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1158,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.340682,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.206,
+        "sendEnd": 1.043,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 110.314,
+        "receiveHeadersEnd": 111.423
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2357,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.341943,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.122,
+        "sendEnd": 2.438,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 110.55,
+        "receiveHeadersEnd": 110.862
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1044,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.249672,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.1,
+        "sendEnd": 3.167,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 206.751,
+        "receiveHeadersEnd": 207.141
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAxNC1jb29raWVzLXRyaXBsZS1zY29vcC1wYXNlLWJ1ZHMtYWU4YjdmOTcucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 21409,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.475174,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.788,
+        "sendEnd": 1.192,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.654,
+        "receiveHeadersEnd": 21.708
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAxNi1jb29raWVzLWNlcmVhbC1taWxrLXBhc2UtYnVkcy00MTA4OWRmOS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 21387,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.475402,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.651,
+        "sendEnd": 0.965,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.531,
+        "receiveHeadersEnd": 21.937
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE3OS1jb29raWVzLWdsYXNhc2tmYXQtYjkwYTEyNTkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
+      "type": "Image",
+      "status": 200,
+      "bytes": 15958,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.475785,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.495,
+        "sendEnd": 0.583,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.183,
+        "receiveHeadersEnd": 21.683
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDAwOC1jb29raWVzLTJnLXZhcGUtaGVtcC1mb3JwYWNrbmluZy0yYjQyNDYxZS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 22542,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.47558,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.522,
+        "sendEnd": 0.787,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 8.795,
+        "receiveHeadersEnd": 22.278
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE2OS1lbC1ncmluZ28tc3RyYXdiZXJyeS1zaG9ydGNha2UtaGFzY2gtcGFzZS04NjgwOWM1Yi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+      "type": "Image",
+      "status": 200,
+      "bytes": 25453,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.475671,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.584,
+        "sendEnd": 0.696,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 10.203,
+        "receiveHeadersEnd": 22.284
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/cbd-510-cart-cookies-1ml",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1433,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.299711,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.183,
+        "sendEnd": 0.319,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 390.888,
+        "receiveHeadersEnd": 391.02
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2948,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.709276,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.391,
+        "sendEnd": 3.119,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 195.808,
+        "receiveHeadersEnd": 195.946
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/sv/products/ccell-m4-penna",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 1290,
+      "cache": false,
+      "t": {
+        "requestTime": 1123780.907748,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.139,
+        "sendEnd": 0.249,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 179.572,
+        "receiveHeadersEnd": 180.02
+      }
+    },
+    {
+      "url": "https://hazeyse.nyehandel.se/frontend-api/product/state",
+      "type": "Fetch",
+      "status": 200,
+      "bytes": 2802,
+      "cache": false,
+      "t": {
+        "requestTime": 1123781.105285,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.244,
+        "sendEnd": 3.344,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 238.381,
+        "receiveHeadersEnd": 239.051
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDA1MS1jb29raWVzLWNiZC1jYXJ0cmlkZ2UtdHJpcGxlLXNjb29wLWMzY2ZhYjA3LnBuZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 16960,
+      "cache": false,
+      "t": {
+        "requestTime": 1123781.377815,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.607,
+        "sendEnd": 0.85,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.885,
+        "receiveHeadersEnd": 24.275
+      }
+    },
+    {
+      "url": "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvcDE3MS1jY2VsbC1tNC12aXQtMjc3ZmJjMGMud2VicCIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+      "type": "Image",
+      "status": 200,
+      "bytes": 12916,
+      "cache": false,
+      "t": {
+        "requestTime": 1123781.37826,
+        "proxyStart": -1,
+        "proxyEnd": -1,
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "workerStart": -1,
+        "workerReady": -1,
+        "workerFetchStart": -1,
+        "workerRespondWithSettled": -1,
+        "sendStart": 0.223,
+        "sendEnd": 0.406,
+        "pushStart": 0,
+        "pushEnd": 0,
+        "receiveHeadersStart": 5.883,
+        "receiveHeadersEnd": 24.25
+      }
+    }
+  ],
+  "errors": []
+}
