@@ -261,15 +261,25 @@
     }
   };
 
-  /* Alla serverrenderade produktkort på en kategorisida (första sidan). */
+  /* Paginering räknas av Nyehandel före temats sortimentsurval. Därför
+     behåller råextraktorn alla poster och märker de pensionerade. */
+  HZ8.categoryPageCards = {
+    key: "category-page-cards",
+    run: function (doc) {
+      return Array.prototype.map.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+        return {
+          html: card.outerHTML,
+          sale: !!card.querySelector(".price.has-comparison, del.comparison"),
+          retired: HZ8.retiredProductCard(card)
+        };
+      });
+    }
+  };
+
   HZ8.categoryCards = {
     key: "cards2",
     run: function (doc) {
-      return Array.prototype.filter.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
-        return !HZ8.retiredProductCard(card);
-      }).map(function (card) {
-        return { html: card.outerHTML, sale: !!card.querySelector(".price.has-comparison, del.comparison") };
-      });
+      return HZ8.categoryPageCards.run(doc).filter(function (card) { return !card.retired; });
     }
   };
 

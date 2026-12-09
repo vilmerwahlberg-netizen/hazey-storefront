@@ -2544,6 +2544,9 @@
     document.documentElement.classList.add("hz8-pdp-pilot");
     /* Författad produkt (85c): egen scen och eget ljus (85e-css). */
     if (authored()) document.documentElement.classList.add("hz8-pdp-authored");
+    var contexts = productContexts();
+    var format = HZ8.cardTypeOf(productName()) || (contexts.format && contexts.format.key);
+    if (format === "buds") document.documentElement.classList.add("hz8-pdp-buds-stage");
     domValues();
     build();
     /* Stationen och bildplattan visas när strainlistan/datan finns (eller

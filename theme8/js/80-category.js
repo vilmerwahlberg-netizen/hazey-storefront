@@ -314,7 +314,8 @@
   /* Alla produktkort på en kategorisida (alla sidor). Avvisar med
      Incomplete om mängden inte kan laddas fullständigt. */
   function allCards(href) {
-    return Promise.all([HZ8.fetchPage(href, HZ8.categoryInfo), HZ8.fetchPage(href, HZ8.categoryCards)]).then(function (first) {
+    function visible(list) { return list.filter(function (card) { return !card.retired; }); }
+    return Promise.all([HZ8.fetchPage(href, HZ8.categoryInfo), HZ8.fetchPage(href, HZ8.categoryPageCards)]).then(function (first) {
       var total = first[0].count;
       var page1 = first[1];
       /* Nyehandel renderar varken grid eller räknare när filtren ger noll
@@ -322,19 +323,19 @@
          tomt resultat, inte en ofullständig hämtning. */
       if (total == null && !page1.length) return [];
       if (total == null) throw new Incomplete("count");
-      if (total <= page1.length) return page1;
+      if (total <= page1.length) return visible(page1);
       var size = page1.length;
       if (!size) throw new Incomplete("count");
       var pages = Math.ceil(total / size);
       if (pages > MAX_PAGES) throw new Incomplete("size");
       var jobs = [];
-      for (var p = 2; p <= pages; p += 1) jobs.push(HZ8.fetchPage(withPage(href, p), HZ8.categoryCards));
+      for (var p = 2; p <= pages; p += 1) jobs.push(HZ8.fetchPage(withPage(href, p), HZ8.categoryPageCards));
       return Promise.all(jobs).then(function (lists) {
         var all = page1.concat.apply(page1, lists);
         var seen = {};
         all.forEach(function (c) { var path = cardPath(c.html); if (path) seen[path] = true; });
         if (Object.keys(seen).length !== total) throw new Incomplete("count");
-        return all;
+        return visible(all);
       });
     });
   }

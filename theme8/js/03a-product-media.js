@@ -31,6 +31,28 @@
     "#product-thumbnails .thumb"      // PDP-miniatyrer
   ].join(",");
   var parsed = {};
+  /* WooCommerce-original per importerad produkt, endast när Nyehandel
+     skickar sin platshållare. En riktig katalogbild har alltid företräde. */
+  var NANO_IMAGES = {
+    "buds-nano11-abacous-5-gram": "abacous.webp",
+    "nano-buds-raspberry-popcorn-5-gram": "raspberry-popcorn.webp",
+    "nano-buds-ersatt-thca-bubba-kush-5g": "bubba-kush.webp",
+    "nano-buds-gary-payton-5-gram": "gary-payton.webp",
+    "buds-nanno-11-critical-berries": "critical-berries.webp"
+  };
+
+  function restoreImage(box, img) {
+    var src = img.getAttribute("src") || "";
+    if (!/\/images\/no-image\.png(?:$|[?#])/.test(src)) return;
+    var link = box.closest('a[href*="/products/"]');
+    var path = link ? HZ8.path(link.href) : location.pathname;
+    var match = path.match(/\/products\/([^/?]+)/);
+    var file = match && NANO_IMAGES[match[1]];
+    if (!file) return;
+    var replacement = (window.HZ8_ASSET_BASE || "") + "nano11-recovered/" + file;
+    if (/\/images\/no-image\.png/.test(img.getAttribute("srcset") || "")) img.removeAttribute("srcset");
+    img.setAttribute("src", replacement);
+  }
 
   /* Bildfilens hash ur både original-URL:en och CDN:ens storleks-URL:er
      (base64-kodad JSON med "key" som första sökvägssegment). */
@@ -82,6 +104,7 @@
   function sync(box, img) {
     img = img || box.querySelector("img");
     if (!img) return;
+    restoreImage(box, img);
     var src = srcOf(img);
     if (!src || box.getAttribute("data-hz8-media-src") === src) return;
     box.setAttribute("data-hz8-media-src", src);

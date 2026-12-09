@@ -1,5 +1,5 @@
 /* Omdesign etapp 1, korrigering (2026-11-17). Bara PDP:er med författat
-   innehåll (html.hz8-pdp-authored, i dag MS 2 ml).
+   innehåll (html.hz8-pdp-authored). Produktscen och köpdel delas med Buds.
    Facit: ms-2ml-seo-first-{desktop,mobile}-v2.png.
 
    Lager, bakifrån och fram:
@@ -19,8 +19,8 @@
       Aldrig över läsbar text. */
 
 /* ---------- 1. Ljuslagret ---------- */
-html.hz8.hz8-pdp-authored #store-main { position: relative; isolation: isolate; overflow-x: clip; background: #f5e3ca !important; }
-html.hz8.hz8-pdp-authored #store-main::before { z-index: -1; }
+html.hz8:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) #store-main { position: relative; isolation: isolate; overflow-x: clip; background: #f5e3ca !important; }
+html.hz8:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) #store-main::before { z-index: -1; }
 html.hz8-pdp-authored .hz8-pcx-light {
   position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 1180px; pointer-events: none;
   background:
@@ -37,7 +37,7 @@ html.hz8-pdp-authored .hz8-ppc--authored::after { content: none !important; }
 
 /* ---------- 2. Produktscenen ---------- */
 @media (min-width: 1024px) {
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail > .product-detail__media {
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail > .product-detail__media {
     border-color: rgba(255, 244, 226, .7);
     background:
       var(--pp-fiber) 0 0 / 220px 220px repeat,
@@ -48,7 +48,7 @@ html.hz8-pdp-authored .hz8-ppc--authored::after { content: none !important; }
   }
 }
 @media (max-width: 1023px) {
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail > .product-detail__media {
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail > .product-detail__media {
     border-color: rgba(255, 244, 226, .7) !important;
     background:
       radial-gradient(70% 60% at 30% 24%, rgba(255, 247, 230, .9) 0%, rgba(255, 247, 230, 0) 72%),
@@ -56,46 +56,46 @@ html.hz8-pdp-authored .hz8-ppc--authored::after { content: none !important; }
       linear-gradient(160deg, #f5dfc1 0%, #efd2ad 55%, #e8c79e 100%) !important;
     box-shadow: inset 0 1px 0 rgba(255, 252, 244, .8), inset 0 0 50px rgba(176, 108, 48, .12), 0 20px 30px -24px rgba(92, 54, 20, .5) !important;
   }
-  html.hz8-pdp-authored .product-detail__media .product-image-slider__main { position: relative; z-index: 2; }
-  html.hz8-pdp-authored .product-detail__media :is(#product-thumbnails, .hz8-pp-zoom, .ribbons) { z-index: 3 !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .product-detail__media .product-image-slider__main { position: relative; z-index: 2; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .product-detail__media :is(#product-thumbnails, .hz8-pp-zoom, .ribbons) { z-index: 3 !important; }
 }
 
 /* ---------- 3. Köpdelen: skala + glas (oförändrat från etapp 1) ---------- */
-@media (min-width: 1024px) { html.hz8-pdp-authored[data-hz8-page="product"] .product-detail__information > h1 { font-size: clamp(38px, 3.15vw, 48px) !important; line-height: 1.04 !important; } }
-html.hz8-pdp-authored {
+@media (min-width: 1024px) { html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information > h1 { font-size: clamp(38px, 3.15vw, 48px) !important; line-height: 1.04 !important; } }
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) {
   --pcx-glass: linear-gradient(180deg, rgba(255, 253, 248, .66) 0%, rgba(255, 247, 234, .38) 100%);
   --pcx-glass-edge: rgba(255, 255, 255, .72);
   --pcx-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -12px 20px -16px rgba(198, 140, 78, .38), 0 0 0 .5px rgba(150, 106, 60, .22), 0 12px 24px -18px rgba(92, 58, 24, .5);
 }
-html.hz8-pdp-authored :is(.hz8-pc, .hz8-pp__tile, .hz8-pp__qty) {
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) :is(.hz8-pc, .hz8-pp__tile, .hz8-pp__qty) {
   border: 1px solid var(--pcx-glass-edge) !important;
   background: var(--pcx-glass) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
   box-shadow: var(--pcx-glass-shadow) !important;
 }
-html.hz8-pdp-authored :is(.hz8-pc, .hz8-pp__tile):hover { border-color: rgba(255, 255, 255, .95) !important; box-shadow: inset 0 1px 0 #fff, inset 0 -12px 20px -16px rgba(198, 140, 78, .45), 0 0 0 .5px rgba(150, 106, 60, .3), 0 16px 28px -18px rgba(92, 58, 24, .55) !important; }
-html.hz8-pdp-authored .hz8-pc[aria-checked="true"] {
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) :is(.hz8-pc, .hz8-pp__tile):hover { border-color: rgba(255, 255, 255, .95) !important; box-shadow: inset 0 1px 0 #fff, inset 0 -12px 20px -16px rgba(198, 140, 78, .45), 0 0 0 .5px rgba(150, 106, 60, .3), 0 16px 28px -18px rgba(92, 58, 24, .55) !important; }
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pc[aria-checked="true"] {
   border: 1.5px solid var(--pp-green) !important;
   background: linear-gradient(180deg, rgba(255, 253, 248, .9), rgba(255, 249, 238, .66)) !important;
   box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(44, 54, 32, .25), 0 14px 26px -16px rgba(44, 54, 32, .5) !important;
 }
-html.hz8-pdp-authored .hz8-pp__tile[aria-pressed="true"] {
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tile[aria-pressed="true"] {
   border: 1.5px solid var(--pp-orange) !important;
   background: linear-gradient(180deg, rgba(255, 252, 245, .92), rgba(255, 244, 228, .7)) !important;
   box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(217, 120, 47, .18), 0 12px 24px -16px rgba(150, 76, 26, .5) !important;
 }
-html.hz8-pdp-authored .hz8-pp__tile.is-out { border-style: solid !important; border-color: rgba(255, 255, 255, .45) !important; background: linear-gradient(180deg, rgba(236, 226, 212, .62), rgba(228, 216, 200, .42)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 .5px rgba(120, 100, 76, .2) !important; color: #6a6052 !important; }
-html.hz8-pdp-authored .hz8-pp__carbtn svg { border-color: var(--pcx-glass-edge); background: var(--pcx-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--pcx-glass-shadow); }
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tile.is-out { border-style: solid !important; border-color: rgba(255, 255, 255, .45) !important; background: linear-gradient(180deg, rgba(236, 226, 212, .62), rgba(228, 216, 200, .42)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 .5px rgba(120, 100, 76, .2) !important; color: #6a6052 !important; }
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__carbtn svg { border-color: var(--pcx-glass-edge); background: var(--pcx-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--pcx-glass-shadow); }
 @media (min-width: 1024px) {
-  html.hz8-pdp-authored .hz8-pp__tiles { grid-auto-columns: calc((100% - 2 * 10px) / 3); gap: 10px; }
-  html.hz8-pdp-authored .hz8-pp__tile { width: 100%; min-height: 50px; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tiles { grid-auto-columns: calc((100% - 2 * 10px) / 3); gap: 10px; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tile { width: 100%; min-height: 50px; }
 }
-html.hz8-pdp-authored .hz8-pp__cta {
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__cta {
   border-color: rgba(140, 62, 12, .45) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(180deg, #dc7832 0%, #c45d1c 100%) !important;
   box-shadow: inset 0 1px rgba(255, 236, 214, .5), inset 0 -2px 0 rgba(110, 44, 6, .22), 0 14px 26px -14px rgba(160, 70, 12, .65) !important;
 }
-html.hz8-pdp-authored .hz8-pp__cta:not([aria-disabled="true"]):hover { background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(180deg, #cf6c27 0%, #b55316 100%) !important; }
+html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__cta:not([aria-disabled="true"]):hover { background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(180deg, #cf6c27 0%, #b55316 100%) !important; }
 
 /* ---------- 4. Pappersarket ---------- */
 html.hz8-pdp-authored .hz8-pcx-sum { isolation: isolate; margin-top: clamp(0px, 1.8vw, 28px) !important; padding: clamp(54px, 4.8vw, 72px) clamp(0px, 3vw, 46px) clamp(56px, 5vw, 74px) !important; }
@@ -171,24 +171,24 @@ html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-s
   html.hz8-pdp-authored .product-detail__media:has(#product-thumbnails .thumb + .thumb) .hz8-pp-zoom { bottom: 10px !important; right: 10px !important; }
   html.hz8-pdp-authored .product-detail__media .ribbons { left: 54px !important; top: 10px !important; }
   /* Köpdelen tätare. Textstorlekar och tryckytor (>= 44 px) behålls. */
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail__information { padding-top: 12px !important; }
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail__information > .hz8-pp__brand { margin-bottom: 4px !important; }
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail__information > h1 { font-size: 28px !important; line-height: 1.1 !important; }
-  html.hz8-pdp-authored .hz8-pp__status { margin-bottom: 6px !important; }
-  html.hz8-pdp-authored .hz8-pp__status:not(:has(a)) > .hz8-pp__stock { min-height: 30px !important; }
-  html.hz8-pdp-authored .hz8-pp__group { margin-bottom: 14px !important; }
-  html.hz8-pdp-authored .hz8-pp__legend { margin-bottom: 2px !important; }
-  html.hz8-pdp-authored .hz8-pc__list { padding-top: 6px !important; }
-  html.hz8-pdp-authored .hz8-pc { min-height: 74px !important; padding: 7px 4px 6px !important; }
-  html.hz8-pdp-authored .hz8-pp__tiles { grid-auto-columns: 114px; gap: 7px; padding-bottom: 4px !important; }
-  html.hz8-pdp-authored .hz8-pp__tile { width: 100%; min-height: 44px; padding: 4px 6px; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information { padding-top: 12px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information > .hz8-pp__brand { margin-bottom: 4px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information > h1 { font-size: 28px !important; line-height: 1.1 !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__status { margin-bottom: 6px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__status:not(:has(a)) > .hz8-pp__stock { min-height: 30px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__group { margin-bottom: 14px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__legend { margin-bottom: 2px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pc__list { padding-top: 6px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pc { min-height: 74px !important; padding: 7px 4px 6px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tiles { grid-auto-columns: 114px; gap: 7px; padding-bottom: 4px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__tile { width: 100%; min-height: 44px; padding: 4px 6px; }
   /* "Vald strain 1 av 9" finns kvar för skärmläsare; valet syns redan på kortet. */
-  html.hz8-pdp-authored .hz8-pp__carstatus { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  html.hz8-pdp-authored .hz8-pp__price { font-size: 26px !important; }
-  html.hz8-pdp-authored .hz8-pp__trust { display: flex !important; flex-wrap: wrap !important; justify-content: space-between; gap: 6px 4px !important; min-width: 0; margin-top: 10px !important; }
-  html.hz8-pdp-authored .hz8-pp__trust li { flex-direction: row !important; gap: 3px !important; min-width: 0; padding: 0 !important; font-size: 11px !important; letter-spacing: -.01em; white-space: nowrap; border: 0 !important; }
-  html.hz8-pdp-authored .hz8-pp__trust li :is(span, a) { font-size: 11px !important; }
-  html.hz8-pdp-authored .hz8-pp__trust svg { width: 13px !important; height: 13px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__carstatus { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__price { font-size: 26px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__trust { display: flex !important; flex-wrap: wrap !important; justify-content: space-between; gap: 6px 4px !important; min-width: 0; margin-top: 10px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__trust li { flex-direction: row !important; gap: 3px !important; min-width: 0; padding: 0 !important; font-size: 11px !important; letter-spacing: -.01em; white-space: nowrap; border: 0 !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__trust li :is(span, a) { font-size: 11px !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .hz8-pp__trust svg { width: 13px !important; height: 13px !important; }
 
   /* Arket: nästan full bredd, egen kontur, kvistar i de övre hörnen (som
      facit), rubriken börjar under dem. */
