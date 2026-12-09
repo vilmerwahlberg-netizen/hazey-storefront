@@ -163,10 +163,20 @@
     a.setAttribute("aria-busy", on ? "true" : "false");
     syncCheckout(a);
   }
-  /* Kassan används aldrig med en gammal summa. */
+  /* Kassan används aldrig med en gammal summa. I Theme 8-förhandsvisningen
+     navigerar Nyehandels "Till Kassan" (en <button>, ingen länk) till
+     /<språk>/checkout UTAN ?preview= -- kassan visades då med det publicerade
+     temats CSS i stället för Theme 8:s (uppmätt 2026-12-09). Bara när sidan
+     har en preview-token går knappen till kassan med samma token; utan token
+     (Theme 8 som aktivt tema) gäller Nyehandels eget beteende oförändrat. */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#cartAside .section.footer .button.buy");
-    if (b && (busy() || E.open)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (!b) return;
+    if (busy() || E.open) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (!/[?&]preview=/.test(location.search) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var lang = (location.pathname.match(/^\/([a-z]{2})(?:\/|$)/) || [])[1] || "sv";
+    e.preventDefault(); e.stopImmediatePropagation();
+    location.href = HZ8.link("/" + lang + "/checkout");
   }, true);
 
   /* Fokus efter "Ta bort": nästa rads produktlänk, annars föregående,

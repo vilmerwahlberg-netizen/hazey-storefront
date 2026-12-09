@@ -1,5 +1,18 @@
 # Theme 8 — kassan: vad som är gjort och vad som kräver admin
 
+## Nuläge 2026-12-09 (gäller före äldre avsnitt nedan)
+
+- Theme 8:s CSS-fält innehåller **redan** John Henric-kassan (regel för regel
+  lika med bygget från `origin/dev`, utom 56 genererade 5g-paketregler).
+  Äldre rader om att kassan "inte är inklistrad" är inaktuella.
+- Varukorgens "Till Kassan" tappade `?preview=` och visade kassan med det
+  publicerade temats CSS. Det förklarar skärmbilder med stora sans-serif-rubriker.
+  Rättat i `theme8/js/84-cart.js` (bara i preview). Kassans CSS gäller bara när
+  URL:en har preview-token, eller när Theme 8 är aktivt tema.
+- Reparation av fält, frakt, radsummor och Kustom-övergång samt test:
+  `theme8/review/checkout-repair-2026-12/README.md`. Nyhetsbrevets förval:
+  `theme8/review/checkout-repair-2026-12/NYHETSBREV-ADMIN.md`.
+
 ## John Henric-struktur (2026-11-12): ny kassa — ersätter allt nedan
 
 Godkänd skiss: `/Users/wahlberg/HZY/checkout-johnhenric-hazey-2026-11-12/`.

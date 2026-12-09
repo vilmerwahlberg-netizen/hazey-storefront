@@ -43,6 +43,9 @@ body.checkout-page {
   --co-media: color-mix(in srgb, var(--hz8-beige) 34%, #fff);
   --co-pack: color-mix(in srgb, var(--hz8-olive) 11%, #fff);
   --co-pad: 60px;
+  --co-qty: 30px;   /* antalsradens höjd (40 px på pekskärm); radsumman centreras på samma rad */
+  --co-field-fs: 14px;   /* text i val/rabattfält; 16 px på pekskärm så att iOS inte zoomar vid fokus */
+  --co-sel-top: 26px; --co-sel-lh: 18px;   /* land/kundtyp: värdets rad (flagga och pil centreras på den) */
   --co-inner: 720px;
   background: var(--co-paper) !important;
   color: var(--hz8-ink);
@@ -105,14 +108,21 @@ body.checkout-page .checkout-items-summary .item__package__items > div :is(a, .o
 body.checkout-page .checkout-items-summary .item-amount { grid-column: 2; grid-row: 2; align-self: end; margin: 10px 0 0 !important; }
 body.checkout-page .checkout-items-summary .amount-input { display: inline-flex !important; align-items: center; gap: 0; margin: 0 0 0 -6px !important; }
 body.checkout-page .checkout-items-summary .amount-input .control { margin: 0 !important; }
-body.checkout-page .checkout-items-summary .amount-input :is(.button, .input) { width: 30px !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; background: transparent !important; color: var(--hz8-ink) !important; font: 500 14px/1 var(--hz8-font-ui) !important; text-align: center; }
+body.checkout-page .checkout-items-summary .amount-input :is(.button, .input) { width: 30px !important; height: var(--co-qty) !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; background: transparent !important; color: var(--hz8-ink) !important; font: 500 14px/1 var(--hz8-font-ui) !important; text-align: center; }
 body.checkout-page .checkout-items-summary .amount-input .control:not(:last-child) .button { background: radial-gradient(circle, transparent 7.5px, currentColor 8px 9.2px, transparent 9.7px) !important; font-size: 13px !important; }
 body.checkout-page .checkout-items-summary .amount-input .input { width: 24px !important; pointer-events: none; }
 body.checkout-page .checkout-items-summary .amount-input .control:last-child { margin-left: 6px !important; }
 body.checkout-page .checkout-items-summary .amount-input .control:last-child .button { color: var(--co-muted) !important; font-size: 12px !important; }
 body.checkout-page .checkout-items-summary .amount-input .button:hover { color: var(--hz8-olive) !important; }
-@media (pointer: coarse) { body.checkout-page .checkout-items-summary .amount-input .button { width: 40px !important; height: 40px !important; } body.checkout-page .checkout-items-summary .amount-input { margin-left: -11px !important; } }
-body.checkout-page .checkout-items-summary article.item > .total { grid-column: 3; grid-row: 2; align-self: end; padding-bottom: 6px; font: 700 13px/1.2 var(--hz8-font-ui) !important; white-space: nowrap; color: var(--hz8-ink) !important; }
+/* Pekskärm: 40 px tryckytor, och 16 px text i fält/val så att iOS inte zoomar in vid fokus. */
+@media (pointer: coarse) {
+  body.checkout-page .checkout-items-summary article.item { --co-qty: 40px; }
+  body.checkout-page .checkout-items-summary .amount-input .button { width: 40px !important; }
+  body.checkout-page .checkout-items-summary .amount-input { margin-left: -11px !important; }
+  body.checkout-page { --co-field-fs: 16px; --co-sel-top: 25px; --co-sel-lh: 20px; }
+}
+/* Radsumman står på antalsradens mittlinje (samma rad som stegknapparna, båda i grid-rad 2). */
+body.checkout-page .checkout-items-summary article.item > .total { grid-column: 3; grid-row: 2; align-self: end; display: flex; align-items: center; justify-content: flex-end; min-height: var(--co-qty); margin: 10px 0 0 !important; padding: 0 !important; font: 700 13.5px/1.2 var(--hz8-font-ui) !important; white-space: nowrap; color: var(--hz8-ink) !important; }
 
 /* Belopp: serif, lugna rader, total under en hårlinje. */
 body.checkout-page .checkout-items-summary :is(.summary, .totals) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
@@ -123,7 +133,7 @@ body.checkout-page .checkout-items-summary .totals .row:has(.total-sum) { align-
 body.checkout-page .checkout-items-summary .totals .total-sum { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; }
 body.checkout-page .checkout-items-summary .totals .total-sum > span:first-child { font: 400 20px/1.2 var(--hz8-font-display) !important; color: var(--hz8-ink) !important; }
 body.checkout-page .checkout-items-summary .totals .total-sum .inc-vat { font: 400 11px/1.3 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
-body.checkout-page .checkout-items-summary .checkout-total { font: 400 20px/1.2 var(--hz8-font-display) !important; color: var(--hz8-ink) !important; white-space: nowrap; }
+body.checkout-page .checkout-items-summary .checkout-total { font: 500 20px/1.2 var(--hz8-font-display) !important; color: var(--hz8-ink) !important; white-space: nowrap; }
 
 /* Rabattkod: alltid öppen och nåbar, etikett + fält + olivknapp. */
 body.checkout-page .checkout-items-summary > .coupon-code { margin: 0 !important; padding: 16px 0 0 !important; border: 0 !important; background: transparent !important; }
@@ -132,9 +142,10 @@ body.checkout-page .coupon-code__form { display: block !important; margin: 0 !im
 body.checkout-page .coupon-code__form h4 { display: block !important; margin: 0 0 8px !important; font: 700 11px/1.2 var(--hz8-font-ui) !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--hz8-ink) !important; }
 body.checkout-page .coupon-code__row { display: flex !important; align-items: flex-start; gap: 7px; margin: 0 !important; }
 body.checkout-page .coupon-code__row > .field { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
-body.checkout-page .coupon-code__row .input { height: 42px !important; padding: 0 13px !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background: #fff !important; box-shadow: none !important; color: var(--hz8-ink); font: 500 15px/1 var(--hz8-font-ui) !important; }
+body.checkout-page .coupon-code__row .input { height: 42px !important; padding: 0 13px !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background: #fff !important; box-shadow: none !important; color: var(--hz8-ink); font: 500 var(--co-field-fs)/1 var(--hz8-font-ui) !important; }
 body.checkout-page .coupon-code__row .input:focus { border-color: var(--hz8-olive) !important; }
-body.checkout-page .coupon-code__row .placeholder { top: 21px !important; left: 14px !important; transform: translateY(-50%) !important; font: 400 13px/1 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
+/* Platshållaren: Nyehandels span har radbrytningar runt texten (32 px hög) -- centreras i fältets höjd. */
+body.checkout-page .coupon-code__row .placeholder { top: 0 !important; bottom: 0 !important; left: 14px !important; display: flex !important; align-items: center; padding: 0 !important; white-space: nowrap; transform: none !important; font: 400 13px/1 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
 body.checkout-page .coupon-code__row .input:not(:placeholder-shown) ~ .placeholder, body.checkout-page .coupon-code__row .input:focus ~ .placeholder { opacity: 0; }
 body.checkout-page .coupon-code__row .button { height: 42px !important; padding: 0 17px !important; border: 0 !important; border-radius: 0 !important; background: var(--hz8-olive) !important; color: #fff !important; box-shadow: none !important; font: 700 12px/1 var(--hz8-font-ui) !important; opacity: 1 !important; }
 body.checkout-page .coupon-code__row .button:not([disabled]):hover { background: var(--hz8-secondary-hover) !important; }
@@ -154,12 +165,18 @@ body.checkout-page .checkout-information > .columns::after { content: "Välj lan
 body.checkout-page .checkout-information > .columns > .column { grid-row: 3; min-width: 0; margin: 0 !important; padding: 0 !important; }
 body.checkout-page .checkout-information > .columns :is(.field, .mb-4) { margin: 0 !important; }
 body.checkout-page .checkout-information > .columns .select { width: 100% !important; height: auto !important; }
-body.checkout-page .checkout-information > .columns select { width: 100% !important; height: 56px !important; padding: 22px 30px 6px 12px !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background-color: #fff !important; box-shadow: none !important; color: var(--hz8-ink) !important; font: 600 13px/1.2 var(--hz8-font-ui) !important; }
-body.checkout-page .checkout-information > .columns .select.has-flag select { padding-left: 38px !important; }
-body.checkout-page .checkout-information > .columns .placeholder { top: 9px !important; left: 12px !important; transform: none !important; font: 400 10.5px/1.2 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
-body.checkout-page .checkout-information > .columns .flag { left: 12px !important; top: auto !important; bottom: 9px !important; transform: none !important; }
-body.checkout-page .checkout-information > .columns .flag .flag-icon { width: 17px !important; height: 13px !important; }
-body.checkout-page .checkout-information > .columns .select::after { border-color: var(--hz8-ink) !important; right: 14px !important; margin-top: -2px; }
+/* Etikett (liten, dämpad) överst och valt värde (större, halvfett) under, i samma vänsterkant.
+   En select centrerar texten i sin innehållsruta, så nedre padding = 58 px - kant - topp - rad.
+   --co-sel-top/--co-sel-lh sätts på body (överst och i pekskärmsblocket).
+   Bulmas .field .control .placeholder har egen padding (0.5em/0.75em) som annars sköt etiketten
+   7 px till höger om värdet. Flaggan centreras på värdets rad. */
+body.checkout-page .checkout-information > .columns select { width: 100% !important; height: 58px !important; padding: var(--co-sel-top) 34px calc(56px - var(--co-sel-top) - var(--co-sel-lh)) 13px !important; box-sizing: border-box !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background-color: #fff !important; box-shadow: none !important; color: var(--hz8-ink) !important; font: 600 var(--co-field-fs)/var(--co-sel-lh) var(--hz8-font-ui) !important; }
+body.checkout-page .checkout-information > .columns .select.has-flag select { padding-left: 39px !important; }
+body.checkout-page .checkout-information > .columns .placeholder { top: 10px !important; left: 13px !important; right: 34px !important; padding: 0 !important; transform: none !important; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 11px/14px var(--hz8-font-ui) !important; letter-spacing: .01em; color: var(--co-muted) !important; }
+body.checkout-page .checkout-information > .columns .flag { left: 13px !important; top: var(--co-sel-top) !important; bottom: auto !important; display: flex; align-items: center; height: var(--co-sel-lh); line-height: 0; transform: none !important; }
+body.checkout-page .checkout-information > .columns .flag .flag-icon { width: 18px !important; height: 13px !important; }
+/* Pilen: Bulmas chevron (3 px linje) blir en tunn, liten pil, centrerad på värdets rad. */
+body.checkout-page .checkout-information > .columns .select::after { width: 7px !important; height: 7px !important; border-width: 0 0 1.5px 1.5px !important; border-color: var(--hz8-ink) !important; top: calc(var(--co-sel-top) + var(--co-sel-lh) / 2) !important; right: 15px !important; margin-top: -5px !important; }
 body.checkout-page .checkout-information > .columns .country-select .select::after { display: none !important; } /* bara Sverige */
 
 /* Fraktsätt: en bekräftad rad (Nyehandels enda alternativ), rubriken läses men visas inte. */
@@ -167,18 +184,18 @@ body.checkout-page .shipping { order: 1; margin: 12px 0 0 !important; padding: 0
 body.checkout-page .shipping > h2 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body.checkout-page .shipping .options { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
 body.checkout-page .shipping .options ul { margin: 0 !important; padding: 0 !important; }
-body.checkout-page .shipping .options li { margin: 0 0 8px !important; padding: 14px !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background: #fff !important; box-shadow: none !important; }
+body.checkout-page .shipping .options li { margin: 0 0 8px !important; padding: 14px 16px 14px 14px !important; border: 1px solid var(--co-field-line) !important; border-radius: 0 !important; background: #fff !important; box-shadow: none !important; }
 body.checkout-page .shipping .options li:last-child { margin-bottom: 0 !important; }
 body.checkout-page .shipping .options li > div { display: flex !important; align-items: center; gap: 12px; }
 body.checkout-page .shipping .options .control { flex: none; margin: 0 !important; }
 body.checkout-page .shipping .options .radio { display: flex; margin: 0 !important; }
-body.checkout-page .shipping .options input[type="radio"] { width: 17px; height: 17px; margin: 0 !important; accent-color: var(--hz8-olive); }
+body.checkout-page .shipping .options input[type="radio"] { width: 18px !important; height: 18px !important; margin: 0 !important; accent-color: var(--hz8-olive); }
 body.checkout-page .shipping .options .description { flex: 1; min-width: 0; margin: 0 !important; }
-body.checkout-page .shipping .options .description h4 { margin: 0 !important; font: 700 13.5px/1.25 var(--hz8-font-ui) !important; color: var(--hz8-ink) !important; }
-body.checkout-page .shipping .options .description p { margin: 2px 0 0 !important; font: 400 12px/1.35 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
+body.checkout-page .shipping .options .description h4 { margin: 0 !important; font: 600 14px/1.3 var(--hz8-font-ui) !important; color: var(--hz8-ink) !important; }
+body.checkout-page .shipping .options .description p { margin: 3px 0 0 !important; font: 400 12px/1.35 var(--hz8-font-ui) !important; color: var(--co-muted) !important; }
 /* Tom adminbeskrivning: bara det verifierade (Sverige är enda leveranslandet). */
 body.checkout-page .shipping .options .description p:empty::before { content: "Leverans inom Sverige"; }
-body.checkout-page .shipping .options .price { flex: none; margin: 0 !important; font: 700 13.5px/1.25 var(--hz8-font-ui) !important; color: var(--hz8-ink) !important; white-space: nowrap; }
+body.checkout-page .shipping .options .price { flex: none; align-self: center; margin: 0 !important; padding: 0 !important; font: 700 14px/1.3 var(--hz8-font-ui) !important; color: var(--hz8-ink) !important; white-space: nowrap; }
 
 /* Nyhetsbrev: liten, frivillig rad mellan frakt och betalning. */
 body.checkout-page .newsletter-subscription { order: 2; margin: 18px 0 0 !important; padding: 0 !important; }
@@ -188,8 +205,13 @@ body.checkout-page .newsletter-subscription input[type="checkbox"] { flex: none;
 
 /* Betalning: rubrik + Kustoms ram i en lugn vit yta. Betalsättsraden
    (ett enda förvalt sätt, Kustom-loggan) döljs -- ramen visar själv betalsätten. */
-body.checkout-page .payment { order: 3; position: relative; margin: 26px 0 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
-body.checkout-page .payment > h2 { margin: 0 0 12px !important; padding: 0 !important; font: 400 22px/1.2 var(--hz8-font-display) !important; letter-spacing: -.01em; color: var(--hz8-ink) !important; }
+body.checkout-page .payment { order: 3; position: relative; display: flex !important; flex-direction: column; margin: 26px 0 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+body.checkout-page .payment > h2 { order: 0; margin: 0 !important; padding: 0 !important; font: 400 22px/1.2 var(--hz8-font-display) !important; letter-spacing: -.01em; color: var(--hz8-ink) !important; }
+/* Övergången till Kustoms ram: samma undertext-mönster som under "Leverans", mellan rubriken och
+   ramen (flex-ordning; utanför h2 så att rubrikens namn förblir "Betalning"). Bara det som är sant
+   i dag: uppgifter och betalsätt fylls i i ramen, köpet slutförs med ramens "Betala köp". */
+body.checkout-page .payment > :not(h2) { order: 2; }
+body.checkout-page .payment::before { order: 1; content: "Kontaktuppgifter, adress och betalsätt fyller du i nedan hos Kustom. Köpet slutförs när du trycker på Betala köp."; display: block; margin: 4px 0 12px; font: 400 12px/1.4 var(--hz8-font-ui); letter-spacing: 0; color: var(--co-muted); }
 body.checkout-page .payment .single-payment-method { display: none !important; }
 body.checkout-page #kustom-checkout { min-height: 420px; margin: 0 !important; padding: 0 !important; border: 1px solid var(--co-line); background: #fff; }
 body.checkout-page #kustom-checkout iframe { display: block; }
@@ -233,7 +255,8 @@ body.checkout-page #checkout-overlay { background: color-mix(in srgb, #fff 60%, 
   body.checkout-page .shipping .options li { padding: 17px 14px !important; }
   body.checkout-page .newsletter-subscription { margin-top: 22px !important; }
   body.checkout-page .payment { margin-top: 30px !important; }
-  body.checkout-page .payment > h2 { font-size: 25px !important; margin-bottom: 14px !important; }
+  body.checkout-page .payment > h2 { font-size: 25px !important; }
+  body.checkout-page .payment::before { margin: 2px 0 14px; }
 
   /* Summan börjar i höjd med sidans topp (headern ligger bara över vänsterkolumnen). */
   body.checkout-page .checkout-layout > .checkout-items-summary { grid-column: 2; grid-row: 1; padding: 63px max(55px, (100% - 500px) / 2) 100px !important; background: transparent !important; }
