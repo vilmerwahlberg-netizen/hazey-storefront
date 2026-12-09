@@ -163,6 +163,7 @@
     return !!(navigator.userActivation && navigator.userActivation.isActive);
   }
   function promote(url) {
+    try { url = new URL(url, location.href).href; } catch (e) { /* ingen träff */ }
     [PAGES, STATES].forEach(function (l) {
       for (var i = 0; i < l.queue.length; i += 1) {
         if (l.queue[i].url === url) { start(l, l.queue.splice(i, 1)[0]); return; }
@@ -204,6 +205,9 @@
   var htmlInflight = {};
   var htmlRecent = [];
   function pageText(url, l, priority) {
+    /* Absolut och relativ adress till samma sida delar nätanrop. Query
+       och preview behålls: olika filter får aldrig samma cachepost. */
+    try { url = new URL(url, location.href).href; } catch (e) { /* fetch ger felet */ }
     var now = Date.now();
     htmlRecent = htmlRecent.filter(function (h) { return now - h.t < TEXT_TTL; });
     for (var i = 0; i < htmlRecent.length; i += 1) if (htmlRecent[i].url === url) return Promise.resolve(htmlRecent[i].text);
