@@ -6,6 +6,7 @@ import fs from "node:fs"; import path from "node:path";
 import { chromium, fillCart, toCheckout, emptyCart, stripThemeCheckout, injectCss, ROOT } from "./lib.mjs";
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const CSS = fs.readFileSync(path.join(ROOT, "dist/theme8/hazey-theme8-checkout.css"), "utf8");
+const MODE = process.env.MODE || "cand"; // live = installerad preview, ingen injektion
 const WIDTHS = (process.env.WIDTHS || "393,768,1440,1920").split(",").map(Number);
 const kr = t => Number(String(t || "").replace(/[^\d,]/g, "").replace(",", "."));
 const state = p => p.evaluate(() => ({
@@ -17,9 +18,9 @@ const kustomTotal = async p => { const f = await (await p.$("#klarna-checkout-if
 const settle = async p => { await p.waitForTimeout(2500); await p.waitForFunction(() => !document.querySelector("#checkout-overlay:not([style*='none'])") || getComputedStyle(document.querySelector("#checkout-overlay")).display === "none", null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(3500); };
 const b = await chromium.launch(); const out = {};
 for (const w of WIDTHS) {
-  const { ctx, p, cart, h } = await fillCart(b, w); await toCheckout(p); const R = out[w] = { cart };
+  const { ctx, p, cart, h } = await fillCart(b, w, { which: MODE === "live" ? "external" : "external" }); await toCheckout(p); const R = out[w] = { cart };
   try {
-    await stripThemeCheckout(p); await injectCss(p, CSS); await p.waitForTimeout(800);
+    if (MODE !== "live") { await stripThemeCheckout(p); await injectCss(p, CSS); await p.waitForTimeout(800); } R.injected = await p.evaluate(() => !!document.getElementById("hz8-candidate")); R.newsletter = await p.evaluate(() => [...document.querySelectorAll("main.checkout input[type=checkbox]")].map(c => c.checked));
     const check = s => { const lines = s.rows.reduce((a, r) => a + kr(r.total), 0); const sub = kr((s.sums.find(x => /Delsumma/.test(x)) || "").replace(/Delsumma/, "")); const ship = kr((s.sums.find(x => /Frakt/.test(x)) || "").replace(/Frakt/, ""));
       return { lines, sub, ship, total: kr(s.total), subOk: Math.abs(lines - sub) < 1, totalOk: Math.abs(sub + ship - kr(s.total)) < 1 }; };
     R.start = await state(p); R.startCheck = check(R.start); R.startKustom = await kustomTotal(p);
@@ -52,7 +53,7 @@ for (const w of WIDTHS) {
     R.coupon = await p.evaluate(() => document.querySelector(".coupon-code")?.innerText.replace(/\s+/g, " ").trim());
     R.couponTotal = (await state(p)).total;
     const box = await p.locator(".checkout-items-summary").boundingBox();
-    await p.screenshot({ path: path.join(DIR, `shots/cand-${w}-coupon-invalid.png`), fullPage: true, clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height + 8, 1200) } });
+    await p.screenshot({ path: path.join(DIR, `shots/${MODE}-${w}-coupon-invalid.png`), fullPage: true, clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height + 8, 1200) } });
   } catch (e) { R.error = String(e).slice(0, 300); console.error(w, e); }
   R.cleaned = await emptyCart(p); await ctx.close();
   console.log(`\n== ${w} tömd:${R.cleaned} ${R.error || ""}`);
@@ -60,4 +61,4 @@ for (const w of WIDTHS) {
   console.log(" tryckytor:", (R.targets || []).join(" "), "overflowX:", R.overflowX);
   console.log(" tab:", (R.tab || []).join(" → ")); console.log(" rabattkod:", R.coupon, "| total:", R.couponTotal);
 }
-fs.writeFileSync(path.join(DIR, `runs/functional-${WIDTHS.join("-")}.json`), JSON.stringify(out, null, 1)); await b.close();
+fs.writeFileSync(path.join(DIR, `runs/functional-${MODE}-${WIDTHS.join("-")}.json`), JSON.stringify(out, null, 1)); await b.close();

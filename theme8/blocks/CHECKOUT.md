@@ -2,6 +2,12 @@
 
 ## Nuläge 2026-12-09 (gäller före äldre avsnitt nedan)
 
+- **Installerat 2026-12-09:** kassablocket i Theme 8:s CSS-fält är ersatt med bygget
+  från dev 8085f92 (inkl. 5 g-paketreglerna); sparat, inte publicerat. Säkerhetskopia,
+  ångra-steg och fallgropar (autoindrag, rätt Spara-knapp):
+  `theme8/review/checkout-repair-2026-12/INSTALLATION.md`. Nyhetsbrevets förval är
+  avstängt i Kassan → Inställningar.
+
 - Theme 8:s CSS-fält innehåller **redan** John Henric-kassan (regel för regel
   lika med bygget från `origin/dev`, utom 56 genererade 5g-paketregler).
   Äldre rader om att kassan "inte är inklistrad" är inaktuella.

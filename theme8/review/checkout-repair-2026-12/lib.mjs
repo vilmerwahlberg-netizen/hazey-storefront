@@ -63,5 +63,5 @@ export async function stripThemeCheckout(p) {
 /* Märkning i skärmbilden (bara i bilden, inte i sidan för kund). */
 export async function badge(p, text) {
   await p.evaluate(t => { let d = document.getElementById("hz8-review-badge"); if (!t) { d?.remove(); return; } if (!d) { d = document.createElement("div"); d.id = "hz8-review-badge"; document.body.appendChild(d); }
-    d.textContent = t; d.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:2147483647;padding:5px 9px;background:#b3261e;color:#fff;font:700 11px/1.2 -apple-system,Arial,sans-serif;letter-spacing:.04em;pointer-events:none"; }, text);
+    d.textContent = t; d.style.cssText = "position:fixed;right:8px;top:8px;z-index:2147483647;padding:5px 9px;background:#b3261e;color:#fff;font:700 11px/1.2 -apple-system,Arial,sans-serif;letter-spacing:.04em;pointer-events:none"; }, text);
 }

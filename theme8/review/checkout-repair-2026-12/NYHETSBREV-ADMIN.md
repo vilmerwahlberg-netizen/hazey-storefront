@@ -1,5 +1,9 @@
 # Nyhetsbrev i kassan: gör det till ett aktivt val (admin, inte CSS)
 
+**GJORT 2026-12-09:** Kassan → Inställningar → Nyhetsbrev i kassan → "Ikryssad som
+standard" = Nej, sparat. Previewkassan visar rutan obockad. Etiketten går inte att
+ändra i admin (se `INSTALLATION.md`). Texten nedan beskriver läget före ändringen.
+
 Status 2026-12-09 (uppmätt i Theme 8-previewn, färsk session, 393 och 1440 px):
 kryssrutan "Prenumerera på nyhetsbrev" är **förbockad**. Kassans data
 (Vuex `checkout.checkout`) har `newsletter_subscription_default_checked: true`.

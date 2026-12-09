@@ -2,8 +2,10 @@
 
 Branch `fix/theme8-checkout-repair-2026-12` (worktree
 `/Users/wahlberg/.codex/worktrees/hazey-checkout-repair`), från `origin/dev` 2c0540e.
-**Inte pushad, inte installerad i admin.** Alla bilder märkta KANDIDAT är
-lokal CSS som injicerats i webbläsaren i den riktiga previewkassan.
+**Uppdatering 2026-12-09 eftermiddag: pushad till dev (8085f92), kassa-CSS:en
+installerad i Theme 8:s CSS-fält (sparad, inte publicerad) och nyhetsbrevets förval
+avstängt — se `INSTALLATION.md`.** Bilder märkta KANDIDAT är lokal CSS som
+injicerats i webbläsaren; bilder `live-*` är den installerade previewn utan injektion.
 
 Godkänd referens: `/Users/wahlberg/HZY/checkout-johnhenric-hazey-2026-11-12/`
 (renderad lokalt vid samma bredder → `shots/ref-*`).

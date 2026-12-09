@@ -1,0 +1,2556 @@
+:root {
+  --hz-green: #2c3620;
+  --hz-green-deep: #1e2716;
+  --hz-cream: #fffdf8;
+  --hz-line: rgba(255, 253, 248, 0.16);
+  --hz-orange: #d9782f;
+  --hz-orange-soft: #e2984f;
+
+  --hz-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --hz-font-ui: -apple-system, "system-ui", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --hz-header-height: 68px;
+  --hz-radius-pill: 999px;
+  --hz-gap: 20px;
+  --hz-side-inset: 40px;
+}
+
+.hz-header {
+  background: var(--hz-green);
+  color: var(--hz-cream);
+  font-family: var(--hz-font-ui);
+  border-bottom: 1px solid var(--hz-line);
+}
+
+.hz-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-gap);
+  min-height: var(--hz-header-height);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--hz-side-inset);
+}
+
+.hz-header__brand {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  font-family: var(--hz-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--hz-cream);
+}
+
+.hz-header__brand img {
+  max-height: 32px;
+  width: auto;
+  display: block;
+}
+
+.hz-header__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.hz-header__nav a {
+  color: var(--hz-cream);
+}
+
+.hz-header__actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hz-header__search {
+  min-width: 0;
+  max-width: 220px;
+}
+
+.hz-header__search>* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hz-header__account,
+.hz-header__basket {
+  display: flex;
+  align-items: center;
+  color: var(--hz-cream);
+}
+
+.hz-header__hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--hz-cream);
+}
+
+.hz-header__mobile-search-row {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .hz-header__nav {
+    display: none;
+  }
+
+  .hz-header__hamburger {
+    display: flex;
+  }
+
+  .hz-header__row {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .hz-header__search {
+    display: none;
+  }
+
+  .hz-header__mobile-search-row {
+    display: block;
+    padding: 0 16px 12px;
+  }
+}
+
+/* Theme 8 foundation: shared tokens and global safety only.
+   Component styling belongs in its numbered owning module.
+
+   FÄRGSYSTEM (2026-09-28). All färg i Theme 8 härleds från de sju
+   palettvärdena nedan -- ingen modul ska ha egna hex-värden. Tonade
+   ytor, linjer och alfa-varianter räknas fram med color-mix() från
+   paletten, så ett byte av ett palettvärde slår igenom överallt.
+   Rollback: ändra värdena här, eller reverta bara färg-commiten. */
+:root {
+  /* ---- Palett ---- */
+  --hz8-ink: #23231d;
+  /* primär text, mörka ytor, stark kontrast */
+  --hz8-olive: #323d25;
+  /* varumärkesgrön, sekundära mörka ytor, kontroller */
+  --hz8-neutral: #ede9e8;
+  /* ljus neutral bakgrund */
+  --hz8-beige: #e4d1bf;
+  /* varm beige, mjuka redaktionella ytor */
+  --hz8-accent-red: #f03322;
+  /* mycket sparsam accent */
+  --hz8-cta: #d2691e;
+  /* primär CTA / kommersiell accent */
+  --hz8-success: #cdfc9f;
+  /* mycket sparsam success-/lageraccent */
+
+  /* ---- Ytor ---- */
+  --hz8-bg: var(--hz8-neutral);
+  --hz8-surface: color-mix(in srgb, var(--hz8-neutral) 38%, #fff);
+  --hz8-surface-warm: color-mix(in srgb, var(--hz8-beige) 55%, var(--hz8-neutral));
+  --hz8-surface-beige: var(--hz8-beige);
+  --hz8-surface-dark: var(--hz8-olive);
+  --hz8-surface-ink: var(--hz8-ink);
+  --hz8-media-bg: color-mix(in srgb, var(--hz8-beige) 30%, var(--hz8-surface));
+
+  /* ---- Text ---- */
+  --hz8-text: var(--hz8-ink);
+  --hz8-text-heading: var(--hz8-olive);
+  --hz8-text-muted: color-mix(in srgb, var(--hz8-ink) 74%, var(--hz8-neutral));
+  --hz8-text-on-dark: #fff;
+  --hz8-text-on-dark-muted: color-mix(in srgb, #fff 76%, transparent);
+  --hz8-text-on-dark-accent: var(--hz8-beige);
+
+  /* ---- Linjer ---- */
+  --hz8-line: color-mix(in srgb, var(--hz8-ink) 13%, var(--hz8-neutral));
+  --hz8-line-strong: color-mix(in srgb, var(--hz8-ink) 28%, var(--hz8-neutral));
+  --hz8-line-on-dark: color-mix(in srgb, #fff 16%, transparent);
+
+  /* ---- Handlingar ----
+     CTA-fyllningen är #d2691e blandad med 18% ink: vit knapptext mot
+     ren #d2691e ger bara 3,6:1 (under WCAG AA 4,5:1 för 13-16px text),
+     blandningen ger ~4,8:1. Ren --hz8-cta används för accenter, ringar
+     och glöd. Sätt --hz8-cta-fill: var(--hz8-cta) för ren ton. */
+  --hz8-cta-fill: color-mix(in srgb, var(--hz8-cta) 82%, var(--hz8-ink));
+  --hz8-cta-hover: color-mix(in srgb, var(--hz8-cta) 68%, var(--hz8-ink));
+  --hz8-cta-text: #fff;
+  --hz8-secondary: var(--hz8-olive);
+  --hz8-secondary-hover: color-mix(in srgb, var(--hz8-olive) 78%, #000);
+  --hz8-secondary-soft: color-mix(in srgb, var(--hz8-olive) 7%, var(--hz8-surface));
+  --hz8-on-secondary: #fff;
+
+  /* ---- Status ---- */
+  --hz8-success-dot: var(--hz8-success);
+  --hz8-success-ring: var(--hz8-olive);
+  --hz8-error: color-mix(in srgb, var(--hz8-accent-red) 72%, var(--hz8-ink));
+  --hz8-error-soft: color-mix(in srgb, var(--hz8-accent-red) 9%, var(--hz8-surface));
+  --hz8-sale: var(--hz8-accent-red);
+  --hz8-stars: var(--hz8-cta);
+  --hz8-focus: var(--hz8-cta);
+
+  /* ---- Overlays / glas / formulär / kort ---- */
+  --hz8-overlay: color-mix(in srgb, var(--hz8-ink) 46%, transparent);
+  --hz8-shadow-color: color-mix(in srgb, var(--hz8-ink) 14%, transparent);
+  --hz8-field-bg: var(--hz8-surface);
+  --hz8-field-border: var(--hz8-line-strong);
+  --hz8-card-bg: var(--hz8-surface);
+  --hz8-card-border: var(--hz8-line);
+
+  /* ---- Bakåtkompatibla alias (befintliga moduler) ---- */
+  --hz8-green: var(--hz8-olive);
+  --hz8-orange: var(--hz8-cta-fill);
+  --hz8-cream: var(--hz8-bg);
+
+  --hz8-ease: cubic-bezier(.25, .46, .45, .94);
+}
+
+html.hz8 body {
+  background: var(--hz8-bg);
+  color: var(--hz8-text);
+}
+
+html.hz8 [data-hz8-state="native-safe"] {
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.hz8 *,
+  html.hz8 *::before,
+  html.hz8 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Theme 8 delat designsystem: typografi, knappar, formulär, badges,
+   pris, lagerstatus, antal, accordion, drawers, tillstånd, breadcrumbs
+   och paginering. Gäller ALLA sidtyper utom startsidan, som redan har
+   sin accepterade, egna komponentstyling (startsidan får bara nya
+   färgtokens, aldrig ny layout härifrån).
+
+   Scope: html.hz8:not([data-hz8-page="home"]) -- förkortat "P" i
+   kommentarerna nedan. Nyehandels temainställningar (Roboto/Nunito,
+   radie 0, klargrön köpknapp) skrivs över här, aldrig i adminpanelen. */
+
+:root {
+  --hz8-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --hz8-font-ui: "Helvetica Neue", Arial, -apple-system, "Segoe UI", sans-serif;
+  --hz8-radius-s: 4px;
+  --hz8-radius-m: 8px;
+  --hz8-radius-l: 14px;
+  --hz8-radius-pill: 999px;
+  --hz8-shadow-s: 0 1px 2px var(--hz8-shadow-color);
+  --hz8-shadow-m: 0 10px 28px -14px color-mix(in srgb, var(--hz8-ink) 38%, transparent);
+  --hz8-shadow-l: 0 24px 60px -24px color-mix(in srgb, var(--hz8-ink) 45%, transparent);
+  --hz8-content: min(100% - 48px, 1320px);
+  --hz8-top-clear: 104px;
+  --hz8-tap: 44px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --hz8-content: calc(100% - 32px);
+    --hz8-top-clear: 88px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --hz8-content: min(100% - 96px, 1640px);
+  }
+}
+
+html.hz8.hz8-scroll-locked,
+html.hz8.hz8-scroll-locked body {
+  overflow: hidden !important;
+}
+
+/* Beredskapsmask (TASK 01C): samma varma yta som loaderns boot-mask,
+   från boot tills 00-bootstrap.js bedömer sidan visuellt klar (tak
+   2,5 s). Ingen vit yta, ingen halvfärdig sida. */
+html.hz8-settling {
+  background: var(--hz8-bg) !important;
+}
+
+html.hz8-settling body {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* ---------- Sidram (P) ---------- */
+html.hz8:not([data-hz8-page="home"]) body {
+  font-family: var(--hz8-font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main {
+  padding-top: var(--hz8-top-clear) !important;
+  margin-top: 0 !important;
+  background: var(--hz8-bg);
+  color: var(--hz8-text);
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .container {
+  max-width: none;
+  width: var(--hz8-content);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* ---------- Typografi (P) ---------- */
+html.hz8:not([data-hz8-page="home"]) #store-main :is(h1, h2, h3, h4) {
+  color: var(--hz8-text-heading);
+  font-family: var(--hz8-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.012em;
+  line-height: 1.12;
+  text-transform: none;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(p, li, td, th, dd, dt, label, span, a, button, input, select, textarea) {
+  font-family: var(--hz8-font-ui);
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(p, li) {
+  line-height: 1.6;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main a {
+  color: inherit;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.hz8-prose, .readmore__content, .accordion-content, .store-page) a:not([class]) {
+  color: var(--hz8-olive);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.hz8-kicker {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--hz8-cta-fill);
+  font: 700 11px/1.2 var(--hz8-font-ui) !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hz8-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.hz8-section-head h2 {
+  margin: 0 !important;
+  font-size: clamp(24px, 2.2vw, 32px) !important;
+}
+
+.hz8-section-head a {
+  flex: 0 0 auto;
+  color: var(--hz8-olive) !important;
+  font: 700 13px/1.2 var(--hz8-font-ui) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Fokus ---------- */
+html.hz8:not([data-hz8-page="home"]) :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--hz8-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- Knappar ---------- */
+.hz8-btn,
+html.hz8:not([data-hz8-page="home"]) #store-main .button,
+html.hz8 #cartAside .button,
+html.hz8 #sidebar .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--hz8-tap);
+  padding: 0 20px;
+  border: 1.5px solid var(--hz8-line-strong);
+  border-radius: var(--hz8-radius-pill) !important;
+  background: var(--hz8-surface);
+  color: var(--hz8-text) !important;
+  font: 700 14px/1 var(--hz8-font-ui) !important;
+  letter-spacing: .01em;
+  text-decoration: none !important;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .18s var(--hz8-ease), border-color .18s var(--hz8-ease), color .18s var(--hz8-ease), transform .18s var(--hz8-ease);
+}
+
+.hz8-btn:hover,
+html.hz8:not([data-hz8-page="home"]) #store-main .button:hover {
+  border-color: var(--hz8-olive);
+}
+
+.hz8-btn:active {
+  transform: translateY(1px);
+}
+
+.hz8-btn--primary,
+html.hz8:not([data-hz8-page="home"]) #store-main .button.buy,
+html.hz8:not([data-hz8-page="home"]) #store-main .button.is-primary,
+html.hz8 #cartAside .button.buy {
+  border-color: var(--hz8-cta-fill) !important;
+  background: var(--hz8-cta-fill) !important;
+  color: var(--hz8-cta-text) !important;
+}
+
+.hz8-btn--primary:hover,
+html.hz8:not([data-hz8-page="home"]) #store-main .button.buy:hover,
+html.hz8:not([data-hz8-page="home"]) #store-main .button.is-primary:hover,
+html.hz8 #cartAside .button.buy:hover {
+  border-color: var(--hz8-cta-hover) !important;
+  background: var(--hz8-cta-hover) !important;
+}
+
+.hz8-btn--secondary {
+  border-color: var(--hz8-olive);
+  background: transparent;
+  color: var(--hz8-olive) !important;
+}
+
+.hz8-btn--secondary:hover {
+  background: var(--hz8-secondary-soft);
+}
+
+.hz8-btn--dark {
+  border-color: var(--hz8-olive);
+  background: var(--hz8-olive);
+  color: var(--hz8-on-secondary) !important;
+}
+
+.hz8-btn--dark:hover {
+  background: var(--hz8-secondary-hover);
+  border-color: var(--hz8-secondary-hover);
+}
+
+.hz8-btn--light {
+  border-color: transparent;
+  background: var(--hz8-surface);
+  color: var(--hz8-olive) !important;
+}
+
+.hz8-btn--small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px !important;
+}
+
+.hz8-btn[disabled],
+html.hz8 #store-main .button[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.hz8-link {
+  color: var(--hz8-olive) !important;
+  font: 700 13px/1.2 var(--hz8-font-ui) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+/* Kompakt "+ Lägg till"/"Välj"-kontroll för produktkort (ersätter
+   de stora gröna plus-cirklarna). */
+.hz8-add-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1.5px solid var(--hz8-olive);
+  border-radius: 10px;
+  background: var(--hz8-secondary-soft);
+  color: var(--hz8-olive) !important;
+  font: 700 13px/1 var(--hz8-font-ui) !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: background-color .18s var(--hz8-ease), color .18s var(--hz8-ease);
+}
+
+.hz8-add-pill:hover {
+  background: var(--hz8-olive);
+  color: var(--hz8-on-secondary) !important;
+}
+
+/* ---------- Formulär ---------- */
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.input, .textarea, input[type="text"], input[type="email"], input[type="search"], input[type="tel"], input[type="number"], input[type="password"], textarea),
+html.hz8 .hz8-field input {
+  min-height: var(--hz8-tap);
+  padding: 10px 14px;
+  border: 1.5px solid var(--hz8-field-border);
+  border-radius: var(--hz8-radius-m);
+  background: var(--hz8-field-bg);
+  color: var(--hz8-text);
+  font: 400 15px/1.3 var(--hz8-font-ui);
+  box-shadow: none;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.input, .textarea, input, textarea):focus {
+  border-color: var(--hz8-olive);
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(input, textarea)::placeholder {
+  color: var(--hz8-text-muted);
+  opacity: 1;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .select {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--hz8-olive) !important;
+  right: 16px;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .select select {
+  min-height: var(--hz8-tap);
+  height: auto;
+  padding: 10px 44px 10px 14px;
+  border: 1.5px solid var(--hz8-field-border);
+  border-radius: var(--hz8-radius-m);
+  background: var(--hz8-field-bg);
+  color: var(--hz8-text);
+  font: 600 15px/1.2 var(--hz8-font-ui);
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .label,
+html.hz8 .hz8-field label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--hz8-text);
+  font: 700 12px/1.2 var(--hz8-font-ui) !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+html.hz8 :is(#store-main, #sidebar, #cartAside) :is(input[type="checkbox"], input[type="radio"]) {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--hz8-olive);
+}
+
+.hz8-field__error,
+html.hz8 #store-main .help.is-danger {
+  margin-top: 6px;
+  color: var(--hz8-error) !important;
+  font: 600 13px/1.4 var(--hz8-font-ui) !important;
+}
+
+html.hz8 #store-main .is-danger:is(.input, .textarea, select) {
+  border-color: var(--hz8-error) !important;
+}
+
+/* ---------- Badges, pris, lager ---------- */
+.hz8-badge,
+html.hz8:not([data-hz8-page="home"]) #store-main .ribbon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: var(--hz8-radius-s);
+  background: var(--hz8-olive);
+  color: var(--hz8-on-secondary) !important;
+  font: 700 11px/1 var(--hz8-font-ui) !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.hz8-badge--sale,
+html.hz8:not([data-hz8-page="home"]) #store-main .ribbon.sale {
+  background: var(--hz8-sale);
+  color: #fff !important;
+}
+
+.hz8-badge--soft {
+  background: var(--hz8-surface-warm);
+  color: var(--hz8-text) !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.price, .offer) del,
+.hz8-price del {
+  margin-right: 6px;
+  color: var(--hz8-text-muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.price, .offer) ins,
+.hz8-price ins {
+  color: var(--hz8-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .price.has-comparison ins,
+.hz8-price--sale ins {
+  color: var(--hz8-error);
+}
+
+.hz8-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hz8-text);
+  font: 600 13px/1.3 var(--hz8-font-ui) !important;
+}
+
+.hz8-stock::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hz8-success-dot);
+  box-shadow: 0 0 0 1.5px var(--hz8-success-ring);
+}
+
+.hz8-stock--out::before {
+  background: transparent;
+  box-shadow: 0 0 0 1.5px var(--hz8-text-muted);
+}
+
+.hz8-stock--out {
+  color: var(--hz8-text-muted);
+}
+
+/* ---------- Antal-väljare (native .amount-input, produkt + varukorg) ---------- */
+html.hz8 :is(#store-main, #cartAside) .amount-input {
+  display: inline-flex !important;
+  align-items: stretch;
+  margin: 0 !important;
+  border: 1.5px solid var(--hz8-line-strong);
+  border-radius: var(--hz8-radius-pill);
+  background: var(--hz8-surface);
+  overflow: hidden;
+}
+
+html.hz8 :is(#store-main, #cartAside) .amount-input .control {
+  margin: 0 !important;
+}
+
+html.hz8 :is(#store-main, #cartAside) .amount-input .button {
+  min-height: 42px !important;
+  width: 40px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--hz8-text) !important;
+  font: 600 18px/1 var(--hz8-font-ui) !important;
+}
+
+html.hz8 :is(#store-main, #cartAside) .amount-input .button:hover {
+  background: var(--hz8-secondary-soft) !important;
+}
+
+html.hz8 :is(#store-main, #cartAside) .amount-input .input {
+  width: 42px;
+  min-height: 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--hz8-text);
+  text-align: center;
+  font: 700 15px/1 var(--hz8-font-ui) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Accordion (native .accordion + <details>) ---------- */
+.hz8-accordion {
+  border-top: 1px solid var(--hz8-line);
+}
+
+.hz8-accordion details,
+.hz8-accordion__item {
+  border-bottom: 1px solid var(--hz8-line);
+}
+
+.hz8-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 2px;
+  color: var(--hz8-text);
+  font: 700 15px/1.35 var(--hz8-font-ui) !important;
+  list-style: none;
+  cursor: pointer;
+}
+
+.hz8-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.hz8-accordion summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  border-right: 1.8px solid var(--hz8-olive);
+  border-bottom: 1.8px solid var(--hz8-olive);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform .2s var(--hz8-ease);
+}
+
+.hz8-accordion details[open]>summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.hz8-accordion details> :not(summary) {
+  max-width: 72ch;
+  padding: 0 2px 20px;
+  color: var(--hz8-text-muted);
+  font: 400 15px/1.65 var(--hz8-font-ui) !important;
+}
+
+/* ---------- Drawer-bas (filter, varukorg) ---------- */
+.hz8-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--hz8-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s var(--hz8-ease);
+}
+
+.hz8-backdrop.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Informationspaneler och tillstånd ---------- */
+.hz8-panel {
+  padding: 22px;
+  border: 1px solid var(--hz8-line);
+  border-radius: var(--hz8-radius-l);
+  background: var(--hz8-surface);
+}
+
+.hz8-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 20px;
+  border-top: 1px solid var(--hz8-line);
+  border-bottom: 1px solid var(--hz8-line);
+  text-align: center;
+}
+
+.hz8-state h2,
+.hz8-state h3 {
+  margin: 0 !important;
+  font-size: 24px !important;
+}
+
+.hz8-state p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--hz8-text-muted);
+}
+
+.hz8-state--error {
+  border-color: color-mix(in srgb, var(--hz8-accent-red) 35%, var(--hz8-line));
+  background: var(--hz8-error-soft);
+}
+
+.hz8-skeleton {
+  border-radius: var(--hz8-radius-m);
+  background: linear-gradient(90deg, var(--hz8-surface-warm), var(--hz8-surface), var(--hz8-surface-warm));
+  background-size: 200% 100%;
+  animation: hz8-shimmer 1.3s linear infinite;
+}
+
+@keyframes hz8-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Breadcrumbs (native .breadcrumb) ---------- */
+html.hz8:not([data-hz8-page="home"]) .designer-breadcrumbs,
+html.hz8:not([data-hz8-page="home"]) .breadcrumb {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb li+li::before {
+  content: "/" !important;
+  padding: 0 8px;
+  color: var(--hz8-text-muted) !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb a {
+  padding: 4px 0 !important;
+  color: var(--hz8-text-muted) !important;
+  font: 500 13px/1.3 var(--hz8-font-ui) !important;
+  text-decoration: none;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb a:hover {
+  color: var(--hz8-text) !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) .breadcrumb li.is-active a {
+  color: var(--hz8-text) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Paginering (native) ---------- */
+html.hz8:not([data-hz8-page="home"]) #store-main .pagination {
+  justify-content: center;
+  gap: 6px;
+  margin: 28px 0 0;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.pagination-link, .pagination-next, .pagination-previous) {
+  min-width: var(--hz8-tap);
+  min-height: var(--hz8-tap);
+  border: 1.5px solid var(--hz8-line-strong) !important;
+  border-radius: var(--hz8-radius-pill) !important;
+  background: var(--hz8-surface) !important;
+  color: var(--hz8-text) !important;
+  font: 700 14px/1 var(--hz8-font-ui) !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .pagination-link.is-current {
+  border-color: var(--hz8-olive) !important;
+  background: var(--hz8-olive) !important;
+  color: var(--hz8-on-secondary) !important;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .load-more-products {
+  margin-top: 28px;
+  color: var(--hz8-text-muted);
+  font: 500 13px/1.5 var(--hz8-font-ui) !important;
+  text-align: center;
+}
+
+/* ---------- Taggar/chips (native .tag + egna) ---------- */
+.hz8-chip,
+html.hz8:not([data-hz8-page="home"]) #store-main .tags .tag,
+html.hz8:not([data-hz8-page="home"]) #store-main .tags .tag a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--hz8-line-strong);
+  border-radius: var(--hz8-radius-pill);
+  background: var(--hz8-surface);
+  color: var(--hz8-text) !important;
+  font: 600 13px/1 var(--hz8-font-ui) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html.hz8:not([data-hz8-page="home"]) #store-main .tags .tag {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 0;
+}
+
+.hz8-chip:hover,
+html.hz8:not([data-hz8-page="home"]) #store-main .tags .tag a:hover {
+  border-color: var(--hz8-olive);
+}
+
+.hz8-chip[aria-pressed="true"],
+.hz8-chip.is-active {
+  border-color: var(--hz8-olive);
+  background: var(--hz8-olive);
+  color: var(--hz8-on-secondary) !important;
+}
+
+.hz8-chip .hz8-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Mörk band-yta (redaktionell rytm) ---------- */
+.hz8-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--hz8-radius-l);
+  background: var(--hz8-olive);
+  color: var(--hz8-text-on-dark);
+}
+
+.hz8-band :is(h2, h3) {
+  color: var(--hz8-text-on-dark) !important;
+}
+
+.hz8-band p {
+  color: var(--hz8-text-on-dark-muted) !important;
+}
+
+html.hz8 [class*="hz8-"][hidden] {
+  display: none !important;
+}
+
+/* Nyehandel sätter min-width: 300px på <html>. Vid 200 % zoom på en
+   393 px-telefon (~196 CSS-px) breddade det hela dokumentet med en
+   horisontell scroll; Theme 8:s layout klarar smalare bredder. */
+html.hz8 {
+  min-width: 0 !important;
+}
+
+/* Kompakt tvåradig header under 300 px (05-header.css): ~96 px hög. */
+@media (max-width: 299px) {
+  :root {
+    --hz8-top-clear: 108px;
+  }
+}
+
+.hz8-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Varukorgens live-region (84-cart.js) läggs sist i <body>. Absolut utan
+   top hamnade den efter footern och förlängde dokumentet 1 px; fast
+   position bidrar aldrig till dokumenthöjden. */
+html.hz8 #hz8-cart-live {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Äldre kontraktor-bundle (Oliverforss8, laddas fortfarande via Theme 8:s
+   Head-fält) injicerar egna köpknappar/USP-rader på kort och sidor.
+   Döljs inom Theme 8 -- Theme 8 har egna, riktiga motsvarigheter. */
+html.hz8:not([data-hz8-page="home"]) #store-main :is(.nh-card-buy, .nh-ribbon-row:empty) {
+  display: none !important;
+}
+
+/* Samma bundle injicerar en egen footer -- Theme 8 har sin gemensamma. */
+html.hz8 footer.nh-footer {
+  display: none !important;
+}
+
+/* Global footer (60-social-footer.js) utanför startsidan: samma
+   sidopadding som startsidans .hz8-home, som footerns negativa
+   marginaler är byggda mot. */
+html.hz8 .hz8-footer-shell {
+  padding-inline: 24px;
+  overflow-x: clip;
+}
+
+@media (max-width: 900px) {
+  html.hz8 .hz8-footer-shell {
+    padding-inline: 14px;
+  }
+}
+
+/* Kassa (/sv/checkout) -- Nyehandels egen Vue-kassa, bara reskinnad.
+
+   Godkänd riktning 2026-11-12: John Henrics öppna struktur i Hazeys
+   uttryck (/Users/wahlberg/HZY/checkout-johnhenric-hazey-2026-11-12/).
+   Desktop: lugn sandfärgad köpyta till vänster (60 %), vit ordersumma
+   till höger (40 %). Mobil/surfplatta: ordersumma (varor, total,
+   rabattkod) först, köpytan efter. Ersätter Task 18-blocket och
+   kassaredesignen från 2026-09-30 helt.
+
+   PLATTFORMSGRÄNSER
+   - Kassan kör inte Theme 8:s JS, bara CSS-fältet. Allt är CSS,
+     scopat till body.checkout-page. Ingen knapp, inget fält, inget
+     belopp och ingen betalningslogik skapas eller dupliceras.
+   - Kontakt, adress, betalsätt och "Betala köp" ligger i Kustoms ram
+     (#kustom-checkout > iframe). Inget i ramen stylas; designen kräver
+     bara en lugn vit yta runt den.
+   - Nyehandels DOM: header.checkout > (.container .title, .checkout-back
+     a > svg + img), main.checkout > .section .checkout-layout >
+     (.checkout-information, .checkout-items-summary). Sammanfattningen
+     ligger EFTER betalningen i DOM:en. På mobil visas den först
+     (samma som Nyehandels egen column-reverse), men tangentbords- och
+     skärmläsarordningen följer DOM:en -- det kan bara Nyehandel ändra.
+     Rabattkoden hålls alltid öppen, så att den kan nås med tangentbord
+     (Nyehandels mobilväxlare är en div utan fokus).
+   - Texter som inte finns i DOM:en ("Kassa", "Ordersumma", "Leverans",
+     undertexten, "Leverans inom Sverige", "(valfritt)") ritas med
+     generated content. Dekorativa rubriker har tom alt-text
+     (content: "…" / ""); Nyehandels egen "Kassa" finns kvar för
+     skärmläsare. Paketradernas kundnamn och bildruta genereras av
+     build-theme8.js (Task 21) och läggs efter detta block. */
+
+/* Plattformens HTML har ett löst ">" direkt i <body> -- dolt genom att
+   bara body själv får font-size 0 (alla element återställs). */
+body.checkout-page {
+  font-size: 0 !important;
+  line-height: 0;
+}
+
+body.checkout-page>* {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+body.checkout-page {
+  --co-sand: color-mix(in srgb, var(--hz8-beige) 26%, #fff);
+  --co-paper: #fff;
+  --co-line: color-mix(in srgb, var(--hz8-ink) 12%, #fff);
+  --co-field-line: color-mix(in srgb, var(--hz8-ink) 22%, #fff);
+  --co-muted: var(--hz8-text-muted);
+  --co-media: color-mix(in srgb, var(--hz8-beige) 34%, #fff);
+  --co-pack: color-mix(in srgb, var(--hz8-olive) 11%, #fff);
+  --co-pad: 60px;
+  --co-inner: 720px;
+  background: var(--co-paper) !important;
+  color: var(--hz8-ink);
+  font-family: var(--hz8-font-ui) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.checkout-page :is(p, span, a, li, label, input, select, textarea, button, td, th, div, h4, h5) {
+  font-family: var(--hz8-font-ui);
+}
+
+body.checkout-page :is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--hz8-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 1. Ramverk: ingen container, inga kort, ingen brödsmula ---------- */
+body.checkout-page main.checkout {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page #main-breadcrumb {
+  display: none !important;
+}
+
+body.checkout-page main.checkout>.section {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page main.checkout>.section>.container {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.checkout-page .checkout-layout {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+body.checkout-page .checkout-layout>.column {
+  flex: none !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.checkout-page .checkout-layout hr {
+  display: none !important;
+}
+
+/* ---------- 2. Header: pil (+ "Tillbaka" på desktop) vänster, ordbild i mitten ---------- */
+body.checkout-page header.checkout {
+  position: relative;
+  display: block;
+  height: 58px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--co-line);
+  background: var(--co-paper) !important;
+  box-shadow: none !important;
+}
+
+body.checkout-page header.checkout .container {
+  position: static !important;
+}
+
+/* Nyehandels "Kassa" kvar för skärmläsare; den synliga rubriken ritas i köpytan. */
+body.checkout-page header.checkout .title {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+body.checkout-page .checkout-back {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center;
+  margin: 0 !important;
+  transform: none !important;
+  pointer-events: none;
+}
+
+body.checkout-page .checkout-back a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px !important;
+  color: var(--hz8-ink) !important;
+  font: 500 13px/1 var(--hz8-font-ui) !important;
+  text-decoration: none !important;
+  pointer-events: auto;
+}
+
+body.checkout-page .checkout-back a .icon,
+body.checkout-page .checkout-back a svg {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  color: inherit;
+}
+
+/* Ordbilden: temats egen logga i stället för adminbilden (som har stor luft runt sig).
+   Ligger i tillbaka-länken i DOM:en; centreras i headern och tar inga klick. */
+body.checkout-page .checkout-back img {
+  position: absolute !important;
+  left: 50%;
+  top: 0;
+  width: 112px !important;
+  height: 58px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 16px 0;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  content: url("https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/assets/hazey-logo.webp");
+}
+
+/* ---------- 3. Ordersumma (vit) ---------- */
+body.checkout-page .checkout-items-summary {
+  padding: 0 !important;
+  background: var(--co-paper) !important;
+  color: var(--hz8-ink);
+}
+
+body.checkout-page .checkout-items-summary::before {
+  content: "Ordersumma";
+  display: block;
+  margin: 0 0 6px;
+  font: 400 28px/1.15 var(--hz8-font-display);
+  letter-spacing: -.02em;
+  color: var(--hz8-ink);
+}
+
+body.checkout-page .checkout-items-summary>div {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Varurad: bild | namn, variant/paketdelar | antal + radsumma på samma nedre rad. */
+body.checkout-page .checkout-items-summary .section.items {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .checkout-items-summary article.item {
+  display: grid !important;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: start;
+  margin: 0 !important;
+  padding: 14px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--co-line) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .media {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 62px !important;
+  height: 70px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  background: var(--co-media);
+}
+
+body.checkout-page .checkout-items-summary article.item .media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+body.checkout-page .checkout-items-summary article.item .content {
+  display: contents !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .content>div:first-child {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  min-width: 0;
+}
+
+body.checkout-page .checkout-items-summary article.item .content br {
+  display: none;
+}
+
+body.checkout-page .checkout-items-summary article.item a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .content>div:first-child>a {
+  display: block;
+  padding-top: 2px;
+  font: 700 13px/1.3 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .content>div:first-child>a>strong {
+  display: block;
+  font: inherit !important;
+  color: inherit;
+}
+
+/* Styckpriset står redan som radsumma vid antal 1; kvar för skärmläsare. */
+body.checkout-page .checkout-items-summary article.item .price {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+body.checkout-page .checkout-items-summary article.item .content>div:first-child>.option {
+  margin: 5px 0 0 !important;
+  font: 400 11.5px/1.35 var(--hz8-font-ui) !important;
+  color: var(--co-muted) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .option>span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Paketdelar: en rad per strain, "2 Styck x Gorilla Cookies". */
+body.checkout-page .checkout-items-summary .item__package {
+  margin: 5px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+body.checkout-page .checkout-items-summary .item__package h5 {
+  display: none !important;
+}
+
+body.checkout-page .checkout-items-summary .item__package__items {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary .item__package__items>div {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: 400 11.5px/1.4 var(--hz8-font-ui) !important;
+  color: var(--co-muted);
+}
+
+body.checkout-page .checkout-items-summary .item__package__items>div :is(a, .option) {
+  margin: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+}
+
+/* Antal: små runda stegknappar (ringen ritas i bakgrunden, tryckytan är hela knappen). */
+body.checkout-page .checkout-items-summary .item-amount {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  margin: 10px 0 0 !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0;
+  margin: 0 0 0 -6px !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .control {
+  margin: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input :is(.button, .input) {
+  width: 30px !important;
+  height: 30px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--hz8-ink) !important;
+  font: 500 14px/1 var(--hz8-font-ui) !important;
+  text-align: center;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .control:not(:last-child) .button {
+  background: radial-gradient(circle, transparent 7.5px, currentColor 8px 9.2px, transparent 9.7px) !important;
+  font-size: 13px !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .input {
+  width: 24px !important;
+  pointer-events: none;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .control:last-child {
+  margin-left: 6px !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .control:last-child .button {
+  color: var(--co-muted) !important;
+  font-size: 12px !important;
+}
+
+body.checkout-page .checkout-items-summary .amount-input .button:hover {
+  color: var(--hz8-olive) !important;
+}
+
+@media (pointer: coarse) {
+  body.checkout-page .checkout-items-summary .amount-input .button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  body.checkout-page .checkout-items-summary .amount-input {
+    margin-left: -11px !important;
+  }
+}
+
+body.checkout-page .checkout-items-summary article.item>.total {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: end;
+  padding-bottom: 6px;
+  font: 700 13px/1.2 var(--hz8-font-ui) !important;
+  white-space: nowrap;
+  color: var(--hz8-ink) !important;
+}
+
+/* Belopp: serif, lugna rader, total under en hårlinje. */
+body.checkout-page .checkout-items-summary :is(.summary, .totals) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .checkout-items-summary .totals {
+  padding-top: 12px !important;
+}
+
+body.checkout-page .checkout-items-summary .totals .row {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  font: 400 15.5px/1.35 var(--hz8-font-display) !important;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .checkout-items-summary .totals .row>span:first-child {
+  font: inherit !important;
+  color: inherit !important;
+}
+
+body.checkout-page .checkout-items-summary .totals .row:has(.total-sum) {
+  align-items: flex-end;
+  margin-top: 8px !important;
+  padding-top: 11px !important;
+  border-top: 1px solid var(--co-line);
+}
+
+body.checkout-page .checkout-items-summary .totals .total-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 7px;
+}
+
+body.checkout-page .checkout-items-summary .totals .total-sum>span:first-child {
+  font: 400 20px/1.2 var(--hz8-font-display) !important;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .checkout-items-summary .totals .total-sum .inc-vat {
+  font: 400 11px/1.3 var(--hz8-font-ui) !important;
+  color: var(--co-muted) !important;
+}
+
+body.checkout-page .checkout-items-summary .checkout-total {
+  font: 400 20px/1.2 var(--hz8-font-display) !important;
+  color: var(--hz8-ink) !important;
+  white-space: nowrap;
+}
+
+/* Rabattkod: alltid öppen och nåbar, etikett + fält + olivknapp. */
+body.checkout-page .checkout-items-summary>.coupon-code {
+  margin: 0 !important;
+  padding: 16px 0 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .coupon-code__toggle {
+  display: none !important;
+}
+
+body.checkout-page .coupon-code__form {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.checkout-page .coupon-code__form h4 {
+  display: block !important;
+  margin: 0 0 8px !important;
+  font: 700 11px/1.2 var(--hz8-font-ui) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .coupon-code__row {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 !important;
+}
+
+body.checkout-page .coupon-code__row>.field {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+body.checkout-page .coupon-code__row .input {
+  height: 42px !important;
+  padding: 0 13px !important;
+  border: 1px solid var(--co-field-line) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  color: var(--hz8-ink);
+  font: 500 15px/1 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page .coupon-code__row .input:focus {
+  border-color: var(--hz8-olive) !important;
+}
+
+body.checkout-page .coupon-code__row .placeholder {
+  top: 21px !important;
+  left: 14px !important;
+  transform: translateY(-50%) !important;
+  font: 400 13px/1 var(--hz8-font-ui) !important;
+  color: var(--co-muted) !important;
+}
+
+body.checkout-page .coupon-code__row .input:not(:placeholder-shown)~.placeholder,
+body.checkout-page .coupon-code__row .input:focus~.placeholder {
+  opacity: 0;
+}
+
+body.checkout-page .coupon-code__row .button {
+  height: 42px !important;
+  padding: 0 17px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--hz8-olive) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font: 700 12px/1 var(--hz8-font-ui) !important;
+  opacity: 1 !important;
+}
+
+body.checkout-page .coupon-code__row .button:not([disabled]):hover {
+  background: var(--hz8-secondary-hover) !important;
+}
+
+body.checkout-page .coupon-code :is(.help, .is-danger, .has-text-danger, .error) {
+  margin: 6px 0 0 !important;
+  color: var(--hz8-error) !important;
+  font: 600 12.5px/1.35 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page .coupon-code :is(.input.is-danger) {
+  border-color: var(--hz8-error) !important;
+}
+
+/* ---------- 4. Köpyta (sand) ---------- */
+body.checkout-page .checkout-information {
+  display: flex !important;
+  flex-direction: column;
+  padding: 0 !important;
+  background: var(--co-sand) !important;
+  color: var(--hz8-ink);
+}
+
+/* Rubrikrad "Kassa" (dekorativ, Nyehandels egen titel läses i headern). */
+body.checkout-page .checkout-information::before {
+  content: "Kassa";
+  content: "Kassa"/ "";
+  order: -2;
+  display: block;
+  margin: 0 0 22px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--co-field-line);
+  font: 400 29px/1.1 var(--hz8-font-display);
+  letter-spacing: -.02em;
+  color: var(--hz8-ink);
+}
+
+body.checkout-page .checkout-information>.checkout-message {
+  order: -1;
+  margin: 0 0 20px !important;
+  padding: 12px 14px !important;
+  border: 1px solid var(--co-line);
+  background: #fff;
+  font: 400 13.5px/1.5 var(--hz8-font-ui) !important;
+}
+
+/* Leverans: rubrik + undertext före land/kundtyp (ritas i .columns). */
+body.checkout-page .checkout-information>.columns {
+  order: 0;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+body.checkout-page .checkout-information>.columns::before {
+  content: "Leverans";
+  grid-column: 1 / -1;
+  font: 400 22px/1.2 var(--hz8-font-display);
+  letter-spacing: -.01em;
+  color: var(--hz8-ink);
+}
+
+body.checkout-page .checkout-information>.columns::after {
+  content: "Välj land och kundtyp för att se dina alternativ.";
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: -6px 0 6px;
+  font: 400 12px/1.4 var(--hz8-font-ui);
+  color: var(--co-muted);
+}
+
+body.checkout-page .checkout-information>.columns>.column {
+  grid-row: 3;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.checkout-page .checkout-information>.columns :is(.field, .mb-4) {
+  margin: 0 !important;
+}
+
+body.checkout-page .checkout-information>.columns .select {
+  width: 100% !important;
+  height: auto !important;
+}
+
+body.checkout-page .checkout-information>.columns select {
+  width: 100% !important;
+  height: 56px !important;
+  padding: 22px 30px 6px 12px !important;
+  border: 1px solid var(--co-field-line) !important;
+  border-radius: 0 !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+  color: var(--hz8-ink) !important;
+  font: 600 13px/1.2 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page .checkout-information>.columns .select.has-flag select {
+  padding-left: 38px !important;
+}
+
+body.checkout-page .checkout-information>.columns .placeholder {
+  top: 9px !important;
+  left: 12px !important;
+  transform: none !important;
+  font: 400 10.5px/1.2 var(--hz8-font-ui) !important;
+  color: var(--co-muted) !important;
+}
+
+body.checkout-page .checkout-information>.columns .flag {
+  left: 12px !important;
+  top: auto !important;
+  bottom: 9px !important;
+  transform: none !important;
+}
+
+body.checkout-page .checkout-information>.columns .flag .flag-icon {
+  width: 17px !important;
+  height: 13px !important;
+}
+
+body.checkout-page .checkout-information>.columns .select::after {
+  border-color: var(--hz8-ink) !important;
+  right: 14px !important;
+  margin-top: -2px;
+}
+
+body.checkout-page .checkout-information>.columns .country-select .select::after {
+  display: none !important;
+}
+
+/* bara Sverige */
+
+/* Fraktsätt: en bekräftad rad (Nyehandels enda alternativ), rubriken läses men visas inte. */
+body.checkout-page .shipping {
+  order: 1;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .shipping>h2 {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+body.checkout-page .shipping .options {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .shipping .options ul {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.checkout-page .shipping .options li {
+  margin: 0 0 8px !important;
+  padding: 14px !important;
+  border: 1px solid var(--co-field-line) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+body.checkout-page .shipping .options li:last-child {
+  margin-bottom: 0 !important;
+}
+
+body.checkout-page .shipping .options li>div {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+body.checkout-page .shipping .options .control {
+  flex: none;
+  margin: 0 !important;
+}
+
+body.checkout-page .shipping .options .radio {
+  display: flex;
+  margin: 0 !important;
+}
+
+body.checkout-page .shipping .options input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin: 0 !important;
+  accent-color: var(--hz8-olive);
+}
+
+body.checkout-page .shipping .options .description {
+  flex: 1;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+body.checkout-page .shipping .options .description h4 {
+  margin: 0 !important;
+  font: 700 13.5px/1.25 var(--hz8-font-ui) !important;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .shipping .options .description p {
+  margin: 2px 0 0 !important;
+  font: 400 12px/1.35 var(--hz8-font-ui) !important;
+  color: var(--co-muted) !important;
+}
+
+/* Tom adminbeskrivning: bara det verifierade (Sverige är enda leveranslandet). */
+body.checkout-page .shipping .options .description p:empty::before {
+  content: "Leverans inom Sverige";
+}
+
+body.checkout-page .shipping .options .price {
+  flex: none;
+  margin: 0 !important;
+  font: 700 13.5px/1.25 var(--hz8-font-ui) !important;
+  color: var(--hz8-ink) !important;
+  white-space: nowrap;
+}
+
+/* Nyhetsbrev: liten, frivillig rad mellan frakt och betalning. */
+body.checkout-page .newsletter-subscription {
+  order: 2;
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+}
+
+body.checkout-page .newsletter-subscription .checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 0 !important;
+  font: 400 13px/1.35 var(--hz8-font-ui) !important;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .newsletter-subscription .checkbox::after {
+  content: "(valfritt)";
+  margin-left: -5px;
+  color: var(--co-muted);
+}
+
+body.checkout-page .newsletter-subscription input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0 !important;
+  accent-color: var(--hz8-olive);
+}
+
+/* Betalning: rubrik + Kustoms ram i en lugn vit yta. Betalsättsraden
+   (ett enda förvalt sätt, Kustom-loggan) döljs -- ramen visar själv betalsätten. */
+body.checkout-page .payment {
+  order: 3;
+  position: relative;
+  margin: 26px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.checkout-page .payment>h2 {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  font: 400 22px/1.2 var(--hz8-font-display) !important;
+  letter-spacing: -.01em;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page .payment .single-payment-method {
+  display: none !important;
+}
+
+body.checkout-page #kustom-checkout {
+  min-height: 420px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--co-line);
+  background: #fff;
+}
+
+body.checkout-page #kustom-checkout iframe {
+  display: block;
+}
+
+/* Fel / tomt läge / laddning */
+body.checkout-page .checkout-system-error {
+  padding: 12px 14px !important;
+  border: 1px solid color-mix(in srgb, var(--hz8-accent-red) 40%, var(--co-line)) !important;
+  border-radius: 0 !important;
+  background: var(--hz8-error-soft) !important;
+  color: var(--hz8-error) !important;
+  font: 600 13.5px/1.45 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page .checkout-information .help.is-danger {
+  color: var(--hz8-error) !important;
+  font: 600 12.5px/1.4 var(--hz8-font-ui) !important;
+}
+
+body.checkout-page main.checkout .has-text-centered {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 72px 20px;
+}
+
+body.checkout-page main.checkout .has-text-centered h2 {
+  font: 400 clamp(26px, 3vw, 34px)/1.15 var(--hz8-font-display) !important;
+  color: var(--hz8-ink) !important;
+}
+
+body.checkout-page main.checkout .has-text-centered p {
+  color: var(--co-muted);
+}
+
+body.checkout-page #checkout-overlay {
+  background: color-mix(in srgb, #fff 60%, transparent);
+}
+
+/* ---------- 5. Mobil och surfplatta (under 1024 px): ordersumma först ----------
+   Samma visuella ordning som Nyehandels egen kassa (column-reverse). */
+@media (max-width: 1023px) {
+  body.checkout-page .checkout-layout {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+  }
+
+  body.checkout-page .checkout-items-summary {
+    padding: 23px max(17px, (100% - 640px) / 2) 28px !important;
+  }
+
+  body.checkout-page .checkout-information {
+    padding: 25px max(17px, (100% - 640px) / 2) 56px !important;
+  }
+}
+
+/* ---------- 6. Desktop (från 1024 px): sand till vänster, vit summa till höger ---------- */
+@media (min-width: 1024px) {
+  body.checkout-page {
+    border-top: 5px solid var(--hz8-olive);
+    background: linear-gradient(90deg, var(--co-sand) 0 60%, var(--co-paper) 60% 100%) !important;
+  }
+
+  /* Headern blir köpytans topp: samma bredd och innermått som vänsterkolumnen. */
+  /* Headern ligger över köpytans topp (absolut), så att ordersumman börjar i sidans överkant. */
+  body.checkout-page header.checkout {
+    position: absolute !important;
+    top: 5px;
+    left: 0;
+    width: 60%;
+    height: 112px;
+    border: 0;
+    background: transparent !important;
+  }
+
+  body.checkout-page .checkout-back {
+    align-items: flex-start !important;
+    padding: 34px 0 0 max(var(--co-pad), (60vw - var(--co-inner)) / 2) !important;
+  }
+
+  /* i höjd med ordbilden */
+  body.checkout-page .checkout-back a {
+    padding: 0 !important;
+  }
+
+  body.checkout-page .checkout-back a .icon,
+  body.checkout-page .checkout-back a svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  body.checkout-page .checkout-back a::after {
+    content: "Tillbaka";
+    content: "Tillbaka"/ "";
+  }
+
+  /* aria-label "Gå tillbaka" gäller */
+  body.checkout-page .checkout-back img {
+    width: 140px !important;
+    height: 112px !important;
+    padding: 38px 0;
+  }
+
+  body.checkout-page .checkout-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    align-items: start;
+    min-height: calc(100vh - 5px);
+  }
+
+  body.checkout-page .checkout-information {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 112px max(var(--co-pad), (100% - var(--co-inner)) / 2) 100px !important;
+    background: transparent !important;
+  }
+
+  body.checkout-page .checkout-information::before {
+    margin-bottom: 33px;
+    padding-bottom: 22px;
+    font-size: 37px;
+  }
+
+  body.checkout-page .checkout-information>.columns {
+    gap: 12px;
+  }
+
+  body.checkout-page .checkout-information>.columns::before {
+    font-size: 25px;
+  }
+
+  body.checkout-page .checkout-information>.columns::after {
+    margin: -10px 0 8px;
+  }
+
+  body.checkout-page .checkout-information>.columns select {
+    height: 58px !important;
+  }
+
+  body.checkout-page .shipping {
+    margin-top: 16px !important;
+  }
+
+  body.checkout-page .shipping .options li {
+    padding: 17px 14px !important;
+  }
+
+  body.checkout-page .newsletter-subscription {
+    margin-top: 22px !important;
+  }
+
+  body.checkout-page .payment {
+    margin-top: 30px !important;
+  }
+
+  body.checkout-page .payment>h2 {
+    font-size: 25px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Summan börjar i höjd med sidans topp (headern ligger bara över vänsterkolumnen). */
+  body.checkout-page .checkout-layout>.checkout-items-summary {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 63px max(55px, (100% - 500px) / 2) 100px !important;
+    background: transparent !important;
+  }
+
+  body.checkout-page .checkout-items-summary::before {
+    margin-bottom: 26px;
+    font-size: 34px;
+  }
+
+  body.checkout-page .checkout-items-summary article.item {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    column-gap: 17px;
+    padding: 18px 0 !important;
+  }
+
+  body.checkout-page .checkout-items-summary article.item .media {
+    width: 78px !important;
+    height: 92px !important;
+  }
+
+  body.checkout-page .checkout-items-summary .totals {
+    padding-top: 22px !important;
+  }
+
+  body.checkout-page .checkout-items-summary .totals .row {
+    font-size: 16px !important;
+  }
+
+  body.checkout-page .checkout-items-summary .totals .total-sum>span:first-child,
+  body.checkout-page .checkout-items-summary .checkout-total {
+    font-size: 21px !important;
+  }
+
+  body.checkout-page .checkout-items-summary>.coupon-code {
+    padding-top: 24px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.checkout-page * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* GENERERAD av build-theme8.js ur theme8/js/03c-package-table.js (TASK 21) -- redigera tabellen, inte detta block. */
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]>strong::after {
+  content: "Faraoh THCbA 47 % 2 ml · 3‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]) .media::after {
+  content: "3×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]) .media::before {
+  content: "Faraoh THCbA 47 %"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-3-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]>strong::after {
+  content: "Faraoh THCbA 47 % 2 ml · 5‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]) .media::after {
+  content: "5×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]) .media::before {
+  content: "Faraoh THCbA 47 %"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/d10-2ml-3-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/d10-2ml-3-pack-blandbart"]>strong::after {
+  content: "D10 2 ml · 3‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-3-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-3-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-3-pack-blandbart"]) .media::after {
+  content: "3×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-3-pack-blandbart"]) .media::before {
+  content: "D10"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-3-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/d10-2ml-5-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/d10-2ml-5-pack-blandbart"]>strong::after {
+  content: "D10 2 ml · 5‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-5-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-5-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-5-pack-blandbart"]) .media::after {
+  content: "5×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-5-pack-blandbart"]) .media::before {
+  content: "D10"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/d10-2ml-5-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]>strong::after {
+  content: "Hero's Core 2 ml · 3‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]) .media::after {
+  content: "3×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]) .media::before {
+  content: "Hero's Core"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/pilot-t19-heros-core-2ml-3-pack"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]>strong::after {
+  content: "Hero's Core 2 ml · 5‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]) .media::after {
+  content: "5×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]) .media::before {
+  content: "Hero's Core"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/heros-core-2ml-5-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]>strong::after {
+  content: "Magic Sauce 3.0 5 ml · 3‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]) .media::after {
+  content: "3×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]) .media::before {
+  content: "Magic Sauce 3.0"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-3-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]>strong::after {
+  content: "Magic Sauce 3.0 5 ml · 5‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]) .media::after {
+  content: "5×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]) .media::before {
+  content: "Magic Sauce 3.0"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-5ml-5-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]>strong::after {
+  content: "Magic Sauce 3.0 2 ml · 3‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]) .media::after {
+  content: "3×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]) .media::before {
+  content: "Magic Sauce 3.0"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-3-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]>strong {
+  visibility: hidden;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]>strong::after {
+  content: "Magic Sauce 3.0 2 ml · 5‑pack";
+  visibility: visible;
+  display: block;
+  color: inherit;
+  font: 700 13px/1.3 var(--hz8-font-ui);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]) .media img[src$="/images/no-image.png"] {
+  visibility: hidden;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]) .media {
+  position: relative;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]) .media::after {
+  content: "5×"/ "";
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--hz8-olive);
+  font: 400 26px/1 var(--hz8-font-display);
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]) .media::before {
+  content: "Magic Sauce 3.0"/ "";
+  position: absolute;
+  inset: auto 3px 12% 3px;
+  z-index: 1;
+  text-align: center;
+  color: var(--hz8-olive);
+  font: 500 7.5px/1.25 var(--hz8-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.checkout-page .checkout-items-summary article.item:has(a[href$="/sv/products/magic-sauce-30-2ml-5-pack-blandbart"]) .media {
+  background: var(--co-pack, #e8ebdf) !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .item__package__items>div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+body.checkout-page .checkout-items-summary article.item .item__package__items a>strong {
+  display: none !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .item__package__items .option {
+  margin-top: 0 !important;
+}
+
+body.checkout-page .checkout-items-summary article.item .item__package__items .option>span {
+  display: none;
+}
