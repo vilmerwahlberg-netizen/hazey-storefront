@@ -347,8 +347,7 @@
           heading: "FORMAT",
           links: [
             { label: "Buds/Blommor", href: "https://hazeyse.nyehandel.se/sv/categories/blommor-buds" },
-            { label: "Pre-rolls – Magic Sauce", href: "/sv/categories/magic-sauce#magic-sauce-prerolls" },
-            { label: "Pre-rolls – Nano-11", href: "/sv/categories/nano-11#nano-11-prerolls" }
+            { label: "Alla Pre-rolls", href: "/sv/categories/prerolled" }
           ]
         }
       ],

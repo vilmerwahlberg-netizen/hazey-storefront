@@ -1213,7 +1213,7 @@
        "broad"  breda formatsidor i BROAD_SHELL_FORMATS: Alla Vapes-makrot
                 med serieflikar; formatet är fast
        null     övriga sidor (serie x format, seriehubb, äldre mall) */
-  var BROAD_SHELL_FORMATS = { hasch: true, buds: true };
+  var BROAD_SHELL_FORMATS = { hasch: true, buds: true, prerolls: true };
   function shellOf(ctx) {
     var path = HZ8.path(location.href).split("?")[0];
     if (ctx && ctx.type === "all") return "portal";
@@ -1236,7 +1236,7 @@
      Volym/vikt läses ur produktnamnet och visas bara när vald produkttyp
      har en gemensam enhet (ml eller gram blandas aldrig). */
   var PORTAL_LABEL = { batterier: "Tillbehör" };
-  var PORTAL_UNIT = { vapes: "ml", carts: "ml", refill: "ml", buds: "g", hasch: "g" };
+  var PORTAL_UNIT = { vapes: "ml", carts: "ml", refill: "ml", buds: "g", hasch: "g", prerolls: "g" };
   var portalOn = false;
   var portalTypes = {};   // path -> [formatnycklar]
   function isPortal(ctx) { return !!(ctx && (ctx.portal || ctx.type === "all")); }
@@ -1497,7 +1497,10 @@
   /* ---- Masthead + guide ---- */
   function pilotMasthead(root, ctx) {
     var lead = root.querySelector(".hz8-cat-lead");
-    if (lead && isPortal(ctx)) {
+    if (lead && ctx.format.key === "prerolls" && !lead.textContent.trim()) {
+      lead.hidden = false;
+      lead.textContent = "Alla våra pre-rolls på ett ställe. Jämför sorter, pris och lagerstatus.";
+    } else if (lead && isPortal(ctx)) {
       /* Portal: kort ingress ur de format som faktiskt finns (riktiga
          routes); den långa kategoritexten ligger kvar längre ned. */
       lead.hidden = false;
@@ -1850,7 +1853,8 @@
   var PORTAL_ROUTES = [
     { key: "vapes", group: "vapes", sub: "Jämför vapes och styrkor" },
     { key: "buds", group: "buds", sub: "Utforska buds och serier" },
-    { key: "hasch", group: "hasch", sub: "Se hela haschsortimentet" }
+    { key: "hasch", group: "hasch", sub: "Se hela haschsortimentet" },
+    { key: "prerolls", sub: "Se hela pre-rollssortimentet" }
   ];
   /* Namnet ur headerns egen länk ("Alla vapes" -> "Alla Vapes"). */
   function routeName(r, f) {
@@ -3815,6 +3819,14 @@
     var root = document.getElementById("skip-to-main-content");
     var h1 = root && root.querySelector("article.category-description h1");
     if (!root || !h1 || root.querySelector(".hz8-cat-hero")) return;
+    if (location.pathname.replace(/\/$/, "") === "/sv/categories/prerolled") {
+      document.documentElement.setAttribute("data-hz8-category-format", "prerolls");
+      if (h1.textContent.trim() === "PreRolled") {
+        h1.textContent = "Alla Pre-rolls";
+        var crumb = document.querySelector(".designer-breadcrumbs .is-active a");
+        if (crumb && crumb.textContent.trim() === "PreRolled") crumb.textContent = h1.textContent;
+      }
+    }
     var h1Text = h1.textContent.trim();
     /* Kategoritexten i katalogen innehåller ibland en egen <h1> (t.ex.
        Alla produkter, Alla Vapes). Den blir ett riktigt <h2> med samma

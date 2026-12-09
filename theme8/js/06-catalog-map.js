@@ -24,9 +24,8 @@
   var HZ8 = window.HZ8;
   var BASE = "https://hazeyse.nyehandel.se/sv/categories/";
 
-  /* Formatens ordning i navigationen. `from` pekar på var i headerns
-     karta formatets egen sida finns. Ett format utan route i headern
-     (Pre-rolls: ingen kategori i Nyehandel än) utelämnas helt. */
+  /* Formatens ordning i navigationen. Kategorier kan komma från
+     headerns karta eller från en egen verifierad kategoriroute. */
   /* `family` = vilka produkttyper som är grannar i den lokala navigeringen
      på en formatsida (Alla Vapes visar Vapes/Carts/Refill/Batterier, inte
      Buds). Refillvätska = alla-liquids (TASK 17). Volym är aldrig en
@@ -37,6 +36,7 @@
     { key: "refill", label: "Refillvätska", group: "vapes", formatLabel: "Refill/Liquid 10 ml", family: "vape", seriesless: true },
     { key: "buds", label: "Buds", group: "buds", cta: true, family: "plant" },
     { key: "hasch", label: "Hasch", group: "hasch", cta: true, family: "plant" },
+    { key: "prerolls", label: "Pre-rolls", href: "/sv/categories/prerolled", family: "plant" },
     { key: "batterier", label: "Batterier & tillbehör", short: "Batterier", group: "vapes", formatLabel: "510-batterier & tillbehör", seriesless: true, family: "vape" }
   ];
 
@@ -79,7 +79,7 @@
     var nav = HZ8.navContent || {};
     var formats = FORMAT_DEFS.map(function (d) {
       var group = nav[d.group] || {};
-      var href = null;
+      var href = d.href || null;
       if (d.cta && group.cta) href = group.cta.href;
       (group.groups || []).forEach(function (g) {
         (g.links || []).forEach(function (l) { if (d.formatLabel && l.label === d.formatLabel && l.href) href = l.href; });
