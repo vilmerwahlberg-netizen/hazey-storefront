@@ -219,18 +219,24 @@
      minicarten på andra sidor känner igen raden). Utan preview eller
      pilotflagga är registret tomt. `route` = paketproduktens sida, där
      Nyehandel serverrenderar paketraderna med verkliga pivot_id. */
+  /* 2026-12-09, aktivering av Theme 8: paketvalet är PÅ överallt där
+     Theme 8 körs, också utan ?preview= (Theme 8 som aktivt tema). Tidigare
+     krävdes preview eller ?hz8-pkg-pilot=1; paketsidorna omdirigeras ändå
+     alltid till basen, så utan detta gick paketen inte att köpa alls på
+     ett aktivt Theme 8. Paketen är aktiva i Nyehandel sedan den skarpa
+     övergången (5g-overgang-2026-12-09) och lagerfrågan är beslutad
+     (fysisk reserv). Theme 3 kör inte den här koden.
+     ?hz8-pkg-pilot=0 stänger av paketvalet för fliken (felsökning),
+     ?hz8-pkg-pilot=1 slår på det igen. */
   var PKG_PILOT = (function () {
-    /* Visa de verifierade paketen direkt i Nyehandels Theme 8-preview.
-       Vanliga produktsidor behåller pilotflaggan tills lanseringen beslutas. */
-    var on = /[?&]hz8-pkg-pilot=1/.test(location.search) || /[?&]preview=[^&]+/.test(location.search);
-    /* ?hz8-pkg-pilot=0 stänger av förhandsvisningen för fliken igen. */
     var off = /[?&]hz8-pkg-pilot=0/.test(location.search);
+    var on = /[?&]hz8-pkg-pilot=1/.test(location.search);
     try {
-      if (off) sessionStorage.removeItem("hz8-pkg-pilot");
-      else if (on) sessionStorage.setItem("hz8-pkg-pilot", "1");
-      else on = sessionStorage.getItem("hz8-pkg-pilot") === "1";
+      if (off) sessionStorage.setItem("hz8-pkg-pilot", "0");
+      else if (on) sessionStorage.removeItem("hz8-pkg-pilot");
+      else off = sessionStorage.getItem("hz8-pkg-pilot") === "0";
     } catch (e) { }
-    return on && !off;
+    return !off;
   })();
   /* TASK 20: display "upsell" = paketet visas som ett eget paketkort
      under den ordinarie köpknappen (egen köpknapp, eget val per plats) i

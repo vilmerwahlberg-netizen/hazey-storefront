@@ -55,7 +55,10 @@ export const ROUTES = {
   "thcv-vapes": "/sv/categories/thcv-vape"
 };
 // TASK 04C-B: en hash (djuplänk) läggs efter preview-parametern.
-export const url = p0 => { const [p, h] = p0.split("#"); return `https://hazeyse.nyehandel.se${p}${p.includes("?") ? "&" : "?"}preview=${PREVIEW}${h ? "#" + h : ""}`; };
+/* HZ8_NOPREVIEW=1 (2026-12-09, Theme 8 aktivt tema): adresser utan
+   ?preview= -- testar det kunder ser. Bara med which=external. */
+export const NOPREVIEW = process.env.HZ8_NOPREVIEW === "1";
+export const url = p0 => { const [p, h] = p0.split("#"); if (NOPREVIEW) return `https://hazeyse.nyehandel.se${p}${h ? "#" + h : ""}`; return `https://hazeyse.nyehandel.se${p}${p.includes("?") ? "&" : "?"}preview=${PREVIEW}${h ? "#" + h : ""}`; };
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 const LOADER_RE = /<!-- Theme 8 development loader[\s\S]*?<\/script>/;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
