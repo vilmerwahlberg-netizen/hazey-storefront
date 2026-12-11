@@ -121,8 +121,17 @@
 
 /* ---- Kort ---- */
 .hz8-products__grid { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
-/* Bladskuggan bakom hyllan (::before) är borttagen 2026-12-11 (skugg-
-   partierna A-C). Solfältet nedan, korten och deras skuggor är kvar. */
+/* Återställd vänsterskugga; mitten och höger förblir fria. */
+.hz8-products__grid::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(50% - 50vw); width: 100vw; top: -150px; height: calc(var(--pc-stage-b, 300px) + 190px);
+  background:
+    url("assets/landing-engangsvape/leaf-shadow-1600.webp") left -6vw top 30px / max(1000px, 66vw) auto no-repeat;
+  mix-blend-mode: multiply; opacity: .46;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 90px), transparent calc(100% - 20px)), linear-gradient(90deg, #000 0, #000 clamp(80px, calc((100vw - 1312px) / 2 + 80px), 28vw), transparent clamp(180px, calc((100vw - 1312px) / 2 + 200px), 38vw));
+  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 90px), transparent calc(100% - 20px)), linear-gradient(90deg, #000 0, #000 clamp(80px, calc((100vw - 1312px) / 2 + 80px), 28vw), transparent clamp(180px, calc((100vw - 1312px) / 2 + 200px), 38vw));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
 /* Varmt solfält snett över hyllan (uppifrån vänster), ingen kant. */
 .hz8-products__grid::after {
   content: ""; position: absolute; z-index: -2; pointer-events: none;
@@ -261,6 +270,7 @@
   .hz8-shelf__d { display: none; }
   .hz8-shelf__m { display: inline; }
   .hz8-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hz8-products__grid::before { top: -60px; opacity: .3; background-size: 150vw auto; background-position: left -40vw top 10px; }
   .hz8-products__grid::after { display: none; }
   /* Kortet smälter in i sanden: en diskret kant + mjuk skugga, ingen
      innerram och ingen ljus platta bakom produkten. */

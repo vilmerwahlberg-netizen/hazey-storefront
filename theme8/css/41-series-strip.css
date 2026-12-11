@@ -55,9 +55,21 @@
 }
 .hz8-sstrip__decor > span { position: absolute; display: block; background-repeat: no-repeat; opacity: 0; transition: opacity .9s var(--hz8-ease); }
 .hz8-sstrip.is-near .hz8-sstrip__decor > span { opacity: var(--o, 1); }
-/* Bladskuggorna under remsan (.hz8-sstrip__shade) är borttagna 2026-12-11
-   (skuggpartierna A-C): de låg frikopplade från kvisten. Kvistens egen
-   drop-shadow och remsans kontaktskugga finns kvar. */
+/* Bevara vänsterskuggan. Separat horisontell mask håller mitten/höger fria. */
+.hz8-sstrip__shade {
+  --o: .72;
+  left: calc(50% - 50vw); width: 100vw;
+  top: calc(var(--ss-above) + var(--ss-h) - 70px); bottom: 0;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%), linear-gradient(90deg, #000 0, #000 clamp(80px, calc((100vw - 1312px) / 2 + 80px), 28vw), transparent clamp(180px, calc((100vw - 1312px) / 2 + 200px), 38vw));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%), linear-gradient(90deg, #000 0, #000 clamp(80px, calc((100vw - 1312px) / 2 + 80px), 28vw), transparent clamp(180px, calc((100vw - 1312px) / 2 + 200px), 38vw));
+}
+.hz8-sstrip.is-near .hz8-sstrip__shade {
+  background-image: url("assets/landing-engangsvape/leaf-shadow-1600.webp");
+  background-position: left -3vw top -18px;
+  background-size: max(1000px, 64vw) auto;
+}
 /* Olivkvisten: kommer in från vänster BAKOM remsan (z under panelen),
    naturlig storlek, löv syns i ytterkanten och under remsans vänsterhörn.
    Ingen klippning: sektionen har overflow synlig (bara x-klipp på .hz8-home). */
@@ -163,6 +175,8 @@
      produkter nedanför (ett kapitel, inte två block). */
   html[data-hz8-page="home"] .hz8-home__section.hz8-sstrip { padding-bottom: 10px; }
   .hz8-sstrip { --ss-above: 18px; --ss-below: 70px; }
+  .hz8-sstrip__shade { --o: .26; top: auto; height: 120px; }
+  .hz8-sstrip.is-near .hz8-sstrip__shade { background-position: left -30vw top -10px; background-size: 140vw auto; }
   /* Kvisten: en liten spets i vänsterkanten under kortets hörn, aldrig
      över kortets text (ligger bakom kortet). */
   .hz8-sstrip__branch { --o: .75; --bw: 150px; left: -96px; top: auto; bottom: calc(var(--ss-below) - 26px); transform: rotate(-8deg); filter: drop-shadow(6px 8px 6px rgba(var(--ss-umber), .16)); }
