@@ -13,8 +13,10 @@ const W = +(process.argv[2] || 1440), m = W < 768;
 const b = await chromium.launch({ channel: "chrome", headless: true });
 async function ctxPage() {
   const ctx = await b.newContext({ viewport: { width: W, height: m ? 852 : 1000 }, isMobile: m, hasTouch: m, deviceScaleFactor: m ? 2 : 1, locale: "sv-SE" });
-  await ctx.route(/theme8\/hazey-theme8\.css/, r => r.fulfill({ path: path.join(BUILD, "hazey-theme8.css"), contentType: "text/css" }));
-  await ctx.route(/theme8\/hazey-theme8\.min\.js/, r => r.fulfill({ path: path.join(BUILD, "hazey-theme8.min.js"), contentType: "application/javascript" }));
+  if (process.env.BUILD !== "external") {
+    await ctx.route(/theme8\/hazey-theme8\.css/, r => r.fulfill({ path: path.join(BUILD, "hazey-theme8.css"), contentType: "text/css" }));
+    await ctx.route(/theme8\/hazey-theme8\.min\.js/, r => r.fulfill({ path: path.join(BUILD, "hazey-theme8.min.js"), contentType: "application/javascript" }));
+  }
   await ctx.route(/google-analytics|googletagmanager|facebook|hotjar|clarity\.ms|tiktok/, r => r.abort());
   // Skydd: inga varukorgsanrop släpps igenom.
   await ctx.route(/frontend-api\/cart/, r => r.request().method() === "GET" ? r.continue() : r.abort());
@@ -83,4 +85,4 @@ for (const [k, route] of Object.entries(PACK_PAGES)) {
 }
 await b.close();
 fs.mkdirSync(path.join(DIR, "run"), { recursive: true });
-fs.writeFileSync(path.join(DIR, "run", `packs-${W}.json`), JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(DIR, "run", `packs-${process.env.BUILD === "external" ? "extern-" : ""}${W}.json`), JSON.stringify(out, null, 1));

@@ -40,6 +40,7 @@ for (const W of WIDTHS) for (const [k, route] of Object.entries(PAGES)) {
   }
   await ctx.route(/google-analytics|googletagmanager|facebook|hotjar|clarity\.ms|tiktok/, r => r.abort());
   const p = await ctx.newPage(); const errors = [];
+  const served = []; p.on("response", r => { if (/theme8\/hazey-theme8\.min\.js/.test(r.url())) served.push(r.url()); });
   p.on("pageerror", e => errors.push(String(e).slice(0, 200)));
   const rec = { k, W, route };
   try {
@@ -110,7 +111,8 @@ for (const W of WIDTHS) for (const [k, route] of Object.entries(PAGES)) {
       execFileSync("cwebp", ["-quiet", "-q", "80", png, "-o", png.replace(/\.png$/, ".webp")]); fs.unlinkSync(png);
     }
   } catch (e) { rec.error = String(e).slice(0, 200); }
-  rec.errors = errors;
+  rec.errors = errors; rec.bundle = served[0] || null;
+  rec.bundleHasFaq = rec.bundle ? await p.evaluate(() => !!(window.HZ8 && HZ8.pdpFaq && HZ8.pdpFaq.family(237))).catch(() => null) : null;
   out.push(rec); console.log(k, W, rec.mode, rec.items?.length, rec.error || "", errors.length ? "ERR:" + errors[0] : "");
   await ctx.close();
 }
