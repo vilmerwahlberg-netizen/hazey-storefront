@@ -13,7 +13,10 @@ const SIZES = (process.argv[3] || "1440x1080,1920x1080,2560x1080,3440x1440,1024x
 // webbläsaren; adminfältet är orört). PRELOAD=old behåller adminens gamla.
 const LOADER = fs.readFileSync(path.join(ROOT, "theme8/blocks/loader-theme8-dev.html"), "utf8");
 const NEW_PRE = LOADER.slice(LOADER.indexOf("    /* Desktop: samma val"), LOADER.indexOf("    heroUrl = BASE"));
-const b = await chromium.launch({ channel: "chrome", headless: true });
+// Utan site isolation: Playwrights emulerade deviceScaleFactor skalar annars
+// iframes från andra domäner (Trustpilot) fel -- widgeten ser halva sin
+// storlek och visar bara "Utmärkt". Verifierat 2026-12-11; ett testfel.
+const b = await chromium.launch({ channel: "chrome", headless: true, args: ["--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process"] });
 const out = [];
 for (const [W, H, D] of SIZES) {
   const m = W < 768; const dpr = D || (m ? 2 : 1);
