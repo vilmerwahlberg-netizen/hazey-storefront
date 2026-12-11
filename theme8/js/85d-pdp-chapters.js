@@ -446,15 +446,42 @@
     }
 
     /* ---- 4. Vanliga frågor ---- */
+    /* Produkt-FAQ ur mallarna i 85f-pdp-faq.js (vape/buds/hasch, per
+       familj). Svaren beror på strains och dokumentläge, så listan byggs
+       om när de ändras; öppna frågor förblir öppna (nyckel per fråga). */
+    function tplFaq() {
+      if (!HZ8.pdpFaq) return null;
+      var ss = strains(), names = ss.map(function (s) { return s.name; });
+      var lab = { kind: "none" };
+      if (docs.length) {
+        var named = docs.filter(function (d) { return names.some(function (n) { return n.toLowerCase() === d.name.toLowerCase(); }); });
+        if (!named.length) lab = { kind: "product" };
+        else lab = { kind: docsMissing().length ? "some" : "all", n: named.length, strain: named[0].name };
+      }
+      return HZ8.pdpFaq.build({ id: k.productId(), name: k.productName(), strains: names, lab: lab });
+    }
+    var T0 = tplFaq();
     var faq = node("section", "hz8-pcx hz8-pcx-faq");
     faq.id = "hz8-pcx-faq"; faq.setAttribute("aria-labelledby", "hz8-pcx-faq-h");
-    faq.innerHTML = '<h2 id="hz8-pcx-faq-h">' + esc(C.faq.h) + '</h2><div class="hz8-pcx-faq__list"></div><p class="hz8-pcx-faq__more"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
-    host.appendChild(faq);
+    faq.innerHTML = '<h2 id="hz8-pcx-faq-h">' + esc(T0 ? T0.h : (C.faq || {}).h || "Vanliga frågor") + '</h2><div class="hz8-pcx-faq__list"></div><p class="hz8-pcx-faq__more"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
+    if (T0 || C.faq) host.appendChild(faq);
     var faqList = faq.querySelector(".hz8-pcx-faq__list");
-    faqList.innerHTML = C.faq.items.map(function (it, i) {
+    if (!T0 && C.faq) faqList.innerHTML = C.faq.items.map(function (it, i) {
       return '<details class="hz8-pcx-faq__item" data-i="' + i + '"><summary><h3>' + esc(it.q) + '</h3><span class="hz8-pcx-faq__mark" aria-hidden="true"></span></summary><div class="hz8-pcx-faq__a"><p></p></div></details>';
     }).join("");
     function syncFaq() {
+      if (T0) {
+        var T = tplFaq() || T0, keys = T.items.map(function (it) { return it.key + ":" + it.a; }).join("|");
+        if (faqList.__k === keys) return;
+        faqList.__k = keys;
+        var open = {}, ae = document.activeElement, fk = ae && faqList.contains(ae) && ae.closest("[data-k]") ? ae.closest("[data-k]").getAttribute("data-k") : "";
+        faqList.querySelectorAll(".hz8-pcx-faq__item[open]").forEach(function (d) { open[d.getAttribute("data-k")] = 1; });
+        faqList.innerHTML = T.items.map(function (it) {
+          return '<details class="hz8-pcx-faq__item" data-k="' + esc(it.key) + '"' + (open[it.key] ? " open" : "") + '><summary><h3>' + esc(it.q) + '</h3><span class="hz8-pcx-faq__mark" aria-hidden="true"></span></summary><div class="hz8-pcx-faq__a"><p>' + it.a + "</p></div></details>";
+        }).join("");
+        if (fk) { var fs = faqList.querySelector('[data-k="' + fk + '"] > summary'); if (fs) fs.focus({ preventScroll: true }); }
+        return;
+      }
       faqList.querySelectorAll(".hz8-pcx-faq__item").forEach(function (d) {
         var it = C.faq.items[+d.getAttribute("data-i")], h = fill(it.a), p = d.querySelector("p");
         if (p.__h !== h) { p.innerHTML = h; p.__h = h; }

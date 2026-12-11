@@ -19,7 +19,7 @@ const HOME_SKIP = new Set([
   "87-shop.css", "88a-bestsellers.css", "88b-landing.css", "88c-landing-format.css", "88d-landing-guide.css",
   "88e-landing-atlas.css", "88f-landing-hub.css", "89-service.css", "90-blog.css",
   "80-category.js", "81-series-hub.js", "82-product.js", "83-pdp-purchase.js", "85c-pdp-content.js",
-  "85d-pdp-chapters.js", "87-shop.js", "88a-bestsellers.js", "88b-landing.js", "88d-landing-guide.js",
+  "85d-pdp-chapters.js", "85f-pdp-faq.js", "87-shop.js", "88a-bestsellers.js", "88b-landing.js", "88d-landing-guide.js",
   "88e-landing-atlas.js", "88f-landing-hub.js", "89-service.js", "90-blog.js"
 ]);
 

@@ -25,6 +25,8 @@
      (matchas mot textens egna rubriker); resten ligger i Full
      produktinformation, i originalordning.
    - factcheck: befintliga formuleringar som markeras i granskningsläget.
+   - FAQ: frågorna och svaren kommer ur mallarna i 85f-pdp-faq.js
+     (per familj, 2026-12-11) -- inte härifrån.
    - more.sources: vapekategorier i prioritetsordning för karusellen;
      preferBrand = samma tillverkare först inom varje källa. */
 (function () {
@@ -92,17 +94,6 @@
       ],
       specs: ["Produkttyp", "Innehållsmängd"],
       compare: { href: "/sv/products/magic-sauce-vape-5ml", label: "Magic Sauce 3.0 – 5 ml" },
-      faq: {
-        h: "Vanliga frågor om Magic Sauce 3.0 – 2 ml",
-        items: [
-          { q: "Vilka strains finns i Magic Sauce 3.0 – 2 ml?", a: "Produkten finns i {count} strains: {all}. {instock} Lagerstatus för varje strain visas i köpdelen." },
-          { q: "Vad är skillnaden mellan 2 ml och 5 ml?", a: "Skillnaden är innehållsmängden: 2 ml eller 5 ml. Pris, strains och lager visas på respektive produktsida – se {compare}." },
-          { q: "Finns det labbrapporter för Magic Sauce 3.0 – 2 ml?", a: "{analysis}" },
-          { q: "Vad är en engångsvape?", a: "En engångsvape är en färdig enhet som används som den levereras och inte fylls på. Fler finns bland {allvapes}." },
-          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck fler vapes",
         sources: ["/sv/categories/ms-vapes", "/sv/categories/alla-vapes"],
@@ -175,17 +166,6 @@
         { re: /Vår produkt följer lag nr 167\/1998 §5/i, why: "lagreferens" }
       ],
       specs: ["Produkttyp", "Innehållsmängd"],
-      faq: {
-        h: "Vanliga frågor om Hero's Core – 2 ml",
-        items: [
-          { q: "Vilka strains finns i Hero's Core?", a: "Hero's Core – 2 ml finns i {count} strains: {all}. {instock} Lagret för varje strain står i köpdelen." },
-          { q: "Finns det en labbrapport för Hero's Core?", a: "{analysis}" },
-          { q: "Vem tillverkar Hero's Core?", a: "Hero's Core kommer från {brand}. Se {brandlink}." },
-          { q: "Fylls en engångsvape på?", a: "Nej. En engångsvape är en färdig enhet som används som den kommer och inte fylls på. Jämför med {allvapes}." },
-          { q: "Hur fungerar 3-pack och 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Hur skickas Hero's Core och hur gör jag en retur?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Fler vapes att upptäcka",
         /* Bara Alla vapes: kategorin Hero Vapes innehåller i dag även buds och
@@ -259,17 +239,6 @@
         { re: /Ej för konsumtion\./i, why: "juridisk formulering" }
       ],
       specs: ["Produkttyp", "Innehåll"],
-      faq: {
-        h: "Frågor och svar om D10 – 2 ml",
-        items: [
-          { q: "Vilka strains finns i D10 – 2 ml?", a: "Det finns {count} strains: {all}. {instock}" },
-          { q: "Finns det labbrapporter för D10?", a: "{analysis}" },
-          { q: "Kan jag köpa en strain som är slutsåld?", a: "Nej. Köpknappen visas bara när den valda strainen finns i lager, och ett paket går bara att välja när lagret räcker till alla platser. Lagerläget för varje strain står i köpdelen." },
-          { q: "Vad kostar 3-pack och 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Vilket märke gör D10?", a: "D10 är från {brand}. Se även {brandlink}." },
-          { q: "Hur levereras D10 och hur fungerar retur?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Andra vapes i sortimentet",
         /* D10 Vapes innehåller bara den här produkten (2026-11-17). */
@@ -336,17 +305,6 @@
         { re: /Ej för konsumtion\./i, why: "juridisk formulering" }
       ],
       specs: ["Produkttyp", "Innehåll", "Förvaring"],
-      faq: {
-        h: "Frågor om THCbA-vapen från Faraoh",
-        items: [
-          { q: "Vilka strains finns?", a: "Vapen finns i {count} strains: {all}. {instock}" },
-          { q: "Är det en engångsvape?", a: "Nej. I produktinformationen står produkttypen som {typelabel}." },
-          { q: "Hur ska vapen förvaras?", a: "Produktinformationen anger: {storage}." },
-          { q: "Finns det en labbrapport?", a: "{analysis}" },
-          { q: "Vad kostar 3-pack och 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Hur skickas beställningen och hur returnerar jag?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Fler vapes",
         /* THCbA Vapes innehåller bara den här produkten (2026-11-17). */
@@ -426,18 +384,6 @@
       specs: [],
       /* Specifikationsrader ur live-data (basens text har inga). */
       specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
-      faq: {
-        h: "Vanliga frågor om Magic Sauce 50\u00a0% – 5\u00a0g",
-        items: [
-          { q: "Vilka strains finns i Magic Sauce 50\u00a0% – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
-          { q: "Vad är skillnaden mellan buds och hasch här?", a: "Det är två format i samma serie: {formatcount}. Formatet står vid varje strain. {?unitline}" },
-          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i Magic Sauce 50\u00a0% – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
-          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
-          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Finns det labbrapporter för Magic Sauce 50\u00a0% – 5\u00a0g?", a: "{analysis}" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck fler buds och hasch",
         sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
@@ -486,17 +432,6 @@
       },
       specs: [],
       specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
-      faq: {
-        h: "Vanliga frågor om 7\u00a0% Nano11 – 5\u00a0g",
-        items: [
-          { q: "Vilka strains finns i 7\u00a0% Nano11 – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
-          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i 7\u00a0% Nano11 – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
-          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
-          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Finns det labbrapporter för 7\u00a0% Nano11 – 5\u00a0g?", a: "{analysis}" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck fler buds och hasch",
         sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
@@ -553,18 +488,6 @@
       },
       specs: [],
       specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
-      faq: {
-        h: "Vanliga frågor om D10 – 5\u00a0g",
-        items: [
-          { q: "Vilka strains finns i D10 – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
-          { q: "Vad är D10?", a: "Enligt produktbeskrivningen är D10 Magic Farmers namn på sin egen cannabinoidformula och inte samma sak som delta-10-THC." },
-          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i D10 – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
-          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
-          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Finns det labbrapporter för D10 – 5\u00a0g?", a: "{analysis}" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck fler buds och hasch",
         sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
@@ -614,17 +537,6 @@
       },
       specs: [],
       specsLive: [["Format", "{formatcount}"], ["Vikt", "{size} per påse"], ["Paket", "{packlist}"]],
-      faq: {
-        h: "Vanliga frågor om High Life – 5\u00a0g",
-        items: [
-          { q: "Vilka strains finns i High Life – 5\u00a0g?", a: "Serien finns i {count} strains. {allbyformat} {instock} Lagerstatus för varje strain visas i köpdelen." },
-          { q: "Kan jag blanda buds och hasch i ett paket?", a: "Ja. I ett 3- eller 5-pack väljer du strain för varje plats bland alla strains i High Life – 5\u00a0g som finns i lager, buds och hasch blandat. Strains från andra serier kan inte ingå." },
-          { q: "Kan jag välja samma strain flera gånger?", a: "Ja, så länge lagret räcker. Väljer du fler av en strain än vad som finns i lager säger köpdelen till innan något läggs i varukorgen." },
-          { q: "Vilket paket ska jag välja – 1 st, 3-pack eller 5-pack?", a: "{packs}", needs: "packs" },
-          { q: "Finns det labbrapporter för High Life – 5\u00a0g?", a: "{analysis}" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck fler buds och hasch",
         sources: ["/sv/categories/blommor-buds", "/sv/categories/hasch"],
@@ -663,13 +575,6 @@
         specsCol: "a"
       },
       specs: ["Produkttyp", "Strain", "Innehåll"],
-      faq: {
-        h: "Vanliga frågor om EL Gringo – Strawberry Shortcake",
-        items: [
-          { q: "Finns det en labbrapport?", a: "{analysis}" },
-          { q: "Hur skickas och returneras min beställning?", a: "{delivery}" }
-        ]
-      },
       more: {
         h: "Upptäck mer hasch och buds",
         sources: ["/sv/categories/hasch", "/sv/categories/blommor-buds"],

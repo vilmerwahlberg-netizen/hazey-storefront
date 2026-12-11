@@ -1841,6 +1841,25 @@
       }).join("") + "</ul>" + '<p class="hz8-acc__links"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
     }).catch(function () { box.remove(); });
   }
+  /* Mall-FAQ (85f-pdp-faq.js) i standardflödets "Vanliga frågor".
+     Labbläget följer det som faktiskt visas under Innehåll och analys
+     (S.analysis): verifierad PDF per strain, för produkten, eller ingen. */
+  function syncTplFaq() {
+    var box = S.faqBox; if (!box || !HZ8.pdpFaq) return;
+    var names = S.values.map(function (x) { return x.name; });
+    var A = S.analysis || { kind: "request" }, lab = { kind: "none" };
+    if (A.kind === "product") lab = { kind: "product" };
+    if (A.kind === "variant") {
+      var have = Object.keys(A.byValue);
+      lab = { kind: names.length && names.every(function (n) { return have.indexOf(n) !== -1; }) ? "all" : "some", n: have.length, strain: have[0] };
+    }
+    var T = HZ8.pdpFaq.build({ id: readProductId(), name: productName(), strains: names, lab: lab });
+    if (!T) return;
+    var h = '<ul class="hz8-acc__faq">' + T.items.map(function (it) { return "<li><h3>" + esc(it.q) + "</h3><p>" + it.a + "</p></li>"; }).join("") + "</ul>" +
+      '<p class="hz8-acc__links"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
+    var body = box.querySelector(".hz8-acc__body");
+    if (body.__h !== h) { body.innerHTML = h; body.__h = h; }
+  }
   /* ---- Bästsäljare just nu (se buildBelow) ---- */
   function loadBestsellers(box, sim) {
     if (!HZ8.bestsellerSource) { box.remove(); return; }
@@ -2210,7 +2229,12 @@
     del.querySelector(".hz8-acc__body").innerHTML = deliveryHtml();
     list.appendChild(del);
     var faq = acc("faq", "Vanliga frågor", "help", false);
-    list.appendChild(faq); loadFaq(faq);
+    list.appendChild(faq);
+    /* Vapes, buds och hasch: produktens egen FAQ ur mallarna (85f).
+       Övriga produkter (batterier, merch m.fl.) behåller urvalet ur
+       /sv/page/faq. */
+    if (HZ8.pdpFaq && HZ8.pdpFaq.family(readProductId())) { S.faqBox = faq; syncTplFaq(); }
+    else loadFaq(faq);
     syncLedger();
 
     /* Bra tillsammans med: i köpstationen, bara när 83-pdp-purchase hittar
@@ -2580,6 +2604,6 @@
     })();
     /* API-svaret förfinar lager per strain, pristrappa per variant och
        variantnamn; misslyckas det fortsätter stationen på sidans egen data. */
-    loadState().then(function () { preferBuyable(); syncStation(); syncLedger(); return loadPackages(); }).catch(function () {});
+    loadState().then(function () { preferBuyable(); syncStation(); syncLedger(); syncTplFaq(); return loadPackages(); }).catch(function () {});
   });
 })();
