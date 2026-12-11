@@ -20,7 +20,13 @@ export const PAGES = {
   "high-life": "/sv/products/high-life-5g", "el-gringo": "/sv/products/el-gringo-hash-strawberry-shortcake-5g",
   "mf-buds": "/sv/products/h4cbd-buds-30-kusher-kush-magic-farmers-5-gram", "mf-hash": "/sv/products/hash-cbn-yellowstone-5-gram",
   "cookies-buds": "/sv/products/cbd-30-long-island-35g", "cookies-hash": "/sv/products/cbd-hash-london-pound-cake-100g", "roulette": "/sv/products/cbd-buds-10-gram-russian-roulette",
-  "old-pack": "/sv/products/ms-30-2ml-3-pack", "battery": "/sv/products/ccell-palm-pro-vape-batteri-510-ganga"
+  "old-pack": "/sv/products/ms-30-2ml-3-pack",
+  "cookies-dual-cm": "/sv/products/cookies-dual-chamber-cbd-vape-cereal-milk-london-pound-cake", "cookies-dual-ts": "/sv/products/cookies-cbd-vape-dual-chamber-triple-scoop-apples-bananas",
+  "hbomb": "/sv/products/hash-h4cbd-20-cbn-20-h-bomb-5-gram", "malibu": "/sv/products/cbn-buds-malibu-skittelz",
+  "bat-m4": "/sv/products/ccell-m4-penna", "bat-m3plus": "/sv/products/ccell-m3-plus-vape-batteri-510", "battery": "/sv/products/ccell-palm-pro-vape-batteri-510-ganga",
+  "bat-m3b": "/sv/products/ccell-m3b-vape-batteri-510", "bat-fino": "/sv/products/ccell-fino-vape-batteri-510", "bat-sandwave": "/sv/products/ccell-sandwave-vape-batteri-510",
+  "bat-stylo": "/sv/products/ccell-stylo-vape-batteri-510", "kit": "/sv/products/startpaket-magic-sauce-batteri",
+  "ms-2ml-pack3": "/sv/products/vape-magic-sauce-magic-farmers-2ml?hz8-pack=3", "nano11-pack5": "/sv/products/nano11-5g?hz8-pack=5"
 };
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const out = [];
@@ -55,7 +61,9 @@ for (const W of WIDTHS) for (const [k, route] of Object.entries(PAGES)) {
         items, ld, faqPageLd: ld.includes("FAQPage"),
         buy: !!document.querySelector(".hz8-pp button, .hz8-pp [type=submit]"),
         strainsInStation: document.querySelectorAll(".hz8-pp__strains [role=radio], .hz8-pp__strains button").length,
-        leak: /intern|faktakontroll|behöver bekräftas|TODO|\{[a-z]+\}/i.test(items.map(i => i.q + " " + i.a).join(" "))
+        leak: /intern|faktakontroll|behöver bekräftas|TODO|undefined|null|\{[a-z]+\}|Hela vårt sortiment|THC-halten|labbtestade/i.test(items.map(i => i.q + " " + i.a).join(" ")),
+        banned: (items.map(i => i.q + " " + i.a).join(" ").match(/effekt|14 dagar|cirka 38 %|kontrollera att batteriet passar/i) || [null])[0],
+        overflowX: document.documentElement.scrollWidth - window.innerWidth
       };
     }));
     // Tangentbord: första frågan (authored) öppnas/stängs med Enter.
@@ -67,17 +75,30 @@ for (const W of WIDTHS) for (const [k, route] of Object.entries(PAGES)) {
       const o2 = await p.evaluate(() => document.querySelector("#hz8-pcx-faq .hz8-pcx-faq__item").open);
       rec.keyboard = o1 === true && o2 === false;
       rec.focusKept = await p.evaluate(() => !!document.activeElement.closest("#hz8-pcx-faq"));
+      rec.focusVisible = await p.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return a.matches(":focus-visible") && cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0; });
     } else if (rec.mode === "generic") {
       const s = p.locator(".hz8-acc--faq > summary"); await s.focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(200);
       rec.keyboard = await p.evaluate(() => document.querySelector(".hz8-acc--faq").open);
+      rec.focusVisible = await p.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return a.matches(":focus-visible") && cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0; });
+    }
+    // Länkar i svaren: synligt fokus via Tab.
+    {
+      const sel = rec.mode === "authored" ? "#hz8-pcx-faq .hz8-pcx-faq__a a" : ".hz8-acc--faq .hz8-acc__faq a";
+      if (rec.mode === "authored") await p.evaluate(() => document.querySelectorAll("#hz8-pcx-faq .hz8-pcx-faq__item").forEach(d => d.open = true));
+      const n = await p.locator(sel).count();
+      if (n) { await p.locator(sel).first().focus(); await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Tab");
+        rec.linkFocusVisible = await p.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return a.tagName === "A" && a.matches(":focus-visible") && ((cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== "none"); }); }
+      if (rec.mode === "authored") await p.evaluate(() => document.querySelectorAll("#hz8-pcx-faq .hz8-pcx-faq__item").forEach(d => d.open = false));
     }
     // Strainval i köpdelen: välj ett annat valbart värde; köpknappen och
     // FAQ-blocket ska finnas kvar och valet ska ha bytts.
     const opts = p.locator('.hz8-pp__tile[aria-pressed="false"]:not([aria-disabled="true"]):not(.is-out)');
-    if (await opts.count() > 0) {
+    if (await p.locator(".hz8-pp--pack").count()) rec.strainSwitch = { skipped: "paketläge: strains väljs per plats (packs.mjs)" };
+    else if (await opts.count() > 0) {
       const before = await p.evaluate(() => document.querySelector('.hz8-pp__tile[aria-pressed="true"] .hz8-pp__tile-name')?.textContent.trim());
       await opts.first().scrollIntoViewIfNeeded(); await opts.first().click(); await p.waitForTimeout(900);
-      rec.strainSwitch = await p.evaluate((b) => ({ before: b, after: document.querySelector('.hz8-pp__tile[aria-pressed="true"] .hz8-pp__tile-name')?.textContent.trim(), buy: !!document.querySelector(".hz8-pp button:not([disabled])"), faq: document.querySelectorAll("#hz8-pcx-faq, .hz8-acc--faq").length, items: document.querySelectorAll("#hz8-pcx-faq .hz8-pcx-faq__item, .hz8-acc--faq li").length }), before);
+      rec.strainSwitch = await p.evaluate((b) => ({ family: document.querySelector("#hz8-pcx-faq h2, .hz8-acc--faq h2")?.textContent.trim(), first: document.querySelector("#hz8-pcx-faq h3, .hz8-acc__faq h3")?.textContent.trim(), before: b, after: document.querySelector('.hz8-pp__tile[aria-pressed="true"] .hz8-pp__tile-name')?.textContent.trim(), buy: !!document.querySelector(".hz8-pp button:not([disabled])"), faq: document.querySelectorAll("#hz8-pcx-faq, .hz8-acc--faq").length, items: document.querySelectorAll("#hz8-pcx-faq .hz8-pcx-faq__item, .hz8-acc--faq li").length }), before);
+      rec.strainSwitch.sameFamily = rec.strainSwitch.first === rec.items[0]?.q && rec.strainSwitch.items === rec.items.length;
     }
     if (SHOTS) {
       const sel = rec.mode === "authored" ? "#hz8-pcx-faq" : ".hz8-acc--faq";

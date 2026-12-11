@@ -1,63 +1,69 @@
-# Produkt-FAQ: kvarstående faktaluckor (2026-12-11)
+# Produkt-FAQ: kvarstående luckor (2026-12-11, omgång 2)
 
-Det här är internt underlag och visas aldrig för kunden. Frågor som saknar ett belagt svar är inte med på sidan. De slås på i `theme8/js/85f-pdp-faq.js` när underlaget finns.
+Internt underlag. Visas aldrig för kunden. En fråga utan belagt svar visas inte på sidan. Den slås på i `theme8/js/85f-pdp-faq.js` när underlaget finns.
 
-## A. Laglighetssvaret ("Ja, …") är avstängt för alla familjer
+## 1. Redan besvarat av ägaren (inte längre öppna frågor)
 
-Ägaren vill att svaret börjar med "Ja,". Myndighetskontrollen gjordes 2026-12-11 mot LVFS 2011:10 (t.o.m. HSLF-FS 2026:39), förordning 1992:1554 (t.o.m. SFS 2026:1109), förordning 1999:58 (t.o.m. SFS 2026:1803) och FHM:s lista över ämnen under utredning (uppdaterad 10 dec 2026).
-
-Kontrollen räcker inte för ett "Ja" i någon familj. Det finns tre skäl:
-
-- Ett ämne som inte står i förteckningarna är inte automatiskt tillåtet. En beredning med minsta mängd delta-9-THC är narkotika enligt HD B 177-19. Flera produkttexter anger själva "< 0,2 % THC", vilket betyder att de innehåller THC.
-- Blendernas faktiska innehåll är inte identifierat. Det gäller Magic Sauce, D10, El Gringo, High Life, Core/THCX och Nano 11.
-- Ingen labbrapport kopplad till rätt produkt visar att listade ämnen saknas.
-
-Saknas per familj:
-
-| Familj | Ämne enligt produkttext | Status i förteckningarna | Saknas för ett "Ja" |
-|---|---|---|---|
-| Magic Sauce (vape, cart, 5 g) | "semisyntetisk cannabinoidblend" | Okänt. Magic Farmers startsida: "enhanced version of THCP" (THCP = narkotika, förteckning I). Produktsidorna: "live resin" | Leverantörens sammansättning för sålda versioner + analys som utesluter THCP/THC m.fl. |
-| D10 (2 ml, 5 g) | "egen formula, inte delta-10-THC" | Magic Farmers: "Delta-10 … an isomer of Delta-9". Delta-10-THC = narkotika, förteckning I | **Högsta prioritet:** fastställ identiteten. Stämmer tillverkarens text gäller produkten narkotika |
-| Hero's Core | "Core", intyget säger "THCX" | THCX är inget myndighetsnamn | Molekylens identitet |
-| High Life, El Gringo | semisyntetiska blends | Okänt | Sammansättning per blend + analys |
-| Faraoh THC-B 1 ml | 35 % THC-B, **25 % THCH-O**, 35 % CBG | THCB: under utredning hos FHM. **THCH: narkotika, förteckning I.** THCH-O (acetat) är inte namngivet | **Hög prioritet:** vad THCH-O är och om produkten innehåller THCH |
-| Faraoh THCbA 2 ml | 47 % THCbA + 53 % "Signature Live Resin Blend" | THCbA ej listat. THCA (delta-9-THCA-A) narkotika sedan 14 juli 2026 | Blendens innehåll + analys utan THCA/THC. THCbA saknas på Hazeys rättslägessida |
-| H4CBD (CBD Group, Canapuff, Canntropy, MF-buds, H-Bomb) | H4CBD | Under utredning hos FHM (00726-2023), ingen framställan | Analys utan THC/listade ämnen. Kan klassas med kort varsel |
-| THCV, CBN, CBG, CBD (vapes, buds, hasch) | resp. ämne | Ej listade | Analys per produkt som visar att THC och listade ämnen saknas. Buds/hasch med "< 0,2 % THC" faller under HD B 177-19 |
-| CBG9 (Snow Ice) | "CBG9" | Okänt ämne | Identitet |
-| Nano 11 | "7 % Nano11" | Tatra Hemp kallar Nano 11 en bearbetningsteknik, inget ämne | Vad som är tillsatt |
-
-Väntande ändring att bevaka: FHM:s framställan 30 nov 2026 (bl.a. delta-9-THC-metylkarbonat).
-
-## B. Faktafel och motsägelser i befintliga produkttexter (inte ändrade här)
-
-1. **D10:** produkttexten säger "inte delta-10-THC", men tillverkaren säger Delta-10. Därför visas ingen "Vad är D10?"-fråga.
-2. **Magic Sauce 2 ml:** texten säger "utan behov av … uppladdning", men ägaren har bekräftat USB-C (CCELL). FAQ:n följer ägaren.
-3. **Magic Sauce:** "semisyntetisk cannabinoidblend" i den godkända formuleringen. Tillverkaren skriver live resin på produktsidorna och "THCP" på startsidan. Formuleringen är behållen enligt ägarens godkännande och behöver stämmas av med leverantören.
-4. **High Life 5 g** säljer i dag även buds (White Widow, Gelato). Enligt ägaren ska High Life bara beskrivas som hasch, och FAQ:n gör det.
-5. **Faraoh THC-B 1 ml** innehåller THCH-O enligt etiketten (se A).
-6. **Cookies CBD-buds:** tre texter säger "Infuserade Blomknoppar" och fem säger "Buds" eller "Torkade blomknoppar". FAQ:n säger inget om infusion.
-7. **Canntropy H4CBD 1 ml** heter engångsvape men texten säger "Passar på våra batterier från CCELL". Funktionsfrågan är utelämnad.
-8. **Cookies Dual Chamber:** halten anges både som 56,2/37,5 % och 57,4/38,3 %. FAQ:n anger ingen siffra.
-9. **Magic Sauce 1 ml och Cookies-carten:** texterna säger att carten passar "alla 510-batterier". FAQ:n lovar inte det.
-10. **Hero's Core:** variantnamnen innehåller "Indica"/"Sativa", som är effektpåståenden enligt designsystemet. Det ändras i katalogen, inte här.
-11. **Villkoren** (uppdaterade juni 2025) gäller "www.hazey.se" och säger "Vid ej spårbar frakt ansvarar Hazey.se inte …". Leveranssvaret förutsätter spårbar frakt.
-
-## C. Luckor per fråga: frågan visas inte förrän underlaget finns
-
-| Familj | Fråga som saknas | Vad som behövs |
+| Fråga | Ägarens besked 2026-12-11 | Hur det används |
 |---|---|---|
-| Magic Sauce 5 ml, D10 2 ml, Hero's Core, Faraoh THC-B, CBD Group THCV, Canapuff, Hazey CBD | Laddport / kan den laddas | Modellbesked (som ägarens USB-C-besked för 2 ml). Svaren beskriver i dag bara "färdigfylld, fylls inte på" |
-| Faraoh THCbA, MF CBD+CBN | Laddport | Texterna säger "laddningsbar" men inte hur den laddas |
-| CBD Group H4CBD, Canapuff, Canntropy H4CBD | Hur fungerar modellen | Modellfakta |
-| MS 5 ml, MS 1 ml, D10, Hero's Core, Faraoh, Canapuff, Canntropy, CBD Group, Euphoria, Hazey CBD | Vad skiljer strainsen åt | Tillverkarens doftuppgifter per strain och format. Magic Farmers publicerar medvetet inga doftnoter för de flesta strains |
-| Magic Sauce 2 ml | Exemplen High Pepito/Bruce Banner | Bygger på ägarens besked. Tillverkarens sidor har inga doftnoter för dessa |
-| D10 2 ml och 5 g | Vad är D10 | Se B1 |
-| High Life | Vad består den av, förvaring | Blendens innehåll, Heros förvaringsanvisning |
-| Russian Roulette | Förvaring | Ingen anvisning i texten |
-| Hero, Faraoh, Euphoria, CBD Group | Producentens bakgrund (ort, år) | Ingen primärkälla hittad. Svaret nämner bara vad vi säljer, och för CBD Group bara varumärket |
-| Alla | Ordet "leveransgaranti" | Villkoren har ingen garanti med det namnet. Svaret citerar villkorens regel (14 dagar). Beslut: ska villkoren få en uttalad garanti? |
+| Finns M3b Pro i sortimentet? | Ja, en egen modell, skild från M3 Plus | Egen batterifamilj och M3b Pro-svar i startpaketet |
+| THCbA-förvaring | Kylförvaring under 5 °C godkänd | Eget förvaringssvar för THCbA 2 ml |
+| Blendarnas innehållstexter | Godkända | Används ordagrant (Magic Sauce, D10, High Life, El Gringo m.fl.) |
+| Cart/batteri-kompatibilitet | Alla egna 1 ml-cart- och batterikombinationer är praktiskt testade | "Alla våra 1 ml-carts passar samtliga 510-batterier i vårt sortiment." Inget mm-mått anges |
+| Magic Farmers bakgrund | Green Brothers-texten, 2017 gäller gruppen | Ordagrant |
+| Doftexempel Magic Sauce 2 ml | High Pepito = kanelbulledeg, Bruce Banner = kiwi gelato | Bara på 2 ml, bara när strainen finns på sidan |
+| High Life | Beskrivs bara som hasch | Ja |
+| Leveranssvar | Den korta godkända texten | Utan 14-dagarsutläggning och utan "leveransgaranti" |
 
-## D. Utanför de tre mallarna (oförändrat urval ur /sv/page/faq)
+**Vad ägarens godkännande betyder:** det är ett redaktionellt textgodkännande och ett besked om sortimentet. Det är inte ett nytt laboratorietest, inget leverantörsintyg och ingen juridisk verifiering. Det gäller särskilt blendernas innehåll och kompatibilitetstestet.
 
-Dessa produkter har inte fått den nya mallen: pre-rolls (165, 257, 258, 154, 157, 160, 163), CBD-isolat (185), Magic Sauce 10 ml e-liquid (252, 186), startpaket (205, 246), batterier, merch och fraktändring. Generiska FAQ-svar som "Hela vårt sortiment är labbtestat" och "THC-halten" visas fortfarande där. Det är en tidigare flaggad brist (FAQ-GRANSKNING G5/G6).
+## 2. Laglighet ("Ja, …"): avstängd för alla familjer
+
+`LEGAL_OK` är tom. Frågan visas därför inte på någon sida. Batterier och startpaket får den aldrig.
+
+Ingen familj har tillräckligt stöd för ett "Ja". Myndighetskontrollen 2026-12-11 (LVFS 2011:10 t.o.m. HSLF-FS 2026:39, förordning 1992:1554 och 1999:58, FHM:s utredningslista 10 dec 2026) är en preliminär bedömning, inte en slutlig juridisk slutsats. Det som saknas:
+
+| Familj | Saknas för ett "Ja" |
+|---|---|
+| Magic Sauce (vape, cart, 5 g) | Leverantörens sammansättning för sålda versioner, plus analys som utesluter THCP och THC. Magic Farmers startsida nämner "THCP", som är narkotika |
+| D10 (2 ml, 5 g) | Molekylens identitet. Tillverkaren kallar D10 "Delta-10 … an isomer of Delta-9" (delta-10-THC = narkotika); produkttexten säger motsatsen |
+| Hero's Core | Identiteten bakom "Core"/"THCX" |
+| High Life, El Gringo | Sammansättning per blend och analys |
+| Faraoh THC-B 1 ml | Vad "THCH-O" (25 %) är. THCH är narkotika |
+| Faraoh THCbA 2 ml | Blendens innehåll, plus analys utan THCA och THC (THCA är narkotika sedan 14 juli 2026) |
+| H4CBD, THCV, CBN, CBD (vapes, buds, hasch) | Produktmatchad analys som visar att THC och listade ämnen saknas. H4CBD utreds av FHM. Buds och hasch med "< 0,2 % THC" omfattas av HD B 177-19 |
+| CBG9 (Snow Ice), Nano 11 | Ämnets identitet |
+
+## 3. Faktapunkter som återstår (frågan visas inte eller är avgränsad)
+
+| Var | Lucka | Följd i FAQ:n |
+|---|---|---|
+| **M3b Pro**, batteri och startpaket | Distributörskällan genuineccell.co.uk gick inte att kontrollera igen (HTTP 429). CCELL:s egen sajt har ingen M3B Pro-sida, bara **M3B Plus** med knappaktivering, USB-C och 2,8/3,2/3,6 V. Hazeys produkttext säger inandning, 2,8/3,3 V och "510-usb laddning" | Underlagets ägargodkända svar används: 510-USB-adapter, inandning, på/av-lås, 2,8/3,2/3,6 V. **Kontrollera lageretiketten** innan publicering |
+| Cookies | cookies.co/about-us gick inte att läsa (utgånget certifikat). "2010" och "odlaren Jai" är inte bekräftade | Utelämnat. Berner och San Francisco stöds av Green Brothers |
+| Euphoria | Egna sidan stöder Prag, brett hampasortiment och "family-oriented", men inte "CBD-produkter och vapes för den europeiska marknaden" | Den delmeningen är struken |
+| Hero | herovapes.se: "började med ett gäng vänner"; inget år eller land, och High Life/El Gringo/Core nämns inte | Underlagets text behålls; inget år |
+| Faraoh | Enda källan är Hazeys egen presentation | Texten säger "Hazey beskriver det som …", ingen oberoende uppgift |
+| Laddport | Saknas för Magic Sauce 5 ml, D10 2 ml, Hero's Core, Faraoh THCbA och THC-B, CBD Group, Canapuff, Canntropy och Magic Farmers CBD+CBN | Svaren säger bara laddningsbar/inbyggt batteri där texten stöder det; ingen port |
+| Strainskillnader | Inga produktmatchade doftuppgifter för D10, Hero's Core, Canapuff, Canntropy, Euphoria, CBD Group H4CBD, Magic Sauce 5 ml och 1 ml | Generiskt svar om doftprofil och karaktär, inga exempel |
+| Nano 11, hasch | Råmaterial och tillsats för haschet | Tatra Hemps egen förklaring (bearbetningsteknik); underlagets "tillsatt Nano-formula" används inte |
+| D10 | Molekylidentitet (se 2) | "Vad är D10?" är tillbaka som kommersiell beskrivning; inget om delta-10-THC |
+| Labb, carts | Magic Sauce-cartens PDF:er heter "2 ml vape-penna"; Cookies-carten saknar uppladdat intyg | Carts visar alltid "mejla oss" |
+
+## 4. Fel i katalogen och produkttexterna (inte ändrade, kräver adminbeslut)
+
+1. **CBD Group THCV (id 220)** saknar varumärke i Nyehandel och är slutsåld. Theme 8:s produktsida startar bara när varumärkeslänken finns (`HZ8.isPdpPilot`), så sidan visar ingen FAQ alls. **Oprövad, inte godkänd.** Mallen finns och slås på automatiskt när varumärket kopplas.
+2. **High Life 5 g (id 287):** de två buds-varianterna (White Widow, Gelato) **visas** som rutor märkta "Buds · Slut", men är **inte valbara** (`aria-disabled`) och **inte köpbara** (`buyable: false`). Kontrollerat 2026-12-11. Inte löst, bara inaktivt.
+3. **Cookies 1 ml-cart:** innehållsraden 60 % CBD + ca 38 % CBN + 5 % terpener blir över 100 %. Den visas inte i FAQ:n; produkttexten är oförändrad.
+4. **Cookies Dual Chamber:** halten anges olika i ingress och specifikation. Ingen halt i FAQ:n.
+5. **Magic Farmers CBD + CBN 2 ml:** första raden i produkttexten säger Canapuff, men metadata säger Magic Farmers.
+6. **Magic Sauce 2 ml:** produkttexten säger "utan … uppladdning", medan ägaren har bekräftat USB-C. FAQ:n följer ägaren.
+7. **CCELL M3b Pro:** katalogtexten blandar M3 Plus-uppgifter (2 lägen, 2,8/3,3 V) med namnet M3b Pro.
+8. **CCELL Sandwave:** den gamla texten innehåller Finos Power Dock-text.
+9. **CBD Group H4CBD:** produkttexten kallar ämnet "hexahydrocannabinol" och innehåller effektpåståenden. Används inte.
+10. **Hero's Core:** variantnamnen innehåller "Indica/Sativa", som är effektbeteckningar.
+11. **THCbA 47 % 1 ml-cart** finns i WooCommerce men har ingen destination i Nyehandels produktsitemap. `thca-b-faraoh-carts-1ml` är THCaB 50 % och kopplas inte. Ingen katalogprodukt är skapad.
+12. **Villkoren** ("ej spårbar frakt") och leveranssvaret: svaret förutsätter spårbar frakt. Villkoren är inte ändrade.
+
+## 5. Utanför mallarna
+
+Pre-rolls, CBD-isolat, Magic Sauce 10 ml e-liquid, merch och fraktändring behåller det gamla urvalet ur `/sv/page/faq`. Det urvalet innehåller allmänna svar som "Hela vårt sortiment är labbtestat" och "THC-halten" (tidigare flaggat). Batterier och startpaketet har inte längre de svaren.
