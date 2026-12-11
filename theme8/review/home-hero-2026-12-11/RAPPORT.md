@@ -1,82 +1,83 @@
-# Startsideshero desktop: linjering, luft och nya bilder (2026-12-11)
+# Startsideshero desktop: slutkandidat med högupplösta bilder (2026-12-11)
 
-Lokal kandidat på `feat/theme8-home-hero-20261211`, gjord från `origin/dev` e859c15. Den är inte pushad eller publicerad. Admin är orörd. Mobilheron (< 768 px), texter, länkar, navigation, produktkort och sidstruktur är oförändrade. H1 och knapparna är fortfarande riktig HTML.
+Lokal kandidat på `feat/theme8-home-hero-20261211`, ovanpå 3322197. Den är inte pushad eller publicerad. Admin är orörd.
 
-## Ändrat
+Följande är oförändrat:
+- Mobilheron (< 768 px).
+- Höjdmodellen: heron är 72 % av fönsterhöjden, 580–900 px, och inte fullskärm.
+- Linjeringen med Bästsäljare, H1-storlek, padding, CTA-mått och vertikal luft.
+- Växtskuggor, övriga startsidessektioner, produktkort, navigation, FAQ och texter.
 
-- **Linjering.** `.hz8-hero__inner` har nu exakt samma bredd som `.hz8-home__section`: max 1392 px, samma marginalformel. H1, ingress, Trustpilot, CTA-rad och trustrad står på samma vänsterlinje som Bästsäljares H2 och första produktkortet. Undantaget ≥ 1600 px med 80 px marginal är borttaget. Produktsektionen är inte flyttad.
+## Bilder och val
 
-  | Fönster | Före: hero / Bästsäljare | Efter: hero = H2 = första kortet |
-  |---|---|---|
-  | 1440×1080 | 64 / 64 | 64 |
-  | 1920×1080 | 80 / 264 | 264 |
-  | 2560×1080 | 400 / 584 | 584 |
-  | 3440×1440 | 840 / 1024 | 1024 |
+Bilderna kommer från `hogupplost/leverans/` och har kontrollerats mot MANIFEST.json med sha256. De är kopierade utan omkodning till `theme8/assets/hero-2026-12-*.webp`. De lågupplösta kandidatfilerna från 3322197 är borttagna. Q88-filen används inte.
 
-- **Typografi och luft.**
-  - H1 är 55 px vid 1440 och 63–64 px från 1920 (tidigare 78 px vid ≥ 1600). Den bryts alltid "Sveriges #1 för / lagliga cannabinoider".
-  - Ingressen är 17,8–19,5 px på 2 rader, med radhöjd 1,45.
-  - Textkolumnen slutar före bussen vid alla testade bredder, till exempel högerkant 964 px vid 1920 där bussen börjar vid ~1040.
-  - Luften under headern är ~77 px till H1 vid 1080 px höjd. Avstånden är 24 / 10 / 20 px mellan H1, ingress, Trustpilot och CTA.
-  - CTA-knapparna är 58 px höga med 28/24 px sidopadding, och 62 px med 32/28 px från 1600.
-- **Bilder.** Bilden väljs efter herons renderade proportion. Heron är 72 % av fönsterhöjden, så 1440×1080 ger en hero på 1,8:1.
+Bilden väljs efter herons renderade yta och skärmens pixeltäthet med `@container` och `@media (resolution)`. Valet sker i ett och samma lager, så bara en fil hämtas. Den minsta källa väljs som räcker för renderad bredd × dppx, med högst cirka 10 % uppskalning:
 
-  | Heron | Bild | Läge |
-  |---|---|---|
-  | < 1,45:1 (stående platta) | `hero-2026-12-desktop-4x3.webp` | 100 % 84 % |
-  | 1,45–2,7:1 (1024–1920 breda skärmar) | `hero-2026-12-desktop-16x9.webp` | 78 % 80 % |
-  | ≥ 2,7:1 (2560×1080, 3440×1440) | `hero-2026-12-ultrawide-3x1.webp` | 80 % 82 % |
+| Hero (proportion) | 1x | ~1,5x | 2x |
+|---|---|---|---|
+| < 1,45:1 (stående platta) | 4x3-1440 | 4x3-2880 | 4x3-2880 |
+| 1,45–2,7:1 | 1920; 2880 över 2112 px | 1920 / 2880 / 3840 efter bredd | 1920 t.o.m. 1056 px, 2880 t.o.m. 1584 px, sedan 3840 |
+| ≥ 2,7:1 | ultrawide-3840 | ultrawide-3840 | ultrawide-3840 |
 
-  - Ultrawide använder den föregående panoramabilden, kontrollerad med SHA-1 911793e…. V2-bilden används inte och bussen är inte flyttad.
-  - Bilden är alltid `cover` och förvrängs aldrig. Hjul och bräda är hela på alla testade bredder.
-  - Valet görs med en `@container` på `.hz8-hero__background`, vars storlek kommer utifrån, och fotot ligger i ett nytt barnelement `.hz8-hero__photo`.
-- **Toning.** Den gamla toningen över bildens vänstra halva är borttagen. Den ersätts av en mjuk lokal kvällston bakom textkolumnen (`.hz8-hero__inner::before`) som följer texten på alla bredder och är borta före bussen. Ingen mjölkig toning ligger över hela bilden. Ingressen har fått 94 % i stället för 88 % opacitet.
+Beskärningen är omkontrollerad visuellt på de nya bilderna. Tidigare koordinater är inte återanvända.
 
-## Verifiering
+| Bild | Läge | Kontroll |
+|---|---|---|
+| 16:9 | 78 % 75 % | Vid 1920 ligger brädans topp under headern och brädans fot cirka 65 px ovanför herons nederkant. |
+| 4:3 | 100 % 84 % | – |
+| Ultrawide | 80 % 70 % | Bussen ligger till höger enligt ägarbeslutet. Vid 3440 syns brädan från 114 till 804 px av 900. |
 
-Testerna kördes på den aktiva sajten med Theme 8-filerna levererade från den lokala builden (`hero.mjs`). Cookiebannern nekades i den tillfälliga profilen.
+Allt är `cover`, så inget förvrängs. Bussen krockar inte med texten vid någon testad bredd. Vid 1024 slutar textkolumnen före backspegeln.
 
-| | 1440×1080 | 1920×1080 | 2560×1080 | 3440×1440 | 393×852 |
-|---|---|---|---|---|---|
-| Samma vänsterlinje som H2 och kort | ✓ | ✓ | ✓ | ✓ | oförändrad mobil |
-| Sidledsscroll | 0 | 0 | 0 | 0 | 0 |
-| H1 i sidan | 1 | 1 | 1 | 1 | 1 |
-| Kontrast ingress* | 5,7 | 4,9 | 6,1 | 5,8 | 6,3 |
-| Kontrast H1* (stor text, krav 3) | 5,6 | 3,9 | 5,2 | 4,5 | 8,5 |
-| Tab till båda CTA, synligt fokus | ✓ | ✓ | ✓ | ✓ | ✓ |
+## Uppmätt
 
-\* `#fff8ee` mot den ljusaste 5 %-nivån av bakgrunden bakom textblocket, med texten dold. Det är en försiktig mätning och textskuggan är inte inräknad.
+Mätt med `hero.mjs`, med Theme 8-filer från den lokala builden. Förladdningsraderna simulerades i webbläsaren enligt `theme8/blocks/loader-theme8-dev.html`.
 
-- **CTA-länkar:** `/sv/categories/magic-sauce` och `/sv/categories/nano-11`, oförändrade.
-- **Fokusringen** kommer från en befintlig global regel: 4 px blå. Den var likadan före ändringen.
-- **Extra bredder** (`extra-*.webp`): 1440×900, 1280×800, 1024×768 och 768×1024 är linjerade, har ingen sidledsscroll och ingressens kontrast är minst 4,3.
-
-Bilder i `bilder/`: `fore-*` och `efter-*` i samma fönstermått, plus `extra-*`.
-
-## Källupplösning: uppskalning, ingen ny detalj
-
-| Fönster | Bild (källa) | Visas som | Skala 1x | Vid 2x skärm |
+| Fönster | Vald fil | Hämtade herobilder | Vänsterlinje = H2 = kort | Ingress / H1-kontrast* |
 |---|---|---|---|---|
-| 768×1024 | 4:3, 1448×1086 | 1015×761 | 0,70 (nedskalad) | 1,40 uppskalad |
-| 1440×1080 | 16:9, 1672×941 | 1440×810 | 0,86 (nedskalad) | 1,72 uppskalad |
-| 1920×1080 | 16:9, 1672×941 | 1920×1080 | 1,15 uppskalad | 2,30 |
-| 2560×1080 | 3:1, 2172×724 | 2560×853 | 1,18 uppskalad | 2,36 |
-| 3440×1440 | 3:1, 2172×724 | 3440×1147 | **1,58 uppskalad**, synligt mjuk | 3,17 |
+| 1440×1080 | desktop-1920 | 1 | 64 | 7,3 / 5,8 |
+| 1920×1080 | desktop-1920 | 1 | 264 | 5,5 / 5,7 |
+| 2560×1080 | ultrawide-3840 | 1 | 584 | 6,5 / 6,0 |
+| 3440×1440 | ultrawide-3840 | 1 | 1024 | 6,3 / 5,5 |
+| 1024×768 | desktop-1920 | 1 | 24 | **5,9** / 5,6 (var 4,1) |
+| 393×852 (2x) | mobil, oförändrad | 1 | – | 6,9 / 9,0 |
+| 1440×900 @2x | desktop-2880 | 1 | | 6,5 / 5,4 |
+| 1920×1080 @2x | desktop-3840 | 1 | | 5,5 / 5,6 |
+| 1024×768 @2x | desktop-1920 | 1 | | 5,9 / 5,6 |
+| 768×1024 @2x | 4x3-2880 | 1 | | 7,5 / 8,1 |
+| 2560×1440 @1,5x | ultrawide-3840 | 1 | | 6,4 / 6,1 |
 
-- Bilderna ger lugnare färg och bättre komposition, men ingen ökad detaljskärpa.
-- Från 1920 är de uppskalade, och på 3440 tydligt mjuka.
-- Det här krävs för skärpa:
+\* `#fff8ee` mot den ljusaste 5 %-nivån av bakgrunden under textradernas faktiska rutor, med texten dold. Textskuggan är inte inräknad.
 
-  | Bild | Minst |
-  |---|---|
-  | 16:9 | 3840×2160 (1920 vid 2x) |
-  | 4:3 | 2048×1536 (platta vid 2x) |
-  | 3:1 | 3840×1280 (3440–3840 vid 1x). 5120×1707 eller större för 2x |
+- **Kontrasträttelse vid 1024×768:** på 768–1279 px har kvällstonens centrum flyttats in under textkolumnen, med samma styrka och utan toning över bilden, och ingressen har fått full textfärg.
+- **På alla storlekar:**
+  - ingen sidledsscroll och en enda H1
+  - Tab når båda CTA:erna med synligt fokus (befintlig global fokusring)
+  - CTA-länkarna är oförändrade: `/sv/categories/magic-sauce` och `/sv/categories/nano-11`
+- **Skärpa:** `bilder/narbild-*` visar brädan vid 3440 och bussens bakdel vid 1920, för live, kandidat 1 och slutkandidaten. Kandidat 1 förstorades 1,15× vid 1920 och 1,58× vid 3440. Nu ritas 1x-skärmar med källor som skalas ned (0,9–1,0×) och 2x-skärmar med 2880 eller 3840.
 
-Filstorlek: 433, 377 och 441 kB (WebP q95), mot 183–250 kB tidigare. Det är oförändrade källfiler. Om LCP väger tyngre kan de kodas om till q≈85 utan ändrade pixelmått.
+Bilder i `bilder/`, alla tagna i samma fönstermått:
 
-## Innan publicering: förladdningen i admin
+| Fil | Innehåll |
+|---|---|
+| `fore-*` | Live före |
+| `kandidat1-*` | 3322197 |
+| `efter-*` | Slutkandidaten |
+| `dpr-*` | Retinafall |
+| `utan-admin-*` | Ny CSS med adminens gamla förladdning |
 
-Theme 8:s JavaScript-fält i admin förladdar heron med den gamla logiken, som väljer `hero-desktop-a-*.webp` efter fönstrets proportion. Efter en push utan adminändring laddar besökaren båda bilderna: den gamla förladdas i onödan och den nya hämtas av CSS:en. Det syns i testet (`imgs`).
+## Adminändring som behövs vid publicering (inte gjord)
 
-Repots `theme8/blocks/loader-theme8-dev.html` är uppdaterad. I adminfältet behöver raderna `var hero = mq("(max-width: 767px)") … "hero-desktop-a-1440x1080-v1";` bytas mot de nya raderna (`heroRatio`, samma trösklar som CSS:en). Det är en adminändring och den är inte gjord. De gamla bildfilerna ligger kvar, så inget går sönder innan dess.
+Utan ändringen förladdar adminens gamla rader `hero-desktop-a-*.webp`. Det ger två herobilder i stället för en (`utan-admin`, 1920×1080: `hero-desktop-a-1920x1080-v1.webp` + `hero-2026-12-desktop-1920.webp`).
+
+Ändringen gäller bara Theme 8 → JavaScript-fältet, i loaderns förladdningsblock. Raderna från `var hero = mq("(max-width: 767px)") ? …` till och med `: mq("(min-aspect-ratio: 3/2)") ? "hero-desktop-a-1440x900-v1" : "hero-desktop-a-1440x1080-v1";` ska ersättas med blocket från `/* Desktop: samma val …` till och med `: (hW >= 2113 ? 2880 : 1920));` i `theme8/blocks/loader-theme8-dev.html`. Raden `heroUrl = BASE + "assets/" + hero + ".webp";` är oförändrad. Inget annat i fältet ska ändras.
+
+Ordningen ska vara push först och sedan adminändringen. Annars förladdas filer som Pages ännu inte har. De gamla bildfilerna ligger kvar i repot tills dess.
+
+## Kvarstående brister
+
+- **Ultrawide** har en enda källa, 3840×1280 och 576 kB. Den hämtas även vid 2560×1080 1x, där en cirka 2600 px bred variant hade räckt. Vid 3440 2x skalas den upp cirka 1,8×, så full 2x-retina lovas inte. Mindre varianter skulle kräva nya leveransfiler. Jag har inte skalat om källorna själv.
+- **Stående surfplatta 768×1024 @2x:** trustraden (13,5 px) mäter 3,9:1 mot vägbanan. Storleken ingick inte i verifieringslistan. Jag lät den vara för att inte vidga omfånget.
+- **Filvikt:** desktopbesökare med 1x får 312 kB (tidigare 183–250 kB). Med 2x blir det 496–768 kB. Det är en LCP-kostnad att väga mot skärpan.
+- **Förhandsvisningen** kan inte verifieras externt förrän efter push och adminändring.

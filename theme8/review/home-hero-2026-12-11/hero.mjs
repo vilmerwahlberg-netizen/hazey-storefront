@@ -7,19 +7,31 @@ import { chromium } from "playwright"; import fs from "node:fs"; import path fro
 const DIR = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(DIR, "../../..");
 const DIST = path.join(ROOT, "dist/theme8"), EXT = process.env.MODE === "external";
 const TAG = process.argv[2] || "efter";
-const SIZES = (process.argv[3] || "1440x1080,1920x1080,2560x1080,3440x1440,393x852").split(",").map(s => s.split("x").map(Number));
+const SIZES = (process.argv[3] || "1440x1080,1920x1080,2560x1080,3440x1440,1024x768,393x852").split(",").map(s => { const [wh, d] = s.split("@"); return [...wh.split("x").map(Number), Number(d || 0)]; });
+// Simulerar den begränsade adminändringen: förladdningsraderna i sidans
+// inline-loader byts mot blocks/loader-theme8-dev.html (bara i den här
+// webbläsaren; adminfältet är orört). PRELOAD=old behåller adminens gamla.
+const LOADER = fs.readFileSync(path.join(ROOT, "theme8/blocks/loader-theme8-dev.html"), "utf8");
+const NEW_PRE = LOADER.slice(LOADER.indexOf("    /* Desktop: samma val"), LOADER.indexOf("    heroUrl = BASE"));
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const out = [];
-for (const [W, H] of SIZES) {
-  const m = W < 768;
-  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: m, hasTouch: m, deviceScaleFactor: m ? 2 : 1, locale: "sv-SE" });
+for (const [W, H, D] of SIZES) {
+  const m = W < 768; const dpr = D || (m ? 2 : 1);
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: m, hasTouch: m, deviceScaleFactor: dpr, locale: "sv-SE" });
+  if (!EXT && process.env.PRELOAD !== "old") await ctx.route(/^https:\/\/hazeyse\.nyehandel\.se\/(\?.*)?$/, async r => {
+    const res = await r.fetch(); let html = await res.text();
+    const a = html.indexOf('var hero = mq("(max-width: 767px)")'), z = html.indexOf("heroUrl = BASE", a);
+    if (a < 0 || z < 0) throw new Error("adminens förladdning hittades inte");
+    html = html.slice(0, a) + NEW_PRE.trim() + "\n    " + html.slice(z);
+    return r.fulfill({ response: res, body: html });
+  });
   if (!EXT) await ctx.route(/vilmerwahlberg-netizen\.github\.io\/hazey-storefront\/theme8\/([^?#]+)/, r => {
     const rel = decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\/hazey-storefront\/theme8\//, ""));
     const f = path.join(DIST, rel);
     return fs.existsSync(f) ? r.fulfill({ path: f }) : r.continue();
   });
   const p = await ctx.newPage(); const imgs = [];
-  p.on("response", r => { const u = r.url(); if (/hero[^/]*\.webp/.test(u)) imgs.push(u.replace(/^.*\/assets\//, "")); });
+  p.on("response", r => { const u = r.url(); if (/hero[^/]*\.webp/.test(u)) imgs.push(u.replace(/^.*\/assets\//, "") + (r.request().resourceType() === "other" || /preload/.test(r.request().headers()["purpose"] || "") ? " [preload]" : "")); });
   await p.goto("https://hazeyse.nyehandel.se/", { waitUntil: "domcontentloaded" });
   await p.waitForSelector(".hz8-hero h1", { timeout: 60000 });
   await p.waitForSelector(".hz8-bestsellers__grid > *", { timeout: 60000 }).catch(() => {});
@@ -58,6 +70,8 @@ for (const [W, H] of SIZES) {
   await p.waitForTimeout(300);
   // Kontrast: dölj texten, fotografera bakgrunden och mät ljusaste punkten
   // (95:e percentilen) bakom varje textblock mot #fff8ee.
+  // Textradernas faktiska rutor (Range.getClientRects), inte blockets bredd.
+  const lineBoxes = await p.evaluate(() => { const o = {}; for (const [k, s] of [["h1", ".hz8-hero h1"], ["lede", ".hz8-hero__lede"], ["micro", ".hz8-hero__microtrust"]]) { const e = document.querySelector(s); if (!e) continue; const rg = document.createRange(); rg.selectNodeContents(e); o[k] = [...rg.getClientRects()].filter(b => b.width > 4 && b.height > 4).map(b => ({ x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height) })); } return o; });
   await p.addStyleTag({ content: ".hz8-hero__copy *{visibility:hidden!important}.hz8-hero__inner::before{visibility:visible}" });
   await p.waitForTimeout(150);
   const shot = (await p.screenshot()).toString("base64");
@@ -67,20 +81,26 @@ for (const [W, H] of SIZES) {
     const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
     const Lt = .2126 * lin(255) + .7152 * lin(248) + .0722 * lin(238);
     const res = {};
-    for (const [k, b] of Object.entries(boxes)) {
-      if (!b || b.w < 2) continue;
-      const d = g.getImageData(Math.max(0, b.x * dpr), Math.max(0, b.y * dpr), b.w * dpr, b.h * dpr).data; const ls = [];
-      for (let i = 0; i < d.length; i += 16) ls.push(.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]));
+    for (const [k, bs] of Object.entries(boxes)) {
+      const ls = [];
+      for (const b of [].concat(bs || [])) {
+        if (!b || b.w < 2) continue;
+        const d = g.getImageData(Math.max(0, b.x * dpr), Math.max(0, b.y * dpr), b.w * dpr, b.h * dpr).data;
+        for (let i = 0; i < d.length; i += 16) ls.push(.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]));
+      }
+      if (!ls.length) continue;
       ls.sort((a, b) => a - b); const p95 = ls[Math.floor(ls.length * .95)];
       res[k] = +((Lt + .05) / (p95 + .05)).toFixed(2);
     }
     return res;
-  }, { shot, dpr: m ? 2 : 1, boxes: { h1: r.h1, lede: r.lede, tp: r.tp, micro: r.micro } });
+  }, { shot, dpr, boxes: { h1: lineBoxes.h1, lede: lineBoxes.lede, tp: r.tp, micro: lineBoxes.micro } });
   await p.evaluate(() => document.querySelectorAll("style").forEach(s => { if (s.textContent.includes("visibility:hidden!important")) s.remove(); }));
-  Object.assign(r, { W, H, tag: TAG, imgs: [...new Set(imgs)] });
-  const png = path.join(DIR, "run", `${TAG}-${W}x${H}.png`);
+  r.photoSrc = await p.evaluate(() => { const e = document.querySelector(".hz8-hero__photo"); return e && getComputedStyle(e).display !== "none" ? getComputedStyle(e).backgroundImage.replace(/^.*\/assets\/|"\).*$/g, "") : null; });
+  r.preloadLink = await p.evaluate(() => [...document.querySelectorAll("link[rel=preload][as=image]")].map(l => l.href.replace(/^.*\/assets\//, "")));
+  Object.assign(r, { W, H, dpr, tag: TAG, imgs: [...new Set(imgs)] });
+  const png = path.join(DIR, "run", `${TAG}-${W}x${H}${D ? "@" + D : ""}.png`);
   await p.screenshot({ path: png });
-  execFileSync("cwebp", ["-quiet", "-q", "86", png, "-o", path.join(DIR, "bilder", `${TAG}-${W}x${H}.webp`)]);
+  execFileSync("cwebp", ["-quiet", "-q", "86", png, "-o", path.join(DIR, "bilder", `${TAG}-${W}x${H}${D ? "@" + D : ""}.webp`)]);
   fs.unlinkSync(png);
   out.push(r); console.log(JSON.stringify(r));
   await ctx.close();

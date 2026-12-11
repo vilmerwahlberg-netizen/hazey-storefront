@@ -352,18 +352,27 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
    första produktkortet på alla bredder >= 1024 px. (Det tidigare undantaget
    >= 1600 px med 80 px marginal är borttaget.)
 
-   Bild: väljs efter HERONS renderade proportion, inte fönstrets. Heron är
-   72 % av fönsterhöjden (580-900 px), så 1440x1080 ger en 1,8:1-hero och
-   1920x1080 en 2,4:1-hero. .hz8-hero__background är en storleks-container
-   (absolut placerad, inset 0, så måtten kommer utifrån) och fotot ligger i
-   barnet .hz8-hero__photo:
-     < 1,45:1  -> hero-2026-12-desktop-4x3.webp  (1448x1086, stående platta)
-     1,45-2,7  -> hero-2026-12-desktop-16x9.webp (1672x941)
-     >= 2,7:1  -> hero-2026-12-ultrawide-3x1.webp (2172x724, bussen till höger
-                  som i originalet; INTE v2-bilden med bussen mot mitten)
-   Samma trösklar finns i förladdningen i blocks/loader-theme8-dev.html.
-   Alltid cover: inget förvrängs. Bakgrundsläget håller brädans topp och
-   hjulen i bild (uppmätt i review/home-hero-2026-12-11/).
+   Bild: väljs efter HERONS renderade yta och skärmens pixeltäthet, inte
+   fönstrets upplösning. Heron är 72 % av fönsterhöjden (580-900 px), så
+   1440x1080 ger en 1,8:1-hero och 1920x1080 en 2,4:1-hero.
+   .hz8-hero__background är en storleks-container (absolut placerad,
+   inset 0, så måtten kommer utifrån); fotot ligger i barnet
+   .hz8-hero__photo, och varje regel byter samma lager -- bara EN fil hämtas.
+     < 1,45:1  -> 4:3 (stående platta): 1440x1080, från 1,3 dppx 2880x2160
+     1,45-2,7  -> 16:9: minsta av 1920/2880/3840 px bred som räcker för
+                  renderad bredd x dppx (högst ~10 % uppskalning):
+                    1 dppx:    1920; 2880 över 2112 px
+                    1,3 dppx:  1920 t.o.m. 1408 px; 2880 t.o.m. 2112; sedan 3840
+                    1,75 dppx: 1920 t.o.m. 1056 px/594 px höjd; 2880 t.o.m.
+                               1584/891; sedan 3840
+                  (min-height fångar cover-bredden 16/9 x höjden när heron är
+                  smalare än 16:9.)
+     >= 2,7:1  -> 3:1-panorama 3840x1280, bussen till höger (ägarbeslut;
+                  inte v2). Enda källan: full 2x vid 3440 lovas inte.
+   Samma val görs i förladdningen i blocks/loader-theme8-dev.html.
+   Alltid cover: inget förvrängs. Lägena är uppmätta på 2026-12-bilderna
+   (review/home-hero-2026-12-11/): brädans topp under headern, hjul och
+   brädans fot ovanför herons nederkant.
 
    Ingen toning över hela bilden: bara en lokal mjuk kvällston bakom
    textkolumnen (.hz8-hero__inner::before) och trustradens egen vinjett.
@@ -372,7 +381,7 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
   .hz8-hero {
     --hz8-hero-h: clamp(580px, calc(72svh + 24px), 900px);
     /* Textkolumnen: rubriken bryts "Sveriges #1 för / lagliga cannabinoider"
-       och slutar före bussen (16:9-bilden: bussen börjar vid ~54 %). */
+       och slutar före bussen (16:9-bilden: bussens spegel vid ~54 %). */
     --hz8-hero-copy-w: clamp(520px, 36vw + 40px, 700px);
     /* Luft under den flytande headern (botten ~104 px in i heron). */
     --hz8-hero-pt: clamp(144px, 9svh + 84px, 196px);
@@ -384,14 +393,39 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
     display: block;
     position: absolute;
     inset: 0;
-    background: url("assets/hero-2026-12-desktop-16x9.webp") 78% 80% / cover no-repeat;
+    background: url("assets/hero-2026-12-desktop-1920.webp") 78% 75% / cover no-repeat;
   }
+  @container (min-width: 2113px) {
+    .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-2880.webp"); }
+  }
+  @media (min-resolution: 1.3dppx) {
+    @container (min-width: 1409px) or (min-height: 793px) {
+      .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-2880.webp"); }
+    }
+    @container (min-width: 2113px) or (min-height: 1189px) {
+      .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-3840.webp"); }
+    }
+  }
+  @media (min-resolution: 1.75dppx) {
+    @container (min-width: 1057px) or (min-height: 595px) {
+      .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-2880.webp"); }
+    }
+    @container (min-width: 1585px) or (min-height: 892px) {
+      .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-3840.webp"); }
+    }
+  }
+  /* Proportionsreglerna sist: de vinner över upplösningsreglerna ovan. */
   @container (aspect-ratio < 1.45) {
-    /* Hjul och bräda nära högerkanten: förankra höger. */
-    .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-4x3.webp"); background-position: 100% 84%; }
+    /* Bussen och brädan nära högerkanten: förankra höger. */
+    .hz8-hero__photo { background-image: url("assets/hero-2026-12-4x3-1440.webp"); background-position: 100% 84%; }
+  }
+  @media (min-resolution: 1.3dppx) {
+    @container (aspect-ratio < 1.45) {
+      .hz8-hero__photo { background-image: url("assets/hero-2026-12-4x3-2880.webp"); }
+    }
   }
   @container (aspect-ratio >= 2.7) {
-    .hz8-hero__photo { background-image: url("assets/hero-2026-12-ultrawide-3x1.webp"); background-position: 80% 82%; }
+    .hz8-hero__photo { background-image: url("assets/hero-2026-12-ultrawide-3840.webp"); background-position: 80% 70%; }
   }
   .hz8-hero__van-photo { display: none; }
 
@@ -474,6 +508,15 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
   .hz8-hero__microtrust span:first-child { padding-left: 0; }
   .hz8-hero__microtrust span + span { border-left: 1px solid color-mix(in srgb, var(--hz8-hero-text) 34%, transparent); }
   .hz8-hero__microtrust svg { width: 20px; height: 20px; color: #f0a76a; }
+}
+
+/* Kompakta bredder (768-1279): textkolumnen tar en större del av heron och
+   ingressens radslut hamnar nära den ljusa horisonten bredvid bussen.
+   Tonens centrum flyttas in under texten (samma styrka, ingen toning över
+   bilden) och ingressen får full textfärg -- uppmätt >= 4,5:1 vid 1024x768. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hz8-hero__inner::before { left: -150px; width: calc(var(--hz8-hero-copy-w) + 280px); }
+  .hz8-hero__lede { color: var(--hz8-hero-text); }
 }
 
 /* Samma innehållsbredd som .hz8-home__section (20-homepage-shell.css). */

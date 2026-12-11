@@ -117,9 +117,9 @@
    "b": 1317
   },
   "bg": {
-   "image": "hero-2026-12-desktop-16x9.webp",
+   "image": "hero-2026-12-desktop-1920.webp",
    "size": "cover",
-   "pos": "78% 80%"
+   "pos": "78% 75%"
   },
   "cta": [
    {
@@ -154,17 +154,21 @@
    }
   ],
   "contrast": {
-   "h1": 5.63,
-   "lede": 5.73,
-   "tp": 8.75,
-   "micro": 9.24
+   "h1": 5.83,
+   "lede": 7.31,
+   "tp": 7.56,
+   "micro": 8.35
   },
+  "photoSrc": "hero-2026-12-desktop-1920.webp",
+  "preloadLink": [
+   "hero-2026-12-desktop-1920.webp"
+  ],
   "W": 1440,
   "H": 1080,
+  "dpr": 1,
   "tag": "efter",
   "imgs": [
-   "hero-desktop-a-1440x1080-v1.webp",
-   "hero-2026-12-desktop-16x9.webp"
+   "hero-2026-12-desktop-1920.webp"
   ]
  },
  {
@@ -285,9 +289,9 @@
    "b": 1370
   },
   "bg": {
-   "image": "hero-2026-12-desktop-16x9.webp",
+   "image": "hero-2026-12-desktop-1920.webp",
    "size": "cover",
-   "pos": "78% 80%"
+   "pos": "78% 75%"
   },
   "cta": [
    {
@@ -322,17 +326,21 @@
    }
   ],
   "contrast": {
-   "h1": 3.93,
-   "lede": 4.89,
-   "tp": 7.07,
-   "micro": 7.23
+   "h1": 5.65,
+   "lede": 5.47,
+   "tp": 6.4,
+   "micro": 6.59
   },
+  "photoSrc": "hero-2026-12-desktop-1920.webp",
+  "preloadLink": [
+   "hero-2026-12-desktop-1920.webp"
+  ],
   "W": 1920,
   "H": 1080,
+  "dpr": 1,
   "tag": "efter",
   "imgs": [
-   "hero-desktop-a-1920x1080-v1.webp",
-   "hero-2026-12-desktop-16x9.webp"
+   "hero-2026-12-desktop-1920.webp"
   ]
  },
  {
@@ -453,9 +461,9 @@
    "b": 1370
   },
   "bg": {
-   "image": "hero-2026-12-ultrawide-3x1.webp",
+   "image": "hero-2026-12-ultrawide-3840.webp",
    "size": "cover",
-   "pos": "80% 82%"
+   "pos": "80% 70%"
   },
   "cta": [
    {
@@ -490,17 +498,21 @@
    }
   ],
   "contrast": {
-   "h1": 5.18,
-   "lede": 6.08,
-   "tp": 6.96,
-   "micro": 7.43
+   "h1": 5.97,
+   "lede": 6.5,
+   "tp": 6.09,
+   "micro": 6.52
   },
+  "photoSrc": "hero-2026-12-ultrawide-3840.webp",
+  "preloadLink": [
+   "hero-2026-12-ultrawide-3840.webp"
+  ],
   "W": 2560,
   "H": 1080,
+  "dpr": 1,
   "tag": "efter",
   "imgs": [
-   "hero-desktop-a-1920x1080-v1.webp",
-   "hero-2026-12-ultrawide-3x1.webp"
+   "hero-2026-12-ultrawide-3840.webp"
   ]
  },
  {
@@ -621,9 +633,9 @@
    "b": 1468
   },
   "bg": {
-   "image": "hero-2026-12-ultrawide-3x1.webp",
+   "image": "hero-2026-12-ultrawide-3840.webp",
    "size": "cover",
-   "pos": "80% 82%"
+   "pos": "80% 70%"
   },
   "cta": [
    {
@@ -658,17 +670,193 @@
    }
   ],
   "contrast": {
-   "h1": 4.52,
-   "lede": 5.83,
-   "tp": 6.49,
-   "micro": 7.01
+   "h1": 5.47,
+   "lede": 6.25,
+   "tp": 5.64,
+   "micro": 6.12
   },
+  "photoSrc": "hero-2026-12-ultrawide-3840.webp",
+  "preloadLink": [
+   "hero-2026-12-ultrawide-3840.webp"
+  ],
   "W": 3440,
   "H": 1440,
+  "dpr": 1,
   "tag": "efter",
   "imgs": [
-   "hero-desktop-a-1920x1080-v1.webp",
-   "hero-2026-12-ultrawide-3x1.webp"
+   "hero-2026-12-ultrawide-3840.webp"
+  ]
+ },
+ {
+  "header": {
+   "x": 24,
+   "y": 14,
+   "w": 976,
+   "h": 66,
+   "r": 1000,
+   "b": 80
+  },
+  "hero": {
+   "x": 0,
+   "y": -24,
+   "w": 1024,
+   "h": 580,
+   "r": 1024,
+   "b": 556
+  },
+  "inner": {
+   "x": 24,
+   "y": -24,
+   "w": 976,
+   "h": 580,
+   "r": 1000,
+   "b": 556
+  },
+  "h1": {
+   "x": 24,
+   "y": 129,
+   "w": 520,
+   "h": 103,
+   "r": 544,
+   "b": 232
+  },
+  "h1Font": "48.384px",
+  "h1Lines": 2,
+  "lede": {
+   "x": 24,
+   "y": 256,
+   "w": 520,
+   "h": 49,
+   "r": 544,
+   "b": 305
+  },
+  "ledeFont": "17px",
+  "ledeLines": 2,
+  "tp": {
+   "x": -7,
+   "y": 323,
+   "w": 250,
+   "h": 24,
+   "r": 243,
+   "b": 347
+  },
+  "actions": {
+   "x": 24,
+   "y": 377,
+   "w": 520,
+   "h": 58,
+   "r": 544,
+   "b": 435
+  },
+  "primary": {
+   "x": 24,
+   "y": 377,
+   "w": 248,
+   "h": 58,
+   "r": 272,
+   "b": 435
+  },
+  "secondary": {
+   "x": 288,
+   "y": 377,
+   "w": 223,
+   "h": 58,
+   "r": 511,
+   "b": 435
+  },
+  "micro": {
+   "x": 24,
+   "y": 500,
+   "w": 547,
+   "h": 24,
+   "r": 571,
+   "b": 524
+  },
+  "microFirst": {
+   "x": 24,
+   "y": 500,
+   "w": 179,
+   "h": 24,
+   "r": 203,
+   "b": 524
+  },
+  "shelf": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "r": 0,
+   "b": 0
+  },
+  "bsTitle": {
+   "x": 24,
+   "y": 617,
+   "w": 195,
+   "h": 34,
+   "r": 219,
+   "b": 651
+  },
+  "bsCard": {
+   "x": 24,
+   "y": 669,
+   "w": 976,
+   "h": 400,
+   "r": 1000,
+   "b": 1069
+  },
+  "bg": {
+   "image": "hero-2026-12-desktop-1920.webp",
+   "size": "cover",
+   "pos": "78% 75%"
+  },
+  "cta": [
+   {
+    "text": "Handla Magic Sauce",
+    "href": "/sv/categories/magic-sauce",
+    "padL": "28px",
+    "padR": "24px",
+    "h": 58,
+    "font": "16px"
+   },
+   {
+    "text": "Upptäck Nano-11",
+    "href": "/sv/categories/nano-11",
+    "padL": "28px",
+    "padR": "24px",
+    "h": 58,
+    "font": "16px"
+   }
+  ],
+  "overflowX": 0,
+  "h1Count": 1,
+  "focus": [
+   {
+    "text": "Handla Magic Sauce",
+    "fv": true,
+    "outline": "solid 4px rgb(41, 93, 199)"
+   },
+   {
+    "text": "Upptäck Nano-11",
+    "fv": true,
+    "outline": "solid 4px rgb(41, 93, 199)"
+   }
+  ],
+  "contrast": {
+   "h1": 5.63,
+   "lede": 5.91,
+   "tp": 6.76,
+   "micro": 6.98
+  },
+  "photoSrc": "hero-2026-12-desktop-1920.webp",
+  "preloadLink": [
+   "hero-2026-12-desktop-1920.webp"
+  ],
+  "W": 1024,
+  "H": 768,
+  "dpr": 1,
+  "tag": "efter",
+  "imgs": [
+   "hero-2026-12-desktop-1920.webp"
   ]
  },
  {
@@ -826,12 +1014,17 @@
    }
   ],
   "contrast": {
-   "h1": 8.5,
-   "lede": 6.34,
-   "tp": 5.69
+   "h1": 8.98,
+   "lede": 6.89,
+   "tp": 5.7
   },
+  "photoSrc": null,
+  "preloadLink": [
+   "hero-mobile-b5-green-sky-v1.webp"
+  ],
   "W": 393,
   "H": 852,
+  "dpr": 2,
   "tag": "efter",
   "imgs": [
    "hero-mobile-b5-green-sky-v1.webp"
