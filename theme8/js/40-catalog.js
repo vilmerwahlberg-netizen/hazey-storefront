@@ -27,7 +27,7 @@
       return '<li><a class="hz8-sstrip__link" href="' + HZ8.esc(HZ8.link(l.href)) + '">' + l.name + '</a></li>';
     }).join("");
     return '<section class="hz8-home__section hz8-sstrip" aria-labelledby="hz8-sstrip-title">' +
-      '<div class="hz8-sstrip__decor" aria-hidden="true"><span class="hz8-sstrip__shade"></span><span class="hz8-sstrip__branch"></span></div>' +
+      '<div class="hz8-sstrip__decor" aria-hidden="true"><span class="hz8-sstrip__branch"></span></div>' +
       '<div class="hz8-sstrip__panel">' +
       '<div class="hz8-sstrip__lead">' +
       '<p class="hz8-sstrip__eyebrow"><span class="hz8-sstrip__d">Utforska våra serier</span><span class="hz8-sstrip__m">Våra serier</span></p>' +
@@ -449,16 +449,12 @@
        --ss-tint-below). Startsidans rot observeras så att sektionen räknas
        med när den läggs in. */
     if (strip && productsEl && "ResizeObserver" in window) {
-      /* --pc-stage-b: bildnischernas nederkant i gridet -- bladskuggan
-         bakom korten (40-catalog.css) tonar ut där, före namn/pris/köp. */
       var grid = productsEl.querySelector(".hz8-products__grid");
       var tint = function () {
         /* Hela det ljusa kapitlet: till omdömenas nederkant (2026-12-02),
            annars seriernas, annars produkthyllans. */
         var last = context.home.querySelector(".hz8-sedu ~ .hz8-rv") || context.home.querySelector(".hz8-products + .hz8-sedu") || productsEl;
         strip.style.setProperty("--ss-tint-below", last.isConnected ? Math.max(0, Math.round(last.getBoundingClientRect().bottom - strip.getBoundingClientRect().bottom)) + "px" : "0px");
-        var st = grid && grid.querySelector(".hz8-pcard__stage");
-        if (st) productsEl.style.setProperty("--pc-stage-b", Math.round(st.getBoundingClientRect().bottom - grid.getBoundingClientRect().top) + "px");
       };
       var ro = new ResizeObserver(tint);
       ro.observe(productsEl);

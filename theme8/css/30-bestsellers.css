@@ -126,7 +126,11 @@ html[data-hz8-page="home"] .hz8-home__section.hz8-bestsellers { padding-bottom: 
     --edge: calc((100vw - var(--bs-w, 1312px)) / 2);
     --bw: clamp(250px, 19vw, 360px);
     display: block;
-    left: calc(var(--edge) + 96px - var(--bw));
+    /* Förankrad mot SKÄRMENS kant (2026-12-11): .hz8-bs-decor är 100vw
+       bred från viewportens vänsterkant. Upp till 1440 px ger innehålls-
+       formeln det mest negativa värdet (oförändrat); bredare skärmar
+       behåller 1440-proportionen (41,5 % av kvisten utanför kanten). */
+    left: min(calc(var(--edge) + 96px - var(--bw)), calc(-.415 * var(--bw)));
     top: calc(56px + var(--bs-cards-top, 82px) + 8px);
     width: var(--bw); aspect-ratio: 768 / 512;
     transform: scaleY(-1) rotate(-6deg);

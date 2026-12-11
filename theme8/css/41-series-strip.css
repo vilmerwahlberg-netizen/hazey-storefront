@@ -55,21 +55,9 @@
 }
 .hz8-sstrip__decor > span { position: absolute; display: block; background-repeat: no-repeat; opacity: 0; transition: opacity .9s var(--hz8-ease); }
 .hz8-sstrip.is-near .hz8-sstrip__decor > span { opacity: var(--o, 1); }
-/* Stora mjuka bladskuggor som faller snett över sanden under remsan
-   (och in under dess nederkant). Full bredd, multiply, tonar ut nedåt. */
-.hz8-sstrip__shade {
-  --o: .72;
-  left: calc(50% - 50vw); width: 100vw;
-  top: calc(var(--ss-above) + var(--ss-h) - 70px); bottom: 0;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 56px, #000 50%, transparent 100%);
-}
-.hz8-sstrip.is-near .hz8-sstrip__shade {
-  background-image: url("assets/landing-engangsvape/leaf-shadow-1600.webp"), url("assets/landing-engangsvape/leaf-shadow-1600.webp");
-  background-position: left -3vw top -18px, right -10vw top -54px;
-  background-size: max(1000px, 64vw) auto, max(900px, 58vw) auto;
-}
+/* Bladskuggorna under remsan (.hz8-sstrip__shade) är borttagna 2026-12-11
+   (skuggpartierna A-C): de låg frikopplade från kvisten. Kvistens egen
+   drop-shadow och remsans kontaktskugga finns kvar. */
 /* Olivkvisten: kommer in från vänster BAKOM remsan (z under panelen),
    naturlig storlek, löv syns i ytterkanten och under remsans vänsterhörn.
    Ingen klippning: sektionen har overflow synlig (bara x-klipp på .hz8-home). */
@@ -79,7 +67,12 @@
      remsans nedre hörn; lövverket slutar ovanför rubriken "Våra
      produkter" (aldrig bakom text eller över klickytor). */
   --bw: clamp(400px, 31vw, 580px);
-  left: calc(-.42 * var(--bw));
+  /* Förankrad mot SKÄRMENS vänsterkant, inte innehållsytan (2026-12-11):
+     __decor täcker sektionen, så 50% - 50vw är viewportens kant. Upp till
+     1440 px ger innehållsformeln det mest negativa värdet (oförändrat);
+     bredare skärmar behåller 1440-proportionen (27,6 % av kvisten utanför
+     kanten), så stammens början aldrig syns när ytterluften växer. */
+  left: min(calc(-.42 * var(--bw)), calc(50% - 50vw - .276 * var(--bw)));
   top: calc(var(--ss-above) + var(--ss-h) + 50px - var(--bw) * .667);
   width: var(--bw); aspect-ratio: 768 / 512;
   transform: rotate(5deg);
@@ -169,11 +162,7 @@
   /* Rytm mot facit: kortet ligger nära produktkorten ovanför och Våra
      produkter nedanför (ett kapitel, inte två block). */
   html[data-hz8-page="home"] .hz8-home__section.hz8-sstrip { padding-bottom: 10px; }
-  /* Svagare dekor på mobil: skuggorna når in bakom rubriken och tonar
-     ut före hyllan; inget nytt mellanrum. */
   .hz8-sstrip { --ss-above: 18px; --ss-below: 70px; }
-  .hz8-sstrip__shade { --o: .26; top: auto; height: 120px; }
-  .hz8-sstrip.is-near .hz8-sstrip__shade { background-position: left -30vw top -10px, right -40vw top -30px; background-size: 140vw auto, 130vw auto; }
   /* Kvisten: en liten spets i vänsterkanten under kortets hörn, aldrig
      över kortets text (ligger bakom kortet). */
   .hz8-sstrip__branch { --o: .75; --bw: 150px; left: -96px; top: auto; bottom: calc(var(--ss-below) - 26px); transform: rotate(-8deg); filter: drop-shadow(6px 8px 6px rgba(var(--ss-umber), .16)); }
