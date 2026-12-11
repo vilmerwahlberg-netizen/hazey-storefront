@@ -114,7 +114,7 @@ Detaljer:
 
 ## Öppna frågor
 
-1. **High Life blandar styckpris** (hasch 590, buds 675) under ett fast
+1. **[Löst 2026-12-11]** Ägaren beslutade 695 kr för all Hero 5 g; se `../hero-5g-pris-2026-12-11/RAPPORT.md`. Ursprunglig fråga: **High Life blandar styckpris** (hasch 590, buds 675) under ett fast
    paketpris. Paketen aktiverades vid övergången 2026-12-09 ("High Life
    skulle tas med"), men det finns inget dokumenterat godkännande av just
    blandade styckpris i ett fast pris.

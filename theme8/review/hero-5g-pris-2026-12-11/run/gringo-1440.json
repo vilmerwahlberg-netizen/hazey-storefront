@@ -1,0 +1,64 @@
+{
+ "W": 1440,
+ "net": [
+  [
+   "POST",
+   "/cart/item",
+   200,
+   "{\"product_variant_id\":259,\"quantity\":1,\"meta\":null}",
+   "\"items\":[{\"id\":3146,\"price\":5560000,\"product_id\":148,\"decimal\":695,\"formatted_price\":\"695 kr\",\"name\":\"EL Gringo \\u2013 Strawberry Shortcake \\u2013 5g\",\"variant_id\":259,\"variant_sku\":\"HZY-WC-347450\",\"package_size\":1,\"effective_package_size\":1,\"quantity\":\"1.00\",\"href\":\"https:\\/\\/hazeyse.nyehandel.se\\/sv\\/produ"
+  ],
+  [
+   "PATCH",
+   "/cart/delivery_date",
+   200,
+   "{\"delivery_date\":null}",
+   ""
+  ],
+  [
+   "POST",
+   "/cart/newsletter-subscription",
+   200,
+   "{\"newsletter_subscription\":false}",
+   ""
+  ],
+  [
+   "POST",
+   "/cart/newsletter-subscription",
+   200,
+   "{\"newsletter_subscription\":false}",
+   ""
+  ],
+  [
+   "DELETE",
+   "/cart/item/3146",
+   200,
+   "",
+   "\"items\":[{\"item_id\":\"HZY-WC-347450\",\"index\":0,\"item_name\":\"EL Gringo \\u2013 Strawberry Shortcake \\u2013 5g\",\"quantity\":1,\"price\":695,\"product_id\":148,\"variant_id\":259,\"category_names\":[\"Allt Hasch\",\"Alla produkter\",\"Hero Vapes\",\"High Life Hash\",\"THCX\",\"THCX Hash\"],\"item_url\":\"https:\\/\\/hazeyse.nyehandel.se\\/"
+  ]
+ ],
+ "pdp": {
+  "price": "695 kr",
+  "cmp": [],
+  "cta": "Lägg i varukorgen"
+ },
+ "ctaAfter": [
+  "Lägg i varukorgen",
+  ""
+ ],
+ "cart": {
+  "total": "695 kr",
+  "items": [
+   {
+    "product": 148,
+    "qty": "1.00",
+    "total": "695 kr"
+   }
+  ]
+ },
+ "minicart": "Varukorg (1) , 1 vara EL Gringo – Strawberry Shortcake – 5g 695 kr / Styck - + 695 kr Komplettera ordern 7% Nano11 – Prerolled – 1 gram 195 kr Lägg till Rabattkod Lägg till Varor 695 kr Frakt Beräknas i kassan Totalt 695 kr Varav moms: 139 kr Dela varukorg Till Kassan PostNord Skickas från Sverige Trygg betalning Diskret paket Fortsätt handla",
+ "checkout": [
+  "ev Fraktsätt Fraktkostnad 49 kr Betalning EL Gringo – Strawberry Shortcake – 5g 695 kr / Styck - + 695 kr Delsumma 695 kr Frakt 49 kr Totalsumma Inkl.moms: 148,8 k"
+ ],
+ "cleaned": true
+}

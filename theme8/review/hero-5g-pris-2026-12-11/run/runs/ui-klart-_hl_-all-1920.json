@@ -1,0 +1,866 @@
+{
+ "hl-kort": {
+  "posts": [],
+  "native": 0,
+  "checks": {
+   "tre": true,
+   "pris3": true,
+   "pris5": true,
+   "spara3": true,
+   "spara5": true,
+   "dyrare": true,
+   "spärrSomLagret": true,
+   "platser": true,
+   "platser5": true,
+   "ingaFrammande": true,
+   "slut": true
+  },
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "fill": {
+   "3": true,
+   "5": true
+  },
+  "disabled": {
+   "3": false,
+   "5": false
+  },
+  "at5": {
+   "cards": [
+    "1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "*5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [
+    "Northern Lights",
+    "Northern Lights",
+    "Northern Lights",
+    "Northern Lights",
+    "Northern Lights"
+   ],
+   "slotImgs": 5,
+   "over": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "sum": "Läggs i varukorgen: 5‑pack, 5 st\n5 × Northern Lights",
+   "price": "2 673 kr",
+   "save": "Spara 802 kr",
+   "cmp": "3 475 kr",
+   "cta": "Lägg 5‑pack i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": [
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "×Buds – White Widow (slut i lager)",
+    "×Buds – Gelato (slut i lager)"
+   ]
+  },
+  "at3": {
+   "cards": [
+    "1 st 695 kr Valfri strain",
+    "*3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [
+    "Northern Lights",
+    "Northern Lights",
+    "Northern Lights"
+   ],
+   "slotImgs": 3,
+   "over": [
+    false,
+    false,
+    false
+   ],
+   "sum": "Läggs i varukorgen: 3‑pack, 3 st\n3 × Northern Lights",
+   "price": "1 657 kr",
+   "save": "Spara 428 kr",
+   "cmp": "2 085 kr",
+   "cta": "Lägg 3‑pack i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": [
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "×Buds – White Widow (slut i lager)",
+    "×Buds – Gelato (slut i lager)"
+   ]
+  },
+  "layout": {
+   "w": 1920,
+   "sw": 1920,
+   "overflow": false
+  },
+  "cart": [],
+  "cartTotal": 0,
+  "cleaned": true,
+  "pass": true,
+  "errors": []
+ },
+ "hl-1st": {
+  "posts": [],
+  "native": 1,
+  "checks": {},
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "layout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cart": [
+   {
+    "product": 287,
+    "variant": 530,
+    "qty": 1,
+    "total": 695,
+    "parts": []
+   }
+  ],
+  "cartTotal": 695,
+  "cleaned": true,
+  "pass": true,
+  "errors": []
+ },
+ "hl-blandat3": {
+  "posts": [
+   {
+    "product_variant_id": 533,
+    "quantity": 1,
+    "meta": {
+     "data": {
+      "packageProductVariants": [
+       {
+        "id": 530,
+        "pivot_id": 85
+       },
+       {
+        "id": 529,
+        "pivot_id": 86
+       },
+       {
+        "id": 530,
+        "pivot_id": 87
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "native": 0,
+  "checks": {
+   "rad": true,
+   "pris": true,
+   "delar": true,
+   "post": true,
+   "pdpPris": true,
+   "spara": true,
+   "minicart": true
+  },
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "picks": [
+   "Hasch – Northern Lights",
+   "Hasch – Malaga Magic",
+   "Hasch – Northern Lights"
+  ],
+  "expSave": 428,
+  "pdp": {
+   "cards": [
+    "1 st 695 kr Valfri strain",
+    "*3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [
+    "Northern Lights",
+    "Malaga Magic",
+    "Northern Lights"
+   ],
+   "slotImgs": 3,
+   "over": [
+    false,
+    false,
+    false
+   ],
+   "sum": "Läggs i varukorgen: 3‑pack, 3 st\n2 × Northern Lights, 1 × Malaga Magic",
+   "price": "1 657 kr",
+   "save": "Spara 428 kr",
+   "cmp": "2 085 kr",
+   "cta": "Lägg 3‑pack i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": [
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "×Buds – White Widow (slut i lager)",
+    "×Buds – Gelato (slut i lager)"
+   ]
+  },
+  "layout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cart": [
+   {
+    "product": 288,
+    "variant": 533,
+    "qty": 1,
+    "total": 1657,
+    "parts": [
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Malaga Magic"
+    ]
+   }
+  ],
+  "cartTotal": 1657,
+  "minicart": {
+   "strains": [
+    "2 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic"
+   ],
+   "text": "Varukorg (1) , 1 vara High Life 5 g · 3‑pack 1 657 kr 2 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic Ändra 1 st 695 kr/st 3 st 552,33 kr/st −428 kr 5 st 534,60 kr/st −802 kr Komplettera ordern 7% Nano11 – Prerolled – 1 gram 195 kr Lägg till Rabattkod Lägg till Varor 2 085 kr Frakt Beräknas i kassan Du sparar totalt 428 kr Totalt 1 657 kr Varav moms: 331,4 kr Dela varukorg Till Kassan PostNord Skickas från Sverige Trygg betalning Diskret paket Fortsätt handla"
+  },
+  "minicartLayout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cleaned": true,
+  "pass": true,
+  "errors": []
+ },
+ "hl-upprepat5": {
+  "posts": [
+   {
+    "product_variant_id": 534,
+    "quantity": 1,
+    "meta": {
+     "data": {
+      "packageProductVariants": [
+       {
+        "id": 530,
+        "pivot_id": 88
+       },
+       {
+        "id": 530,
+        "pivot_id": 89
+       },
+       {
+        "id": 529,
+        "pivot_id": 90
+       },
+       {
+        "id": 530,
+        "pivot_id": 91
+       },
+       {
+        "id": 530,
+        "pivot_id": 92
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "native": 0,
+  "checks": {
+   "rad": true,
+   "pris": true,
+   "delar": true,
+   "post": true,
+   "pdpPris": true,
+   "spara": true,
+   "minicart": true
+  },
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "picks": [
+   "Hasch – Northern Lights",
+   "Hasch – Northern Lights",
+   "Hasch – Malaga Magic",
+   "Hasch – Northern Lights",
+   "Hasch – Northern Lights"
+  ],
+  "expSave": 802,
+  "pdp": {
+   "cards": [
+    "1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "*5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [
+    "Northern Lights",
+    "Northern Lights",
+    "Malaga Magic",
+    "Northern Lights",
+    "Northern Lights"
+   ],
+   "slotImgs": 5,
+   "over": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "sum": "Läggs i varukorgen: 5‑pack, 5 st\n4 × Northern Lights, 1 × Malaga Magic",
+   "price": "2 673 kr",
+   "save": "Spara 802 kr",
+   "cmp": "3 475 kr",
+   "cta": "Lägg 5‑pack i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": [
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "×Buds – White Widow (slut i lager)",
+    "×Buds – Gelato (slut i lager)"
+   ]
+  },
+  "layout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cart": [
+   {
+    "product": 289,
+    "variant": 534,
+    "qty": 1,
+    "total": 2673,
+    "parts": [
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Malaga Magic"
+    ]
+   }
+  ],
+  "cartTotal": 2673,
+  "minicart": {
+   "strains": [
+    "4 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic"
+   ],
+   "text": "Varukorg (1) , 1 vara High Life 5 g · 5‑pack 2 673 kr 4 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic Ändra 1 st 695 kr/st 3 st 552,33 kr/st −428 kr 5 st 534,60 kr/st −802 kr Komplettera ordern 7% Nano11 – Prerolled – 1 gram 195 kr Lägg till Rabattkod Lägg till Varor 3 475 kr Frakt Beräknas i kassan Du sparar totalt 802 kr Totalt 2 673 kr Varav moms: 534,6 kr Dela varukorg Till Kassan PostNord Skickas från Sverige Trygg betalning Diskret paket Fortsätt handla"
+  },
+  "minicartLayout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cleaned": true,
+  "pass": true,
+  "errors": []
+ },
+ "hl-sparr": {
+  "posts": [],
+  "native": 0,
+  "checks": {},
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "na": "ingen strain med lager 1–4",
+  "layout": {
+   "w": 1920,
+   "sw": 1920,
+   "overflow": false
+  },
+  "cart": [],
+  "cartTotal": 0,
+  "cleaned": true,
+  "pass": "n/a",
+  "errors": []
+ },
+ "hl-flera": {
+  "posts": [
+   {
+    "product_variant_id": 533,
+    "quantity": 1,
+    "meta": {
+     "data": {
+      "packageProductVariants": [
+       {
+        "id": 530,
+        "pivot_id": 85
+       },
+       {
+        "id": 529,
+        "pivot_id": 86
+       },
+       {
+        "id": 530,
+        "pivot_id": 87
+       }
+      ]
+     }
+    }
+   },
+   {
+    "product_variant_id": 534,
+    "quantity": 1,
+    "meta": {
+     "data": {
+      "packageProductVariants": [
+       {
+        "id": 530,
+        "pivot_id": 88
+       },
+       {
+        "id": 530,
+        "pivot_id": 89
+       },
+       {
+        "id": 529,
+        "pivot_id": 90
+       },
+       {
+        "id": 530,
+        "pivot_id": 91
+       },
+       {
+        "id": 530,
+        "pivot_id": 92
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "native": 0,
+  "checks": {
+   "tvaRader": true,
+   "summa": true,
+   "kassaSumma": true,
+   "tvaPost": true,
+   "minicart": true
+  },
+  "facts": {
+   "vs": [
+    {
+     "id": 529,
+     "name": "Hasch – Malaga Magic",
+     "stock": 22,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 530,
+     "name": "Hasch – Northern Lights",
+     "stock": 31,
+     "ok": true,
+     "unit": 695
+    },
+    {
+     "id": 531,
+     "name": "Buds – White Widow",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    },
+    {
+     "id": 532,
+     "name": "Buds – Gelato",
+     "stock": 0,
+     "ok": false,
+     "unit": 695
+    }
+   ],
+   "packs": {
+    "3": 1657,
+    "5": 2673
+   }
+  },
+  "choice": true,
+  "initial": {
+   "cards": [
+    "*1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [],
+   "slotImgs": 0,
+   "over": [],
+   "sum": "",
+   "price": "695 kr",
+   "save": "",
+   "cmp": "",
+   "cta": "Lägg i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": []
+  },
+  "picks": {
+   "3": [
+    "Hasch – Northern Lights",
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights"
+   ],
+   "5": [
+    "Hasch – Northern Lights",
+    "Hasch – Northern Lights",
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "Hasch – Northern Lights"
+   ]
+  },
+  "pdp5": {
+   "cards": [
+    "1 st 695 kr Valfri strain",
+    "3‑pack 1 657 kr 552 kr/st Spara 428 kr",
+    "*5‑pack 2 673 kr 535 kr/st Spara 802 kr"
+   ],
+   "slots": [
+    "Northern Lights",
+    "Northern Lights",
+    "Malaga Magic",
+    "Northern Lights",
+    "Northern Lights"
+   ],
+   "slotImgs": 5,
+   "over": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "sum": "Läggs i varukorgen: 5‑pack, 5 st\n4 × Northern Lights, 1 × Malaga Magic",
+   "price": "2 673 kr",
+   "save": "Spara 802 kr",
+   "cmp": "3 475 kr",
+   "cta": "Lägg 5‑pack i varukorgen",
+   "msg": "",
+   "h1": "High Life – 5g",
+   "options": [
+    "Hasch – Malaga Magic",
+    "Hasch – Northern Lights",
+    "×Buds – White Widow (slut i lager)",
+    "×Buds – Gelato (slut i lager)"
+   ]
+  },
+  "expTotal": 4330,
+  "layout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "cart": [
+   {
+    "product": 288,
+    "variant": 533,
+    "qty": 1,
+    "total": 1657,
+    "parts": [
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Malaga Magic"
+    ]
+   },
+   {
+    "product": 289,
+    "variant": 534,
+    "qty": 1,
+    "total": 2673,
+    "parts": [
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Northern Lights",
+     "Hasch – Malaga Magic"
+    ]
+   }
+  ],
+  "cartTotal": 4330,
+  "minicart": {
+   "strains": [
+    "2 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic",
+    "4 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic"
+   ],
+   "text": "Varukorg (2) , 2 varor High Life 5 g · 3‑pack 1 657 kr 2 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic Ändra 1 st 695 kr/st 3 st 552,33 kr/st −428 kr 5 st 534,60 kr/st −802 kr High Life 5 g · 5‑pack 2 673 kr 4 × Hasch – Northern Lights · 1 × Hasch – Malaga Magic Ändra 1 st 695 kr/st 3 st 552,33 kr/st −428 kr 5 st 534,60 kr/st −802 kr Komplettera ordern 7% Nano11 – Prerolled – 1 gram 195 kr Lägg till Rabattkod Lägg till Varor 5 560 kr Frakt Beräknas i kassan Du sparar totalt 1 230 kr Totalt 4 330 kr Varav moms: 866 kr Dela varukorg Till Kassan PostNord Skickas från Sverige Trygg betalnin"
+  },
+  "minicartLayout": {
+   "w": 1920,
+   "sw": 1905,
+   "overflow": false
+  },
+  "checkout": {
+   "url": "https://hazeyse.nyehandel.se/sv/checkout",
+   "text": "Kassa Sverige Jag önskar leverans till Privatperson Företag Jag handlar som Prenumerera på nyhetsbrev Fraktsätt Fraktkostnad 49 kr Betalning 1 657 kr / Styck 2 Styck x Hasch – Northern Lights 1 Styck x Hasch – Malaga Magic - + 1 657 kr 2 673 kr / Styck 4 Styck x Hasch – Northern Lights 1 Styck x Hasch – Malaga Magic - + 2 673 kr Delsumma 4 330 kr Frakt 49 kr Totalsumma Inkl.moms: 875,8 kr 4 379 kr LÄGG TILL RABATTKOD/PRESENTKORT coupon_code Ange kod Lägg till",
+   "testdrive": true
+  },
+  "cleaned": true,
+  "pass": true,
+  "errors": []
+ }
+}
