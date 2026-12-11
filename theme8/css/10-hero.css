@@ -48,6 +48,9 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
   pointer-events: none;
 }
 
+/* Desktopfotot (se >= 768 px nedan). Mobil använder bakgrundens egen bild. */
+.hz8-hero__photo { display: none; }
+
 .hz8-hero__inner {
   position: relative;
   z-index: 2;
@@ -341,40 +344,99 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
 }
 
 /* ======================================================================
-   Desktop och surfplatta (>= 768 px) -- facit Concept B (2026-10-06):
-   theme8/review/hero-desktop-concepts-2026-10/concept-b-editorial-two-zone.png
-   Fullbleed foto med naturlig grön kvällshimmel, text till vänster, van
-   och Hazey-bräda till höger, tunn trustrad nere till vänster i fotot.
-   (Concept A:s flytande trusthylla är borttagen.)
+   Desktop och surfplatta (>= 768 px), omgång 2026-12-11.
 
-   Bildfamilj efter fönstrets proportion (inte en hårt beskuren bild):
-   4:3 (surfplatta/smalt fönster), 16:10 (MacBook), 16:9 (desktop).
-   Den kompletta bilden används: paketets van-lager är inte
-   koordinatmatchat med bakgrunden (se theme8/review/hero-desktop-a-impl-
-   2026-10/REGISTRATION-*.png), så ingen separat van-animation -- bara
-   en intoning av hela fotot. Heron är 72 % av fönsterhöjden (580-900 px),
-   så början på Bästsäljare syns i första vyn; bildens
-   vertikala läge håller brädans topp och hjulen i bild i alla familjer.
+   Linjering: .hz8-hero__inner har exakt samma bredd som startsidans
+   sektioner (.hz8-home__section, 1392 px max), så H1, ingress, Trustpilot,
+   CTA-rad och trustrad står på samma vänsterlinje som Bästsäljares H2 och
+   första produktkortet på alla bredder >= 1024 px. (Det tidigare undantaget
+   >= 1600 px med 80 px marginal är borttaget.)
+
+   Bild: väljs efter HERONS renderade proportion, inte fönstrets. Heron är
+   72 % av fönsterhöjden (580-900 px), så 1440x1080 ger en 1,8:1-hero och
+   1920x1080 en 2,4:1-hero. .hz8-hero__background är en storleks-container
+   (absolut placerad, inset 0, så måtten kommer utifrån) och fotot ligger i
+   barnet .hz8-hero__photo:
+     < 1,45:1  -> hero-2026-12-desktop-4x3.webp  (1448x1086, stående platta)
+     1,45-2,7  -> hero-2026-12-desktop-16x9.webp (1672x941)
+     >= 2,7:1  -> hero-2026-12-ultrawide-3x1.webp (2172x724, bussen till höger
+                  som i originalet; INTE v2-bilden med bussen mot mitten)
+   Samma trösklar finns i förladdningen i blocks/loader-theme8-dev.html.
+   Alltid cover: inget förvrängs. Bakgrundsläget håller brädans topp och
+   hjulen i bild (uppmätt i review/home-hero-2026-12-11/).
+
+   Ingen toning över hela bilden: bara en lokal mjuk kvällston bakom
+   textkolumnen (.hz8-hero__inner::before) och trustradens egen vinjett.
    ====================================================================== */
 @media (min-width: 768px) {
   .hz8-hero {
     --hz8-hero-h: clamp(580px, calc(72svh + 24px), 900px);
+    /* Textkolumnen: rubriken bryts "Sveriges #1 för / lagliga cannabinoider"
+       och slutar före bussen (16:9-bilden: bussen börjar vid ~54 %). */
+    --hz8-hero-copy-w: clamp(520px, 36vw + 40px, 700px);
+    /* Luft under den flytande headern (botten ~104 px in i heron). */
+    --hz8-hero-pt: clamp(144px, 9svh + 84px, 196px);
     min-height: var(--hz8-hero-h);
   }
   .hz8-hero__inner { min-height: var(--hz8-hero-h); }
-  .hz8-hero__background {
-    /* Lokal kvällston bakom textkolumnen, borta före vanen. */
-    background-image:
-      radial-gradient(ellipse 64% 74% at 16% 44%, color-mix(in srgb, var(--hz8-hero-dusk) 78%, transparent), transparent 76%),
-      url("assets/hero-desktop-a-1440x1080-v1.webp");
-    background-size: 100% 100%, cover;
-    background-position: 0 0, 70% 80%;
-    background-repeat: no-repeat;
+  .hz8-hero__background { background-image: none; container-type: size; }
+  .hz8-hero__photo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: url("assets/hero-2026-12-desktop-16x9.webp") 78% 80% / cover no-repeat;
+  }
+  @container (aspect-ratio < 1.45) {
+    /* Hjul och bräda nära högerkanten: förankra höger. */
+    .hz8-hero__photo { background-image: url("assets/hero-2026-12-desktop-4x3.webp"); background-position: 100% 84%; }
+  }
+  @container (aspect-ratio >= 2.7) {
+    .hz8-hero__photo { background-image: url("assets/hero-2026-12-ultrawide-3x1.webp"); background-position: 80% 82%; }
   }
   .hz8-hero__van-photo { display: none; }
-  .hz8-hero h1 { font-weight: 700 !important; }
-  .hz8-hero__lede { margin-bottom: 8px; }
-  .hz8-hero__tp { margin-bottom: 14px; }
+
+  /* Lokal kvällston bakom text och CTA, mjukt utfasad (closest-side), borta
+     långt före bussen. Ligger i innerboxens stapelkontext under texten. */
+  .hz8-hero__inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -260px;
+    top: calc(var(--hz8-hero-pt) - 120px);
+    width: calc(var(--hz8-hero-copy-w) + 420px);
+    height: 600px;
+    background: radial-gradient(closest-side,
+      color-mix(in srgb, var(--hz8-hero-dusk) 72%, transparent) 0%,
+      color-mix(in srgb, var(--hz8-hero-dusk) 62%, transparent) 46%,
+      color-mix(in srgb, var(--hz8-hero-dusk) 30%, transparent) 76%,
+      transparent 100%);
+    pointer-events: none;
+  }
+
+  .hz8-hero__copy { width: var(--hz8-hero-copy-w); padding-top: var(--hz8-hero-pt); }
+  .hz8-hero h1 {
+    margin-bottom: 24px;
+    font-size: clamp(48px, 1.6vw + 32px, 64px) !important;
+    font-weight: 700 !important;
+    line-height: 1.06 !important;
+  }
+  .hz8-hero__lede {
+    max-width: 33em;
+    margin-bottom: 10px;
+    color: color-mix(in srgb, var(--hz8-hero-text) 94%, transparent);
+    font-size: clamp(17px, .4vw + 12px, 19.5px) !important;
+    line-height: 1.45 !important;
+  }
+  .hz8-hero__tp { margin-bottom: 20px; }
+  .hz8-hero__actions { gap: 14px 16px; }
+  /* Generös invändig luft: text och pil får andas, knappen är inte ett piller. */
+  .hz8-hero__primary,
+  .hz8-hero__secondary {
+    min-height: 58px;
+    gap: 20px;
+    padding: 0 24px 0 28px;
+    font-size: 16px !important;
+  }
   /* Concept B: ingen flytande hylla och ingen pill. Trygghetsbudskapen
      ligger som en tunn rad längst ned till vänster i fotot, separerade av
      tunna linjer, med en svag lokal toning bakom (ingen panel). */
@@ -388,12 +450,9 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
     font: 600 13.5px/1.3 Arial,sans-serif !important;
     text-shadow: 0 1px 1px rgba(12, 18, 9, .5), 0 2px 10px rgba(12, 18, 9, .3);
   }
-  /* Vinjettering bakom trustraden: två ellipser (closest-side, så varje
-     axel mäts mot närmaste kant) som är helt transparenta vid 82-84 % av
-     radien -- alltså tydligt innanför pseudoelementets kanter, inget kan
-     klippas. Ytan är symmetrisk kring raden i sidled; nedåt slutar den
-     innan herons nederkant (raden ligger ~50 px ovanför). Den andra,
-     mindre ellipsen fördjupar tonen bakom radens vänstra del. */
+  /* Vinjettering bakom trustraden: två ellipser (closest-side), helt
+     transparenta vid 82-84 % av radien, alltså innanför pseudoelementets
+     kanter. Nedåt slutar ytan innan herons nederkant. */
   .hz8-hero__microtrust::before {
     content: "";
     position: absolute;
@@ -416,78 +475,22 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
   .hz8-hero__microtrust span + span { border-left: 1px solid color-mix(in srgb, var(--hz8-hero-text) 34%, transparent); }
   .hz8-hero__microtrust svg { width: 20px; height: 20px; color: #f0a76a; }
 }
-@media (min-width: 768px) and (min-aspect-ratio: 3/2) {
-  .hz8-hero__background {
-    background-image:
-      radial-gradient(ellipse 64% 74% at 16% 44%, color-mix(in srgb, var(--hz8-hero-dusk) 78%, transparent), transparent 76%),
-      url("assets/hero-desktop-a-1440x900-v1.webp");
-    background-position: 0 0, 70% 82%;
-  }
-}
-@media (min-width: 768px) and (min-aspect-ratio: 17/10) {
-  .hz8-hero__background {
-    background-image:
-      radial-gradient(ellipse 64% 74% at 16% 44%, color-mix(in srgb, var(--hz8-hero-dusk) 78%, transparent), transparent 76%),
-      url("assets/hero-desktop-a-1920x1080-v1.webp");
-    background-position: 0 0, 70% 74%;
-  }
-}
 
-/* Ultrawide (bredare än 21:10): ingen egen bild. Fotot får en maxbredd
-   (2,3 x herons höjd), centreras och fasas mjukt ut mot herons mörkgröna
-   bakgrund -- vanen förstoras inte och brädan beskärs inte. */
-@media (min-width: 768px) and (min-aspect-ratio: 21/10) {
-  .hz8-hero__background {
-    inset: 0 auto 0 50%;
-    width: min(100%, calc(var(--hz8-hero-h) * 2.3));
-    transform: translateX(-50%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-  }
-}
+/* Samma innehållsbredd som .hz8-home__section (20-homepage-shell.css). */
+@media (min-width: 1024px) { .hz8-hero__inner { width: min(100% - 2 * max(24px, min(15vw - 152px, 5.556vw - 16px)), 1392px); } }
 
-/* Surfplatta (768-1023): textspalten (47vw) är för smal för två knappar
-   i rad, så de staplas. */
+/* Surfplatta (768-1023): smal textspalt, knapparna staplas vid behov. */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hz8-hero__copy { padding-top: 124px; }
+  .hz8-hero { --hz8-hero-copy-w: 47vw; --hz8-hero-pt: 124px; }
   .hz8-hero h1 { font-size: 44px !important; margin-bottom: 18px; }
   .hz8-hero__lede { max-width: 330px; font-size: 16px !important; }
-}
-/* Kompakta bredder (768-1179, samma som headerns kompaktläge): starkare
-   ton över hela textkolumnen. */
-@media (min-width: 768px) and (max-width: 1179px) {
-  .hz8-hero__background {
-    background-image:
-      linear-gradient(90deg, color-mix(in srgb, var(--hz8-hero-dusk) 70%, transparent) 0%, color-mix(in srgb, var(--hz8-hero-dusk) 56%, transparent) 38%, transparent 58%),
-      url("assets/hero-desktop-a-1440x1080-v1.webp");
-  }
-}
-@media (min-width: 768px) and (max-width: 1179px) and (min-aspect-ratio: 3/2) {
-  .hz8-hero__background {
-    background-image:
-      linear-gradient(90deg, color-mix(in srgb, var(--hz8-hero-dusk) 70%, transparent) 0%, color-mix(in srgb, var(--hz8-hero-dusk) 56%, transparent) 38%, transparent 58%),
-      url("assets/hero-desktop-a-1440x900-v1.webp");
-  }
-}
-/* Stående surfplatta: bilden förankras i högerkanten så att Hazey-brädan
-   aldrig beskärs. */
-@media (min-width: 1024px) { .hz8-hero__inner { width: min(100% - 2 * max(24px, min(15vw - 152px, 5.556vw - 16px)), 1392px); } }
-@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
-  .hz8-hero__background { background-position: 0 0, 100% 80%; }
+  .hz8-hero__primary, .hz8-hero__secondary { min-height: 54px; padding: 0 20px 0 22px; font-size: 15px !important; }
 }
 
 @media (min-width: 1600px) {
-  /* Medvetet undantag (breddkalibrering 2026-10-21): heroinnehållet behåller
-     sin breda linje här -- texten är komponerad mot fotot (bussen till
-     höger); med 1392 px hamnade H1 över motivet. Bakgrunden är full bleed. */
-  .hz8-hero__inner { width: min(100% - 80px, 1760px); }
-  .hz8-hero__copy { width: 760px; padding-top: 154px; }
-  .hz8-hero h1 { font-size: 78px !important; margin-bottom: 28px; }
-  .hz8-hero__lede { max-width: 680px; font-size: 23px !important; margin-bottom: 14px; }
-  .hz8-hero__primary, .hz8-hero__secondary { min-height: 68px; padding-inline: 28px 26px; font-size: 18px !important; }
-  .hz8-hero__cta-icon { width: 22px; height: 22px; }
-  .hz8-hero__more { font-size: 16px !important; }
-  .hz8-hero__microtrust { width: 760px; font-size: 15px !important; gap: 10px 28px; }
+  .hz8-hero__primary, .hz8-hero__secondary { min-height: 62px; padding: 0 28px 0 32px; font-size: 17px !important; }
+  .hz8-hero__cta-icon { width: 21px; height: 21px; }
+  .hz8-hero__microtrust { font-size: 14.5px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

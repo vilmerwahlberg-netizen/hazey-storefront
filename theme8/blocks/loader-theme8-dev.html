@@ -28,10 +28,12 @@
   var heroUrl = null;
   if (IS_HOME && window.matchMedia) {
     var mq = function (q) { return window.matchMedia(q).matches; };
+    /* Desktop: samma val som 10-hero.css gör med @container, efter HERONS
+       proportion (bredd / clamp(580, 72 % av höjden + 24, 900)). */
+    var heroRatio = window.innerWidth / Math.min(900, Math.max(580, window.innerHeight * 0.72 + 24));
     var hero = mq("(max-width: 767px)") ? "hero-mobile-b5-green-sky-v1"
-      : mq("(max-width: 1179px)") ? (mq("(min-aspect-ratio: 3/2)") ? "hero-desktop-a-1440x900-v1" : "hero-desktop-a-1440x1080-v1")
-      : mq("(min-aspect-ratio: 17/10)") ? "hero-desktop-a-1920x1080-v1"
-      : mq("(min-aspect-ratio: 3/2)") ? "hero-desktop-a-1440x900-v1" : "hero-desktop-a-1440x1080-v1";
+      : heroRatio < 1.45 ? "hero-2026-12-desktop-4x3"
+      : heroRatio < 2.7 ? "hero-2026-12-desktop-16x9" : "hero-2026-12-ultrawide-3x1";
     heroUrl = BASE + "assets/" + hero + ".webp";
   }
 
