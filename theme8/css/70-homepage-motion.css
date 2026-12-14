@@ -1,31 +1,30 @@
-/* KORRIGERING (2026-09-25): filter:blur borttaget ur samtliga in-
-   animationer på denna sida -- bekräftat på riktig iPhone/Safari att
-   ett animerat filter (blur->none) kunde lämna enstaka element (H1,
-   och icke-deterministiskt ett av bästsäljarkorten) permanent suddiga
-   efter att animationen redan avslutats, eftersom Safari inte alltid
-   målar om lagret skarpt när ett CSS-filter återgår till sitt
-   sluttillstånd. opacity+transform ensamma ger samma mjuka intoning
-   utan den risken, och animerar dessutom bara kompositor-egenskaper. */
-.hz8-reveal { opacity: 0; transform: translateY(12px); transition: opacity .72s var(--hz8-ease), transform .72s var(--hz8-ease); }
-.hz8-reveal.is-visible { opacity: 1; transform: none; }
-.hz8-reveal-group > * { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--hz8-ease), transform .7s var(--hz8-ease); }
-.hz8-reveal-group.is-visible > * { opacity: 1; transform: none; }
-.hz8-reveal-group.is-visible > *:nth-child(2) { transition-delay: 80ms; }
-.hz8-reveal-group.is-visible > *:nth-child(3) { transition-delay: 160ms; }
-.hz8-reveal-group.is-visible > *:nth-child(4) { transition-delay: 240ms; }
-.hz8-reveal-group.is-visible > *:nth-child(5) { transition-delay: 320ms; }
-
+/* Utgångsläget är färdig, synlig butik även utan observer. Vi animerar
+   varken filter eller långa rader av produkter. Använd translate och
+   scale så komponenternas egen transform fungerar samtidigt. */
 .hz8-bestsellers__title span { display: inline-flex; overflow: hidden; }
-.hz8-bestsellers__title i { display: inline-block; opacity: 0; font: inherit; font-style: normal; transform: translateY(110%); }
-.hz8-bestsellers.is-sequenced .hz8-bestsellers__title i { animation: hz8-letter-wave .5s var(--hz8-ease) both; animation-delay: calc(var(--i) * 22ms); }
-/* Korten och fokus syns alltid utan JS; intoningen startar först när
-   sektionen syns (70-homepage-motion.js) och är klar inom ~0,8 s. */
-html.hz8 .hz8-bestsellers:not(.is-sequenced) .hz8-bestsellers__grid > .hz8-bs-cards:not(:has(.is-skeleton)) { opacity: 0; }
-.hz8-bestsellers.is-sequenced .hz8-bestsellers__grid > * { animation: hz8-card-in .6s var(--hz8-ease) both; }
-.hz8-bestsellers.is-sequenced .hz8-bestsellers__grid > *:nth-child(2) { animation-delay: .12s; }
-@keyframes hz8-letter-wave { 65% { opacity:1; transform:translateY(-6%); } to { opacity:1; transform:none; } }
-@keyframes hz8-card-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .hz8-reveal, .hz8-reveal-group > *, .hz8-bestsellers__title i, .hz8-bestsellers__grid > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+.hz8-bestsellers__title i { display: inline-block; font: inherit; font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .hz8-reveal.is-visible:not(:focus-within),
+  .hz8-reveal-group.is-visible > :not(:focus-within) {
+    animation: hz8-home-arrive 225ms var(--hz8-slide) backwards;
+  }
+  .hz8-reveal-group.is-visible > :nth-child(2) { animation-delay: 18ms; }
+  .hz8-reveal-group.is-visible > :nth-child(3) { animation-delay: 36ms; }
+  .hz8-reveal-group.is-visible > :nth-child(4) { animation-delay: 54ms; }
+  .hz8-reveal-group.is-visible > :nth-child(5) { animation-delay: 72ms; }
+  .hz8-bestsellers.is-sequenced .hz8-bestsellers__title i {
+    animation: hz8-home-arrive 185ms var(--hz8-spring) backwards;
+    animation-delay: calc(var(--i) * 8ms);
+  }
+  :is(.hz8-hero__primary, .hz8-hero__secondary, .hz8-bs-cta, .hz8-bs-qty__btn) {
+    transition: scale 200ms var(--hz8-spring), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  :is(.hz8-hero__primary, .hz8-hero__secondary, .hz8-bs-cta, .hz8-bs-qty__btn):active:not(:disabled, .is-soldout, [aria-busy="true"]) {
+    scale: .975;
+    transition-duration: 70ms;
+  }
+}
+@keyframes hz8-home-arrive {
+  from { opacity: .82; translate: 0 6px; }
+  to { opacity: 1; translate: none; }
 }

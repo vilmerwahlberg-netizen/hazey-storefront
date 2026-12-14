@@ -975,3 +975,47 @@ html.hz8-sf .hz8-sf-cont .hz8-sf-chip {
 }
 html.hz8-sf .hz8-sf-cont .hz8-sf-chip:hover { border: 0; background: none; text-decoration-color: currentColor !important; }
 html.hz8-sf .hz8-sf-cont .hz8-sf-chip:focus-visible { outline: 2px solid var(--hz8-focus, var(--hz8-pilot-green)) !important; outline-offset: 2px; border-radius: 2px; }
+
+/* Den kompakta sidtoppen visar fortfarande hela kort tidigare än
+   seriehubben. Samma radie, ljus och lodlinje för flikar och sortering. */
+@media (min-width: 1180px) {
+  html.hz8:is(.hz8-sf, .hz8-catshelf) {
+    --hz8-sf-shelf-h: 68px;
+    --hz8-sf-shelf-overlap: 24px;
+    --hz8-sf-glass-blur: blur(12px) saturate(1.08);
+    --hz8-sf-glass-bg: color-mix(in srgb, var(--hz8-pilot-paper) 83%, transparent);
+    --hz8-sf-glass-r: 23px;
+    --hz8-sf-glass-border: color-mix(in srgb, var(--hz8-rim) 88%, transparent);
+    --hz8-sf-glass-shadow: var(--hz8-lift);
+    --hz8-sf-ctl-h: 44px;
+  }
+  html.hz8.hz8-sf[data-hz8-page="category"] #store-main {
+    grid-template-rows: max-content max-content max-content max-content 1fr;
+    --hz8-sf-hero-text: min(708px, 58%);
+  }
+  html.hz8.hz8-sf .hz8-sf-hero { min-height: clamp(330px, 269px + 5.2vw, 390px); }
+  html.hz8.hz8-sf[data-hz8-page="category"] .hz8-sf-hero .hz8-cat-hero__art {
+    left: max(39%, 50% - 210px);
+    mask-image: linear-gradient(90deg, transparent, black 44%);
+  }
+  html.hz8.hz8-sf[data-hz8-page="category"] .hz8-sf-hero__paper {
+    background: linear-gradient(90deg, var(--hz8-pilot-hero-paper) 0%, var(--hz8-pilot-hero-paper) 36%, transparent 65%);
+  }
+  html.hz8.hz8-sf[data-hz8-page="category"] article.category-description h1 {
+    font: 400 clamp(50px, 4.5vw, 72px)/1.01 var(--hz8-font-display) !important;
+    letter-spacing: -.033em !important;
+  }
+  html.hz8.hz8-sf .hz8-sf-count { align-self: start; font-variant-numeric: tabular-nums; }
+  html.hz8.hz8-sf .hz8-sf-tabs { padding-inline: 12px; }
+  html.hz8.hz8-sf .hz8-sf-tab {
+    position: relative;
+    border-radius: 14px;
+    transition: color .14s ease, background-color .14s ease;
+  }
+  html.hz8.hz8-sf .hz8-sf-tab[aria-current="page"] {
+    background: var(--hz8-olive);
+    color: var(--hz8-rim) !important;
+  }
+  html.hz8.hz8-sf .hz8-sf-tab[aria-current="page"]::after { content: none; }
+  html.hz8.hz8-sf .hz8-sf-tab:focus-visible { outline: 2px solid var(--hz8-olive) !important; outline-offset: 2px; }
+}

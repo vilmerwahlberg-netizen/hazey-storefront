@@ -17,6 +17,16 @@ html.hz8.hz8-shop-page #store-main > :not(.hz8-shop) { display: none !important;
 html.hz8 #store-main .hz8-shop h1,
 html.hz8 #store-main .hz8-shop h2 { font-family: var(--hz8-font-display) !important; font-weight: 600 !important; letter-spacing: -.015em; }
 
+/* Butiken är själv värd för plattformens brödsmulor. Låt bilden nå
+   kanterna och sätt bredden på innehållet, precis som i övriga butiken. */
+@media (min-width: 1024px) {
+  html.hz8.hz8-shop-page #store-main .hz8-shop {
+    --shop-w: min(100%, var(--hz8-frame));
+    width: 100%;
+    max-width: none;
+  }
+}
+
 /* ---------- Masthead ---------- */
 html.hz8 #store-main .hz8-shop__mast {
   position: relative;

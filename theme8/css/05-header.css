@@ -916,3 +916,47 @@ html.hz8 #store-header .search-field input{ width:100% !important; max-width:100
 html.hz8 #store-header .search-field input:is(:focus, :focus-visible){ outline:0 !important; box-shadow:none !important; }
 html.hz8 #store-header .search-field:focus-within{ outline:2px solid color-mix(in srgb, var(--hz8-ink) 55%, transparent); outline-offset:2px; }
 html.hz8 #store-header[data-hz8-tone="dark"] .search-field:focus-within{ outline-color:#fffaf0; }
+
+/* Samma ytterkant som läsytan. Glaset är ett enda lager på ::before.
+   Behåll temats växling mellan mörka foton och ljus butik. */
+@media (min-width: 1180px) {
+  html.hz8:not([data-hz8-page="checkout"]) #store-header .main {
+    width: var(--hz8-frame);
+    max-width: calc(100% - 48px);
+    margin-inline: auto;
+  }
+  html.hz8:not([data-hz8-page="checkout"]) #store-header #search-container {
+    flex-basis: clamp(230px, 30vw - 120px, 360px);
+    padding-left: clamp(18px, 3vw - 18px, 32px);
+  }
+  html.hz8:not([data-hz8-page="checkout"]) #store-header .main::before {
+    box-shadow: inset 0 1px color-mix(in srgb, var(--hz8-rim) 35%, transparent), 0 2px 6px -4px color-mix(in srgb, var(--hz8-ink) 18%, transparent),
+      0 16px 32px -19px color-mix(in srgb, var(--hz8-ink) 36%, transparent);
+  }
+}
+@media (min-width: 1180px) and (max-width: 1327px) {
+  html.hz8:not([data-hz8-page="checkout"]) .hz8-header-nav {
+    gap: clamp(14px, 6vw - 57px, 22px);
+    margin-left: 24px;
+  }
+  html.hz8:not([data-hz8-page="checkout"]) #store-header #search-container {
+    min-width: 152px;
+    padding-left: 16px;
+  }
+}
+html.hz8:not([data-hz8-page="checkout"]) #store-header .main {
+  --hz8-glass-blur: blur(15px) saturate(1.14);
+}
+html.hz8:not([data-hz8-page="checkout"]) :is(.hz8-dsearch, .hz8-msearch__form) {
+  border-radius: 18px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html.hz8:not([data-hz8-page="checkout"]) #store-header .main::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--hz8-glass-fallback-bg);
+  }
+  html.hz8:not([data-hz8-page="checkout"]) #store-header[data-hz8-tone="dark"] .main::before {
+    background: var(--hz8-glass-dark-fallback-bg);
+  }
+}

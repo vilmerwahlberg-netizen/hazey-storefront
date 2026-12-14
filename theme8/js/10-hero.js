@@ -111,9 +111,5 @@
     nativeRoot.classList.add("hz8-native-hero-hidden");
     nativeRoot.setAttribute("aria-hidden", "true");
     mountTrustbox(section.querySelector(".hz8-hero__tp-widget"));
-
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () { section.classList.add("is-entering"); });
-    });
   });
 })();

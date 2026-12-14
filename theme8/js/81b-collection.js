@@ -3,10 +3,11 @@
    pointermove, ingen väntan före filtrering eller navigation. */
 (function () {
   "use strict";
-  window.HZ8.register("collection-glass", function () {
+  function mountCollectionTabs() {
     if (!document.documentElement.classList.contains("hz8-collection")) return;
     var list = document.querySelector(".hz8-ptool .hz8-pfam, #hz8-sh-nav .hz8-sh-nav__list");
-    if (!list) return;
+    if (!list || list.hasAttribute("data-glass-ready")) return;
+    list.setAttribute("data-glass-ready", "");
     var enabled = window.matchMedia("(min-width: 1180px) and (prefers-reduced-motion: no-preference)");
     var last = null, unit = 0;
 
@@ -46,5 +47,8 @@
     });
     window.addEventListener("resize", clear, { passive: true });
     if (enabled.addEventListener) enabled.addEventListener("change", clear);
-  });
+  }
+  // Bästsäljare monterar samma rad efter den ordinarie katalogen.
+  window.HZ8.mountCollectionTabs = mountCollectionTabs;
+  window.HZ8.register("collection-glass", mountCollectionTabs);
 })();

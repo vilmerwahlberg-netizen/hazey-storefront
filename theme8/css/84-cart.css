@@ -58,6 +58,20 @@ html.hz8 #cart-side-wrap.is-active #cartAside.cart.aside {
   pointer-events: auto;
   transition: right .2s, visibility 0s;
 }
+/* Håll sidopanelen vid högerkanten och flytta själva lagret.
+   Ingen omräkning av sidans layout för varje bildruta. */
+html.hz8:not([data-hz8-page="checkout"]) #cartAside.cart.aside {
+  right: 0 !important;
+  transform: translateX(calc(100% + 40px));
+  transition: transform 190ms var(--hz8-slide), visibility 0s linear 190ms;
+}
+html.hz8:not([data-hz8-page="checkout"]) #cart-side-wrap.is-active #cartAside.cart.aside {
+  transform: none;
+  transition: transform 230ms var(--hz8-slide), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.hz8:not([data-hz8-page="checkout"]) #cartAside.cart.aside { transition: none !important; }
+}
 /* Öppen drawer låser sidans scroll; gutter hålls så att inget hoppar. */
 html.hz8:has(#cart-side-wrap.is-active) { overflow: hidden !important; scrollbar-gutter: stable; }
 html.hz8 #cartAside :is(p, span, a, strong, div, button, input, h3, dt, dd, li, label) { font-family: var(--hz8-font-ui); }

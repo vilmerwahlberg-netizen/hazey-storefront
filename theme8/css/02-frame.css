@@ -1,0 +1,27 @@
+/* Samma läslinje för butikens egna ytor. Formeln beror på fönstret,
+   så en nästlad .container drar inte bort marginalen en gång till.
+   På mindre desktop ryms den flytande filterknappen i sidluften. */
+html.hz8 {
+  --hz8-frame-gutter: max(24px, min(15vw - 152px, 5.556vw - 16px));
+  --hz8-frame: min(100vw - 2 * var(--hz8-frame-gutter), 1392px);
+  --hz8-frame-side: max(var(--hz8-frame-gutter), 50% - 696px);
+  --hz8-spring: cubic-bezier(.20, 1.16, .32, 1);
+  --hz8-slide: cubic-bezier(.18, .8, .26, 1);
+  --hz8-rim: color-mix(in srgb, var(--hz8-beige) 20%, white);
+  --hz8-hairline: color-mix(in srgb, var(--hz8-olive) 15%, transparent);
+  --hz8-lift: inset 0 1px var(--hz8-rim), 0 1px 3px -1px color-mix(in srgb, var(--hz8-ink) 11%, transparent),
+    0 9px 22px -15px color-mix(in srgb, var(--hz8-ink) 24%, transparent);
+}
+@media (min-width: 1180px) {
+  html.hz8 { --hz8-frame-gutter: max(56px, min(15vw - 152px, 5.556vw - 16px)); }
+}
+@media (min-width: 1024px) {
+  html.hz8:is([data-hz8-page="page"], [data-hz8-page="faq"], [data-hz8-page="blog"], [data-hz8-page="post"], [data-hz8-page="product"], [data-hz8-page="search"]) {
+    --hz8-content: min(100%, var(--hz8-frame));
+  }
+  html.hz8.hz8-pdp-pilot { --pp-w: min(100%, var(--hz8-frame)); }
+  html.hz8[data-hz8-page="category"] body #store-main {
+    --hz8-content-w: var(--hz8-frame);
+    --hz8-content: min(100%, var(--hz8-frame));
+  }
+}

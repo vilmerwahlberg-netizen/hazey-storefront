@@ -2233,7 +2233,7 @@
     var broad = isBroad(ctx);
     if (broad) pauseOff = true;
     html.classList.add("hz8-cat-pilot");
-    html.classList.toggle("hz8-collection", !portal && shellOf(ctx) === "vapes");
+    html.classList.add("hz8-collection");
     /* Skalets ägare -- sätts en gång ur pathname, ändras aldrig av filter.
        TASK 01G: Alla Vapes, Alla Buds och Allt Hasch är EN familj breda
        formatsidor -- samma visuella skal (hero-rytm, guide, varm glashylla

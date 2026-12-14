@@ -31,20 +31,18 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
   background-size: cover;
   /* Keep the street/sand visible at the bottom so the van has a ground plane. */
   background-position: center bottom;
-  opacity: 0;
   z-index: 0;
 }
 
 /* Desktop-only hero photo hybrid (>=768px, see media query below): a
    second full-bleed photo of the SAME scene with the van already in it,
    its edge mask baked into the image's alpha (invisible 0-41 %, feather
-   41-47 %, visible 47-100 %), faded in during the entrance. */
+   41-47 %, visible 47-100 %). */
 .hz8-hero__van-photo {
   display: none;
   position: absolute;
   inset: 0;
   z-index: 1;
-  opacity: 0;
   pointer-events: none;
 }
 
@@ -64,14 +62,6 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
 
 /* Clears the floating header (144 = header + breathing room under it). */
 .hz8-hero__copy { width: min(560px, 47vw); padding-top: 144px; }
-
-.hz8-hero__title-line,
-.hz8-hero__lede,
-.hz8-hero__tp,
-.hz8-hero__actions,
-.hz8-hero__more,
-.hz8-hero__microtrust,
-.hz8-hero__shelf { opacity: 0; }
 
 .hz8-hero h1 {
   margin: 0 0 22px;
@@ -202,27 +192,19 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
 /* Trusthyllan: se mobil- och desktopblocken nedan. */
 .hz8-hero__shelf { display: none; }
 
-/* Entré: kort och tidig, så text och CTA är läsbara/klickbara direkt.
-   Bakgrunden tonar in från samma mörka ton (ingen ljus blinkning). */
-.hz8-hero.is-entering .hz8-hero__background { animation: hz8-fade .5s var(--hz8-ease) both; }
-.hz8-hero.is-entering .hz8-hero__title-line { animation: hz8-fade-blur .5s var(--hz8-ease) both; }
-.hz8-hero.is-entering .hz8-hero__title-line[data-line="1"] { animation-delay: .12s; }
-.hz8-hero.is-entering .hz8-hero__title-line[data-line="2"] { animation-delay: .2s; }
-.hz8-hero.is-entering .hz8-hero__lede { animation: hz8-fade-blur .5s var(--hz8-ease) .28s both; }
-.hz8-hero.is-entering .hz8-hero__tp { animation: hz8-fade-blur .45s var(--hz8-ease) .34s both; }
-.hz8-hero.is-entering .hz8-hero__actions { animation: hz8-fade .45s var(--hz8-ease) .38s both; }
-.hz8-hero.is-entering .hz8-hero__more,
-.hz8-hero.is-entering .hz8-hero__microtrust,
-.hz8-hero.is-entering .hz8-hero__shelf { animation: hz8-fade-blur .5s var(--hz8-ease) .46s both; }
-.hz8-hero.is-entering .hz8-hero__van-photo { animation: hz8-fade .8s var(--hz8-ease) .6s both; }
-
-@keyframes hz8-fade { from { opacity: 0; } to { opacity: 1; } }
-/* KORRIGERING (2026-09-25): filter:blur borttaget ur denna in-animation.
-   Safari lämnade H1 och ibland ett bästsäljarkort suddiga efter ett
-   animerat filter. opacity+transform ger samma mjuka intoning. */
-@keyframes hz8-fade-blur {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+/* Bild, rubrik och länkar finns i första bildrutan. Liten förskjutning
+   på textlagret, inget animerat filter på Safari eller på hero-fotot. */
+@media (prefers-reduced-motion: no-preference) {
+  .hz8-hero :is(.hz8-hero__title-line, .hz8-hero__lede, .hz8-hero__actions, .hz8-hero__microtrust) {
+    animation: hz8-welcome 220ms var(--hz8-slide) backwards;
+  }
+  .hz8-hero .hz8-hero__lede { animation-delay: 24ms; }
+  .hz8-hero .hz8-hero__actions:not(:focus-within) { animation-delay: 42ms; }
+  .hz8-hero .hz8-hero__microtrust { animation-delay: 62ms; }
+}
+@keyframes hz8-welcome {
+  from { opacity: .9; translate: 0 5px; }
+  to { opacity: 1; translate: none; }
 }
 
 @media (max-width: 767px) {
@@ -520,7 +502,7 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
 }
 
 /* Samma innehållsbredd som .hz8-home__section (20-homepage-shell.css). */
-@media (min-width: 1024px) { .hz8-hero__inner { width: min(100% - 2 * max(24px, min(15vw - 152px, 5.556vw - 16px)), 1392px); } }
+@media (min-width: 1024px) { .hz8-hero__inner { width: min(100%, var(--hz8-frame)); } }
 
 /* Surfplatta (768-1023): smal textspalt, knapparna staplas vid behov. */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -537,7 +519,6 @@ html.hz8 .hz8-native-hero-hidden { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hz8-hero.is-entering :is(.hz8-hero__background, .hz8-hero__title-line, .hz8-hero__lede, .hz8-hero__van-photo, .hz8-hero__tp, .hz8-hero__actions, .hz8-hero__more, .hz8-hero__microtrust, .hz8-hero__shelf),
   .hz8-hero :is(.hz8-hero__background, .hz8-hero__title-line, .hz8-hero__lede, .hz8-hero__van-photo, .hz8-hero__tp, .hz8-hero__actions, .hz8-hero__more, .hz8-hero__microtrust, .hz8-hero__shelf) {
     animation: none !important;
     opacity: 1;

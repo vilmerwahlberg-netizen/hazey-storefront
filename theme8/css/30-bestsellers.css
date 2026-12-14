@@ -295,7 +295,7 @@ img.is-missing { visibility: hidden; }
 
 /* ---- Desktop: fem kort i en rad ---- */
 @media (min-width: 1024px) {
-  .hz8-bestsellers { --bs-w: min(100vw - 2 * max(24px, min(15vw - 152px, 5.556vw - 16px)), 1392px); }
+  .hz8-bestsellers { --bs-w: var(--hz8-frame); }
 }
 @media (min-width: 1600px) {
   .hz8-bestsellers { --bs-gap: 20px; --bs-r: 16px; }

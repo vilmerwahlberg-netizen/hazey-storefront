@@ -388,7 +388,7 @@
     var skip = document.getElementById("skip-to-main-content");
     if (!main || !skip || skip.querySelector(".hz8-bs-hero")) return false;
     var html = document.documentElement;
-    html.classList.add("hz8-cat-pilot", "hz8-cat-portal", "hz8-bs-page");
+    html.classList.add("hz8-cat-pilot", "hz8-cat-portal", "hz8-bs-page", "hz8-collection");
     html.setAttribute("data-hz8-page", "category");
     html.setAttribute("data-hz8-shell", "broad");
 
@@ -533,6 +533,7 @@
     if (context.page !== "page" || !HZ8.isBestsellerPage()) return;
     readUrl();
     if (!build()) return;
+    if (HZ8.mountCollectionTabs) HZ8.mountCollectionTabs();
     /* Portalens kompakta actionrad (samma etiketter som 80-category.js). */
     HZ8.cardLabels = {
       add: "Lägg till", addShort: "Lägg till", variants: "Välj", variantsShort: "Välj", variantsAria: "Välj alternativ",

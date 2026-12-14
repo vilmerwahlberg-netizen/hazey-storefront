@@ -748,7 +748,7 @@
        fotots crop. */
     var copy = hero.querySelector(".hz8-sh-hero__copy");
     function syncPlaster() {
-      /* På pilotens desktop ligger puts och dekor på fasta CSS-linjer. */
+      /* På seriens desktop ligger puts och dekor på fasta CSS-linjer. */
       if (document.documentElement.classList.contains("hz8-collection") &&
           window.matchMedia("(min-width: 1180px)").matches) return;
       var hr = hero.getBoundingClientRect();
@@ -886,7 +886,7 @@
     if (cfg.categoryHub) html.classList.add("hz8-sh-category-hub");
     var isMagicSauce = series.name === "Magic Sauce";
     html.classList.toggle("hz8-sh-magic-sauce", isMagicSauce);
-    html.classList.toggle("hz8-collection", isMagicSauce);
+    html.classList.add("hz8-collection");
     HZ8.cardLabels = {
       add: "Lägg till", addShort: "Lägg till", variants: "Välj", variantsShort: "Välj", variantsAria: "Välj alternativ",
       addIcon: '<svg class="hz8-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>',
