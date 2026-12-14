@@ -1048,6 +1048,18 @@ html.hz8.hz8-catshelf:not(.hz8-sf) #store-main {
     -webkit-backdrop-filter: var(--hz8-sf-glass-blur);
     backdrop-filter: var(--hz8-sf-glass-blur);
   }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .hz8-cat-rails {
+    gap: 12px;
+    margin-block: 12px 18px;
+  }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .hz8-rail--format .hz8-rail__item {
+    min-height: 80px;
+    padding: 9px 12px 9px 16px;
+  }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .hz8-rail--format .hz8-rail__media {
+    width: 60px;
+    height: 60px;
+  }
   html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .hz8-rail__item {
     border-radius: 15px;
     background: var(--hz8-ivory);

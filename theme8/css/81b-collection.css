@@ -409,12 +409,20 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
 
 /* Alla produkter har en sökingång i stället för en formatguide. */
 @media (min-width: 1180px) {
+  /* Alla produkter har en egen resultatrubrik under filtren. Behåll
+     den och ge sökfältet en lägre topp än på inspirationssidorna. */
+  html.hz8-collection.hz8-cat-portal {
+    --collection-height: clamp(358px, 298px + 6vw, 428px);
+  }
+  html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pgridhead {
+    margin: 0 0 16px;
+  }
   html.hz8.hz8-collection.hz8-cat-portal #store-main article.category-description h1 {
     font-size: clamp(54px, 4.65vw, 78px) !important;
-    margin: 38px 0 16px !important;
+    margin: 36px 0 12px !important;
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-cat-lead {
-    max-width: min(36ch, var(--collection-paper) - 36px);
+    max-width: min(44ch, var(--collection-paper) - 30px);
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pq {
     grid-row: 2 / 4;
@@ -446,7 +454,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
     border-radius: 15px;
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pcount {
-    margin-bottom: 48px;
+    margin-bottom: 44px !important;
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-ptool {
     margin: calc(-1 * var(--collection-overlap)) 0 var(--collection-gap);
