@@ -59,7 +59,9 @@
     var root = document.createElement("div");
     root.className = "hz8-shop";
     root.innerHTML =
-      '<section class="hz8-shop__mast">' +
+      '<section class="hz8-shop__mast hz8-cat-hero">' +
+        '<div class="hz8-cat-hero__art" aria-hidden="true"></div>' +
+        '<div class="hz8-cat-hero__plaster" aria-hidden="true"></div>' +
         '<div class="hz8-shop__mast-inner">' +
           '<div class="hz8-shop__mast-copy">' +
             '<nav class="hz8-shop__crumbs" aria-label="Brödsmulor"><ol><li><a href="' + esc(link("/" + locale())) + '">Hem</a></li><li><span aria-current="page">Butik</span></li></ol></nav>' +
@@ -69,7 +71,7 @@
           '<form class="hz8-shop__search" role="search" action="/' + locale() + '/search" method="get">' +
             '<label class="hz8-visually-hidden" for="hz8-shop-q">Sök i sortimentet</label>' + HZ8.icon("search") +
             '<input id="hz8-shop-q" name="query" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Sök i sortimentet">' +
-            '<button type="submit" class="hz8-visually-hidden">Sök</button>' +
+            '<button type="submit" class="hz8-shop__submit">Sök</button>' +
           "</form>" +
         "</div>" +
       "</section>" +
@@ -273,7 +275,7 @@
     if (!map || !map.formats.length) return;
     var root = build(map);
     main.insertBefore(root, main.firstChild);
-    document.documentElement.classList.add("hz8-shop-page");
+    document.documentElement.classList.add("hz8-shop-page", "hz8-collection");
     var form = root.querySelector(".hz8-shop__search");
     form.addEventListener("submit", function (e) {
       e.preventDefault();

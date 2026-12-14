@@ -3,9 +3,9 @@
    Theme 8:s centrala tokens. */
 
 html.hz8.hz8-shop-page {
-  --shop-bg: var(--hz8-linen);
-  --shop-paper: var(--hz8-ivory);
-  --shop-stage: color-mix(in srgb, var(--hz8-beige) 70%, var(--hz8-neutral));
+  --shop-bg: var(--hz8-pilot-shop);
+  --shop-paper: var(--hz8-pilot-paper);
+  --shop-stage: color-mix(in srgb, var(--hz8-pilot-hero-paper) 75%, var(--hz8-beige));
   --shop-w: min(100% - 32px, 1720px);
   --shop-r: 16px;
 }
@@ -29,73 +29,104 @@ html.hz8.hz8-shop-page #store-main .hz8-shop {
 @media (min-width: 1024px) {
   html.hz8.hz8-shop-page { --shop-w: min(100%, var(--hz8-frame)); }
 }
-@media (max-width: 1023px) {
-  html.hz8 #store-main .hz8-shop__mast::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background: linear-gradient(110deg, rgb(29 38 22 / .24), rgb(29 38 22 / .4) 58%, transparent 93%);
-  }
-  html.hz8.hz8-shop-page #store-main .hz8-shop__lead { color: var(--hz8-text-on-dark) !important; }
-}
-
-/* ---------- Masthead ---------- */
+/* Butik delar foto, putskant och skrivbordshöjd med Alla produkter.
+   Behåll dess egna sektioner och vanliga sökning i hela sortimentet. */
 html.hz8 #store-main .hz8-shop__mast {
   position: relative;
   isolation: isolate;
-  color: var(--hz8-text-on-dark);
-  background: var(--hz8-olive);
+  container-type: inline-size;
+  background: var(--hz8-pilot-hero-paper);
+  color: var(--hz8-pilot-green);
+  overflow: hidden;
+  --hz8-pe-in: 45cqw;
+  /* En procent i mask-position räknas på kvarvarande utrymme. Använd
+     samma bredd i pixlar som i toningen så att kanten möter putsen. */
+  --hz8-content-w: calc(100cqw - 48px);
+  --hz8-mplaster-gap: clamp(140px, 44.8vw, 192px);
 }
-html.hz8 #store-main .hz8-shop__mast::before {
-  content: "";
+html.hz8 #store-main .hz8-shop__mast .hz8-cat-hero__art {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--hz8-olive) 94%, transparent) 0%, color-mix(in srgb, var(--hz8-olive) 70%, transparent) 38%, color-mix(in srgb, var(--hz8-ink) 25%, transparent) 70%, color-mix(in srgb, var(--hz8-ink) 12%, transparent) 100%),
-    linear-gradient(0deg, color-mix(in srgb, var(--hz8-ink) 40%, transparent), transparent 45%),
-    url("assets/hero-scene-desktop-empty.webp") 70% 58% / cover no-repeat;
+  inset-block: 0;
+  right: 0;
+  pointer-events: none;
 }
 html.hz8 #store-main .hz8-shop__mast-inner {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
-  align-items: end;
-  gap: 32px;
+  grid-template-columns: minmax(0, var(--collection-paper)) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  min-height: var(--collection-height);
   width: var(--shop-w);
   margin: 0 auto;
-  padding: calc(var(--hz8-top-clear) + 18px) 0 44px;
+  padding: calc(var(--hz8-top-clear) - 4px) 0 42px;
 }
-html.hz8 #store-main .hz8-shop__crumbs ol { display: flex; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
-html.hz8 #store-main .hz8-shop__crumbs li { display: flex; gap: 10px; color: color-mix(in srgb, var(--hz8-text-on-dark) 88%, transparent); font: 500 15px/1.3 var(--hz8-font-ui) !important; }
+html.hz8 #store-main .hz8-shop__mast-copy { align-self: start; }
+html.hz8 #store-main .hz8-shop__crumbs ol { display: flex; gap: 9px; margin: 0 0 22px; padding: 0; list-style: none; }
+html.hz8 #store-main .hz8-shop__crumbs li { display: flex; gap: 9px; color: var(--hz8-pilot-green); font: 500 14px/1.4 var(--hz8-font-ui) !important; }
 html.hz8 #store-main .hz8-shop__crumbs li + li::before { content: "/"; opacity: .6; }
 html.hz8 #store-main .hz8-shop__crumbs a { color: inherit !important; text-decoration: none; }
 html.hz8 #store-main .hz8-shop__crumbs a:hover { text-decoration: underline; }
 html.hz8 #store-main .hz8-shop h1 {
-  margin: 0 0 12px !important;
-  color: var(--hz8-text-on-dark) !important;
-  font-size: clamp(36px, 3.6vw, 66px) !important;
-  line-height: 1.02 !important;
-  text-shadow: 0 2px 22px color-mix(in srgb, var(--hz8-ink) 30%, transparent);
+  margin: 0 0 14px !important;
+  color: var(--hz8-pilot-green) !important;
+  font-size: clamp(50px, 4.4vw, 72px) !important;
+  line-height: .99 !important;
+  font-weight: 500 !important;
+  text-wrap: balance;
 }
-html.hz8 #store-main .hz8-shop__lead { margin: 0 !important; color: color-mix(in srgb, var(--hz8-text-on-dark) 92%, transparent) !important; font: 400 clamp(16px, 1.2vw, 22px)/1.45 var(--hz8-font-ui) !important; }
-html.hz8 #store-main .hz8-shop__search { position: relative; margin: 0 0 6px; }
-html.hz8 #store-main .hz8-shop__search > .hz8-icon { position: absolute; left: 22px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); color: var(--hz8-ink); pointer-events: none; }
-html.hz8 #store-main .hz8-shop__search input {
-  width: 100%;
-  height: 60px !important;
+html.hz8 #store-main .hz8-shop__lead {
   margin: 0 !important;
-  padding: 0 24px 0 60px !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: var(--shop-paper) !important;
-  color: var(--hz8-ink) !important;
-  font: 400 17px/60px var(--hz8-font-ui) !important;
-  box-shadow: 0 16px 36px -20px color-mix(in srgb, var(--hz8-ink) 70%, transparent);
+  max-width: 34ch;
+  color: var(--hz8-pilot-green) !important;
+  font: 400 clamp(16px, 1.14vw, 20px)/1.4 var(--hz8-font-ui) !important;
 }
-html.hz8 #store-main .hz8-shop__search input::-webkit-search-cancel-button { display: none; }
-html.hz8 #store-main .hz8-shop__search input:focus-visible { outline: 3px solid var(--hz8-cta) !important; outline-offset: 2px !important; }
+html.hz8 #store-main .hz8-shop__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: end;
+  width: min(100%, 520px);
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--hz8-rim);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--shop-paper) 93%, transparent);
+  box-shadow: var(--hz8-lift);
+}
+html.hz8 #store-main .hz8-shop__search > .hz8-icon { position: absolute; left: 20px; width: 20px; height: 20px; pointer-events: none; }
+html.hz8 #store-main .hz8-shop__search input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  height: 50px !important;
+  margin: 0 !important;
+  padding: 0 8px 0 42px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: var(--hz8-ink) !important;
+  font: 400 16px/1.3 var(--hz8-font-ui) !important;
+  box-shadow: none !important;
+}
+html.hz8 #store-main .hz8-shop__search input::placeholder { color: var(--hz8-pilot-green); opacity: .85; }
+html.hz8 #store-main .hz8-shop__submit {
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--hz8-cta-fill);
+  color: var(--hz8-text-on-dark);
+  font: 600 16px/1.15 var(--hz8-font-ui);
+  cursor: pointer;
+}
+html.hz8 #store-main .hz8-shop__submit:hover { background: var(--hz8-cta-hover); }
+html.hz8 #store-main .hz8-shop__search :is(input, button):focus-visible {
+  outline: 2px solid var(--hz8-olive) !important;
+  outline-offset: 1px;
+}
 
 /* ---------- Innehåll ---------- */
 html.hz8 #store-main .hz8-shop__body { width: var(--shop-w); margin: 0 auto; padding: 26px 0 64px; }
@@ -155,16 +186,16 @@ html.hz8 #store-main .hz8-shop__stiles { display: grid; grid-template-columns: r
 html.hz8 #store-main .hz8-shop__stile { margin: 0; min-width: 0; }
 html.hz8 #store-main .hz8-shop__stile a {
   position: relative; display: flex; align-items: center; gap: 16px; min-height: 112px; padding: 14px 18px 14px 14px;
-  overflow: hidden; border-radius: var(--shop-r); background: var(--hz8-olive); color: var(--hz8-text-on-dark) !important; text-decoration: none !important;
+  overflow: hidden; border-radius: var(--shop-r); border: 1px solid var(--hz8-rim); background: var(--shop-paper); box-shadow: var(--hz8-lift); color: var(--hz8-pilot-green) !important; text-decoration: none !important;
 }
 html.hz8 #store-main .hz8-shop__simg { flex: 0 0 84px; height: 84px; border-radius: 10px; background: var(--shop-stage) 50% 88% / 118% auto no-repeat; }
 html.hz8 #store-main .hz8-shop__stile.is-plain .hz8-shop__simg { background: color-mix(in srgb, var(--hz8-beige) 30%, var(--hz8-olive)); }
 html.hz8 #store-main .hz8-shop__stext { display: grid; gap: 4px; flex: 1 1 auto; min-width: 0; }
 html.hz8 #store-main .hz8-shop__sname { font: 600 clamp(20px, 1.5vw, 28px)/1.1 var(--hz8-font-display) !important; }
-html.hz8 #store-main .hz8-shop__sformats, html.hz8 #store-main .hz8-shop__scount { color: color-mix(in srgb, var(--hz8-text-on-dark) 80%, transparent); font: 500 13.5px/1.3 var(--hz8-font-ui) !important; }
+html.hz8 #store-main .hz8-shop__sformats, html.hz8 #store-main .hz8-shop__scount { color: var(--hz8-olive); font: 500 13.5px/1.3 var(--hz8-font-ui) !important; }
 html.hz8 #store-main .hz8-shop__scount:empty { display: none; }
-html.hz8 #store-main .hz8-shop__stile a > .hz8-icon { flex: 0 0 auto; width: 20px; height: 20px; color: var(--hz8-beige); }
-html.hz8 #store-main .hz8-shop__stile a:hover { background: color-mix(in srgb, var(--hz8-olive) 86%, var(--hz8-ink)); }
+html.hz8 #store-main .hz8-shop__stile a > .hz8-icon { flex: 0 0 auto; width: 20px; height: 20px; color: var(--hz8-cta-fill); }
+html.hz8 #store-main .hz8-shop__stile a:hover { background: var(--hz8-pilot-cream); border-color: var(--hz8-pilot-line); }
 
 /* Hjälp */
 html.hz8 #store-main .hz8-shop__help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; padding: clamp(22px, 2.4vw, 36px); border-radius: var(--shop-r); background: var(--shop-paper); }
@@ -182,8 +213,8 @@ html.hz8 #store-main .hz8-shop__help-links a .hz8-icon { width: 18px; height: 18
 
 /* ---------- Mellanbredder ---------- */
 @media (max-width: 1179px) {
-  html.hz8 #store-main .hz8-shop__mast-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 32px; }
-  html.hz8 #store-main .hz8-shop__search { max-width: 640px; }
+  html.hz8 #store-main .hz8-shop__mast-inner { grid-template-columns: minmax(0, 45%) 1fr; gap: 26px; padding: calc(var(--hz8-top-clear) + 6px) 0 42px; }
+  html.hz8 #store-main .hz8-shop h1 { font-size: clamp(38px, 5vw, 52px) !important; }
   html.hz8 #store-main .hz8-shop__ftiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   html.hz8 #store-main .hz8-shop__stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.hz8 #store-main .hz8-shop .hz8-prail--compact .hz8-prail__list { grid-auto-columns: calc((100% - 2 * 12px) / 3.3); gap: 12px !important; }
@@ -192,20 +223,23 @@ html.hz8 #store-main .hz8-shop__help-links a .hz8-icon { width: 18px; height: 18
 /* ---------- Mobil (facit 393×852) ---------- */
 @media (max-width: 767px) {
   html.hz8.hz8-shop-page { --shop-w: calc(100% - 32px); }
-  html.hz8 #store-main .hz8-shop__mast::before {
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--hz8-olive) 92%, transparent) 0%, color-mix(in srgb, var(--hz8-olive) 58%, transparent) 55%, color-mix(in srgb, var(--hz8-ink) 15%, transparent) 100%),
-      url("assets/hero-scene-desktop-empty.webp") 78% 50% / cover no-repeat;
+  html.hz8 #store-main .hz8-shop__mast-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: calc(var(--hz8-top-clear) + 10px) 0 clamp(126px, 37vw, 170px);
   }
-  html.hz8 #store-main .hz8-shop__mast-inner { padding: calc(var(--hz8-top-clear) + 6px) 0 44px; gap: 16px; }
-  html.hz8 #store-main .hz8-shop__crumbs ol { margin-bottom: 8px; }
-  html.hz8 #store-main .hz8-shop__crumbs li { font-size: 14px !important; }
-  html.hz8 #store-main .hz8-shop h1 { max-width: 11ch; margin-bottom: 8px !important; font-size: clamp(34px, 9.6vw, 40px) !important; line-height: 1.02 !important; }
+  html.hz8 #store-main .hz8-shop__mast .hz8-cat-hero__plaster {
+    background: radial-gradient(84% 205px at 26% 215px, rgb(251 237 211 / .64), rgb(251 237 211 / .43) 60%, transparent);
+  }
+  html.hz8 #store-main .hz8-shop__crumbs ol { margin-bottom: 14px; }
+  html.hz8 #store-main .hz8-shop__crumbs li { font-size: 12.5px !important; }
+  html.hz8 #store-main .hz8-shop h1 { max-width: 12ch; margin-bottom: 12px !important; font-size: clamp(37px, 10.6vw, 52px) !important; }
   html.hz8 #store-main .hz8-shop__lead { max-width: 30ch; font-size: 16px !important; }
-  html.hz8 #store-main .hz8-shop__search input { height: 48px !important; line-height: 48px !important; padding-left: 50px !important; font-size: 16px !important; }
-  html.hz8 #store-main .hz8-shop__search > .hz8-icon { left: 18px; width: 20px; height: 20px; }
-  /* Innehållet som ett krämfärgat ark som överlappar mastheaden. */
-  html.hz8 #store-main .hz8-shop__body { position: relative; margin-top: -24px; padding: 18px 16px 48px; width: 100%; border-radius: 20px 20px 0 0; background: var(--shop-bg); }
+  html.hz8 #store-main .hz8-shop__search { justify-self: start; padding: 5px; border-radius: 18px; }
+  html.hz8 #store-main .hz8-shop__search input { height: 44px !important; padding-left: 35px !important; }
+  html.hz8 #store-main .hz8-shop__search > .hz8-icon { left: 15px; width: 18px; height: 18px; }
+  html.hz8 #store-main .hz8-shop__submit { min-height: 44px; padding: 0 18px; }
+  html.hz8 #store-main .hz8-shop__body { position: relative; margin-top: -14px; padding: 0 16px 48px; width: 100%; }
   html.hz8 #store-main .hz8-shop__sec { margin-bottom: 26px; }
   html.hz8 #store-main .hz8-shop__head { gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   html.hz8 #store-main .hz8-shop__head h2, html.hz8 #store-main .hz8-shop .hz8-prail__title { font-size: 22.5px !important; white-space: nowrap; }
@@ -250,7 +284,17 @@ html.hz8 #store-main .hz8-shop .product-card .details a { display: block; min-he
    ====================================================================== */
 /* På Butik måste pris och knapp få egna rader även i kompakta kort. */
 html.hz8 #store-main .hz8-shop__rail .hz8-prail__item { padding: 0 !important; }
+html.hz8.hz8-shop-page #store-main .hz8-shop__rail .product-card {
+  background: var(--shop-paper) !important;
+  border-color: var(--hz8-rim) !important;
+  border-radius: var(--shop-r) !important;
+  box-shadow: var(--hz8-lift) !important;
+}
+/* Knappen är redan minst 44px. Ingen osynlig träffyta över namn och pris. */
+html.hz8 #store-main .hz8-shop__rail .product-card .hz8-card-pill::after { content: none; }
 html.hz8 #store-main .hz8-shop__rail .product-card .hz8-card-pill {
+  background: var(--hz8-olive);
+  color: var(--hz8-on-secondary) !important;
   position: static !important;
   width: 100% !important;
   margin: 6px 0 0 !important;

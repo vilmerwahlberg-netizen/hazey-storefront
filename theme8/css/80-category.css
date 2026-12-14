@@ -752,7 +752,7 @@ html.hz8[data-hz8-page="category"] .hz8-filter-hidden { display: none !important
    9    Utforska våra serier
    10+  kundservice, kategorins egen text
    ====================================================================== */
-html:is(.hz8-cat-pilot, .hz8-sf, .hz8-svc-search) {
+html:is(.hz8-cat-pilot, .hz8-sf, .hz8-svc-search, .hz8-shop-page) {
   /* Materialförlopp: heroassetens papper (#f9ead0, bara som reservfärg
      bakom bilden) -> cream verktygszon -> sandfärgad butiksyta. */
   --hz8-pilot-hero-paper: #f8ead2;
@@ -801,12 +801,12 @@ html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero {
   background: #e9c79a;  /* reservton (solnedgång) om fotot inte laddas */
   container-type: inline-size;
 }
-html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__art {
+html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__art {
   left: 0;
   background: url("assets/category-vapes-hero-2026-10/category-vapes-sunset-v4-1512.webp") 50% 30% / cover no-repeat;
 }
 @media (min-width: 1600px) {
-  html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__art { background-image: url("assets/category-vapes-hero-2026-10/category-vapes-sunset-v4-1920.webp"); }
+  html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__art { background-image: url("assets/category-vapes-hero-2026-10/category-vapes-sunset-v4-1920.webp"); }
 }
 /* Kalkputs (desktop). Masken = en stabil grund som slutar strax före
    --pe (textens safe-zone) i union med en SVG-kantremsa: en organisk,
@@ -814,7 +814,7 @@ html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__art {
    ut över fotot och varierar längs herons höjd. Ingen rak gradient,
    inget vitt mellansteg -- putsen själv tunnas ut. Ett svagt varmt
    ljus från solen ligger närmast kanten. */
-html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster {
+html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -836,7 +836,7 @@ html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster {
 }
 /* Pigment, damm och hårfina sprickor (statiska SVG-lager, ingen
    animation). Sprickorna ligger var för sig, aldrig i ett mönster. */
-html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster::before {
+html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -846,7 +846,7 @@ html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster::before {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E %3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .26 0 0 0 1.5 -.74'/%3E%3C/filter%3E %3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' seed='4' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .19 0 0 0 2.4 -1.5'/%3E%3C/filter%3E %3Crect width='480' height='480' filter='url(%23a)' opacity='.5'/%3E%3Crect width='480' height='480' filter='url(%23b)' opacity='.4'/%3E%3C/svg%3E") 0 0 / 480px 480px repeat;
   opacity: .9;
 }
-html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster::after {
+html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1647,7 +1647,7 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
      Nederkanten möter butiksytan i en bildbaserad kalkputskant (TASK
      01D-R, se ::before nedan) så att hyllan börjar utan färgskarv. */
   html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero { grid-row: 1 / 6; margin: 0; box-shadow: none; background: var(--hz8-pilot-shop); }
-  html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__art {
+  html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__art {
     left: 0;
     background: url("assets/category-vapes-hero-2026-10/category-vapes-sunset-v4-mobile.webp") 50% 0 / cover no-repeat;
     /* Ingen genomskinlig fade -- putskanten nedan äger övergången, fotot
@@ -1656,7 +1656,7 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
     mask-image: none;
   }
   /* Lokal transparent scrim bara bakom textområdet (max ~12 %). */
-  html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster {
+  html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster {
     -webkit-mask-image: none;
     mask-image: none;
     background: radial-gradient(78% 150px at 30% calc(var(--hz8-top-clear) + 120px), rgba(247, 240, 229, .12), rgba(247, 240, 229, .06) 55%, rgba(247, 240, 229, 0) 100%);
@@ -1679,7 +1679,7 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
        från quizkortet till filterraden). */
     --hz8-mplaster-gap: clamp(140px, 44.8vw, 192px);
   }
-  html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster::before {
+  html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster::before {
     inset: auto 0 0 0;
     height: 42vw;
     background:
@@ -1687,7 +1687,7 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
       url("assets/category-vapes-hero-2026-10/category-mobile-plaster-edge-v3.webp") 50% calc(100% + min(34.5vw - var(--hz8-mplaster-gap) + 50px, 15.67vw - 49px)) / 100% auto no-repeat;
     opacity: 1;  /* desktopens 0.9 skulle låta fotot lysa igenom */
   }
-  html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-hero__plaster::after { content: none; }
+  html:is(.hz8-cat-pilot[data-hz8-page="category"], .hz8-shop-page) .hz8-cat-hero__plaster::after { content: none; }
   html.hz8-cat-pilot[data-hz8-page="category"] .designer-breadcrumbs { padding-top: calc(var(--hz8-top-clear) + 6px) !important; }
   html.hz8-cat-pilot[data-hz8-page="category"] .designer-breadcrumbs :is(a, li, span) { font-size: 12.5px !important; color: var(--hz8-pilot-green) !important; }
   html.hz8-cat-pilot[data-hz8-page="category"] article.category-description h1 { margin: 14px 0 10px !important; font-size: clamp(42px, 11.6vw, 52px) !important; line-height: .98 !important; }
@@ -1827,6 +1827,8 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
   html.hz8-cat-pilot[data-hz8-page="category"] .hz8-pguide { width: min(340px, 46%); margin-left: calc(var(--hz8-pe-in) - 36px); grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; padding: 16px; }
   html.hz8-cat-pilot .hz8-pguide__emblem { width: 34px; height: 34px; }
   html.hz8-cat-pilot .hz8-pguide__emblem svg { width: 32px; height: 32px; }
+  /* Lite mer kontrast på glaset när kortet hamnar i solens ljus. */
+  html.hz8-cat-pilot[data-hz8-shell="broad"] .hz8-pguide { background-color: rgba(44, 54, 32, .24); }
   html.hz8-cat-pilot .hz8-pguide__title { white-space: normal; font-size: 19px !important; }
   html.hz8-cat-pilot[data-hz8-page="category"] .hz8-cat-lead { max-width: 46%; font-size: 15.5px !important; }
   html.hz8-cat-pilot[data-hz8-page="category"] article.category-description h1 { font-size: 48px !important; }

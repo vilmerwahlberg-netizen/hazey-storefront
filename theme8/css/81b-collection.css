@@ -411,7 +411,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
 @media (min-width: 1180px) {
   /* Alla produkter har en egen resultatrubrik under filtren. Behåll
      den och ge sökfältet en lägre topp än på inspirationssidorna. */
-  html.hz8-collection.hz8-cat-portal {
+  html.hz8-collection:is(.hz8-cat-portal, .hz8-shop-page) {
     --collection-height: clamp(358px, 298px + 6vw, 428px);
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pgridhead {

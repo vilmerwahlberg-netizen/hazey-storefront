@@ -1225,7 +1225,7 @@
        "broad"  breda formatsidor i BROAD_SHELL_FORMATS: Alla Vapes-makrot
                 med serieflikar; formatet är fast
        null     övriga sidor (serie x format, seriehubb, äldre mall) */
-  var BROAD_SHELL_FORMATS = { hasch: true, buds: true, prerolls: true };
+  var BROAD_SHELL_FORMATS = { hasch: true, buds: true, carts: true, prerolls: true };
   function shellOf(ctx) {
     var path = HZ8.path(location.href).split("?")[0];
     if (ctx && ctx.type === "all") return "portal";
@@ -1512,6 +1512,9 @@
     if (lead && ctx.format.key === "prerolls" && !lead.textContent.trim()) {
       lead.hidden = false;
       lead.textContent = "Alla våra pre-rolls på ett ställe. Jämför sorter, pris och lagerstatus.";
+    } else if (lead && ctx.format.key === "carts" && !lead.textContent.trim()) {
+      lead.hidden = false;
+      lead.textContent = "Jämför våra carts och filtrera på serie och lagerstatus.";
     } else if (lead && isPortal(ctx)) {
       /* Portal: kort ingress ur de format som faktiskt finns (riktiga
          routes); den långa kategoritexten ligger kvar längre ned. */
@@ -1586,7 +1589,11 @@
      begränsar däremot bara den här sidan. ---- */
   /* Bred formatsida: "Hitta rätt buds"/"Hitta rätt hasch"; formatet är
      fast, så guiden frågar bara efter cannabinoid/serie. */
-  function quizNoun(ctx) { return isPortal(ctx) ? "produkt" : isBroad(ctx) ? ctx.format.label.toLowerCase() : "vape"; }
+  function quizNoun(ctx) {
+    if (isPortal(ctx)) return "produkt";
+    if (!isBroad(ctx)) return "vape";
+    return ctx.format.key === "carts" ? "cart" : ctx.format.label.toLowerCase();
+  }
   function buildQuiz(ctx, getPicker, getCount, applyType) {
     var broad = isBroad(ctx) && !isPortal(ctx);
     var dlg = sheet("hz8-pquiz", "Hitta rätt " + quizNoun(ctx), "quiz");
@@ -2235,7 +2242,7 @@
     html.classList.add("hz8-cat-pilot");
     html.classList.add("hz8-collection");
     /* Skalets ägare -- sätts en gång ur pathname, ändras aldrig av filter.
-       TASK 01G: Alla Vapes, Alla Buds och Allt Hasch är EN familj breda
+       Alla Vapes, Alla Carts, Alla Buds, Allt Hasch och pre-rolls är breda
        formatsidor -- samma visuella skal (hero-rytm, guide, varm glashylla
        med serieflikar, gridstart, nedre formatvägar). `broad` styr bara
        datan (källor, pauslista, quizets formatsteg); Alla Vapes behåller sin
@@ -3430,13 +3437,17 @@
      egna källor, med headerns namn ("Alla Vapes", "Allt Hasch"). */
   function xdOtherFormats(except) {
     var all = HZ8.catalog.build().all;
+    /* Behåll vägarna till batterier, refill och vapes från Carts.
+       Hämta namnen och adresserna från samma katalog som menyn. */
+    var routes = except.length === 1 && except[0] === "carts"
+      ? HZ8.catalog.familyFormats("carts") : PORTAL_ROUTES;
     return xdModule({
       axis: "format", cls: "hz8-xd--format", title: "Utforska andra format",
       all: all ? { href: all.href, label: "Visa alla produkter" } : null,
-      items: PORTAL_ROUTES.filter(function (r) { return except.indexOf(r.key) === -1; }).map(function (r) {
+      items: routes.filter(function (r) { return except.indexOf(r.key) === -1; }).map(function (r) {
         var f = HZ8.catalog.formatByKey(r.key);
         if (!f || !f.href) return null;
-        return { name: routeName(r, f), href: f.href, art: null };
+        return { name: r.label || routeName(r, f), href: f.href, art: null };
       }).filter(Boolean)
     });
   }

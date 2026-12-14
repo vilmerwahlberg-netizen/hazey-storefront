@@ -44,6 +44,9 @@ This file records durable human decisions, not agent opinions. Add an entry only
 - 2026-11-12 | blog archive /sv/posts | accepted | Rebuild the library in direction B (`HZY/design/blog-library-2026-11-12/concept-b-{393,1440}.png`): olive hero kept lower than the sketch, topic column (horizontal row on mobile), prominent search field with button, scannable text list with rules and arrow, one "Ur arkivet" feature with a real cover image; supersedes the "A Tidskrift" archive layout (article pages keep A) | Chosen by Vilmer for findability across 75 articles; dates are not shown in the list because Nyehandel's archive cards omit the year.
 - 2026-12-04 | series and cannabinoid category heroes | accepted for preview rollout | Use the Magic Sauce hero treatment on the eight agreed categories, including THCaB for now | Share the textured broken desktop edge and mobile plaster transition. Each page keeps its assortment, controls and background tone.
 
+- 2026-12-14 | Alla Carts | accepted direction | Use the same format template as Alla Vapes, Alla Buds and Allt Hasch | The previous template felt unrelated to the rest of the catalogue.
+- 2026-12-14 | Butik | rejected | The previous green shop hero belongs to the old theme | Use the current visual language. Navigation and consolidation are a separate decision.
+
 ## Entry format
 
 `YYYY-MM-DD | scope | accepted/rejected | decision | reason`
