@@ -1452,7 +1452,7 @@
         if (!wrap.hidden) return;
         if (openPop) openPop.close(false);
         wrap.hidden = false;
-        window.requestAnimationFrame(function () { wrap.classList.add("is-open"); });
+        window.requestAnimationFrame(function () { if (!wrap.hidden) wrap.classList.add("is-open"); });
         HZ8.lockScroll();
         release = HZ8.trapFocus(panel, api.close);
       },
@@ -2233,6 +2233,7 @@
     var broad = isBroad(ctx);
     if (broad) pauseOff = true;
     html.classList.add("hz8-cat-pilot");
+    html.classList.toggle("hz8-collection", !portal && shellOf(ctx) === "vapes");
     /* Skalets ägare -- sätts en gång ur pathname, ändras aldrig av filter.
        TASK 01G: Alla Vapes, Alla Buds och Allt Hasch är EN familj breda
        formatsidor -- samma visuella skal (hero-rytm, guide, varm glashylla

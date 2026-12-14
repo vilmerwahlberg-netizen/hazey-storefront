@@ -1990,8 +1990,8 @@ html.hz8-cat-pilot .hz8-pdock__show:hover { background: color-mix(in srgb, var(-
    fotot, putsen, emblemet och quizet ligger kvar på 1520-linjen.
    translate (ingen layoutpåverkan, ingen CLS); 1440/1512 orörda. */
 @media (min-width: 1800px) {
-  html.hz8-cat-pilot[data-hz8-page="category"] #store-main { --hz8-ptext-shift: min(0px, 168px - (100vw - var(--hz8-content-w)) / 2); }
-  html.hz8-cat-pilot[data-hz8-page="category"] :is(.designer-breadcrumbs, article.category-description h1, .hz8-cat-lead, .hz8-pcount, .hz8-pdecor__script) { translate: var(--hz8-ptext-shift) 0; }
+  html.hz8-cat-pilot:where(:not(.hz8-collection))[data-hz8-page="category"] #store-main { --hz8-ptext-shift: min(0px, 168px - (100vw - var(--hz8-content-w)) / 2); }
+  html.hz8-cat-pilot:where(:not(.hz8-collection))[data-hz8-page="category"] :is(.designer-breadcrumbs, article.category-description h1, .hz8-cat-lead, .hz8-pcount, .hz8-pdecor__script) { translate: var(--hz8-ptext-shift) 0; }
 }
 
 /* ======================================================================

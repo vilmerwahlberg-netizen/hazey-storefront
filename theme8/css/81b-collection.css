@@ -1,0 +1,401 @@
+/* Samma läslinje på de två pilotytorna. 80 äger fortfarande filtren och
+   81 äger formatlänkarna. Mobilens och den stående plattans komposition
+   har ett eget godkänt bildutsnitt. */
+html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
+@media (min-width: 1180px) {
+  html.hz8.hz8-collection {
+    --hz8-pilot-shop: color-mix(in srgb, var(--hz8-pilot-paper) 80%, var(--hz8-beige));
+    --collection-side: max(56px, min(15vw - 152px, 5.556vw - 16px), 50% - 696px);
+    --collection-height: clamp(422px, 310px + 9.5vw, 528px);
+    --collection-paper: clamp(412px, 33vw + 26px, 540px);
+    --collection-title: clamp(66px, 5.65vw, 90px);
+    --collection-overlap: 24px;
+    --collection-gap: 24px;
+    --collection-sun: color-mix(in srgb, var(--hz8-cta) 25%, var(--hz8-pilot-hero-paper));
+    --collection-shade: color-mix(in srgb, var(--hz8-ink) 76%, var(--hz8-cta));
+    --collection-edge: color-mix(in srgb, var(--hz8-pilot-green) 15%, transparent);
+    --collection-ease: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  /* De fyra första raderna blir tillsammans lika höga som serieheron.
+     Den sista raden tar resterande luft. Innehållet får växa vid zoom. */
+  html.hz8-collection.hz8-cat-pilot #store-main {
+    grid-template-rows: max-content max-content max-content 1fr;
+  }
+  html.hz8.hz8-collection[data-hz8-page="category"] #store-main {
+    --hz8-content-w: calc(100% - 2 * var(--collection-side));
+    --hz8-content: var(--hz8-content-w);
+  }
+  html.hz8-collection #store-main :is(.hz8-cat-hero, .hz8-sh-hero) {
+    --hz8-edge-content: "";
+    --sh-hh: var(--collection-height);
+    --sh-clay-edge: calc(var(--collection-side) + var(--collection-paper));
+    --sh-clay-depth: clamp(170px, 15vw, 226px);
+    --sh-clay-front: calc(var(--sh-clay-edge) + var(--sh-clay-depth) * .58);
+    --sh-clay-backing: calc(var(--sh-clay-front) - var(--sh-clay-depth) * .73);
+    min-height: var(--sh-hh);
+  }
+  /* Samma fotograferade kant som på serien. På formatsidan räcker en
+     smal remsa framför putsen utan en skugga över hela heron. */
+  html.hz8-collection #store-main .hz8-cat-hero::before {
+    z-index: 1;
+    filter: drop-shadow(3px 1px 2px color-mix(in srgb, var(--collection-shade) 32%, transparent));
+  }
+  html.hz8-collection #store-main .hz8-cat-hero__plaster {
+    --pe: var(--sh-clay-edge);
+    -webkit-mask: none;
+    mask: none;
+    clip-path: inset(0 calc(100% - var(--sh-clay-backing)) 0 0);
+    background:
+      linear-gradient(0deg, var(--hz8-pilot-shop), transparent 56px),
+      radial-gradient(48% 82% at calc(var(--sh-clay-edge) - 45px) 20%, color-mix(in srgb, var(--collection-sun) 32%, transparent), transparent 78%),
+      var(--hz8-pilot-hero-paper);
+  }
+  html.hz8-collection #store-main .hz8-cat-hero__plaster::after {
+    right: calc(100% - var(--sh-clay-front));
+    background-size: cover;
+    opacity: .7;
+    mask-image: linear-gradient(to top, transparent, #000 52px);
+  }
+  /* Lägg bara fotot där det behövs. Behåll lite bild bakom brottet
+     även på ultrabreda skärmar. Cover beskär utan förvrängning. */
+  html.hz8-collection #store-main :is(.hz8-cat-hero__art, .hz8-sh-hero__art) {
+    left: auto;
+    right: 0;
+    width: max(min(100%, 1920px), 50% + 244px);
+  }
+  html.hz8-collection #store-main .hz8-sh-hero__art img {
+    transform: none;
+    filter: saturate(.85) contrast(.96);
+  }
+  html.hz8-collection #store-main .hz8-cat-hero__art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--hz8-beige) 12%, transparent), color-mix(in srgb, var(--collection-shade) 10%, transparent));
+    pointer-events: none;
+  }
+
+  html.hz8.hz8-collection #store-main :is(.designer-breadcrumbs, .hz8-sh-hero__inner) {
+    padding-top: calc(var(--hz8-top-clear) - 4px) !important;
+  }
+  html.hz8.hz8-collection #store-main :is(.designer-breadcrumbs, .hz8-sh-hero) .breadcrumb a {
+    padding-block: 4px !important;
+    line-height: 1.4 !important;
+  }
+  html.hz8.hz8-collection #store-main :is(article.category-description, .hz8-sh-hero) h1 {
+    margin: clamp(24px, 2.2vw, 36px) 0 16px !important;
+    font: 400 var(--collection-title)/.98 var(--hz8-font-display) !important;
+    letter-spacing: -.035em !important;
+  }
+  html.hz8-collection #store-main :is(.hz8-cat-lead, .hz8-sh-hero__lead) {
+    max-width: min(36ch, var(--collection-paper) - 46px);
+    margin: 0 0 12px !important;
+    font: 400 clamp(18px, 1.3vw, 20px)/1.42 var(--hz8-font-ui) !important;
+  }
+  html.hz8-collection #store-main :is(.hz8-pcount, .hz8-sh-hero__count) {
+    align-self: start;
+    margin: 0 !important;
+    color: color-mix(in srgb, var(--hz8-pilot-green) 84%, transparent);
+    font: 450 16px/1.4 var(--hz8-font-ui) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  html.hz8-collection #store-main :is(.hz8-pdecor__seal, .hz8-sh-decor__seal) {
+    top: calc(var(--hz8-top-clear) - 8px);
+    left: calc(var(--collection-paper) - 46px);
+    width: 92px;
+    height: 92px;
+    opacity: .7;
+  }
+  html.hz8-collection #store-main :is(.hz8-pdecor__script, .hz8-sh-decor__script) {
+    left: calc(var(--collection-paper) - 252px);
+    bottom: 42px;
+    font-size: 22px !important;
+    opacity: .66;
+  }
+
+  /* Guiden ligger på samma sida av skarven. Ogenomskinlig oliv är
+     grundläget när webbläsaren saknar bakgrundsoskärpa. */
+  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) {
+    --guide-bottom: calc(var(--collection-overlap) + 32px);
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0 14px;
+    width: clamp(408px, 34vw, 424px);
+    padding: 18px 22px 18px 16px;
+    background: var(--hz8-olive);
+    border: 1px solid color-mix(in srgb, var(--hz8-pilot-cream) 48%, transparent);
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hz8-pilot-cream) 34%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--hz8-ink) 16%, transparent),
+      0 2px 4px color-mix(in srgb, var(--collection-shade) 10%, transparent), 0 14px 28px -14px color-mix(in srgb, var(--collection-shade) 42%, transparent);
+  }
+  html.hz8-collection #store-main .hz8-pguide {
+    margin: 0 0 var(--guide-bottom) calc(var(--collection-paper) - 20px);
+  }
+  html.hz8-collection #store-main .hz8-sh-guide {
+    left: calc(var(--collection-paper) - 20px);
+    bottom: var(--guide-bottom);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide)::before {
+    background: linear-gradient(112deg, color-mix(in srgb, var(--hz8-pilot-cream) 10%, transparent), transparent 22%, transparent 69%, color-mix(in srgb, var(--hz8-pilot-cream) 8%, transparent)),
+      radial-gradient(58% 100% at 90% 0, color-mix(in srgb, var(--collection-sun) 17%, transparent), transparent 78%);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__emblem, .hz8-sh-guide__emblem) {
+    width: 38px;
+    height: 38px;
+    align-self: start;
+    margin-top: 5px;
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__title, .hz8-sh-guide__title) {
+    font: 600 24px/1.15 var(--hz8-font-display) !important;
+    white-space: normal;
+    letter-spacing: -.01em;
+  }
+  html.hz8-collection #store-main .hz8-pguide__row { display: contents; }
+  html.hz8-collection #store-main :is(.hz8-pguide__steps, .hz8-sh-guide__text) {
+    grid-area: 2 / 2;
+    margin: 4px 0 0;
+    color: var(--hz8-pilot-cream);
+    font: 450 14px/1.4 var(--hz8-font-ui) !important;
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta) {
+    grid-area: 3 / 2;
+    min-height: 46px;
+    margin: 14px 0 0;
+    border-radius: 13px !important;
+    font-size: 15.5px !important;
+  }
+
+  /* En gemensam yta där bilden möter butiken. Filter och ankarlänkar
+     behåller sina olika roller och ordinarie tangentbordsbeteenden. */
+  html.hz8-collection #store-main .hz8-ptool {
+    margin: calc(-1 * var(--collection-overlap)) 0 var(--collection-gap);
+  }
+  html.hz8-collection #store-main .hz8-ptool__desk { margin: 0; }
+  html.hz8-collection #store-main .hz8-sh > .hz8-sh-nav {
+    margin-top: calc(-1 * var(--collection-overlap));
+  }
+  html.hz8-collection #store-main :is(.hz8-ptool__desk, .hz8-sh > .hz8-sh-nav) {
+    min-height: 68px;
+    padding: 10px 12px;
+    background: var(--hz8-pilot-paper);
+    border: 1px solid color-mix(in srgb, var(--hz8-pilot-cream) 82%, transparent);
+    border-radius: 23px;
+    box-shadow: inset 0 1px 0 white, inset 0 -1px 0 color-mix(in srgb, var(--collection-shade) 9%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--collection-shade) 9%, transparent), 0 3px 5px -3px color-mix(in srgb, var(--collection-shade) 9%, transparent),
+      0 11px 22px -17px color-mix(in srgb, var(--collection-shade) 38%, transparent);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--hz8-pilot-green) 80%, transparent), color-mix(in srgb, var(--hz8-pilot-green) 69%, transparent));
+      -webkit-backdrop-filter: blur(12px) saturate(1.08);
+      backdrop-filter: blur(12px) saturate(1.08);
+    }
+    html.hz8-collection #store-main :is(.hz8-ptool__desk, .hz8-sh > .hz8-sh-nav) {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--hz8-pilot-cream) 86%, transparent), color-mix(in srgb, var(--hz8-pilot-cream) 76%, transparent));
+      -webkit-backdrop-filter: blur(12px) saturate(1.12);
+      backdrop-filter: blur(12px) saturate(1.12);
+    }
+  }
+  html.hz8-collection #store-main .hz8-ptool__desk .hz8-ptool__btn {
+    min-height: 44px;
+    border-color: var(--collection-edge);
+    background: color-mix(in srgb, var(--hz8-pilot-cream) 55%, transparent);
+    border-radius: 15px;
+  }
+  html.hz8-collection #store-main .hz8-ptool__desk .hz8-pswitch__track {
+    width: 36px;
+    height: 22px;
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--collection-shade) 18%, transparent);
+  }
+  html.hz8-collection #store-main .hz8-ptool__desk .hz8-pswitch__track::after {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--hz8-ink) 24%, transparent);
+  }
+  html.hz8-collection #hz8-sh-nav .hz8-sh-nav__list { width: 100%; margin: 0; padding: 0; gap: 6px; }
+  html.hz8-collection #hz8-sh-nav .hz8-sh-nav__list li { flex: 1 1 0; position: relative; }
+  html.hz8-collection #hz8-sh-nav .hz8-sh-nav__list li + li::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: -3px;
+    width: 1px;
+    background: var(--collection-edge);
+  }
+  html.hz8-collection #hz8-sh-nav .hz8-sh-chip { width: 100%; justify-content: center; gap: 9px; }
+  html.hz8-collection #hz8-sh-nav .hz8-sh-chip__n {
+    color: currentColor;
+    opacity: .8;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+  }
+  html.hz8-collection #store-main :is(.hz8-pfam__tab, #hz8-sh-nav .hz8-sh-chip) {
+    min-height: 46px;
+    border-radius: 14px;
+    font: 550 15px/1 var(--hz8-font-ui) !important;
+    color: var(--hz8-pilot-green) !important;
+  }
+  html.hz8-collection #store-main :is(.hz8-pfam__tab[aria-pressed="true"], #hz8-sh-nav .hz8-sh-chip[aria-current="true"]) {
+    color: var(--hz8-pilot-cream) !important;
+    background: linear-gradient(170deg, color-mix(in srgb, var(--hz8-pilot-cream) 12%, transparent), transparent 64%), var(--hz8-olive);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hz8-pilot-cream) 32%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--hz8-pilot-green) 24%, transparent);
+  }
+  html.hz8-collection #store-main .hz8-pfam__tab[aria-pressed="true"]::after,
+  html.hz8-collection #hz8-sh-nav .hz8-sh-chip[aria-current="true"]::before { content: none; }
+  html.hz8-collection #store-main :is(.hz8-pfam__tab, #hz8-sh-nav .hz8-sh-chip):focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: -4px !important;
+  }
+
+  /* Dockan ska ligga i marginalen även när ett pris rullar förbi.
+     Vid trång sidluft finns namnet och antalet kvar för skärmläsare. */
+  html.hz8-collection .hz8-pdock { left: calc(var(--collection-side) - 138px); }
+  html.hz8-collection .hz8-pdock .hz8-pdock__panel {
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  html.hz8-collection .hz8-pdock__btn {
+    border-radius: 16px;
+    height: 44px;
+    justify-content: center;
+    background: var(--hz8-pilot-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Upptäcktsraden fyller ytan även med färre än fem länkar.
+     Om fler tillkommer finns den horisontella rullningen kvar. */
+  html.hz8-collection #store-main .hz8-xd .hz8-sf-series {
+    grid-auto-columns: minmax(222px, 1fr);
+    gap: var(--collection-gap);
+  }
+  html.hz8-collection #store-main .hz8-xd .hz8-sf-serie {
+    min-height: 116px;
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+  html.hz8-collection #store-main .hz8-xd .hz8-sf-serie:focus-visible {
+    outline: 2px solid var(--hz8-pilot-cream) !important;
+    outline-offset: -5px;
+  }
+  html.hz8-collection #store-main .hz8-xd .hz8-sf-serie__name { font-size: 21px !important; }
+
+  /* Dra ut rullspåret två pixlar åt båda håll. Första och sista kortet
+     linjerar med rubriken utan att klippa fokus eller ändra bildformat. */
+  html.hz8-collection #store-main .hz8-sh-shelves { padding-top: var(--collection-gap); }
+  html.hz8.hz8-collection #store-main .hz8-sh-shelves .hz8-sh-shelf .hz8-prail__list {
+    margin-inline: -2px !important;
+    grid-auto-columns: calc((100% - 3 * var(--collection-gap)) / 4);
+    gap: var(--collection-gap) !important;
+  }
+}
+@media (min-width: 1180px) and (max-width: 1683px) {
+  html.hz8-collection .hz8-pdock { left: calc((var(--collection-side) - 44px) / 2); }
+  html.hz8-collection .hz8-pdock__btn {
+    position: relative;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 15px;
+  }
+  html.hz8-collection .hz8-pdock__btn > span:first-of-type {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  html.hz8-collection .hz8-pdock__btn .hz8-pdock__n {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    margin: 0;
+    pointer-events: none;
+  }
+}
+@media (min-width: 1180px) and (max-width: 1319px) {
+  html.hz8-collection #store-main .hz8-pfam__tab { padding-inline: 8px; }
+  html.hz8-collection #store-main .hz8-ptool__desk .hz8-ptool__btn { padding-inline: 12px; }
+  html.hz8-collection #store-main .hz8-ptool__count { padding-left: 12px; }
+}
+
+/* Den tunna ljusmarkeringen följer mus eller fokus. Inga ändrade
+   tryckytor, inga rörelser för produkterna och ingen fördröjd klicklogik. */
+@media (min-width: 1180px) {
+  html.hz8-collection #store-main .hz8-ptool__desk .hz8-ptool__btn:is(:hover, [aria-expanded="true"]) {
+    border-color: color-mix(in srgb, var(--hz8-olive) 31%, transparent);
+    background: var(--hz8-pilot-cream);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta):focus-visible {
+    outline: 2px solid var(--hz8-pilot-cream) !important;
+    outline-offset: 3px !important;
+  }
+  html.hz8-collection .hz8-ppop--sort, html.hz8-collection .hz8-psheet__panel {
+    border: 1px solid var(--hz8-pilot-edge);
+    box-shadow: inset 0 1px 0 var(--hz8-pilot-cream),
+      0 20px 46px -24px color-mix(in srgb, var(--hz8-ink) 44%, transparent);
+  }
+  html.hz8-collection .hz8-ppop--sort { top: calc(100% + 17px); border-radius: 18px; transform-origin: 88% 0; }
+  html.hz8-collection .hz8-psheet__panel { overflow: hidden; }
+  html.hz8-collection .hz8-psheet--quiz .hz8-psheet__panel { border-radius: 24px; }
+}
+@media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
+  html.hz8-collection :is(.hz8-pfam, #hz8-sh-nav .hz8-sh-nav__list) {
+    position: relative;
+    isolation: isolate;
+  }
+  html.hz8-collection .has-glint::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: var(--glint-w);
+    transform-origin: left center;
+    transform: translateX(var(--glint-x)) scaleX(var(--glint-ratio));
+    background: linear-gradient(165deg, var(--hz8-pilot-cream), var(--hz8-pilot-sand-glass));
+    border-radius: calc(14px / var(--glint-ratio)) / 14px;
+    box-shadow: inset 0 0 0 1px var(--collection-edge), inset 0 1px 0 white;
+    pointer-events: none;
+  }
+  html.hz8-collection .has-glint.is-gliding::before {
+    transition: transform 210ms cubic-bezier(.22, 1, .32, 1);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta, .hz8-ptool__btn, .hz8-pfam__tab, #hz8-sh-nav .hz8-sh-chip),
+  html.hz8-collection .hz8-sh-shelves .hz8-prail__btn {
+    transition: transform 230ms cubic-bezier(.2, 1.24, .38, 1);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta, .hz8-ptool__btn, .hz8-pfam__tab, #hz8-sh-nav .hz8-sh-chip):active,
+  html.hz8-collection .hz8-sh-shelves .hz8-prail__btn:enabled:active {
+    transform: scale(.967);
+    transition-duration: 75ms;
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta) svg {
+    transition: transform 210ms var(--collection-ease);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide__cta, .hz8-sh-cta):is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+  html.hz8-collection .hz8-ptool__desk .hz8-pswitch__track::after {
+    transition: transform 220ms cubic-bezier(.2, 1.18, .3, 1);
+  }
+  html.hz8-collection .hz8-ppop--sort:not([hidden]) {
+    animation: hz8-open-sort 155ms var(--collection-ease);
+  }
+  html.hz8-collection .hz8-psheet .hz8-psheet__panel {
+    transition: transform 230ms var(--collection-ease), opacity 150ms ease-out;
+  }
+  @keyframes hz8-open-sort {
+    from { opacity: .65; transform: translateY(-4px) scale(.978); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (min-width: 1180px) and (prefers-reduced-transparency: reduce) {
+  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide, .hz8-ptool__desk, .hz8-sh > .hz8-sh-nav),
+  html.hz8-collection .hz8-pdock .hz8-pdock__panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--hz8-pilot-paper);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) { background: var(--hz8-olive); }
+}

@@ -1039,10 +1039,11 @@ html.hz8-sh-pilot.hz8-sh-magic-sauce .hz8-sh-more__peek-i {
   }
   /* Vänd en beskärning av det fotograferade brottet. Den lugnare delen
      ligger överst och det större brottet svänger åt höger längst ner. */
+  html.hz8-collection .hz8-cat-hero::before,
   html.hz8 .hz8-sh-hero.hz8-sh-hero--clay::before,
   html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::before,
   html.hz8 .hz8-sh-hero--clay .hz8-sh-hero__scrim::after {
-    content: "";
+    content: var(--hz8-edge-content, "");
     position: absolute;
     top: var(--sh-hh);
     left: var(--sh-clay-front);
