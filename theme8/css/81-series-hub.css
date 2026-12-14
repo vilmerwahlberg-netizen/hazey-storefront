@@ -397,10 +397,8 @@ html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-hero__count { min-height: 1.4em
 /* Dekor vid putskanten (aria-hidden, aldrig klickbar), Hazey-grön och
    underordnad H1: sigillet hänger i putsens kant, inte fritt i fotot. */
 html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--hz8-pilot-green); }
-html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__seal { position: absolute; top: calc(var(--sh-top, 104px) - 8px); left: calc(var(--sh-pi, 500px) + 4px); width: 92px; height: 92px; opacity: .66; }
-html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__seal text { font-family: var(--hz8-font-ui); font-weight: 600; }
 html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__script { position: absolute; bottom: 26px; left: calc(var(--sh-pi, 500px) - 200px); margin: 0; color: var(--hz8-pilot-green); font: italic 400 22px/1.05 "Snell Roundhand", "Segoe Script", "Brush Script MT", "Apple Chancery", cursive !important; opacity: .64; transform: rotate(-8deg); transform-origin: left bottom; }
-@media (max-width: 1279px) { html:is(.hz8-sh-pilot, .hz8-sh-masthead) :is(.hz8-sh-decor__script, .hz8-sh-decor__seal) { display: none; } }
+@media (max-width: 1279px) { html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-decor__script { display: none; } }
 
 /* ---------- Quiz-/hjälpkort: rökt olivglas, kusten anas igenom ---------- */
 html:is(.hz8-sh-pilot, .hz8-sh-masthead) .hz8-sh-guide {

@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   function mountCollectionTabs() {
-    if (!document.documentElement.classList.contains("hz8-collection")) return;
-    var list = document.querySelector(".hz8-ptool .hz8-pfam, #hz8-sh-nav .hz8-sh-nav__list");
+    if (!document.documentElement.matches(".hz8-collection,.hz8-sf")) return;
+    var list = document.querySelector(".hz8-ptool .hz8-pfam, #hz8-sh-nav .hz8-sh-nav__list, .hz8-sf-tabs__list");
     if (!list || list.hasAttribute("data-glass-ready")) return;
     list.setAttribute("data-glass-ready", "");
     var enabled = window.matchMedia("(min-width: 1180px) and (prefers-reduced-motion: no-preference)");
@@ -22,7 +22,7 @@
     }
     function show(event) {
       if (!enabled.matches || event.pointerType === "touch") return;
-      var tab = event.target.closest(".hz8-pfam__tab, .hz8-sh-chip");
+      var tab = event.target.closest(".hz8-pfam__tab, .hz8-sh-chip, .hz8-sf-tab");
       if (!tab || tab === last) return;
       var rect = tab.getBoundingClientRect();
       var x = rect.left - list.getBoundingClientRect().left + list.scrollLeft;

@@ -47,6 +47,9 @@ This file records durable human decisions, not agent opinions. Add an entry only
 - 2026-12-14 | Alla Carts | accepted direction | Use the same format template as Alla Vapes, Alla Buds and Allt Hasch | The previous template felt unrelated to the rest of the catalogue.
 - 2026-12-14 | Butik | rejected | The previous green shop hero belongs to the old theme | Use the current visual language. Navigation and consolidation are a separate decision.
 
+- 2026-12-14 | Catalog templates | accepted | Keep format and series pages visually related while preserving their different product groupings, links and manufacturer disclosures. Keep current product cards and product shots in this pass. | Shoppers need a consistent store and the original assortment.
+- 2026-12-14 | Collection heroes | accepted | Keep the mobile shoreline transition. Use a broken plaster edge on desktop and remove the round coastal stamp. | The mobile transition is the visual reference.
+
 ## Entry format
 
 `YYYY-MM-DD | scope | accepted/rejected | decision | reason`

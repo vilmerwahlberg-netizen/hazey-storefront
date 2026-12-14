@@ -1,0 +1,542 @@
+/* Kust och puts · gemensamt för serier, format och serie × format.
+   En sida får bara de avsnitt som dess egen mall faktiskt bygger. */
+html.hz8[data-hz8-page="category"] {
+  --coast-edge: url("assets/category-vapes-hero-2026-10/category-mobile-plaster-edge-v3.webp");
+  --coast-paper: url("assets/category-vapes-hero-2026-10/category-vapes-plaster-v1.webp");
+  --coast-sprig: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 165 261%22 fill=%22none%22 stroke=%22%23755325%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cdefs%3E%3Cg id=%22leaf%22 stroke-width=%22.92%22%3E%3Cpath d=%22M0 0C-2-9-11-15-9-28l-2 2 3-10-2 1 4-9-2 1 5-9 3-15 3 12 4 9-2-1 5 10-2-1 3 10-2-1C12-17 4-9 0 0Z%22 fill=%22%23946326%22 fill-opacity=%22.08%22/%3E%3Cpath d=%22M0 1Q3-31 0-60M0-5q0-5-5-10M1-12l-8-12M1-20l-7-11M1-28l-6-10M1-36l-4-10M1-8l5-10M1-16l7-12M1-25l6-11M1-33l4-11M1-40l2-8%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Cg id=%22bud%22%3E%3Cuse href=%22%23leaf%22/%3E%3Cuse href=%22%23leaf%22 transform=%22rotate(-33) scale(.8)%22/%3E%3Cuse href=%22%23leaf%22 transform=%22rotate(32) scale(.79)%22/%3E%3Cuse href=%22%23leaf%22 transform=%22rotate(-67) scale(.52)%22/%3E%3Cuse href=%22%23leaf%22 transform=%22rotate(68) scale(.55)%22/%3E%3C/g%3E%3C/defs%3E%3Cpath d=%22M56 263Q93 209 87 134Q86 95 114 56M52 263Q91 209 85 132Q86 95 114 56M86 134Q74 107 49 98M86 152Q99 127 119 121M78 205Q65 174 41 170M74 217Q98 180 119 188%22 stroke-width=%221.3%22/%3E%3Cuse href=%22%23bud%22 transform=%22translate(103 73) rotate(22) scale(1.02)%22/%3E%3Cuse href=%22%23bud%22 transform=%22translate(59 102) rotate(-60) scale(.9)%22/%3E%3Cuse href=%22%23bud%22 transform=%22translate(115 122) rotate(54) scale(.73)%22/%3E%3Cuse href=%22%23bud%22 transform=%22translate(53 173) rotate(-78) scale(.83)%22/%3E%3Cuse href=%22%23bud%22 transform=%22translate(107 187) rotate(104) scale(.84)%22/%3E%3C/svg%3E");
+  --coast-ink: var(--hz8-text-heading, #28331c);
+  --coast-warm: #9c400b;
+  --coast-glint: inset 0 1px 0 #ffffffe0, inset 0 -1px 1px #70400d1f;
+  --coast-rest: 0 2px 3px #5023000a, 0 12px 23px -17px #512e0d70;
+  --coast-spring: cubic-bezier(.18,.84,.24,1.14);
+}
+
+/* Ett andra, liggande brott. En kort remsa av mobilens fotograferade
+   övergång blir gradvis exakt hyllans färg. Ingen ny stor bild. */
+@media (min-width: 1180px) {
+  html.hz8-collection #store-main .hz8-cat-hero:not(.hz8-sf-hero),
+  html.hz8 #store-main .hz8-sh-hero--clay {
+    --sh-clay-depth: clamp(150px, 12.5vw, 198px);
+  }
+  html.hz8-collection #store-main .hz8-cat-hero::before,
+  html.hz8 #store-main .hz8-sh-hero--clay::before,
+  html.hz8 #store-main .hz8-sh-hero--clay .hz8-sh-hero__scrim::before,
+  html.hz8 #store-main .hz8-sh-hero--clay .hz8-sh-hero__scrim::after {
+    mask-image: linear-gradient(180deg, #000 79%, transparent),
+      linear-gradient(90deg, transparent, #000 9%);
+    mask-composite: intersect;
+  }
+  html.hz8 #store-main .hz8-sh-hero--clay .hz8-sh-hero__scrim::after { content: none; }
+  html.hz8 #store-main .hz8-sh-hero--clay .hz8-sh-hero__scrim {
+    filter: drop-shadow(2px 1px 2px #4e291b4a);
+  }
+  html.hz8-collection #store-main .hz8-cat-hero::after,
+  html.hz8 #store-main :is(.hz8-sh-hero--clay, .hz8-sf-hero)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -12px calc(var(--sh-clay-edge, var(--sf-break)) - 55px);
+    mask-image: linear-gradient(90deg, transparent, #000 84px);
+    z-index: 1;
+    height: clamp(52px, 3.8vw, 72px);
+    pointer-events: none;
+    background:
+      linear-gradient(to top, var(--hz8-pilot-shop) 20%, transparent 57%),
+      var(--coast-edge) center bottom / 100% 100% no-repeat;
+  }
+  /* Den kompakta formatkombinationen får samma brott utan att dess
+     rubrik, filterrad eller bildhöjd behöver flyttas. */
+  html.hz8.hz8-sf #store-main .hz8-sf-hero {
+    --sf-break: calc(var(--hz8-frame-side) + min(754px, 58vw));
+  }
+  html.hz8.hz8-sf #store-main .hz8-sf-hero .hz8-cat-hero__art {
+    left: calc(var(--sf-break) - 155px);
+    mask: none;
+  }
+  html.hz8.hz8-sf #store-main .hz8-sf-hero__paper {
+    right: calc(100% - var(--sf-break) + 32px);
+    background: linear-gradient(to top,var(--hz8-pilot-shop), transparent 56px),var(--hz8-pilot-hero-paper);
+  }
+  html.hz8.hz8-sf #store-main .hz8-sf-hero__paper::after {
+    right: 0;
+    mask-image: linear-gradient(to top,transparent,#000 52px);
+    opacity: .48;
+  }
+  html.hz8.hz8-sf #store-main .hz8-sf-hero__paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(100% + 128px);
+    width: 590px;
+    height: 182px;
+    transform-origin: 0 0;
+    transform: rotate(90deg);
+    background: var(--coast-edge) center / 100% 100% no-repeat;
+    filter: drop-shadow(-1px -2px 2px #60341045);
+    mask-image: linear-gradient(#000 73%, transparent);
+  }
+  html.hz8-collection #store-main :is(.hz8-pguide,.hz8-sh-guide) {
+    border-color: #fff3d280;
+    box-shadow: inset 0 1px 0 #fffffc66, inset 0 -1px 1px #301d1040, 0 8px 20px -9px #25180777;
+  }
+  html.hz8 #store-main :is(.hz8-ptool__desk,.hz8-sh > .hz8-sh-nav,.hz8-sf-tabs) {
+    border-color: #fff8ebd9;
+    box-shadow: var(--coast-glint), 0 1px 3px #57340014, 0 9px 23px -13px #82471366;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html.hz8 #store-main :is(.hz8-ptool__desk,.hz8-sh > .hz8-sh-nav,.hz8-sf-tabs) {
+      background: linear-gradient(165deg, #fffdf6de, #fff7e7a8 50%, #fff8ebb5);
+      -webkit-backdrop-filter: blur(16px) saturate(1.25);
+      backdrop-filter: blur(16px) saturate(1.25);
+    }
+    html.hz8-collection #store-main :is(.hz8-pguide,.hz8-sh-guide) {
+      background: linear-gradient(135deg,#3b4228dd,#343621b8 65%,#402f19bd);
+      -webkit-backdrop-filter: blur(14px) saturate(1.22);
+      backdrop-filter: blur(14px) saturate(1.22);
+    }
+  }
+}
+
+/* Utforska. Samma destination, antal och tangentbordsstöd i båda
+   mallarna. Skuggan ryms i den horisontella rullningsytan. */
+html.hz8 .hz8-xd .hz8-sf-series {
+  padding: 6px 3px 19px;
+  margin: -6px -3px -19px;
+}
+@media (min-width: 768px) {
+  html.hz8 #store-main .hz8-xd .hz8-sf-series { grid-auto-columns: minmax(222px, 1fr); gap: clamp(14px,1.42vw,24px); }
+}
+html.hz8 .hz8-xd .hz8-sf-series li { min-width: 0; container-type: inline-size; }
+html.hz8 #store-main .hz8-xd .hz8-sf-serie.has-art {
+  isolation: isolate;
+  align-items: flex-end;
+  min-height: clamp(130px, 10.1vw, 154px);
+  border: 0;
+  border-radius: 17px;
+  padding: 20px 21px;
+  background-color: var(--hz8-olive);
+  box-shadow: inset 0 1px 0 #ffffff66, var(--coast-rest);
+  text-decoration: none !important;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie.has-art::before {
+  background: linear-gradient(0deg,#121b14b8,transparent 90%), linear-gradient(90deg,#151d18a8,transparent 83%);
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie__text {
+  max-width: calc(100% - 48px);
+  min-width: 0;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie__name {
+  font: 500 clamp(20px,7.5cqi,29px)/1.07 var(--hz8-font-display) !important;
+  color: #fffaf0 !important;
+  text-shadow: 0 1px 4px #251a1066;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie__count {
+  color: #fffaf0;
+  font: 550 13px/1.28 var(--hz8-font-ui) !important;
+  text-shadow: 0 1px 3px #20180666;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie > .hz8-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  right: 16px;
+  bottom: 17px;
+  color: white;
+  padding: 9px;
+  border-radius: 50%;
+  border: 1px solid #fff9e885;
+  background: linear-gradient(155deg,#ffdfb547, #201e186b), #70452344;
+  box-shadow: inset 0 1px 0 #fffae15c, 0 2px 6px #21160b33;
+  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  backdrop-filter: blur(8px) saturate(1.25);
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie.has-art .hz8-sf-serie__media {
+  inset: 0;
+  display: block;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: auto;
+  z-index: -1;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie__media img {
+  display: block;
+  object-fit: cover;
+  padding: 0;
+  border-radius: 0;
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art .hz8-sf-serie__media { left: 32%; }
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__media img { object-position: 76% center; }
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art {
+  --coast-cut: 52%;
+  align-items: center;
+  background: var(--hz8-pilot-hero-paper);
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art::before {
+  right: calc(100% - var(--coast-cut));
+  opacity: 1;
+  background: linear-gradient(125deg,#fff3db91,#ffe6bc58), var(--coast-paper) 20% 40% / 460px;
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--coast-cut) + 72px);
+  top: 0;
+  width: 218px;
+  height: 108px;
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+  background: var(--coast-edge) center / 100% 100% no-repeat;
+  mask-image: linear-gradient(#000 74%, transparent);
+  filter: drop-shadow(1px -2px 2px #65331054);
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__text {
+  max-width: calc(var(--coast-cut) - 46px);
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__name,
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__count {
+  text-shadow: none;
+  color: var(--coast-ink) !important;
+}
+html.hz8 #store-main .hz8-xd--format .hz8-sf-serie > .hz8-icon {
+  inset: calc(50% - 11px) auto auto calc(var(--coast-cut) - 33px);
+  width: 22px;
+  height: 22px;
+  color: var(--coast-warm);
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.hz8 #store-main .hz8-xd .hz8-sf-serie:focus-visible {
+  outline: 3px solid var(--coast-warm) !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 6px white;
+}
+@container (max-width: 335px) {
+  html.hz8 #store-main .hz8-xd .hz8-sf-serie.has-art { padding: 16px; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art { --coast-cut: 60%; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__name { font-size: 20px !important; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__text { max-width: calc(var(--coast-cut) - 41px); }
+}
+@container (max-width: 276px) {
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie.has-art { --coast-cut: 65%; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__name { font-size: 18px !important; }
+  html.hz8 #store-main .hz8-xd .hz8-sf-serie > .hz8-icon { right: 12px; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie > .hz8-icon { right: auto; }
+}
+@container (max-width: 211px) {
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie > .hz8-icon { display: none; }
+  html.hz8 #store-main .hz8-xd--format .hz8-sf-serie__text { max-width: 65%; }
+}
+@media (max-width: 767px) {
+  html.hz8 #store-main .hz8-xd .hz8-sf-serie.has-art { min-height: 120px; }
+}
+
+/* Om kategorin. Hela inledningen och alla underrubriker är synliga,
+   även med långa migrerade texter. Kundservice står kvar under artikeln. */
+html.hz8.hz8-seo #store-main article.category-description .readmore.hz8-book {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 8px !important;
+  padding: clamp(24px, 2.45vw, 40px) !important;
+  border-radius: 22px;
+  border: 1px solid #fff9f1;
+  background: linear-gradient(118deg, #fff5e3b8, #fff8ecc7 45%, #f9eddad9), var(--coast-paper) 50% 62% / 650px !important;
+  box-shadow: var(--coast-glint), var(--coast-rest);
+}
+html.hz8.hz8-seo #store-main .hz8-book .readmore__content {
+  mask: none;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+html.hz8 #store-main .hz8-book .editor-content {
+  --book-gap: clamp(22px, 2.4vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  gap: var(--book-gap);
+  width: 100%;
+  max-width: none;
+  color: #464536;
+  font: 400 15px/1.53 var(--hz8-font-ui) !important;
+  overflow-wrap: anywhere;
+}
+html.hz8 #store-main .hz8-book__intro {
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  min-width: 0;
+  padding-right: clamp(82px, 9.5vw, 149px);
+}
+html.hz8 #store-main .hz8-book__intro::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: -27px;
+  right: -14px;
+  z-index: -1;
+  width: clamp(92px, 10.5vw, 162px);
+  height: min(111%, 238px);
+  background: var(--coast-sprig) no-repeat center bottom / contain;
+  opacity: .63;
+}
+html.hz8 #store-main .hz8-book .hz8-cat-about-head {
+  width: auto;
+  margin: 0 0 14px;
+}
+html.hz8 #store-main .hz8-book .hz8-kicker {
+  color: var(--coast-warm) !important;
+  margin: 0;
+}
+html.hz8 #store-main .hz8-book .editor-content .hz8-book__title {
+  display: block;
+  margin: 0 0 14px !important;
+  max-width: 27ch;
+  font: 500 clamp(26px,2.1vw,36px)/1.07 var(--hz8-font-display) !important;
+  text-wrap: balance;
+  letter-spacing: -.024em;
+  color: var(--coast-ink) !important;
+}
+html.hz8 #store-main .hz8-book .editor-content :is(.hz8-book__title,summary > :is(h2,h3,h4,h5,h6)) :is(strong,em) {
+  font: inherit !important;
+  color: inherit;
+}
+html.hz8 #store-main .hz8-book .editor-content .hz8-book__sub {
+  display: block;
+  margin: 0 0 6px !important;
+  color: var(--coast-ink);
+  font: 600 16px/1.26 var(--hz8-font-display) !important;
+}
+html.hz8 #store-main .hz8-book .editor-content .hz8-pabout__title {
+  margin: 0 !important;
+  color: var(--coast-warm) !important;
+  font: 650 11px/1.3 var(--hz8-font-ui) !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+}
+html.hz8 #store-main .hz8-book .hz8-book__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  margin: 13px 0 -7px;
+  padding: 0;
+  color: var(--coast-warm);
+  font: 650 14px/1.3 var(--hz8-font-ui);
+  min-height: 44px;
+  border: 0;
+  cursor: pointer;
+}
+.hz8-book__toggle::after { content: "↓"; font-size: 19px; line-height: 1; }
+.hz8-book__toggle[aria-expanded="true"]::after { content: "↑"; }
+.hz8-book__list {
+  min-width: 0;
+  border-left: 1px solid #81501940;
+  padding-left: var(--book-gap);
+}
+.hz8-book__list details + details { border-top: 1px solid #81501936; }
+.hz8-book__list summary {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 14px 2px 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.hz8-book__list summary::-webkit-details-marker { display:none; }
+.hz8-book__list summary::after {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  color: var(--coast-ink);
+}
+.hz8-book__list [open] summary::after { background-size: 100% 2px, 2px 0; }
+html.hz8 #store-main .hz8-book .editor-content summary > * {
+  margin: 0 !important;
+  padding: 0;
+  font: 550 clamp(18px, 1.42vw, 23px)/1.2 var(--hz8-font-display) !important;
+  color: var(--coast-ink) !important;
+}
+.hz8-book__body { padding: 0 22px 18px 0; }
+.hz8-book__body img { max-width: 100%; height: auto; }
+.hz8-book :is(summary,button,a):focus-visible {
+  outline: 2px solid var(--coast-warm) !important;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+@media (max-width: 959px) {
+  html.hz8.hz8-seo #store-main article.category-description .readmore.hz8-book { padding: 22px !important; }
+  html.hz8 #store-main .hz8-book .editor-content { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  html.hz8 #store-main .hz8-book__intro { padding-right: 0; }
+  html.hz8 #store-main .hz8-book__intro::after { height: 70px; bottom: -13px; opacity: .38; }
+  .hz8-book__list { padding: 0; border-left: 0; border-top: 1px solid #81501952; }
+}
+
+/* Kundservice. Placera bussens horisont under glaskortets mittlinje.
+   Bilden är dekorativ och hämtas först när den närmar sig skärmen. */
+html.hz8[data-hz8-page="category"] #store-main .hz8-cat-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(396px,32vw,475px);
+  box-sizing: border-box;
+  align-items: center;
+  padding: clamp(24px,2.3vw,40px);
+  isolation: isolate;
+  margin: 42px 0 48px;
+  border-radius: 22px;
+  background: #d3b492;
+  box-shadow: var(--coast-rest);
+}
+html.hz8[data-hz8-page="category"] #store-main .hz8-cat-guide__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: none;
+}
+.hz8-cat-guide__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 68%;
+}
+html.hz8 #store-main .hz8-cat-guide__copy {
+  width: min(46%, 516px);
+  box-sizing: border-box;
+  min-width: min(100%, 400px);
+  padding: clamp(25px,2.2vw,36px);
+  gap: 12px;
+  color: var(--coast-ink);
+  background: #fff1db;
+  border: 1px solid #fffcf4cb;
+  border-radius: 24px;
+  box-shadow: var(--coast-glint), inset 0 0 20px #fff3d861, 0 10px 24px #35200d30;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.hz8 #store-main .hz8-cat-guide__copy {
+    background: linear-gradient(142deg, #fff7e6ed, #ffedd2c9 62%, #ffe1bdb8);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    backdrop-filter: blur(18px) saturate(1.35);
+  }
+}
+html.hz8 #store-main .hz8-cat-guide__copy :is(.hz8-kicker,h2,p) { color: var(--coast-ink) !important; }
+html.hz8 #store-main .hz8-cat-guide__copy h2 {
+  font: 500 clamp(32px,2.65vw,44px)/1.02 var(--hz8-font-display) !important;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+}
+html.hz8 #store-main .hz8-cat-guide__copy p { font: 450 15px/1.48 var(--hz8-font-ui) !important; }
+html.hz8 #store-main .hz8-cat-guide__actions { gap: 12px; margin-top: 6px; }
+html.hz8 #store-main .hz8-cat-guide .hz8-btn {
+  min-height: 46px;
+  padding: 0 24px;
+  font-size: 14px !important;
+  border-radius: 40px;
+  box-shadow: var(--coast-glint), 0 3px 6px #50230016;
+}
+html.hz8 #store-main .hz8-cat-guide .hz8-btn--light {
+  background: #fff8e861;
+  color: var(--coast-ink) !important;
+  border: 1px solid currentColor;
+}
+html.hz8 #store-main .hz8-cat-guide .hz8-btn--primary {
+  background: linear-gradient(168deg, #b44d0d, #9c3f06);
+  color: white !important;
+}
+@media (max-width: 880px) {
+  html.hz8[data-hz8-page="category"] #store-main .hz8-cat-guide { padding: clamp(225px,46vw,300px) 14px 14px; }
+  html.hz8 #store-main .hz8-cat-guide__copy { width: 100%; padding: 22px; border-radius: 18px; }
+  html.hz8 #store-main .hz8-cat-guide__copy h2 { font-size: 31px !important; }
+  html.hz8 #store-main .hz8-cat-guide__copy p { font-size: 14px !important; }
+  html.hz8 #store-main .hz8-cat-guide__art {
+    bottom: auto;
+    height: clamp(310px,55vw,395px);
+    mask-image: linear-gradient(#000 80%,transparent);
+  }
+  .hz8-cat-guide__art img { object-position: 88% 89%; }
+  html.hz8 #store-main .hz8-cat-guide .hz8-btn { padding: 0 14px; flex: 1 1 auto; }
+}
+@media (max-width: 370px) {
+  html.hz8 #store-main .hz8-cat-guide__copy { padding: 18px; }
+  html.hz8 #store-main .hz8-cat-guide .hz8-btn { width: 100%; }
+}
+
+/* Behåll den ursprungliga knappen och dess aria-expanded även på
+   tillverkarraden. Det är bara ytan och rörelsen som ändras. */
+html.hz8[data-hz8-page="category"] #store-main .hz8-sh-more {
+  background: linear-gradient(153deg,#fffaf2d9,#f8ead799);
+  border: 1px solid #fff9f0e0;
+  box-shadow: var(--coast-glint), var(--coast-rest);
+  border-radius: 17px;
+}
+html.hz8[data-hz8-page="category"] .hz8-sh-more__chev {
+  background: #fffcf4ad;
+  color: var(--coast-ink);
+  border: 1px solid #462d1026;
+  border-radius: 50%;
+}
+html.hz8[data-hz8-page="category"] .hz8-sh-more.is-open .hz8-sh-more__chev {
+  color: #fffaf0;
+  background: var(--hz8-olive);
+}
+
+/* Återkoppling vid hand, mus och tangentbord. Bara där materialet
+   behöver reagera. Ingen loop, scrollavläsning eller filteranimation. */
+@media (prefers-reduced-motion: no-preference) {
+  html.hz8 #store-main :is(.hz8-xd .hz8-sf-serie.has-art, .hz8-cat-guide .hz8-btn) {
+    transition: transform .3s var(--coast-spring), box-shadow .22s ease;
+  }
+  .hz8-xd .hz8-sf-serie__media img { transition: transform .48s cubic-bezier(.22,.75,.22,1); }
+  .hz8-xd .hz8-sf-serie > .hz8-icon, .hz8-book__toggle::after {
+    transition: transform .29s var(--coast-spring);
+  }
+  .hz8-book__list summary::after { transition: background-size .2s ease, transform .33s var(--coast-spring); }
+  .hz8-book__list details[open] summary::after { transform: rotate(180deg); }
+  .hz8-book__list details[open] .hz8-book__body { animation: hz8-coast-unfold .23s ease-out; }
+  html.hz8[data-hz8-page="category"] .hz8-sh-more.is-open .hz8-sh-more__region {
+    animation: hz8-coast-unfold .27s ease-out;
+  }
+  html.hz8[data-hz8-page="category"] .hz8-sh-more__chev {
+    transition: color .2s, background-color .2s, transform .26s var(--coast-spring);
+  }
+  html.hz8[data-hz8-page="category"] .hz8-sh-more__btn:active .hz8-sh-more__chev {
+    transform: scale(.88);
+  }
+  html.hz8-sf #store-main .hz8-sf-tab { transition: transform .24s var(--coast-spring); }
+  html.hz8-sf #store-main .hz8-sf-tab:active { transform: scale(.955); }
+  @keyframes hz8-coast-unfold { from { opacity: 0; transform: translateY(-4px); } }
+  @media (hover: hover) and (pointer: fine) {
+    html.hz8 #store-main :is(.hz8-xd .hz8-sf-serie.has-art, .hz8-cat-guide .hz8-btn):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--coast-glint), 0 10px 18px -8px #50230054;
+    }
+    .hz8-xd .hz8-sf-serie:hover .hz8-sf-serie__media img { transform: scale(1.045); }
+    .hz8-xd .hz8-sf-serie:hover > .hz8-icon { transform: translateX(4px); }
+    .hz8-book__toggle:hover::after { transform: translateY(3px); }
+  }
+  html.hz8 #store-main :is(.hz8-xd .hz8-sf-serie.has-art, .hz8-cat-guide .hz8-btn):active {
+    transform: scale(.977);
+    transition-duration: 85ms;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html.hz8 #store-main :is(.hz8-ptool__desk,.hz8-sh > .hz8-sh-nav,.hz8-sf-tabs,.hz8-cat-guide__copy) {
+    background: var(--hz8-pilot-cream);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html.hz8 #store-main :is(.hz8-pguide,.hz8-sh-guide) { background: var(--hz8-olive); }
+  html.hz8 #store-main .hz8-book__intro::after { visibility: hidden; }
+}

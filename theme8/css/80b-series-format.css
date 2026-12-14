@@ -65,7 +65,7 @@ html.hz8-sf[data-hz8-page="category"] .hz8-sf-hero__paper::after {
   -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
   mask-image: linear-gradient(90deg, #000 60%, transparent);
 }
-html.hz8-sf[data-hz8-page="category"] :is(.designer-breadcrumbs, article.category-description h1, .hz8-sf-eyebrow, .hz8-sf-lead, .hz8-sf-count, .hz8-sf-seal) { position: relative; z-index: 1; }
+html.hz8-sf[data-hz8-page="category"] :is(.designer-breadcrumbs, article.category-description h1, .hz8-sf-eyebrow, .hz8-sf-lead, .hz8-sf-count) { position: relative; z-index: 1; }
 html.hz8-sf[data-hz8-page="category"] .designer-breadcrumbs { grid-row: 1; padding-top: calc(var(--hz8-top-clear) - 2px) !important; }
 html.hz8-sf[data-hz8-page="category"] .designer-breadcrumbs :is(a, li, span) { color: color-mix(in srgb, var(--hz8-pilot-green) 80%, transparent) !important; font-size: 13px !important; }
 html.hz8-sf[data-hz8-page="category"] .designer-breadcrumbs li.is-active :is(a, span) { color: var(--hz8-pilot-green) !important; font-weight: 600 !important; }
@@ -104,21 +104,6 @@ html.hz8-sf .hz8-sf-count {
   color: color-mix(in srgb, var(--hz8-pilot-green) 80%, transparent);
   font: 400 15px/1.4 var(--hz8-font-ui) !important;
 }
-/* Emblem vid papperskanten (dekor, samma linjespråk som Alla Vapes). */
-html.hz8-sf .hz8-sf-seal {
-  grid-row: 1 / 6;
-  align-self: center;
-  justify-self: start;
-  width: 104px;
-  height: 104px;
-  margin: calc(var(--hz8-top-clear) - 60px) 0 0 min(46%, 640px);
-  color: var(--hz8-pilot-green);
-  opacity: .72;
-  pointer-events: none;
-}
-html.hz8-sf .hz8-sf-seal svg { display: block; width: 100%; height: 100%; }
-html.hz8-sf .hz8-sf-seal text { font-family: var(--hz8-font-ui); font-weight: 600; }
-@media (max-width: 1279px) { html.hz8-sf .hz8-sf-seal { display: none; } }
 
 /* ---------- 6: kontextflikar ---------- */
 html.hz8-sf .hz8-sf-tabs {
@@ -873,11 +858,6 @@ html.hz8-sf .hz8-sf-more__link .hz8-icon { color: var(--hz8-sf-more-arrow); }
   box-shadow: 0 12px 25px -18px rgba(29, 25, 16, .8);
   transition: transform .18s var(--hz8-ease), box-shadow .18s var(--hz8-ease);
 }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie[data-hz8-series-art="magic-sauce"] { background-image: url("assets/series-format-r3/series-magic-sauce-vapes-r3.webp"); }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie[data-hz8-series-art="thcba"] { background-image: url("assets/series-format-r3/series-thcba-vapes-r3.webp"); }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie[data-hz8-series-art="core"] { background-image: url("assets/series-format-r3/series-core-vapes-r3.webp"); }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie[data-hz8-series-art="nano11"] { background-image: url("assets/series-format-r3/series-nano11-r3.webp"); }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie[data-hz8-series-art="thcv"] { background-image: url("assets/series-format-r3/series-thcv-vapes-r3.webp"); }
 /* Toning: mörkast bakom texten, nästan genomskinlig vid högerkanten. */
 :is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie.has-art::before {
   content: "";
@@ -886,7 +866,6 @@ html.hz8-sf .hz8-sf-more__link .hz8-icon { color: var(--hz8-sf-more-arrow); }
   background: linear-gradient(90deg, rgba(15, 24, 19, .81) 0%, rgba(19, 27, 20, .54) 46%, rgba(14, 20, 14, .05) 84%);
   transition: opacity .18s var(--hz8-ease);
 }
-:is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie.has-art .hz8-sf-serie__media { display: none; }
 :is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie.has-art .hz8-sf-serie__text { max-width: 78%; gap: 4px; }
 :is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie.has-art .hz8-sf-serie__name { font-size: 18px !important; line-height: 1.08 !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .32); }
 :is(html.hz8-sf, html .hz8-xd) .hz8-sf-serie.has-art .hz8-sf-serie__count { color: rgba(255, 250, 240, .84); font: 600 12.25px/1.2 var(--hz8-font-ui) !important; }

@@ -1106,7 +1106,7 @@
     band.className = "hz8-band hz8-cat-guide";
     band.setAttribute("data-hz8-cat", "guide");
     band.setAttribute("aria-labelledby", "hz8-cat-guide-title");
-    band.innerHTML = '<div class="hz8-cat-guide__art" aria-hidden="true"></div>' +
+    band.innerHTML = '<div class="hz8-cat-guide__art" aria-hidden="true"><img src="' + HZ8.esc((window.HZ8_ASSET_BASE || "") + "hero-2026-12-desktop-1920.webp") + '" loading="lazy" decoding="async" fetchpriority="low" width="1920" height="1080" alt=""></div>' +
       '<div class="hz8-cat-guide__copy"><span class="hz8-kicker">Kundservice</span>' +
       '<h2 id="hz8-cat-guide-title">Frågor om leverans, betalning eller våra produkter?</h2>' +
       "<p>Vi har samlat svaren på det kunder oftast undrar. Hittar du inte det du söker hjälper kundservice dig gärna.</p>" +
@@ -1132,6 +1132,82 @@
      disclosure: hopfälld visas början av texten med mjuk toning, knappen
      växlar "Visa mer"/"Visa mindre" (aria-expanded). Utan riktig text döljs
      hela blocket. */
+  /* Flytta originalnoder, inte textkopior. En del importer har rubriker,
+     andra har en titel i strong och avsnitt i em. Okända strukturer
+     använder den vanliga Visa mer-knappen. */
+  function sectionGuide(root, content) {
+    var editor = content.querySelector(".editor-content");
+    var box = content.closest(".readmore");
+    var label = root.querySelector(".hz8-cat-about-head");
+    if (!editor || !box || !label || editor.querySelector(".hz8-book__intro")) return false;
+    var nodes = Array.from(editor.childNodes);
+    var first = nodes.find(function (n) { return n.textContent.trim(); });
+    if (!first || first.nodeType !== 1 || !first.matches("h2,h3,strong")) return false;
+    var headings = nodes.filter(function (n) {
+      return n !== first && n.nodeType === 1 && n.matches("h2,h3,h4,h5,h6,em") &&
+        n.textContent.trim() && !n.querySelector("a,button,input");
+    });
+    if (headings.length < 2) return false;
+    // Vid importer utan fristående ingress hör första stycket hemma
+    // till vänster, under sin egen underrubrik.
+    var introHeading = nodes.slice(nodes.indexOf(first) + 1, nodes.indexOf(headings[0]))
+      .some(function (n) { return n.textContent.trim(); }) ? null : headings.shift();
+    var parts = headings.map(function (h, i) {
+      return nodes.slice(nodes.indexOf(h) + 1, i + 1 < headings.length ? nodes.indexOf(headings[i + 1]) : nodes.length);
+    });
+    if (parts.some(function (part) { return !part.some(function (n) { return n.textContent.trim(); }); })) return false;
+
+    box.classList.add("hz8-book");
+    var intro = node("div", "hz8-book__intro");
+    var list = node("div", "hz8-book__list");
+    list.id = "hz8-book-sections";
+    var expand = node("button", "hz8-book__toggle");
+    expand.type = "button";
+    expand.setAttribute("aria-controls", list.id);
+    intro.appendChild(label);
+    nodes.slice(0, nodes.indexOf(headings[0])).forEach(function (n) { intro.appendChild(n); });
+    first.classList.add("hz8-book__title");
+    if (introHeading) introHeading.classList.add("hz8-book__sub");
+    intro.appendChild(expand);
+    var rows = headings.map(function (heading, i) {
+      var details = document.createElement("details");
+      var summary = document.createElement("summary");
+      var body = node("div", "hz8-book__body");
+      summary.appendChild(heading);
+      parts[i].forEach(function (n) {
+        // Spara bild, bildtext och originaltext, men visa inte WordPress
+        // koder [caption ...][/caption] för kunden.
+        if (n.nodeType === 3 && /\[\/?caption\b/.test(n.data)) {
+          n.data.split(/(\[\/?caption\b[^\]]*\])/g).forEach(function (part, j) {
+            if (!(j % 2)) { body.append(part); return; }
+            var marker = document.createElement("span");
+            marker.hidden = true;
+            marker.textContent = part;
+            body.appendChild(marker);
+          });
+          n.remove();
+        } else body.appendChild(n);
+      });
+      details.append(summary, body);
+      details.addEventListener("toggle", update);
+      list.appendChild(details);
+      return details;
+    });
+    function update() {
+      var all = rows.every(function (d) { return d.open; });
+      expand.textContent = all ? "Fäll ihop alla" : "Läs hela texten";
+      expand.setAttribute("aria-expanded", String(all));
+    }
+    expand.addEventListener("click", function () {
+      var open = !rows.every(function (d) { return d.open; });
+      rows.forEach(function (d) { d.open = open; });
+      update();
+    });
+    editor.append(intro, list);
+    update();
+    return true;
+  }
+
   var SEO_MIN_CHARS = 120;
   function buildSeoText(root) {
     var box = root.querySelector("article.category-description .nh-cat-box, article.category-description .readmore");
@@ -1140,6 +1216,12 @@
     var text = content ? content.textContent.replace(/\s+/g, " ").trim() : "";
     if (!box || text.length < SEO_MIN_CHARS) { html.classList.add("hz8-seo-empty"); return null; }
     html.classList.add("hz8-seo");
+    if (sectionGuide(root, content)) {
+      return { sync: function () {
+        var next = root.querySelector("article.category-description .readmore__content");
+        if (next && next !== content) { content = next; sectionGuide(root, next); }
+      } };
+    }
     if (!content.id) content.id = "hz8-cat-seo-text";
     var open = false;
     var btn = node("button", "hz8-seo-toggle");
@@ -1561,10 +1643,6 @@
     var d = node("div", "hz8-pdecor");
     d.setAttribute("aria-hidden", "true");
     d.innerHTML =
-      '<svg class="hz8-pdecor__seal" viewBox="0 0 120 120" focusable="false"><defs><path id="hz8-pdecor-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>' +
-        '<circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>' +
-        '<text font-size="9.2" letter-spacing="2.6" fill="currentColor"><textPath href="#hz8-pdecor-ring" startOffset="2%">KUSTJOURNALEN · HAZEY.SE · KUSTJOURNALEN ·</textPath></text>' +
-        '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 80c4-20 14-36 30-44-2 18-12 34-30 44z"/><path d="M46 80l22-34M55 66l-6-4M61 57l-7-3M65 50l-6-1"/></g></svg>' +
       '<svg class="hz8-pdecor__marks" viewBox="0 0 80 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M10 6v8M6 10h8M8 8l4 4M12 8l-4 4"/><path d="M60 22a8 8 0 0 1 16 0M68 10v4M58 15l3 2M78 15l-3 2"/><path d="M28 30c8-3 16-3 24 0"/></g></svg>' +
       '<p class="hz8-pdecor__script">Good Products<br>Higher Horizons</p>';
     root.appendChild(d);
@@ -1947,11 +2025,19 @@
        produkter i sidans underlag avgörs av datan (seriesMemberRoutes),
        inte av att headern råkar ha en serie x format-länk. Legacy
        (THCV/HHCPM/THCNM) är aldrig kandidater. */
+    if (cartShelf(ctx)) {
+      var carts = HZ8.catalog.build().series.filter(function (s) { return !!s.routes.carts; });
+      if (!carts.some(function (s) { return s.name === "CBD"; })) {
+        carts.push({ name: "CBD", routes: { carts: "/sv/categories/cbd" } });
+      }
+      return carts;
+    }
     if (isGramBroad(ctx)) return HZ8.catalog.build().series.filter(function (s) { return HZ8.catalog.discoverable(s) && (s.hub || Object.keys(s.routes).length); });
     var keys = pilotSources(ctx).map(function (s) { return s.key; });
     return HZ8.catalog.build().series.filter(function (s) { return keys.some(function (k) { return !!s.routes[k]; }); });
   }
   /* Bred sida i gram (Buds, Hasch): där vikt är kundens storleksmått. */
+  function cartShelf(ctx) { return isBroad(ctx) && ctx.format && ctx.format.key === "carts"; }
   function isGramBroad(ctx) { return isBroad(ctx) && !isPortal(ctx) && !!ctx.format && PORTAL_UNIT[ctx.format.key] === "g"; }
   /* TASK 17B: seriens verifierade medlemmar = produkterna på seriens egen
      hubb och alla dess serie x format-routes (Nyehandels kategorimedlemskap
@@ -2740,7 +2826,7 @@
         step: portal && window.matchMedia("(max-width: 767px)").matches ? 24 : 48,
         clearLabel: "Rensa alla filter",
         onClearAll: function () { clearAll(); },
-        seriesList: portal || isGramBroad(ctx) ? pilotSeriesList(ctx).filter(shown) : null,
+        seriesList: portal || cartShelf(ctx) || isGramBroad(ctx) ? pilotSeriesList(ctx).filter(shown) : null,
         memberRoutes: portal ? function (s) { return Object.keys(s.routes).map(function (k) { return s.routes[k]; }).filter(function (r, i, a) { return a.indexOf(r) === i; }); } : isGramBroad(ctx) ? function (s) { return seriesMemberRoutes(s, ctx); } : null,
         lazyCounts: portal,
         moreUi: portal ? portalMore : null,
@@ -3283,7 +3369,7 @@
   var SF_LOW = 3;           // 1-3 produkter = lågantalsläge (kontextpanel)
   /* R3: godkända seriebilder (assets/series-format-r3/) -- ren bildnyckel
      per verifierat serienamn. Serier utan post behåller produktbilden. */
-  var SF_SERIES_ART = { "Magic Sauce": "magic-sauce", "THCbA": "thcba", "Core": "core", "Nano-11": "nano11", "THCV": "thcv" };
+  var SF_SERIES_ART = { "Magic Sauce": "magic-sauce", "THCbA": "thcba", "Core": "core", "D10": "d10", "Nano-11": "nano11", "THCV": "thcv" };
   function sfTitle(ctx) { return ctx.series.name + " " + ctx.format.label; }
   function sfFormats(ctx) {
     return HZ8.catalog.build().formats.filter(function (f) { return !f.seriesless && ctx.series.routes[f.key]; });
@@ -3328,6 +3414,22 @@
      ingen modul. Okänt svar (nätfel) = länken står kvar utan antal.
      items: [{ name, href, art }]; all: { href, label } | null.
      ====================================================================== */
+  // Dekorativa kustfoton, aldrig produktdata. Samma befintliga bilder
+  // som tidigare seriekort och guider. Under vikningen räcker lazy.
+  var XD_SCENES = {
+    "magic-sauce": "series-format-r3/series-magic-sauce-vapes-r3.webp",
+    thcba: "series-format-r3/series-thcba-vapes-r3.webp",
+    core: "series-format-r3/series-core-vapes-r3.webp",
+    nano11: "series-format-r3/series-nano11-r3.webp",
+    thcv: "series-format-r3/series-thcv-vapes-r3.webp",
+    d10: "series-format-r3/series-thcab-vapes-r3.webp",
+    hasch: "knowledge-hhc/coast-slope-932.webp",
+    coast: "home-guides-2026-12/guide-coast-860.webp"
+  };
+  var XD_FORMAT_SCENE = {
+    vapes: "magic-sauce", buds: "thcv", hasch: "hasch",
+    prerolls: "core", refill: "nano11", batterier: "thcba"
+  };
   function xdModule(o) {
     var id = "hz8-xd-" + o.axis + "-title";
     var sec = node("section", (o.cls ? o.cls + " " : "") + "hz8-sf-others hz8-xd");
@@ -3349,7 +3451,17 @@
     var jobs = o.items.map(function (it) {
       var li = node("li");
       var a = sfLink(it.href, "hz8-sf-serie" + (it.art ? " has-art" : ""), '<span class="hz8-sf-serie__media" aria-hidden="true"></span><span class="hz8-sf-serie__text"><span class="hz8-sf-serie__name">' + HZ8.esc(it.name) + '</span><span class="hz8-sf-serie__count"></span></span>' + ARROW, false);
-      if (it.art) a.setAttribute("data-hz8-series-art", it.art);
+      if (it.art) {
+        var scene = o.axis === "format" ? XD_FORMAT_SCENE[it.art] : it.art;
+        var picture = document.createElement("img");
+        picture.alt = "";
+        picture.loading = "lazy";
+        picture.decoding = "async";
+        picture.fetchPriority = "low";
+        picture.src = (window.HZ8_ASSET_BASE || "") + (XD_SCENES[scene] || XD_SCENES.coast);
+        a.setAttribute("data-hz8-series-art", it.art);
+        a.querySelector(".hz8-sf-serie__media").appendChild(picture);
+      }
       li.appendChild(a);
       ul.appendChild(li);
       return HZ8.fetchPage(it.href, HZ8.categoryInfo).then(function (info) {
@@ -3380,7 +3492,7 @@
     sec.ready = Promise.all(jobs).then(function () { size(); return sec; });
     return sec;
   }
-  function xdSeriesArt(series) { return SF_SERIES_ART[series.name] || null; }
+  function xdSeriesArt(series) { return SF_SERIES_ART[series.name] || "coast"; }
   /* Cannabinoid x format (2026-12-09): headerns cannabinoidmenyer
      (grupp "CANNABINOIDER" + "FORMAT", t.ex. CBD -> Buds/Blommor ->
      cbd-buds-1) är katalogens befintliga, verifierade destinationer för
@@ -3398,7 +3510,7 @@
       (fmt.links || []).forEach(function (l) {
         if (!l.href || l.href.indexOf("#") !== -1 || !re.test(l.label || "")) return;
         if (HZ8.retiredCatalogEntry && HZ8.retiredCatalogEntry(l.href, l.label)) return;
-        out.push({ name: can.links[0].label + " – " + l.label.split("/")[0], href: l.href, art: null, useTitle: true });
+        out.push({ name: can.links[0].label + " – " + l.label.split("/")[0], href: l.href, art: "coast", useTitle: true });
       });
     });
     return out;
@@ -3447,7 +3559,7 @@
       items: routes.filter(function (r) { return except.indexOf(r.key) === -1; }).map(function (r) {
         var f = HZ8.catalog.formatByKey(r.key);
         if (!f || !f.href) return null;
-        return { name: r.label || routeName(r, f), href: f.href, art: null };
+        return { name: r.label || routeName(r, f), href: f.href, art: r.key };
       }).filter(Boolean)
     });
   }
@@ -3547,14 +3659,6 @@
     hero.setAttribute("aria-hidden", "true");
     hero.innerHTML = '<div class="hz8-cat-hero__art"></div><div class="hz8-sf-hero__paper"></div>';
     root.insertBefore(hero, root.firstChild);
-    var seal = node("div", "hz8-sf-seal");
-    seal.setAttribute("aria-hidden", "true");
-    var ring = (series.name + " · " + format.label + " · Hazey.se · ").toUpperCase();
-    seal.innerHTML = '<svg viewBox="0 0 120 120" focusable="false"><defs><path id="hz8-sf-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>' +
-      '<circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>' +
-      '<text font-size="9" letter-spacing="2.4" fill="currentColor"><textPath href="#hz8-sf-ring" startOffset="2%">' + HZ8.esc(ring) + '</textPath></text>' +
-      '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 80c4-20 14-36 30-44-2 18-12 34-30 44z"/><path d="M46 80l22-34M55 66l-6-4M61 57l-7-3M65 50l-6-1"/></g></svg>';
-    root.appendChild(seal);
     var eyebrow = node("p", "hz8-sf-eyebrow");
     eyebrow.textContent = series.name + " · " + format.label;
     root.appendChild(eyebrow);
