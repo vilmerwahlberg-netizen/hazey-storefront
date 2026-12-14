@@ -3131,20 +3131,10 @@
     }
     HZ8.watch(syncAll);
     HZ8.pilotSync = function () { renderDims(); schedule(); };
-    /* Fast verktygsrad: täckande bakgrund bara när den sitter fast, och
-       den lämnar skärmen när produktområdet är slut (seriebandet och
-       kundservice ska inte ligga under den). */
+    /* Verktygsraden ligger kvar i flödet. IntersectionObserver äger
+       dockan, så ett extra klassbyte vid varje scroll behövs inte. */
     var area = root.querySelector(".designer-category");
     var deskMQ = window.matchMedia("(min-width: 768px)");
-    function syncStuck() {
-      /* Från 768 px ligger raden kvar i flödet (dockan tar över). TASK 01E:
-         även mobilraden ligger i flödet och sitter aldrig fast under
-         headern -- bottendockan (mobileDock) tar över där. */
-      tool.classList.remove("is-stuck", "is-past");
-    }
-    window.addEventListener("scroll", function () { window.requestAnimationFrame(syncStuck); }, { passive: true });
-    window.addEventListener("resize", syncStuck);
-    syncStuck();
     /* Dockan visas när raden helt lämnat vyn uppåt och produktområdet
        fortfarande syns under knappen; aldrig samtidigt som raden. Raden
        räknas som "nära" redan 96 px ovanför vyn, så att dockans

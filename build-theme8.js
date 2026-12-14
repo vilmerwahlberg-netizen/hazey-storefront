@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const terser = require("terser");
+const stripCssNotes = require("./theme8/tools/strip-css-notes.cjs");
 
 const ROOT = path.join(__dirname, "theme8");
 const OUT = path.join(__dirname, "dist", "theme8");
@@ -99,7 +100,7 @@ async function build() {
   fs.mkdirSync(OUT, { recursive: true });
   mediaManifest();
 
-  const css = concatDir("css", ".css", siblingCardScope);
+  const css = stripCssNotes(concatDir("css", ".css", siblingCardScope));
   const js = concatDir("js", ".js");
   /* Vanlig säker Terser-komprimering och lokala variabelnamn. Inga
      unsafe-transformer, property-mangling eller borttagna publika HZ8-API:er. */
@@ -118,7 +119,7 @@ async function build() {
   fs.writeFileSync(path.join(OUT, "hazey-theme8.min.js"), minified.code);
   /* Innehållsversion för dev-loadern: CSS/JS hämtas som ?v=<hash> och kan
      därför cachas mellan besök; ett nytt bygge ger ny hash och ny URL. */
-  const homeCss = concatDir("css", ".css", siblingCardScope, HOME_SKIP);
+  const homeCss = stripCssNotes(concatDir("css", ".css", siblingCardScope, HOME_SKIP));
   const homeMin = await terser.minify(concatDir("js", ".js", null, HOME_SKIP), { compress: true, mangle: true, format: { comments: false } });
   if (homeMin.error || !homeMin.code) throw homeMin.error || new Error("Theme 8 home bundle produced empty JavaScript");
   fs.writeFileSync(path.join(OUT, "hazey-theme8-home.css"), homeCss);
