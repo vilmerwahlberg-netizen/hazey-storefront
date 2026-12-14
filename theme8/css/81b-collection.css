@@ -418,7 +418,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
     margin: 0 0 16px;
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main article.category-description h1 {
-    font-size: clamp(54px, 4.65vw, 78px) !important;
+    font-size: clamp(54px, 4.55vw, 72px) !important;
     margin: 36px 0 12px !important;
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-cat-lead {
@@ -475,4 +475,14 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   html.hz8-collection:is(.hz8-sh-category-hub, .hz8-sh-pilot) .hz8-sh-hero__inner {
     width: min(100%, var(--hz8-frame));
   }
+}
+
+/* Lättare bakgrund under portalens mörka text. Behåll den ritade putskanten. */
+@media (max-width: 767px) {
+  html.hz8.hz8-cat-portal #store-main .hz8-cat-hero__plaster {
+    background: radial-gradient(85% 205px at 23% 285px, rgb(251 237 211 / .68), rgb(251 237 211 / .51) 56%, transparent);
+  }
+}
+@media (min-width: 768px) and (max-width: 1179px) {
+  html.hz8.hz8-cat-portal #store-main .hz8-cat-lead { max-width: 32ch !important; }
 }
