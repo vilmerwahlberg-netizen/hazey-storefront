@@ -908,6 +908,13 @@ html.hz8-sf .hz8-sf-more__link .hz8-icon { color: var(--hz8-sf-more-arrow); }
    position i glashyllan (högre specificitet). */
 html.hz8-sf[data-hz8-page="category"] .category-sort { position: static; top: auto; }
 
+/* Medan första omgången varianter hämtas får produktområdet fylla
+   återstoden av vyn. Plattformens kort och kontroller är kvar och går
+   att använda. Släpp utrymmet även vid tomt resultat eller nätverksfel. */
+html.hz8-sf.hz8-sf-expanding #store-main .designer-category {
+  min-height: calc(100svh - var(--hz8-top-clear, 100px) - 9rem);
+}
+
 /* TASK 23: variantgridet (80-category sfVariants) tar Nyehandels grid-
    plats när sidan har variant- eller paketkort -- samma kolumner, mellanrum
    och "Visa fler"-plats som mallens grid. */

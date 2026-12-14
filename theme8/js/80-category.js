@@ -3775,6 +3775,13 @@
     }
     function sfVariants() {
       if (location.search === sfKey) return;
+      /* Först visar plattformen en basprodukt, sedan ett kort per variant.
+         Låt inte länkarna efter listan blinka till framför de nya korten.
+         Reservera bara när flera baskort ska vecklas ut. Då undviker vi
+         onödig luft före länkarna i små listor med en enda produkt. */
+      if (sfKey === null && root.querySelectorAll("#category-products .has-variants").length > 1) {
+        html.classList.add("hz8-sf-expanding");
+      }
       sfKey = location.search;
       var mine = ++sfTok;
       var params = new URLSearchParams(), f = nativeFilterTokens(), so = new URLSearchParams(location.search).get("sort");
@@ -3819,7 +3826,8 @@
           html.classList.add("hz8-series-union");
           syncSf();
         });
-      }).catch(function () { if (mine === sfTok) sfOff(); });
+      }).catch(function () { if (mine === sfTok) sfOff(); })
+        .finally(function () { if (mine === sfTok) html.classList.remove("hz8-sf-expanding"); });
     }
     function syncSf() {
       syncCrumbs();

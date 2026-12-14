@@ -282,6 +282,13 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   }
   html.hz8-collection #store-main .hz8-xd .hz8-sf-serie__name { font-size: 21px !important; }
 
+  /* Läsbar kontrast även över den varma butiksbakgrunden. */
+  html.hz8.hz8-collection #store-main .hz8-sh-shelf .hz8-prail__count {
+    color: color-mix(in srgb, var(--hz8-ink) 70%, transparent);
+  }
+  html.hz8.hz8-collection #store-main .hz8-sh-shelf .hz8-prail__all {
+    color: color-mix(in srgb, var(--hz8-cta-fill) 85%, var(--hz8-ink)) !important;
+  }
   /* Dra ut rullspåret två pixlar åt båda håll. Första och sista kortet
      linjerar med rubriken utan att klippa fokus eller ändra bildformat. */
   html.hz8-collection #store-main .hz8-sh-shelves { padding-top: var(--collection-gap); }
