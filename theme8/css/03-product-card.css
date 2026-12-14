@@ -194,3 +194,29 @@ html.hz8:not([data-hz8-page="home"]) #store-main .product-card .offer { display:
 
 /* TASK 23: paketkort (3-/5-pack) hålls borta ur listor (03-product-card.js). */
 html.hz8 #store-main :is(.product-card.hz8-pack-card, .hz8-pack-cell) { display: none !important; }
+
+/* Plattformens listor har ett helt kort med egen kant. Piloternas
+   bildscener, varuknapp och de mindre rekommendationerna behåller sin mall. */
+html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
+  --hz8-card-bg: color-mix(in srgb, var(--hz8-ivory) 82%, transparent);
+  --hz8-card-border: var(--hz8-rim);
+  --hz8-radius-m: 18px;
+  --hz8-media-bg: var(--hz8-linen);
+}
+html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products > div > .product-card:not(:hover, :focus-within) {
+  box-shadow: var(--hz8-lift) !important;
+}
+@media (min-width: 1180px) {
+  html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.hz8:not([data-hz8-page="checkout"]) #store-main .product-card .hz8-card-pill:not([aria-busy="true"], [aria-disabled="true"], :disabled) {
+    transition: scale 190ms var(--hz8-spring), color 140ms ease, background-color 140ms ease;
+  }
+  html.hz8:not([data-hz8-page="checkout"]) #store-main .product-card .hz8-card-pill:active:not([aria-busy="true"], [aria-disabled="true"], :disabled) {
+    scale: .968;
+    transition-duration: 72ms;
+  }
+}

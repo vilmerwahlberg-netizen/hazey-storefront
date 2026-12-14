@@ -7,6 +7,8 @@ html.hz8 {
   --hz8-frame-side: max(var(--hz8-frame-gutter), 50% - 696px);
   --hz8-spring: cubic-bezier(.20, 1.16, .32, 1);
   --hz8-slide: cubic-bezier(.18, .8, .26, 1);
+  --hz8-ivory: color-mix(in srgb, var(--hz8-beige) 15%, white);
+  --hz8-linen: color-mix(in srgb, var(--hz8-beige) 25%, var(--hz8-ivory));
   --hz8-rim: color-mix(in srgb, var(--hz8-beige) 20%, white);
   --hz8-hairline: color-mix(in srgb, var(--hz8-olive) 15%, transparent);
   --hz8-lift: inset 0 1px var(--hz8-rim), 0 1px 3px -1px color-mix(in srgb, var(--hz8-ink) 11%, transparent),

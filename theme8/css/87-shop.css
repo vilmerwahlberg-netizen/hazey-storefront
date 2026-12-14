@@ -3,11 +3,11 @@
    Theme 8:s centrala tokens. */
 
 html.hz8.hz8-shop-page {
-  --shop-bg: color-mix(in srgb, var(--hz8-beige) 30%, var(--hz8-neutral));
-  --shop-paper: color-mix(in srgb, var(--hz8-neutral) 45%, var(--hz8-surface));
+  --shop-bg: var(--hz8-linen);
+  --shop-paper: var(--hz8-ivory);
   --shop-stage: color-mix(in srgb, var(--hz8-beige) 70%, var(--hz8-neutral));
   --shop-w: min(100% - 32px, 1720px);
-  --shop-r: 12px;
+  --shop-r: 16px;
 }
 html.hz8.hz8-shop-page #store-main { padding-top: 0 !important; background: var(--shop-bg); }
 /* Gamla adminblocket (WooCommerce-eran) och plattformens brödsmulor:

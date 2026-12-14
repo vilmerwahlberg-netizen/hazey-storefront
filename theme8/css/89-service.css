@@ -11,15 +11,15 @@
 html.hz8.hz8-svc {
   --svc-ink: var(--hz8-ink);
   --svc-dark: var(--hz8-ink);
-  --svc-bg: color-mix(in srgb, var(--hz8-beige) 26%, var(--hz8-neutral));
+  --svc-bg: var(--hz8-linen);
   --svc-shade: color-mix(in srgb, var(--hz8-ink) 92%, transparent);
   --svc-olive: var(--hz8-olive);
   --svc-cta: var(--hz8-cta-fill);
-  --svc-paper: color-mix(in srgb, var(--hz8-neutral) 45%, var(--hz8-surface));
+  --svc-paper: var(--hz8-ivory);
   --svc-warm: color-mix(in srgb, var(--hz8-beige) 34%, var(--hz8-neutral));
   --svc-line: var(--hz8-line);
-  --svc-r: 10px;
-  --svc-r-l: 14px;
+  --svc-r: 13px;
+  --svc-r-l: 19px;
 }
 html.hz8.hz8-svc #store-main { padding-top: 0 !important; background: var(--svc-bg); }
 html.hz8.hz8-svc #store-main .hz8-svc-crumbs-native { display: none !important; }
@@ -615,4 +615,22 @@ html.hz8 #store-main .hz8-dlv__faq-head a .hz8-svc-ic { width: 18px; height: 18p
 @media (prefers-reduced-motion: reduce) {
   html.hz8 #store-main :is(.hz8-svc-btn, .hz8-faq__chev, .hz8-sempty__img, .hz8-svc-lines .hz8-svc-ic) { transition: none !important; }
   html.hz8 #store-main .hz8-faq__item::details-content { transition: none !important; }
+}
+
+/* Hjälpytor får samma nivå som filtren. Inga filter över brödtext. */
+@media (min-width: 1024px) {
+  html.hz8.hz8-svc #store-main :is(.hz8-faq__nav, .hz8-faq__search input, .hz8-contact__panel) {
+    box-shadow: var(--hz8-lift);
+  }
+  html.hz8.hz8-svc #store-main .hz8-faq__nav {
+    border: 1px solid var(--hz8-rim);
+    padding: 20px 14px;
+  }
+  html.hz8.hz8-svc #store-main .hz8-faq__item > summary { min-height: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.hz8.hz8-svc #store-main .hz8-faq__item[open] > :is(.nh-faq__a, .hz8-faq__a) {
+    animation: hz8-answer-in 165ms var(--hz8-slide);
+  }
+  @keyframes hz8-answer-in { from { opacity: .8; translate: 0 -3px; } to { opacity: 1; translate: none; } }
 }

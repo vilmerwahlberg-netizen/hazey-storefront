@@ -983,7 +983,7 @@ html.hz8-sf .hz8-sf-cont .hz8-sf-chip:focus-visible { outline: 2px solid var(--h
     --hz8-sf-shelf-h: 68px;
     --hz8-sf-shelf-overlap: 24px;
     --hz8-sf-glass-blur: blur(12px) saturate(1.08);
-    --hz8-sf-glass-bg: color-mix(in srgb, var(--hz8-pilot-paper) 83%, transparent);
+    --hz8-sf-glass-bg: color-mix(in srgb, var(--hz8-pilot-paper, var(--hz8-ivory)) 83%, transparent);
     --hz8-sf-glass-r: 23px;
     --hz8-sf-glass-border: color-mix(in srgb, var(--hz8-rim) 88%, transparent);
     --hz8-sf-glass-shadow: var(--hz8-lift);
@@ -1018,4 +1018,44 @@ html.hz8-sf .hz8-sf-cont .hz8-sf-chip:focus-visible { outline: 2px solid var(--h
   }
   html.hz8.hz8-sf .hz8-sf-tab[aria-current="page"]::after { content: none; }
   html.hz8.hz8-sf .hz8-sf-tab:focus-visible { outline: 2px solid var(--hz8-olive) !important; outline-offset: 2px; }
+}
+
+/* Carts, tillbehör och kategorier med Nyehandels egen filterrad. */
+html.hz8.hz8-catshelf:not(.hz8-sf) #store-main {
+  --hz8-bg: var(--hz8-linen);
+  --hz8-surface-warm: var(--hz8-linen);
+  background: var(--hz8-bg);
+}
+@media (min-width: 1180px) {
+  html.hz8.hz8-catshelf:not(.hz8-sf)[data-hz8-page="category"] #store-main .hz8-cat-hero {
+    min-height: clamp(330px, 269px + 5.2vw, 390px);
+    background-color: var(--hz8-linen);
+  }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main article.category-description h1 {
+    font: 400 clamp(50px, 4.5vw, 72px)/1.01 var(--hz8-font-display) !important;
+    letter-spacing: -.033em !important;
+    max-width: min(708px, 58%);
+    text-wrap: balance;
+  }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .category-sort {
+    min-height: var(--hz8-sf-shelf-h);
+    padding: 10px 14px !important;
+    margin-bottom: 24px !important;
+    background: var(--hz8-sf-glass-bg);
+    border: 1px solid var(--hz8-sf-glass-border);
+    border-radius: var(--hz8-sf-glass-r);
+    box-shadow: var(--hz8-sf-glass-shadow);
+    -webkit-backdrop-filter: var(--hz8-sf-glass-blur);
+    backdrop-filter: var(--hz8-sf-glass-blur);
+  }
+  html.hz8.hz8-catshelf:not(.hz8-sf) #store-main .hz8-rail__item {
+    border-radius: 15px;
+    background: var(--hz8-ivory);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html.hz8:is(.hz8-sf, .hz8-catshelf) {
+    --hz8-sf-glass-blur: none;
+    --hz8-sf-glass-bg: var(--hz8-ivory);
+  }
 }
