@@ -118,6 +118,10 @@
   /* ---------- Formatplattor: antal + representativ produktbild ---------- */
   function fillFormats(root) {
     var tiles = Array.prototype.slice.call(root.querySelectorAll(".hz8-shop__ftile"));
+    /* Läs Alla produkter först. När den också är bästsäljarnas
+       källa delar de svar. Ändra aldrig ordningen i själva menyn. */
+    var last = tiles[tiles.length - 1];
+    if (last && last.classList.contains("hz8-shop__ftile--all")) tiles.unshift(tiles.pop());
     tiles.forEach(function (li) {
       var src = li.getAttribute("data-src");
       var all = li.classList.contains("hz8-shop__ftile--all");
@@ -157,11 +161,15 @@
     HZ8.fetchPage("/sv/page/vara-bastsaljare", bestsellerSource).then(function (bs) {
       var src = bs.cat ? "/" + locale() + "/categories/" + bs.cat : bs.source;
       if (!src) throw new Error("no source");
-      slot.replaceWith(HZ8.productRail({
+      var rail = HZ8.productRail({
         id: "hz8-shop-popular", className: "hz8-prail--compact hz8-shop__rail hz8-shop__rail--lead", title: "Populärt just nu",
         href: link("/sv/page/vara-bastsaljare"), allLabel: "Visa alla", hideCount: true, eager: true, limit: 12,
         source: bs.fixed ? src : withSort(src)
-      }));
+      });
+      /* Hyllan har en reserverad yta. Hämta korten direkt, men låt
+         besökaren komma åt sökfältet och formatlänkarna under tiden. */
+      rail.setAttribute("data-hz8-defer", "");
+      slot.replaceWith(rail);
     }).catch(function () { slot.remove(); });
   }
 
