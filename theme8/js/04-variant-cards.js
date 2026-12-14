@@ -72,9 +72,11 @@
 
   /* Ett produktkort -> ett kort per variant (DOM, inte strängbyten). */
   function variantHtml(html, state, v) {
-    var box = document.createElement("div");
+    /* Ett fristående div-element kan ändå starta bildhämtningar. Bygg
+       varianten i en inaktiv mall tills vi vet vilka kort som ska visas. */
+    var box = document.createElement("template");
     box.innerHTML = html;
-    var card = box.querySelector(".product-card");
+    var card = box.content.querySelector(".product-card");
     if (!card) return null;
     var href = cardHref(html), base = href.split("?")[0].replace(/\/\d+$/, "");
     var product = decode(state.name) || cardName(html);
@@ -110,16 +112,18 @@
      sina varianter (köpbara först, annars Nyehandels ordning). Varje
      variantpost får path (produktens), variant {id, name, orderable} och
      product (produktens namn). */
-  function expand(list, opts) {
+  /* Filterantal, vikter och sök behöver samma varianter som listan men
+     aldrig deras färdiga HTML. Dela alla urvalsregler mellan båda. */
+  function collect(list, opts, countOnly) {
     opts = opts || {};
     var fmt = opts.format === "buds" || opts.format === "hasch" ? opts.format : null;
     var items = (list || []).filter(function (c) { return !isPackageCard(c.html); });
     return Promise.all(items.map(function (c) {
-      if (!hasVariants(c.html)) return Promise.resolve([c]);
+      if (!hasVariants(c.html)) return Promise.resolve(countOnly ? 1 : [c]);
       var href = cardHref(c.html);
       return HZ8.productState(href).then(function (state) {
         var vs = variantsOf(state);
-        if (!vs) return [c];
+        if (!vs) return countOnly ? 1 : [c];
         var path = pathOf(href);
         var ordered = vs.filter(function (v) { return v.orderable; }).concat(vs.filter(function (v) { return !v.orderable; }));
         weights[path] = { all: ordered.length, inStock: vs.filter(function (v) { return v.orderable; }).length };
@@ -131,6 +135,7 @@
         /* Sidans format: varianter av annat format visas inte här. */
         if (fmt) ordered = ordered.filter(function (v) { return (!v.format || v.format === fmt) && (!v.kind || v.kind === fmt); });
         if (opts.inStockOnly) ordered = ordered.filter(function (v) { return v.orderable; });
+        if (countOnly) return ordered.length;
         return ordered.map(function (v) {
           var out = {};
           Object.keys(c).forEach(function (k) { out[k] = c[k]; });
@@ -141,9 +146,10 @@
           if (v.format && !fmt && out.src && out.src !== "all") out.src = v.format;
           return out;
         });
-      }, function () { return [c]; });
+      }, function () { return countOnly ? 1 : [c]; });
     })).then(function (groups) {
       notify();
+      if (countOnly) return groups.reduce(function (sum, n) { return sum + n; }, 0);
       return [].concat.apply([], groups);
     });
   }
@@ -179,7 +185,8 @@
   HZ8.variantCards = {
     settle: settle,
     isPackageCard: isPackageCard,
-    expand: expand,
+    expand: function (list, opts) { return collect(list, opts, false); },
+    count: function (list, opts) { return collect(list, opts, true); },
     weight: weight,
     /* Kända varianter för en produkt (null = inte en variantprodukt/okänt). */
     variants: function (path) { return names[path] || null; },

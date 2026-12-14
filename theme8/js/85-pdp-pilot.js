@@ -1875,7 +1875,7 @@
       if (sim) sim.querySelectorAll(".product-card a[href*='/products/']").forEach(function (a) { taken[pathOf(a.getAttribute("href"))] = true; });
       var rows = [];
       cards.forEach(function (c) {
-        var d = document.createElement("div"); d.innerHTML = c.html;
+        var d = HZ8.cardContent(c.html);
         var a = d.querySelector("a[href*='/products/']"), name = d.querySelector(".name"), brand = d.querySelector(".brand"), price = d.querySelector(".price ins, .price"), img = d.querySelector("img");
         if (!a || !name || !brand || !price) return;
         var path = pathOf(a.getAttribute("href")), nm = name.textContent.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();

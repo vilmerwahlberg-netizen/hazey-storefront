@@ -69,19 +69,41 @@
     if (context.page === "checkout" || context.page === "account") return;
     var root = document.getElementById("store-main");
     if (!root) return;
-    function hideRetiredEntries() {
-      root.querySelectorAll(".product-card").forEach(function (card) {
-        card.classList.toggle("hz8-retired-entry", HZ8.retiredProductCard(card));
-      });
-      root.querySelectorAll('a[href*="/categories/"], a[href*="/products/"]').forEach(function (a) {
-        if (a.closest(".product-card")) return;
-        a.classList.toggle("hz8-retired-entry", HZ8.retiredCatalogRoute(a.getAttribute("href")));
-      });
+    var links = 'a[href*="/categories/"], a[href*="/products/"], a.hz8-retired-entry';
+    function checkCard(card) {
+      card.classList.toggle("hz8-retired-entry", HZ8.retiredProductCard(card));
     }
-    hideRetiredEntries();
-    /* Vue byter sök- och filterträffar asynkront. Dölj dem före nästa
-       bildruta; den vanliga debouncade synken kan annars visa dem kort. */
-    new MutationObserver(hideRetiredEntries).observe(root, {
+    function checkLink(a) {
+      if (!a.closest(".product-card")) a.classList.toggle("hz8-retired-entry", HZ8.retiredCatalogRoute(a.getAttribute("href")));
+    }
+    function scan(scope) {
+      scope.querySelectorAll(".product-card").forEach(checkCard);
+      scope.querySelectorAll(links).forEach(checkLink);
+    }
+    scan(root);
+    /* Använd samma regler före nästa bildruta, även när Vue byter en
+       länk eller en befintlig textnod. Sök bara i nytillkomna delträd.
+       Ett ändrat kort behandlas en gång per omgång. */
+    new MutationObserver(function (records) {
+      var cards = new Set();
+      records.forEach(function (m) {
+        var target = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+        if (!target || !root.contains(target)) return;
+        var card = target.closest(".product-card");
+        if (card) { cards.add(card); return; }
+        if (m.type === "attributes") {
+          if (target.matches(links)) checkLink(target);
+          return;
+        }
+        m.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1 || !root.contains(node)) return;
+          if (node.matches(".product-card")) { cards.add(node); return; }
+          if (node.matches(links)) checkLink(node);
+          if (node.firstElementChild) scan(node);
+        });
+      });
+      cards.forEach(checkCard);
+    }).observe(root, {
       childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ["href"]
     });
@@ -219,15 +241,32 @@
     }).finally(function () { delete htmlInflight[url]; });
     return htmlInflight[url];
   }
+  /* Samtidiga, läsande kategoriextraktorer för antal och produktkort
+     delar även parsningen. Inget DOM-träd sparas efter anropet. Andra
+     extraktorer kan redigera sitt dokument och får alltid ett eget. */
+  var categoryReads = new Map();
+  function readPage(url, extract) {
+    var shared = extract === HZ8.categoryInfo || extract === HZ8.categoryPageCards || extract === HZ8.categoryCards;
+    var key;
+    try { key = shared && new URL(url, location.href).href; }
+    catch (error) { return Promise.reject(error); }
+    if (shared && categoryReads.has(key)) return categoryReads.get(key);
+    var result = pageText(url).then(function (text) {
+      return new DOMParser().parseFromString(text, "text/html");
+    });
+    if (!shared) return result;
+    result = result.finally(function () { categoryReads.delete(key); });
+    categoryReads.set(key, result);
+    return result;
+  }
   HZ8.fetchPage = function (href, extract) {
     if (!href) return Promise.reject(new Error("no href"));
     var key = extract.key + ":" + HZ8.path(href);
     var cached = cacheGet(key);
     if (cached) return Promise.resolve(cached);
     if (inflight[key]) return inflight[key];
-    inflight[key] = pageText(HZ8.link(href))
-      .then(function (text) {
-        var doc = new DOMParser().parseFromString(text, "text/html");
+    inflight[key] = readPage(HZ8.link(href), extract)
+      .then(function (doc) {
         var value = extract.run(doc);
         cacheSet(key, value);
         return value;

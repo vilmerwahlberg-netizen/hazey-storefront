@@ -478,9 +478,9 @@
   function lineCard(c) {
     var parts = decode(cardName(c.html)).split(/\s+[–-]\s+/);
     if (parts.length !== 3 || !parts.every(Boolean)) return c;
-    var box = document.createElement("div");
+    var box = document.createElement("template");
     box.innerHTML = c.html;
-    var nameEl = box.querySelector(".name"), brand = box.querySelector(".brand");
+    var nameEl = box.content.querySelector(".name"), brand = box.content.querySelector(".brand");
     if (!nameEl || !brand) return c;
     nameEl.setAttribute("data-hz8-product", parts.join(" – "));
     nameEl.textContent = parts[1];

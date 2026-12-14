@@ -578,7 +578,7 @@
         groups.forEach(function (g) {
           var ok = [];
           g.forEach(function (c) {
-            var d = document.createElement("div"); d.innerHTML = c.html;
+            var d = HZ8.cardContent(c.html);
             var a = d.querySelector("a[href*='/products/']"), nameEl = d.querySelector(".name"), price = d.querySelector(".price ins") || d.querySelector(".price"), img = d.querySelector("img");
             if (!a || !nameEl || !price) return;
             var href = a.getAttribute("href"), p = pathOf(href), name = decode(nameEl.textContent);

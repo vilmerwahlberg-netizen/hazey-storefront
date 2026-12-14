@@ -309,6 +309,23 @@
     return href + (href.indexOf("?") === -1 ? "?" : "&") + "page=" + page;
   }
 
+  /* Hela variantlistan behövs för sortering, men webbläsaren ska bara
+     hämta bilder nära vyn. Förbered korten innan deras img blir aktiva.
+     Första raden är kvar med plattformens laddningsprioritet. */
+  function appendCards(grid, out, limit) {
+    var from = grid.children.length;
+    var fragment = document.createDocumentFragment();
+    out.slice(from, limit).forEach(function (c, i) {
+      var cell = document.createElement("div");
+      cell.appendChild(HZ8.cardContent(c.html, from + i >= 5));
+      fragment.appendChild(cell);
+    });
+    /* Sätt ordinarie köpknappar direkt. Vue-bevakningen ligger kvar
+       för omritningar, men första kortet slipper vänta på dess timer. */
+    HZ8.enhanceCards(fragment);
+    grid.appendChild(fragment);
+  }
+
   function Incomplete(reason) { this.reason = reason; }
 
   /* Alla produktkort på en kategorisida (alla sidor). Avvisar med
@@ -357,9 +374,9 @@
      eftersom unionen är en delmängd av den listan i samma ordning. */
   var SERVER_ORDER = { popular: 1, published: 1, "in-stock": 1, "out-of-stock": 1 };
   function cardPrice(html) {
-    var doc = document.createElement("div");
+    var doc = document.createElement("template");
     doc.innerHTML = html;
-    var price = doc.querySelector(".price");
+    var price = doc.content.querySelector(".price");
     if (!price) return null;
     var cur = price.querySelector("ins") || price;
     var all = cur.textContent.replace(/\s+/g, " ").match(/\d[\d ]*(?:[.,]\d+)?(?=\s*kr)/g);
@@ -533,12 +550,7 @@
         results.appendChild(grid);
       }
       if (opts.onShown) opts.onShown(Math.min(limit, out.length));
-      out.slice(grid.children.length, limit).forEach(function (c) {
-        var cell = document.createElement("div");
-        cell.innerHTML = c.html;
-        cell.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-        grid.appendChild(cell);
-      });
+      appendCards(grid, out, limit);
       if (opts.moreUi) {
         opts.moreUi(results, Math.min(limit, out.length), out.length, function () {
           var firstNew = grid.children.length;
@@ -743,8 +755,7 @@
           var n = {}, cards = [];
           list.forEach(function (c) { var path = cardPath(c.html); if (path && !n[path] && inType[path] && !(opts.exclude && opts.exclude(path))) { n[path] = true; cards.push(c); } });
           /* TASK 23: antal = kort (paket bort, varianter, "I lager" per variant). */
-          return HZ8.variantCards.expand(cards, { inStockOnly: nativeFilterTokens().indexOf(STOCK_TOKEN) !== -1, format: sources.length === 1 ? sources[0].key : null }).then(function (exp) {
-          var count = exp.length;
+          return HZ8.variantCards.count(cards, { inStockOnly: nativeFilterTokens().indexOf(STOCK_TOKEN) !== -1, format: sources.length === 1 ? sources[0].key : null }).then(function (count) {
           if (!count && it.querySelector("button").getAttribute("aria-pressed") !== "true") { it.remove(); return; }
           var el = it.querySelector(".hz8-rail__count");
           if (el) el.textContent = opts.countText ? opts.countText(count) : count + (count === 1 ? " produkt" : " produkter");
@@ -2647,7 +2658,7 @@
         pilotBase = base;
         /* TASK 23: variantdatan (vikter) laddas i bakgrunden; antalen ritas
            om när den kommer (onChange nedan). */
-        HZ8.variantCards.expand(warm).then(function () {
+        HZ8.variantCards.count(warm).then(function () {
           typeCount = {};
           pilotBase.forEach(function (it) {
             if (it.pkg) return;
@@ -3728,12 +3739,7 @@
     function sfRender(out, limit) {
       var grid = sfResults.querySelector(".hz8-series-results__grid");
       if (!grid) { grid = node("div", "products hz8-series-results__grid"); sfResults.appendChild(grid); }
-      out.slice(grid.children.length, limit).forEach(function (c) {
-        var cell = document.createElement("div");
-        cell.innerHTML = c.html;
-        cell.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-        grid.appendChild(cell);
-      });
+      appendCards(grid, out, limit);
       var more = sfResults.querySelector(".hz8-series-results__more"), left = out.length - Math.min(limit, out.length);
       if (left > 0) {
         if (!more) { more = node("button", "hz8-btn hz8-btn--secondary hz8-series-results__more"); more.type = "button"; sfResults.appendChild(more); }

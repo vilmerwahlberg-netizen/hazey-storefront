@@ -29,6 +29,24 @@
     });
   };
 
+  /* Produktlistor och rekommendationer använder samma inaktiva mall.
+     Sätt laddningssätt innan img får börja ladda i dokumentet. */
+  HZ8.cardContent = function (html, lazy) {
+    var tmp = document.createElement("template");
+    tmp.innerHTML = html;
+    var fragment = tmp.content;
+    fragment.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    if (lazy) fragment.querySelectorAll("img").forEach(function (img) {
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (!img.hasAttribute("width") && !img.hasAttribute("height")) {
+        img.width = 400;
+        img.height = 400;
+      }
+    });
+    return fragment;
+  };
+
   function enhance(card) {
     /* TASK 23: paketkort (3-/5-pack, 04-variant-cards) visas aldrig i
        listor som inte redan filtrerat bort dem (rälsar, bästsäljare). */
@@ -119,13 +137,14 @@
     wrapper.appendChild(pill);
   }
 
+  HZ8.enhanceCards = function (scope) {
+    scope.querySelectorAll(".product-card").forEach(enhance);
+  };
+
   HZ8.register("product-cards", function (context) {
     if (context.page === "home") return;
     var main = document.getElementById("store-main");
     if (!main) return;
-    HZ8.watch(function () {
-      var cards = main.querySelectorAll(".product-card");
-      for (var i = 0; i < cards.length; i += 1) enhance(cards[i]);
-    });
+    HZ8.watch(function () { HZ8.enhanceCards(main); });
   });
 })();

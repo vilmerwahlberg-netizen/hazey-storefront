@@ -22,18 +22,6 @@
   function countLabel(n) { return n + (n === 1 ? " produkt" : " produkter"); }
   HZ8.countLabel = countLabel;
 
-  function prepareCardHtml(html) {
-    var tmp = document.createElement("div");
-    tmp.innerHTML = html;
-    tmp.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-    tmp.querySelectorAll("img").forEach(function (img) {
-      img.loading = "lazy";
-      img.decoding = "async";
-      if (!img.getAttribute("width")) { img.setAttribute("width", "400"); img.setAttribute("height", "400"); }
-    });
-    return tmp.innerHTML;
-  }
-
   HZ8.productRail = function (opts) {
     uid += 1;
     var id = opts.id || "hz8-rail-" + uid;
@@ -88,7 +76,14 @@
         if (opts.onEmpty) opts.onEmpty();
         return;
       }
-      list.innerHTML = items.map(function (c) { return '<li class="hz8-prail__item">' + prepareCardHtml(c.html) + "</li>"; }).join("");
+      var fragment = document.createDocumentFragment();
+      items.forEach(function (c) {
+        var li = document.createElement("li");
+        li.className = "hz8-prail__item";
+        li.appendChild(HZ8.cardContent(c.html, true));
+        fragment.appendChild(li);
+      });
+      list.replaceChildren(fragment);
       if (!opts.hideCount && (opts.count != null || cards.length)) section.querySelector(".hz8-prail__count").textContent = countLabel(opts.count != null ? opts.count : cards.length);
       section.classList.toggle("is-single", items.length === 1);
       window.requestAnimationFrame(syncButtons);
