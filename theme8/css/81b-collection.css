@@ -6,10 +6,10 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   html.hz8.hz8-collection {
     --hz8-pilot-shop: color-mix(in srgb, var(--hz8-pilot-paper) 80%, var(--hz8-beige));
     --collection-side: var(--hz8-frame-side);
-    --collection-height: clamp(422px, 310px + 9.5vw, 528px);
+    --collection-height: clamp(438px, 326px + 9.5vw, 544px);
     --collection-paper: clamp(412px, 33vw + 26px, 540px);
     --collection-title: clamp(66px, 5.65vw, 90px);
-    --collection-overlap: 24px;
+    --collection-overlap: 40px;
     --collection-gap: 24px;
     --collection-sun: color-mix(in srgb, var(--hz8-cta) 25%, var(--hz8-pilot-hero-paper));
     --collection-shade: color-mix(in srgb, var(--hz8-ink) 76%, var(--hz8-cta));
@@ -102,7 +102,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   }
   html.hz8-collection #store-main :is(.hz8-pdecor__script, .hz8-sh-decor__script) {
     left: calc(var(--collection-paper) - 252px);
-    bottom: 42px;
+    bottom: calc(var(--collection-overlap) + 22px);
     font-size: 22px !important;
     opacity: .66;
   }
@@ -110,6 +110,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   /* Guiden ligger på samma sida av skarven. Ogenomskinlig oliv är
      grundläget när webbläsaren saknar bakgrundsoskärpa. */
   html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) {
+    --guide-left: calc(var(--collection-paper) - clamp(20px, 10vw - 106px, 56px));
     --guide-bottom: calc(var(--collection-overlap) + 32px);
     grid-template-columns: 38px minmax(0, 1fr);
     gap: 0 14px;
@@ -118,19 +119,13 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
     background: var(--hz8-olive);
     border: 1px solid color-mix(in srgb, var(--hz8-pilot-cream) 48%, transparent);
     border-radius: 22px;
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hz8-pilot-cream) 34%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--hz8-ink) 16%, transparent),
-      0 2px 4px color-mix(in srgb, var(--collection-shade) 10%, transparent), 0 14px 28px -14px color-mix(in srgb, var(--collection-shade) 42%, transparent);
   }
   html.hz8-collection #store-main .hz8-pguide {
-    margin: 0 0 var(--guide-bottom) calc(var(--collection-paper) - 20px);
+    margin: 0 0 var(--guide-bottom) var(--guide-left);
   }
   html.hz8-collection #store-main .hz8-sh-guide {
-    left: calc(var(--collection-paper) - 20px);
+    left: var(--guide-left);
     bottom: var(--guide-bottom);
-  }
-  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide)::before {
-    background: linear-gradient(112deg, color-mix(in srgb, var(--hz8-pilot-cream) 10%, transparent), transparent 22%, transparent 69%, color-mix(in srgb, var(--hz8-pilot-cream) 8%, transparent)),
-      radial-gradient(58% 100% at 90% 0, color-mix(in srgb, var(--collection-sun) 17%, transparent), transparent 78%);
   }
   html.hz8-collection #store-main :is(.hz8-pguide__emblem, .hz8-sh-guide__emblem) {
     width: 38px;
@@ -173,21 +168,6 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
     background: var(--hz8-pilot-paper);
     border: 1px solid color-mix(in srgb, var(--hz8-pilot-cream) 82%, transparent);
     border-radius: 23px;
-    box-shadow: inset 0 1px 0 white, inset 0 -1px 0 color-mix(in srgb, var(--collection-shade) 9%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--collection-shade) 9%, transparent), 0 3px 5px -3px color-mix(in srgb, var(--collection-shade) 9%, transparent),
-      0 11px 22px -17px color-mix(in srgb, var(--collection-shade) 38%, transparent);
-  }
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--hz8-pilot-green) 80%, transparent), color-mix(in srgb, var(--hz8-pilot-green) 69%, transparent));
-      -webkit-backdrop-filter: blur(12px) saturate(1.08);
-      backdrop-filter: blur(12px) saturate(1.08);
-    }
-    html.hz8-collection #store-main :is(.hz8-ptool__desk, .hz8-sh > .hz8-sh-nav) {
-      background: linear-gradient(160deg, color-mix(in srgb, var(--hz8-pilot-cream) 86%, transparent), color-mix(in srgb, var(--hz8-pilot-cream) 76%, transparent));
-      -webkit-backdrop-filter: blur(12px) saturate(1.12);
-      backdrop-filter: blur(12px) saturate(1.12);
-    }
   }
   html.hz8-collection #store-main .hz8-ptool__desk .hz8-ptool__btn {
     min-height: 44px;
@@ -392,13 +372,11 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   }
 }
 @media (min-width: 1180px) and (prefers-reduced-transparency: reduce) {
-  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide, .hz8-ptool__desk, .hz8-sh > .hz8-sh-nav),
   html.hz8-collection .hz8-pdock .hz8-pdock__panel {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--hz8-pilot-paper);
   }
-  html.hz8-collection #store-main :is(.hz8-pguide, .hz8-sh-guide) { background: var(--hz8-olive); }
 }
 
 /* Alla produkter har en sökingång i stället för en formatguide. */
@@ -406,7 +384,7 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
   /* Alla produkter har en egen resultatrubrik under filtren. Behåll
      den och ge sökfältet en lägre topp än på inspirationssidorna. */
   html.hz8-collection:is(.hz8-cat-portal, .hz8-shop-page) {
-    --collection-height: clamp(358px, 298px + 6vw, 428px);
+    --collection-height: clamp(374px, 314px + 6vw, 444px);
   }
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pgridhead {
     margin: 0 0 16px;
