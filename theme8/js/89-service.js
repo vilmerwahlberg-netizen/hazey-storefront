@@ -530,7 +530,7 @@
       '<button type="button" class="hz8-sform__clear" aria-label="Rensa sökningen"' + (q ? "" : " hidden") + ">" + icon("close") + "</button></div>" +
       '<button type="submit" class="hz8-svc-btn hz8-svc-btn--cta">Sök</button></form>' +
       (none ? '<p class="hz8-sform__hint">Kontrollera stavningen eller prova ett annat sökord.</p>' : "");
-    var sec = mast({ variant: "photo", h1: title, lead: lead, crumb: "Sökresultat", below: form });
+    var sec = mast({ variant: "search", h1: title, lead: lead, crumb: "Sökresultat", below: form });
     head.classList.add("hz8-search-native-head");
     var f = sec.querySelector(".hz8-sform"), inp = f.querySelector("input"), clr = f.querySelector(".hz8-sform__clear");
     inp.addEventListener("input", function () { clr.hidden = !inp.value; });
@@ -543,6 +543,22 @@
     });
     document.documentElement.classList.add("hz8-svc-search");
     if (none) searchEmpty(head);
+    // Plattformens totalsiffra kan även omfatta träffar som saknar
+    // kort. Räkna synliga produktposter på den aktuella sidan när
+    // siffrorna skiljer sig. Ändra aldrig själva listan eller sidbytet.
+    var result = sec.querySelector(".hz8-svc-mast__lead");
+    if (q && n > 0 && result) {
+      var nativeLead = head.querySelector("p");
+      if (nativeLead) nativeLead.setAttribute("aria-hidden", "true");
+      HZ8.watch(function () {
+        var grid = document.getElementById("category-products");
+        if (!grid) return;
+        var shown = grid.querySelectorAll(".product-card:not(.hz8-retired-entry, .hz8-pack-card, [hidden])").length;
+        var label = shown === 1 ? " produkt" : " produkter";
+        var line = shown + label + (shown === n ? " hittades." : " visas på den här sidan.");
+        if (result.textContent !== line) result.textContent = line;
+      });
+    }
   }
   /* Kategoriplattor: headerns verifierade kategorier; bild = första
      riktiga produktbilden på respektive kategorisida. Utan bild visas

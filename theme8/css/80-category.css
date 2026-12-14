@@ -752,7 +752,7 @@ html.hz8[data-hz8-page="category"] .hz8-filter-hidden { display: none !important
    9    Utforska våra serier
    10+  kundservice, kategorins egen text
    ====================================================================== */
-html:is(.hz8-cat-pilot, .hz8-sf) {
+html:is(.hz8-cat-pilot, .hz8-sf, .hz8-svc-search) {
   /* Materialförlopp: heroassetens papper (#f9ead0, bara som reservfärg
      bakom bilden) -> cream verktygszon -> sandfärgad butiksyta. */
   --hz8-pilot-hero-paper: #f8ead2;
@@ -1322,14 +1322,19 @@ html.hz8-cat-pilot .hz8-series-status:not(.has-action) .hz8-series-status__clear
      (fritt) / lager / pris + knapp (desktop) | pris, knapp (mobil).
    Det fria 1fr-steget gör att lager/pris/knapp linjerar i hela raden. */
 html.hz8-cat-pilot[data-hz8-page="category"] .designer-category { grid-row: 8; }
+/* Sök och katalog delar spalter, bildyta och köprad. Sökresultaten
+   behåller plattformens länkar till basprodukter och variantval. */
+html.hz8-svc-search #store-main .products,
 html.hz8-cat-pilot[data-hz8-page="category"] #store-main :is(#category-products, .hz8-series-results__grid) {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 36px 24px !important;
 }
 @media (max-width: 1023px) {
+  html.hz8-svc-search #store-main .products,
   html.hz8-cat-pilot[data-hz8-page="category"] #store-main :is(#category-products, .hz8-series-results__grid) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (min-width: 1800px) {
+  html.hz8-svc-search #store-main .products,
   html.hz8-cat-pilot[data-hz8-page="category"] #store-main :is(#category-products, .hz8-series-results__grid) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 }
 html.hz8:is(.hz8-cat-pilot, .hz8-sh-pilot, .hz8-sf)[data-hz8-page="category"] #store-main .product-card {
@@ -1753,6 +1758,7 @@ html.hz8-cat-pilot .hz8-pquiz__opt[aria-pressed="true"] .hz8-pquiz__check { opac
   html.hz8-cat-pilot .hz8-pchips__clear { position: relative; min-height: 36px; }
   html.hz8-cat-pilot .hz8-pchips__list { gap: 10px 8px; }
   html.hz8-cat-pilot[data-hz8-page="category"] .hz8-pstatus { grid-row: 7; }
+  html.hz8-svc-search #store-main .products,
   html.hz8-cat-pilot[data-hz8-page="category"] #store-main :is(#category-products, .hz8-series-results__grid) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 12px !important; }
   html.hz8:is(.hz8-cat-pilot, .hz8-sh-pilot, .hz8-sf)[data-hz8-page="category"] #store-main .product-card .details-wrapper { padding-top: 10px !important; }
   /* Mobil: pris och kompakt textknapp på samma nedre köprad (07) --

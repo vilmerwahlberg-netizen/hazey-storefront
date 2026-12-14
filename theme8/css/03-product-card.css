@@ -197,17 +197,17 @@ html.hz8 #store-main :is(.product-card.hz8-pack-card, .hz8-pack-cell) { display:
 
 /* Plattformens listor har ett helt kort med egen kant. Piloternas
    bildscener, varuknapp och de mindre rekommendationerna behåller sin mall. */
-html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
+html.hz8:is(.hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
   --hz8-card-bg: color-mix(in srgb, var(--hz8-ivory) 82%, transparent);
   --hz8-card-border: var(--hz8-rim);
   --hz8-radius-m: 18px;
   --hz8-media-bg: var(--hz8-linen);
 }
-html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products > div > .product-card:not(:hover, :focus-within) {
+html.hz8:is(.hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products > div > .product-card:not(:hover, :focus-within) {
   box-shadow: var(--hz8-lift) !important;
 }
 @media (min-width: 1180px) {
-  html.hz8:is(.hz8-svc-search, .hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
+  html.hz8:is(.hz8-catshelf:not(.hz8-sf), [data-hz8-page="page"]:not(.hz8-shop-page)) #store-main .products {
     gap: 24px;
   }
 }

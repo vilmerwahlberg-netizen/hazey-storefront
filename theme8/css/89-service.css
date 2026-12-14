@@ -59,8 +59,8 @@ html.hz8 #store-main .hz8-svc-mast.has-aside .hz8-svc-mast__inner {
   align-items: start;
 }
 html.hz8 #store-main .hz8-svc-mast__copy { min-width: 0; max-width: 640px; }
-html.hz8.hz8-svc-search #store-main .hz8-svc-mast__copy, html.hz8 #store-main .hz8-svc-mast--about .hz8-svc-mast__copy { max-width: 900px; }
-html.hz8.hz8-svc-search #store-main .hz8-svc-mast h1, html.hz8 #store-main .hz8-svc-mast--about h1 { max-width: none; font-size: clamp(40px, 4.6vw, 72px) !important; }
+html.hz8 #store-main .hz8-svc-mast--about .hz8-svc-mast__copy { max-width: 900px; }
+html.hz8 #store-main .hz8-svc-mast--about h1 { max-width: none; font-size: clamp(40px, 4.6vw, 72px) !important; }
 html.hz8 #store-main .hz8-svc-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 18px; padding: 0; list-style: none; }
 html.hz8 #store-main .hz8-svc-crumbs li { display: flex; align-items: center; gap: 10px; color: color-mix(in srgb, var(--hz8-text-on-dark) 86%, transparent); font: 500 14px/1.3 var(--hz8-font-ui) !important; }
 html.hz8 #store-main .hz8-svc-crumbs li + li::before { content: "/"; color: color-mix(in srgb, var(--hz8-text-on-dark) 55%, transparent); }
@@ -104,7 +104,6 @@ html.hz8 #store-main .hz8-svc-mast__lead .hz8-v--m { display: none; }
 /* Bildutsnitt per sida (samma bild, olika masthead-höjd). */
 html.hz8.hz8-svc-contact { --svc-mast-pos: 58% 30%; }
 html.hz8.hz8-svc-faq { --svc-mast-pos: 60% 36%; }
-html.hz8.hz8-svc-search { --svc-mast-pos: 60% 40%; }
 html.hz8.hz8-svc-dlv { --svc-mast-pos: 56% 34%; }
 
 /* Headern: samma delade komponent som övriga sidor (05-header.*). */
@@ -633,4 +632,93 @@ html.hz8 #store-main .hz8-dlv__faq-head a .hz8-svc-ic { width: 18px; height: 18p
     animation: hz8-answer-in 165ms var(--hz8-slide);
   }
   @keyframes hz8-answer-in { from { opacity: .8; translate: 0 -3px; } to { opacity: 1; translate: none; } }
+}
+
+/* Sök har samma ljusa papper, gröna rubrik och kort som katalogen.
+   Kusten behåller sin egen bild. Formuläret ligger i läsordningen även
+   för långa sökfraser, förstoring och vid noll träffar. */
+html.hz8.hz8-svc-search {
+  --svc-bg: var(--hz8-pilot-shop);
+  --svc-paper: var(--hz8-pilot-cream);
+}
+@media (min-width: 1180px) {
+  html.hz8.hz8-svc-search { --svc-bg: color-mix(in srgb, var(--hz8-pilot-paper) 80%, var(--hz8-beige)); }
+}
+html.hz8.hz8-svc-search #store-main .hz8-svc-mast--search {
+  --search-paper: var(--hz8-pilot-hero-paper);
+  --search-horizon: url("assets/service-coast-desktop-v1.webp");
+  --hz8-text-on-dark: var(--hz8-pilot-green);
+  color: var(--hz8-pilot-green);
+  background: var(--search-paper);
+}
+html.hz8.hz8-svc-search #store-main .hz8-svc-mast--search::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--search-paper) 0%, var(--search-paper) 32%, color-mix(in srgb, var(--search-paper) 87%, transparent) 57%, transparent 79%),
+    var(--search-horizon) right 40% / cover no-repeat;
+}
+html.hz8.hz8-svc-search #store-main .hz8-svc-mast__copy {
+  max-width: min(60vw, 910px);
+  color: inherit;
+  background: none;
+}
+html.hz8.hz8-svc-search #store-main .hz8-svc-mast h1 {
+  margin-bottom: 12px !important;
+  max-width: none;
+  text-shadow: none;
+  text-wrap: balance;
+  font: 400 clamp(38px, 4vw, 64px)/1.04 var(--hz8-font-display) !important;
+  letter-spacing: -.033em !important;
+}
+html.hz8.hz8-svc-search #store-main .hz8-svc-mast .hz8-svc-q { overflow-wrap: anywhere; }
+html.hz8.hz8-svc-search #store-main .hz8-sform {
+  max-width: 665px;
+  margin-top: 21px;
+  padding: 7px;
+  gap: 7px;
+  border-radius: 21px;
+  border: 1px solid var(--hz8-rim);
+  background: color-mix(in srgb, var(--hz8-pilot-paper) 84%, transparent);
+  box-shadow: var(--hz8-lift);
+}
+html.hz8.hz8-svc-search #store-main .hz8-sform input {
+  border: 1px solid var(--hz8-hairline) !important;
+  border-radius: 14px !important;
+}
+html.hz8.hz8-svc-search #store-main .hz8-sform .hz8-svc-btn {
+  color: var(--hz8-pilot-cream) !important;
+  border-radius: 14px;
+}
+html.hz8.hz8-svc-search #store-main .hz8-sform :is(input, button):focus-visible {
+  outline: 2px solid var(--hz8-olive) !important;
+  outline-offset: 2px;
+}
+html.hz8.hz8-svc-search #store-main #skip-to-main-content > .section { padding-top: 28px !important; }
+/* På de smalaste korten måste även ett fyrsiffrigt pris och hela
+   texten Välj variant få plats, utan förkortning av vare sig eller. */
+@container (max-width: 171px) {
+  html.hz8.hz8-svc-search #store-main .products .product-card .details-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "name" "rating" "." "offer" "action";
+    grid-template-rows: auto auto auto 1fr auto minmax(44px, auto);
+    row-gap: 4px;
+  }
+  html.hz8.hz8-svc-search #store-main .products .product-card .details-wrapper .hz8-card-pill { width: 100% !important; }
+}
+@media (max-width: 767px) {
+  html.hz8.hz8-svc-search #store-main .hz8-svc-mast--search {
+    --search-horizon: url("assets/service-coast-mobile-v1.webp");
+  }
+  html.hz8.hz8-svc-search #store-main .hz8-svc-mast--search::before {
+    background:
+      linear-gradient(92deg, var(--search-paper), color-mix(in srgb, var(--search-paper) 86%, transparent) 72%, color-mix(in srgb, var(--search-paper) 52%, transparent)),
+      var(--search-horizon) center 40% / cover no-repeat;
+  }
+  html.hz8.hz8-svc-search #store-main .hz8-svc-mast__copy { max-width: none; padding-bottom: 21px; }
+  html.hz8.hz8-svc-search #store-main .hz8-svc-mast h1 { font-size: clamp(32px, 9.6vw, 44px) !important; }
+  html.hz8.hz8-svc-search #store-main .hz8-sform { margin-top: 14px; padding: 5px; gap: 5px; border-radius: 18px; }
+  html.hz8.hz8-svc-search #store-main #skip-to-main-content > .section { padding-top: 18px !important; }
 }
