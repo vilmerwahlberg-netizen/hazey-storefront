@@ -107,13 +107,21 @@
     return root;
   }
 
+  /* Sorteringen ändrar bara ordningen. Hämta räknaren och korten ur
+     samma dokument. Behåll osorterad hämtning som reserv vid nätfel. */
+  function tileInfo(href) {
+    return HZ8.fetchPage(withSort(href), HZ8.categoryInfo).catch(function () {
+      return HZ8.fetchPage(href, HZ8.categoryInfo);
+    });
+  }
+
   /* ---------- Formatplattor: antal + representativ produktbild ---------- */
   function fillFormats(root) {
     var tiles = Array.prototype.slice.call(root.querySelectorAll(".hz8-shop__ftile"));
     tiles.forEach(function (li) {
       var src = li.getAttribute("data-src");
       var all = li.classList.contains("hz8-shop__ftile--all");
-      HZ8.fetchPage(src, HZ8.categoryInfo).then(function (info) {
+      tileInfo(src).then(function (info) {
         if (info && info.count === 0 && !all) { li.remove(); return; }
         if (info && info.count != null) li.querySelector(".hz8-shop__fcount").textContent = HZ8.countLabel(info.count);
       }).catch(function () {});
@@ -173,8 +181,8 @@
     sec.hidden = false;
     withHub.forEach(function (s, i) {
       var li = list.querySelector('[data-i="' + i + '"]');
-      HZ8.fetchPage(s.hub, HZ8.categoryInfo).then(function (info) {
-        if (info && info.count === 0) { li.remove(); return; }
+      tileInfo(s.hub).then(function (info) {
+        if (info && info.count === 0) li.remove();
         if (info && info.count != null) li.querySelector(".hz8-shop__scount").textContent = HZ8.countLabel(info.count);
         if (!list.children.length) sec.hidden = true;
       }).catch(function () {});
@@ -265,8 +273,10 @@
       if (!q) { inp.value = ""; inp.focus(); return; }
       location.href = link("/" + locale() + "/search?query=" + encodeURIComponent(q));
     });
-    fillFormats(root);
+    /* Läs urvalet först. De två läsningarna för den första hyllan ska
+       inte behöva köa bakom varje serie. Behåll den gemensamma kön. */
     popular(root, map);
+    fillFormats(root);
     series(root, map);
     shelves(root, map);
     sale(root, map);

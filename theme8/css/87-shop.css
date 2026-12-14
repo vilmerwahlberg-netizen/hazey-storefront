@@ -126,6 +126,10 @@ html.hz8 #store-main .hz8-shop__fall-ic .hz8-icon { width: 20px; height: 20px; }
 html.hz8 #store-main .hz8-shop__track { display: none; }
 
 /* Produktkaruseller i portalen: kompakta kort, facitets rytm. */
+/* Reservera plats för första raden medan urvalet hämtas. Vid fel
+   eller tomt svar släpps platsen när slot/hylla tas bort. */
+html.hz8 #store-main .hz8-shop [data-slot="popular"] { min-height: 288px; }
+html.hz8 #store-main .hz8-shop__rail--lead .hz8-prail__list[aria-busy="true"] { min-height: 194px; }
 html.hz8 #store-main .hz8-shop .hz8-prail { margin: 0 0 34px; }
 html.hz8 #store-main .hz8-shop .hz8-prail__head { margin-bottom: 16px; }
 html.hz8 #store-main .hz8-shop .hz8-prail__title { color: var(--hz8-ink) !important; font-size: clamp(26px, 2.2vw, 44px) !important; line-height: 1.08 !important; }
