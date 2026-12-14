@@ -36,9 +36,9 @@ html.hz8.hz8-shop-page #store-main .hz8-shop {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: linear-gradient(110deg, rgb(29 38 22 / .24), rgb(29 38 22 / .35) 58%, transparent 93%);
+    background: linear-gradient(110deg, rgb(29 38 22 / .24), rgb(29 38 22 / .4) 58%, transparent 93%);
   }
-  html.hz8 #store-main .hz8-shop__lead { color: var(--hz8-text-on-dark) !important; }
+  html.hz8.hz8-shop-page #store-main .hz8-shop__lead { color: var(--hz8-text-on-dark) !important; }
 }
 
 /* ---------- Masthead ---------- */
