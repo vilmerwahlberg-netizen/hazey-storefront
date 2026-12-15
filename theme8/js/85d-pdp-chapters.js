@@ -195,10 +195,8 @@
       });
       return matches.length === 1 ? matches[0].href : "";
     }
-    var A = C.analysis || {}, sa, reports, grid, more, fmtBox;
-    var saFmt = "", saKeys = "", expanded = false, shownFor = "";
-    var narrow = window.matchMedia("(max-width: 679px)");
-    var medium = window.matchMedia("(max-width: 1023px)");
+    var A = C.analysis || {}, sa, reports, grid, fmtBox;
+    var saFmt = "", saKeys = "", shownFor = "";
     if (C.strains) {
       if (CS.formats) document.documentElement.classList.add("hz8-pdp-formats");
       sa = node("section", "hz8-sorts");
@@ -206,12 +204,12 @@
       sa.setAttribute("aria-labelledby", "hz8-pcx-sa-h");
       sa.innerHTML = '<div class="hz8-sorts__head"><h2 id="hz8-pcx-sa-h">' + esc(CS.h) +
         '</h2><div class="hz8-sorts__formats" role="group" aria-label="Visa strains efter format" hidden></div></div>' +
-        '<p class="hz8-sorts__lead">' + esc(CS.lead) + '</p>' +
-        '<ul class="hz8-sorts__grid" id="hz8-pcx-sa-list" role="list"></ul>' +
-        '<button class="hz8-sorts__more" type="button" aria-controls="hz8-pcx-sa-list" hidden></button>';
+        '<p class="hz8-sorts__lead hz8-visually-hidden" id="hz8-sorts-instructions">' + esc(CS.lead) + '</p>' +
+        '<div class="hz8-sorts__line">' + navHtml("hz8-pcx-sa-list", "strains") +
+        '<ul class="hz8-sorts__grid" id="hz8-pcx-sa-list" role="list" aria-describedby="hz8-sorts-instructions"></ul></div>';
       host.appendChild(sa);
       grid = sa.querySelector("ul");
-      more = sa.querySelector(".hz8-sorts__more");
+      bindScroller(sa, grid);
       fmtBox = sa.querySelector(".hz8-sorts__formats");
       reports = node("details", "hz8-fold");
       reports.id = "hz8-reports";
@@ -221,17 +219,7 @@
       fmtBox.addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b || b.dataset.fmt === saFmt) return;
         saFmt = b.dataset.fmt;
-        expanded = false;
         syncStrains();
-      });
-      more.addEventListener("click", function () {
-        var first = grid.querySelector("li[hidden]");
-        expanded = !expanded;
-        showRows();
-        if (!expanded) sa.scrollIntoView({ block: "start" });
-        else {
-          if (first) (first.querySelector("a") || first).focus({ preventScroll: true });
-        }
       });
       grid.addEventListener("click", function (e) {
         var b = e.target.closest("a[data-value]");
@@ -247,10 +235,9 @@
         var next = e.key === "ArrowRight" ? li.nextElementSibling : li.previousElementSibling;
         if (!next) return;
         e.preventDefault();
-        if (next.hidden) { expanded = true; showRows(); }
         (next.querySelector("a") || next).focus();
       });
-      [narrow, medium].forEach(function (mq) { mq.addEventListener("change", showRows); });
+
     }
     S.updateReport = function (station, mixed) {
       var ss = strains(), active = ss.find(function (x) { return String(x.id) === String(k.currentValue()); });
@@ -261,21 +248,18 @@
         context: !!C.strains && docs.length && (!named || listed) });
     };
 
-    function limit() { return narrow.matches ? 3 : medium.matches ? 6 : 9; }
-    function showRows() {
-      // Visa alltid vald sort, också när den är långt ned i listan.
-      // Fäll aldrig ut hela sortimentet automatiskt vid variantbyte.
-      var rows = Array.prototype.slice.call(grid.children), n = rows.length, max = limit();
+    function positionRow() {
       shownFor = String(k.currentValue());
-      var selected = rows.findIndex(function (li) { return li.dataset.sort === shownFor; });
-      var count = selected >= max ? max - 1 : max;
-      rows.forEach(function (li, i) {
-        li.hidden = !expanded && i >= count && i !== selected;
-      });
-      more.hidden = n <= max;
-      more.setAttribute("aria-expanded", String(expanded));
-      var label = expanded ? "Visa färre" : "Visa alla " + n + " strains";
-      if (more.textContent !== label) more.textContent = label;
+      var row = Array.prototype.find.call(grid.children, function (li) { return li.dataset.sort === shownFor; });
+      if (!row) grid.scrollLeft = 0;
+      else {
+        var box = row.getBoundingClientRect(), track = grid.getBoundingClientRect();
+        if (box.width && (box.left < track.left - 1 || box.right > track.right + 1)) {
+          var visible = Math.round(track.width / box.width);
+          grid.scrollLeft += box.left - track.left - box.width * Math.floor((visible - 1) / 2);
+        }
+      }
+      scrollSync(sa);
     }
     function sortRow(s) {
       var name = esc(s.name), format = s.fmt ? esc(s.fmt) + " · " : "";
@@ -286,12 +270,12 @@
       var tag = route ? "a" : "span";
       var who = (s.fmt ? esc(s.fmt) + " " : "") + name;
       var doc = pdf ? '<a class="hz8-sorts__pdf" href="' + esc(pdf) + '" target="_blank" rel="noopener" aria-label="Labbrapport för ' +
-        who + ' (PDF, öppnas i ny flik)">' + ICONS.doc + 'Labbrapport' + ICONS.ext + '</a>' : "";
+        who + ' (PDF, öppnas i ny flik)">Labbrapport' + ICONS.ext + '</a>' : "";
       return '<li tabindex="-1" data-sort="' + esc(s.id) + '"><' + tag + ' class="hz8-sorts__pick"' +
         (route ? ' href="' + esc(route) + '" data-value="' + esc(s.id) + '" aria-label="Välj ' + who + ' i köpdelen"' : "") + '>' +
-        (img ? '<span class="hz8-sorts__image"><img loading="lazy" decoding="async" alt="" width="90" height="90" src="' + esc(img) + '"></span>' : "") +
-        '<span class="hz8-sorts__name">' + name + '</span><span class="hz8-sorts__stock">' + format + stock +
-        '</span></' + tag + '>' + doc + '</li>';
+        (img ? '<span class="hz8-sorts__image"><img loading="lazy" decoding="async" alt="" width="180" height="180" src="' + esc(img) + '"></span>' : "") +
+        '<span class="hz8-sorts__name">' + name + '</span></' + tag + '>' +
+        '<span class="hz8-sorts__meta"><span class="hz8-sorts__stock">' + format + stock + '</span>' + doc + '</span></li>';
     }
     function syncStrains() {
       if (!sa) return;
@@ -332,9 +316,10 @@
         note.innerHTML = !docs.length ? noneHtml() || 'Det finns inga labbrapporter i produktbeskrivningen just nu. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.'
           : missing.length ? "Ingen egen rapport här för " + esc(list(missing)) + '. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.' : "";
         note.hidden = !note.textContent;
-        showRows();
+        grid.scrollLeft = 0;
+        positionRow();
       }
-      if (shownFor !== cur) showRows();
+      if (shownFor !== cur) positionRow();
       Array.prototype.forEach.call(grid.children, function (li) {
         var link = li.querySelector("a[data-value]");
         if (!link) return;
@@ -628,10 +613,13 @@
   function bindScroller(sec, list) {
     var nav = sec.querySelector(".hz8-pcx-nav"); if (!nav) return;
     nav.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b || b.disabled) return;
+      var b = e.target.closest("button"); if (!b || b.disabled || !list.clientWidth) return;
       var li = list.querySelector("li"), step = li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth * .8;
-      var per = Math.max(1, Math.floor(list.clientWidth / step) - 1);
-      list.scrollBy({ left: +b.getAttribute("data-dir") * step * per, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (!step) return;
+      var per = Math.max(1, Math.floor((list.clientWidth + 1) / step) - 1);
+      // Räkna från första bilden så att avrundning inte byggs på vid varje tryck.
+      var index = Math.round(list.scrollLeft / step) + Number(b.dataset.dir) * per;
+      list.scrollTo({ left: Math.round(index * step), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
     var r = 0, later = function () { if (!r) r = window.requestAnimationFrame(function () { r = 0; scrollSync(sec); }); };
     list.addEventListener("scroll", later, { passive: true });

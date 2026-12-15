@@ -7,8 +7,8 @@ html.hz8.hz8-pdp-pilot[data-hz8-page="product"] body #store-main {
   --pdp-paper: var(--hz8-pacific-paper);
   --pdp-sun: color-mix(in srgb, var(--hz8-pacific-sand) 52%, var(--hz8-cta));
   --pdp-wall: url("assets/category-vapes-hero-2026-10/category-vapes-plaster-v1.webp");
-  --pdp-studio: radial-gradient(ellipse 79% 74% at 46% 22%,white,transparent),
-    linear-gradient(155deg,var(--pdp-cream),color-mix(in srgb,var(--hz8-beige) 29%,white) 74%,var(--pdp-silk));
+  --pdp-studio: radial-gradient(ellipse 75% 89% at 69% 19%,white 3%,transparent),
+    linear-gradient(26deg,color-mix(in srgb,var(--hz8-beige) 58%,white),var(--pdp-cream) 32%,color-mix(in srgb,var(--pdp-cream) 45%,white) 74%);
   --pdp-etch: url("assets/pdp-atelier/kvist.svg");
   --pdp-rule: color-mix(in srgb, var(--hz8-olive) 24%, transparent);
   --pdp-edge: color-mix(in srgb, white 70%, transparent);
@@ -24,7 +24,8 @@ html.hz8.hz8-pdp-pilot[data-hz8-page="product"] body #store-main {
   overflow-x: clip;
   background:
     radial-gradient(ellipse 74% 950px at 2% 0%,color-mix(in srgb,var(--pdp-honey) 30%,transparent),transparent),
-    linear-gradient(169deg,var(--pdp-paper),var(--pdp-cream) 920px,var(--pdp-paper) 1720px) !important;
+    var(--hz8-stage-grain) 0 0/240px,
+    linear-gradient(162deg,var(--pdp-paper),color-mix(in srgb,var(--hz8-caramel-hi) 65%,var(--pdp-paper)) 920px,var(--pdp-paper) 1650px) !important;
 }
 html.hz8-pdp-pilot #store-main .hz8-ppc::before,
 html.hz8-pdp-pilot #store-main .hz8-ppc::after { content: none !important; }
@@ -61,11 +62,13 @@ html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre::
   /* Ljust fält bakom originalbilden. Skuggan följer frilagda foton,
      utan textur i bilden, extra bildanrop eller ständig animation. */
   background:var(--pdp-studio) !important;
-  box-shadow:inset 0 0 0 1px var(--pdp-edge),0 10px 24px -19px var(--pdp-shade);
+  box-shadow:inset 0 0 0 1px var(--pdp-edge),-4px 12px 25px -17px var(--pdp-shade);
   filter:none;
 }
 html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre::after {
-  background:radial-gradient(ellipse 20% 3.8% at 51% 92%,color-mix(in srgb,var(--hz8-ink) 20%,transparent),transparent);
+  background:
+    radial-gradient(ellipse calc(var(--shot-h) * .27) 3.5% at 48% 91.8%,color-mix(in srgb,var(--hz8-ink) 18%,transparent),transparent),
+    radial-gradient(ellipse calc(var(--shot-h) * .42) 6.5% at 43% 91%,var(--pdp-tint),transparent);
 }
 html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre .product-image-slider {
   width:min(91%,var(--shot-h) * .81); max-width:100%; margin:0 auto;
@@ -73,7 +76,7 @@ html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre .
 }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre .product-image-slider__main { position:relative; z-index:2; }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre[data-hz8-media="transparent"] #product-slides img {
-  filter:drop-shadow(0 2px 3px var(--pdp-shade)) drop-shadow(2px 6px 6px color-mix(in srgb,var(--hz8-ink) 10%,transparent)) !important;
+  filter:drop-shadow(-7px 10px 12px color-mix(in srgb,var(--hz8-ink) 12%,transparent)) !important;
 }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre:is([data-hz8-media=white],[data-hz8-media=embedded],[data-hz8-media=environment])::after { background:none; }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails {
@@ -225,7 +228,7 @@ html.hz8-pdp-pilot #store-main .hz8-sheet > summary::before {
   mask: var(--pdp-paper-mask) center / 100% 100% no-repeat;
 }
 html.hz8-pdp-pilot #store-main .hz8-sheet > summary {
-  filter:drop-shadow(0 1px 0 var(--pdp-edge)) drop-shadow(0 5px 6px var(--pdp-tint));
+  filter:drop-shadow(0 1px 0 var(--pdp-edge)) drop-shadow(-2px 7px 6px color-mix(in srgb,var(--hz8-cta-hover) 23%,transparent));
 }
 html.hz8-pdp-pilot #store-main .hz8-sheet > summary::after {
   content:""; position:absolute; left:-4.7%; top:-9%; width:14%; height:152%;
@@ -266,7 +269,7 @@ html.hz8-pdp-pilot #store-main .hz8-sheet__body { padding: clamp(35px,3vw,54px) 
 /* En synlig introduktion. En enda klickyta för text och specifikationer. */
 html.hz8-pdp-pilot #store-main .hz8-sheet > summary:has(.hz8-sheet__lead) {
   display:grid; grid-template-columns: minmax(0,1.42fr) minmax(0,1fr);
-  gap:7px 26px; align-items:center; padding:24px 4% 24px 9%;
+  gap:6px 26px; align-items:center; padding:18px 4% 18px 9%;
 }
 html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sheet > summary:has(.hz8-sheet__lead) h2 {
   display:block; min-height:0; padding:0 !important; grid-area:1/1; align-self:end;
@@ -280,7 +283,7 @@ html.hz8-pdp-pilot #store-main .hz8-sheet:has(.hz8-sheet__lead) > summary::after
   width:12%; height:110%; top:-4%; left:-4%; opacity:.66;
 }
 html.hz8-pdp-pilot #store-main .hz8-sheet__lead {
-  grid-area:2/1; align-self:start; max-width:65ch; overflow-wrap:anywhere;
+  grid-area:2/1; align-self:start; max-width:73ch; overflow-wrap:anywhere;
   font:400 15px/1.49 var(--hz8-font-ui) !important; color:var(--hz8-text-muted) !important;
 }
 @media (max-width:1023px) {

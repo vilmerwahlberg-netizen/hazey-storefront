@@ -1,16 +1,8 @@
 /* Produktkapitel för PDP:er med författat innehåll (85d-pdp-chapters.js).
    MS 2 ml-piloten, runda 2 (2026-11-16), referens ms-2ml-seo-first-{desktop,mobile}-v2.
 
-   Ljus: samma håll som produktscenen (varmt från övre vänster). Ytor: varmt
-   papper och kortytor med mjuk, varm skugga. Sidans enda mörka yta är
-   labbrapporterna. Riktiga produktbilder får ingen filter-, blend- eller
-   opacitetsbehandling.
-
-   Dekor: bara pdp-media-light-shadow-runtime-v1.webp (projicerad lövskugga +
-   varmt ljus, ingen planta), som redan används bakom produktscenen. Enligt
-   README bara på desktop. Mobil får samma ljus med enbart CSS-gradienter.
-   Plantutklippet och summary-kompositen (tydliga cannabisblad) används inte
-   på Magic Sauce.
+   Samma originalbilder i köpdel och sortlista. Mjukt ljus från höger,
+   golvskugga och kvist ligger bakom bilderna, utan en extra bakgrundsbild.
 
    Plattformens !important-resets på h2/p/li/dl kräver samma prefix som
    85-pdp-pilot.css. */
@@ -71,10 +63,10 @@ html.hz8.hz8-pdp-pilot[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sum_
 /* Samma ordning som i köpdelen. Visa faktiska sorter även när de är
    slutsålda. Rapportlänken är alltid ett separat mål under namnet. */
 html.hz8-pdp-pilot #store-main .hz8-sorts {
-  --tile: clamp(76px,6.6vw,102px);
+  --tile:clamp(148px,13vw,188px); --visible:5;
   --cols: 3;
   --gap: clamp(20px,3vw,54px);
-  margin: clamp(34px,3.8vw,60px) 0 0;
+  margin:clamp(26px,2.25vw,40px) 0 0;
   scroll-margin-top: calc(var(--hz8-header-reserve,80px) + 32px);
   min-width: 0;
 }
@@ -89,8 +81,7 @@ html.hz8.hz8-pdp-pilot[data-hz8-page="product"] #store-main .hz8-sorts h2 {
 html.hz8-pdp-pilot #store-main .hz8-sorts__formats {
   display:flex; gap:4px; background:var(--pdp-porcelain); box-shadow:var(--pdp-line); border-radius:15px; padding:3px;
 }
-html.hz8-pdp-pilot #store-main .hz8-sorts__formats button,
-html.hz8-pdp-pilot #store-main .hz8-sorts__more {
+html.hz8-pdp-pilot #store-main .hz8-sorts__formats button {
   color:var(--hz8-olive) !important; font:600 14px/1.3 var(--hz8-font-ui) !important;
   background:none; border:0; border-radius:12px; padding:0 16px; min-height:44px; cursor:pointer;
 }
@@ -98,7 +89,6 @@ html.hz8-pdp-pilot #store-main .hz8-sorts__formats button[aria-pressed=true] {
   background:var(--hz8-olive); color:var(--hz8-on-secondary) !important;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__formats span { font-size:12px !important; color:inherit !important; }
-html.hz8-pdp-pilot #store-main .hz8-sorts__lead,
 html.hz8-pdp-pilot #store-main .hz8-docs p {
   margin:7px 0 14px !important; color:var(--hz8-text-muted) !important;
   font:400 15px/1.52 var(--hz8-font-ui) !important;
@@ -110,35 +100,78 @@ html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sorts ul {
 html.hz8-pdp-pilot #store-main .hz8-sorts li {
   position:relative; min-width:0; padding:0 !important; margin:0 !important; border-top:1px solid var(--hz8-line);
 }
+html.hz8-pdp-pilot #store-main .hz8-sorts__line {
+  position:relative; padding:0 5%; margin:12px 0 6px;
+}
+/* Gemensamt ljus bakom hela raden, även vid sista bilden i listan. */
+html.hz8-pdp-pilot #store-main .hz8-sorts__line::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; height:calc(var(--tile) * 3);
+  inset:calc(var(--tile) * -1.2) calc((100% - 100vw) / 2) auto;
+  background:
+    radial-gradient(ellipse 59% 7% at 50% 71%,var(--pdp-edge),transparent),
+    radial-gradient(ellipse 76% 46% at 49% 53%,color-mix(in srgb,var(--hz8-caramel-mid) 59%,transparent),transparent);
+}
+@media (min-width:1024px) {
+  html.hz8-pdp-pilot #store-main .hz8-sorts__line::after {
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    top:calc(var(--tile) * -.5); right:calc((100% - 100vw) / 2 - var(--tile) * .8);
+    width:calc(var(--tile) * 2.4); height:calc(var(--tile) * 1.6);
+    transform:rotate(13deg) scale(-1); background:var(--pdp-etch) center/100% 100% no-repeat;
+    filter:blur(4px); opacity:.21;
+  }
+}
+html.hz8-pdp-pilot #store-main .hz8-sorts__line .hz8-pcx-nav:not([hidden]) {
+  position:absolute; inset:calc(var(--tile) / 2 - 22px) 0 auto; display:flex; justify-content:space-between;
+  pointer-events:none; z-index:2;
+}
+html.hz8-pdp-pilot #store-main .hz8-sorts__line button {
+  pointer-events:auto; border-radius:50%; width:44px; height:44px; display:grid; place-items:center; padding:0;
+  color:var(--hz8-olive); background:var(--pdp-porcelain); box-shadow:var(--pdp-line); border:1px solid var(--pdp-edge);
+}
+html.hz8-pdp-pilot #store-main .hz8-sorts__line button:disabled { opacity:.42; cursor:default; }
+html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sorts .hz8-sorts__grid {
+  grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc(100% / var(--visible)); gap:0;
+  overflow:auto hidden; scrollbar-width:none; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; justify-content:safe center;
+  scroll-behavior:auto !important; /* Direkt vid start/formatbyte. Bara pilklick ger mjuk förflyttning. */
+}
 html.hz8-pdp-pilot #store-main .hz8-sorts__grid li {
-  display:grid; padding:12px 0 !important; grid-template-columns:var(--tile) 1fr;
-  column-gap:16px; align-content:center; min-height:calc(var(--tile) + 26px); box-sizing:border-box;
+  border:none; display:flex; align-items:center; flex-direction:column; scroll-snap-align:start; container-type:inline-size;
+  text-align:center; box-sizing:border-box; padding:0 5px 5px !important;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__pick {
-  grid-column:2; justify-self:start; display:flex; flex-direction:column; gap:5px;
-  min-height:44px; justify-content:center; padding-top:2px; min-width:0;
-  background:none; text-decoration:none !important;
+  display:flex; flex-direction:column; gap:5px; width:100%; align-items:center;
+  text-decoration:none !important; background:none;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__image {
-  position:absolute; inset:50% auto auto 0; transform:translateY(-50%);
-  display:grid; place-content:center; width:var(--tile); height:var(--tile);
-  border-radius:16px; border:1px solid var(--pdp-edge); box-sizing:border-box;
-  background:var(--pdp-studio); box-shadow:0 3px 7px -5px var(--pdp-shade);
+  width:100%; height:var(--tile); display:grid; place-items:center;
+  position:relative;
 }
-html.hz8-pdp-pilot #store-main [aria-current=true] > .hz8-sorts__image {
-  outline:1.5px solid var(--hz8-cta-fill); outline-offset:2px;
+html.hz8-pdp-pilot #store-main .hz8-sorts__image::before {
+  content:""; position:absolute; inset:auto 14% 1.7% 0; height:12%; pointer-events:none;
+  background:
+    radial-gradient(ellipse 29% 27% at 58% 50%,color-mix(in srgb,var(--hz8-ink) 36%,transparent),transparent),
+    radial-gradient(ellipse 51% 47% at 46% 50%,color-mix(in srgb,var(--hz8-cta-hover) 26%,transparent),transparent);
+  transform:skewY(4deg);
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__image img {
-  width:calc(var(--tile)*.84); height:calc(var(--tile)*.84); object-fit:contain; filter:drop-shadow(1px 5px 3px var(--pdp-shade));
+  width:100%; height:var(--tile); object-fit:contain; padding:3px 0 10px; box-sizing:border-box;
+  filter:drop-shadow(-4px 5px 5px color-mix(in srgb,var(--hz8-ink) 12%,transparent));
 }
 html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sorts__name {
-  font:650 clamp(17px,1.42vw,22px)/1.1 var(--hz8-font-display) !important;
-  letter-spacing:-.017em !important; color:var(--hz8-olive) !important; overflow-wrap:anywhere;
+  font:650 clamp(16px,1.35vw,21px)/1.12 var(--hz8-font-display) !important; text-wrap:balance;
+  letter-spacing:-.02em !important; color:var(--hz8-olive) !important; overflow-wrap:anywhere;
+}
+html.hz8-pdp-pilot #store-main .hz8-sorts [aria-current=true] .hz8-sorts__name {
+  color:var(--hz8-cta-hover) !important; text-decoration:underline; text-underline-offset:4px;
+}
+html.hz8-pdp-pilot #store-main .hz8-sorts__meta {
+  display:flex; flex-wrap:wrap; gap:0 12px; align-items:center; justify-content:center;
+  min-height:44px; margin-top:-1px;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__stock {
   font:400 13px/1.35 var(--hz8-font-ui) !important; color:var(--hz8-text-muted) !important;
 }
-html.hz8-pdp-pilot #store-main a.hz8-sorts__pick .hz8-sorts__stock::before {
+html.hz8-pdp-pilot #store-main a.hz8-sorts__pick + .hz8-sorts__meta .hz8-sorts__stock::before {
   content:""; display:inline-block; width:6px; height:6px; border-radius:50%; margin:0 6px 2px 0; background:var(--hz8-olive);
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__pdf,
@@ -147,40 +180,45 @@ html.hz8-pdp-pilot #store-main .hz8-docs a {
   color:var(--hz8-olive) !important; font:550 13px/1.35 var(--hz8-font-ui) !important;
   text-decoration:none !important;
 }
-html.hz8-pdp-pilot #store-main .hz8-sorts__pdf { margin-bottom:-5px; }
+html.hz8-pdp-pilot #store-main .hz8-sorts__pdf { gap:3px; }
 html.hz8-pdp-pilot #store-main .hz8-sorts a svg { width:15px; height:15px; flex:none; }
 html.hz8-pdp-pilot #store-main .hz8-sorts a svg:last-child { width:12px; height:12px; }
-html.hz8-pdp-pilot #store-main .hz8-sorts__more {
-  display:block; margin:14px auto 22px; background:var(--pdp-porcelain); box-shadow:var(--pdp-line);
-}
-html.hz8-pdp-pilot #store-main .hz8-sorts__more::after {
-  content:""; display:inline-block; width:7px; height:7px; margin:0 2px 3px 14px;
-  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
-}
-html.hz8-pdp-pilot #store-main .hz8-sorts__more[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-1px; }
 html.hz8-pdp-pilot #store-main .hz8-sorts :is(a,button):focus-visible {
   outline:2px solid var(--hz8-olive); outline-offset:2px;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts .hz8-docs { padding-bottom:12px; }
 html.hz8-pdp-pilot #store-main .hz8-docs a span { overflow-wrap:anywhere; }
 html.hz8-pdp-pilot #store-main .hz8-sorts .hz8-fold > summary { padding-inline:0 6px; font-size:19px !important; }
+html.hz8-pdp-pilot #store-main .hz8-sorts :is(.hz8-sorts__pick,li):focus-visible {
+  outline:2px solid var(--hz8-olive); outline-offset:-2px;
+}
+@container (max-width:157px) {
+  html.hz8-pdp-pilot #store-main .hz8-sorts__meta { flex-direction:column; margin-top:7px; justify-content:flex-start; }
+}
+@container (max-width:211px) {
+  html.hz8-pdp-formats #store-main .hz8-sorts__meta { flex-direction:column; margin-top:7px; justify-content:flex-start; }
+}
 @media (hover:hover) and (pointer:fine) {
-  html.hz8-pdp-pilot #store-main .hz8-sorts a:hover :is(.hz8-sorts__name,.hz8-sorts__stock),
+  html.hz8-pdp-pilot #store-main .hz8-sorts a:hover .hz8-sorts__name,
   html.hz8-pdp-pilot #store-main .hz8-sorts a.hz8-sorts__pdf:hover,
   html.hz8-pdp-pilot #store-main .hz8-sorts .hz8-docs a:hover { color:var(--hz8-cta-hover) !important; }
+  html.hz8-pdp-pilot #store-main .hz8-sorts__line button:enabled:hover { box-shadow:inset 0 0 0 1px var(--pdp-rule),var(--pdp-line); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   html.hz8-pdp-pilot #store-main a.hz8-sorts__pick:hover img { transform:translateY(-2px); }
   html.hz8-pdp-pilot #store-main .hz8-sorts__image img { transition:transform .21s var(--hz8-ease); }
 }
 @media (max-width:1023px) {
-  html.hz8-pdp-pilot #store-main .hz8-sorts { --cols:2; }
+  html.hz8-pdp-pilot #store-main .hz8-sorts { --cols:2; --visible:3; }
 }
 @media (max-width:679px) {
-  html.hz8-pdp-pilot #store-main .hz8-sorts { --cols:1; --tile:70px; }
-  html.hz8-pdp-pilot #store-main .hz8-sorts__grid li { column-gap:15px; padding-block:8px !important; }
+  html.hz8-pdp-pilot #store-main .hz8-sorts { --cols:1; --visible:2; --tile:145px; }
+  html.hz8-pdp-pilot #store-main .hz8-sorts__line { padding:0 10px; }
+  html.hz8-pdp-formats #store-main .hz8-sorts { --tile:clamp(110px,35vw,145px); }
+  html.hz8-pdp-formats #store-main .hz8-sorts__image img { max-width:calc(100% - 52px); object-position:50% 100%; }
   html.hz8-pdp-pilot #store-main .hz8-sorts__formats { order:1; width:100%; margin-top:10px; }
   html.hz8-pdp-pilot #store-main .hz8-sorts__formats button { padding:0 6px; flex:auto; }
   html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sorts h2 { font-size:23px !important; }
-  html.hz8-pdp-pilot #store-main .hz8-sorts__lead { font-size:14px !important; }
   html.hz8-pdp-pilot #store-main .hz8-sorts .hz8-fold > summary { font-size:17px !important; }
 }
 
