@@ -213,31 +213,27 @@
     var pageNo = Math.max(1, parseInt(params.get("page"), 10) || 1);
     var defs = topicDefs();
     var state = { all: posts, ready: false, q: params.get("q") || "", topic: "", shown: BATCH };
-    /* Butikens egen slogan ur footern (dekor i heron); saknas den visas ingen. */
-    var tagline = document.querySelector(".hz8-footer__brand em");
-
     wrap.innerHTML =
       '<div class="hz8-lib__hero"><div class="hz8-lib__heroin">' +
         '<p class="hz8-lib__eyebrow">Hazey Journal <span class="hz8-lib__total"></span></p><div class="hz8-blog__h1slot"></div>' +
-        '<p class="hz8-lib__lede">Ett samlat bibliotek för guider, produktförklaringar och fördjupning. Börja med en fråga eller välj ett ämne.</p>' +
-        (tagline && tagline.textContent.trim() ? '<p class="hz8-lib__seal" aria-hidden="true">' + HZ8.esc(tagline.textContent.trim()) + "</p>" : "") +
+        '<p class="hz8-lib__lede">Guider och fördjupning om cannabinoider, produkter och format. Sök bland artiklarna eller välj ett ämne.</p>' +
       "</div></div>" +
       '<div class="hz8-lib__work">' +
         '<nav class="hz8-lib__topics" aria-labelledby="hz8-lib-topics-t"><h2 id="hz8-lib-topics-t">Bläddra efter ämne</h2><ul class="hz8-lib__tlist"></ul></nav>' +
         '<section class="hz8-lib__results" aria-labelledby="hz8-lib-head">' +
           '<form class="hz8-lib__search" role="search" action="' + HZ8.esc(location.pathname) + '">' +
-            '<label for="hz8-lib-q" class="hz8-visually-hidden">Sök i biblioteket</label>' + SEARCH_SVG +
-            '<input id="hz8-lib-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Sök i biblioteket" aria-controls="hz8-blog-results">' +
+            '<label for="hz8-lib-q" class="hz8-visually-hidden">Sök bland artiklar</label>' + SEARCH_SVG +
+            '<input id="hz8-lib-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Sök bland artiklar" aria-controls="hz8-blog-results">' +
             '<button type="submit">Sök</button></form>' +
           '<div class="hz8-lib__head"><h2 id="hz8-lib-head">Alla artiklar</h2><p class="hz8-lib__count" role="status" aria-live="polite"></p></div>' +
           '<div id="hz8-blog-results" class="hz8-lib__list"></div>' +
         "</section></div>";
 
     /* Sidans riktiga H1 (Nyehandels) flyttas in i heron -- en H1. Texten
-       följer vald riktning B. */
+       följer namnet på kunskapsbanken. */
     var slot = wrap.querySelector(".hz8-blog__h1slot");
-    if (h1) { slot.appendChild(h1); h1.classList.add("hz8-lib__title"); h1.textContent = "Kunskap som går att hitta."; }
-    else slot.outerHTML = '<h1 class="hz8-lib__title">Kunskap som går att hitta.</h1>';
+    if (h1) { slot.appendChild(h1); h1.classList.add("hz8-lib__title"); h1.textContent = "Kunskapsbanken"; }
+    else slot.outerHTML = '<h1 class="hz8-lib__title">Kunskapsbanken</h1>';
     list.parentNode.insertBefore(wrap, list);
     list.classList.add("hz8-blog__native");
     var pager = root.querySelector(".pagination, nav[role='navigation']");
@@ -259,7 +255,7 @@
       var chips = defs.filter(function (d) { return counts[d.name]; }).sort(function (a, b) { return counts[b.name] - counts[a.name]; });
       tlist.innerHTML = '<li><button type="button" data-topic="" aria-pressed="' + (!state.topic) + '">Alla artiklar <small>' + state.all.length + "</small></button></li>" +
         chips.map(function (c) { return '<li><button type="button" data-topic="' + HZ8.esc(c.name) + '" aria-pressed="' + (state.topic === c.name) + '">' + HZ8.esc(c.name) + " <small>" + counts[c.name] + "</small></button></li>"; }).join("");
-      total.textContent = state.ready ? "/ " + state.all.length + " artiklar" : "";
+      total.textContent = state.ready ? "· " + state.all.length + " artiklar" : "";
     }
     function matches() {
       var terms = fold(state.q).split(" ").filter(Boolean);
@@ -382,10 +378,10 @@
     var post = document.createElement("div");
     post.className = "hz8-post";
     post.innerHTML =
-      '<div class="hz8-post__head"><nav class="hz8-post__crumb" aria-label="Brödsmulor"><a href="' + HZ8.esc(HZ8.link("/sv/posts")) + '">Guider &amp; fördjupning</a></nav>' +
+      '<div class="hz8-post__mast"><div class="hz8-post__head"><nav class="hz8-post__crumb" aria-label="Brödsmulor"><a href="' + HZ8.esc(HZ8.link("/sv/posts")) + '">← Till kunskapsbanken</a></nav>' +
       (topics[0] ? '<p class="hz8-blog__kicker">' + HZ8.esc(topics[0].name) + "</p>" : "") +
       '<div class="hz8-post__h1slot"></div><p class="hz8-post__meta">' + (date ? '<time datetime="' + date.iso + '">' + date.label + "</time> · " : "") + minutes + " min läsning</p></div>" +
-      '<div class="hz8-post__hero" hidden></div>' +
+      '<div class="hz8-post__hero" hidden></div></div>' +
       '<div class="hz8-post__grid"><nav class="hz8-post__toc" aria-label="I artikeln" hidden></nav><div class="hz8-post__bodyslot"></div><aside class="hz8-post__aside"></aside></div>' +
       '<div class="hz8-post__after" data-hz8-defer></div>';
     post.querySelector(".hz8-post__h1slot").appendChild(h1);
@@ -490,6 +486,9 @@
     if (context.page !== "blog" && context.page !== "post") return;
     var root = document.querySelector(".store-posts, .store-post, #skip-to-main-content");
     if (!root) return;
+    document.querySelectorAll(".designer-breadcrumbs nav.breadcrumb *").forEach(function (label) {
+      if (!label.childElementCount && label.textContent.trim() === "Blogg") label.textContent = "Kunskapsbanken";
+    });
     try { trimAuthor(root); if (context.page === "blog") mountIndex(root); else mountArticle(root); }
     catch (e) { if (window.console) console.error("Theme 8 blog failed:", e); }
   });

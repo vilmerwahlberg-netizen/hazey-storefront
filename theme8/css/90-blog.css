@@ -4,13 +4,15 @@
    lista, läskolumn ~680px. Nyehandels !important-resets på p/li/a/span
    gör att typografin här måste vara !important. */
 html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) {
-  --hz8-bl-paper: color-mix(in srgb, var(--hz8-beige) 18%, #fffdf8);
+  --hz8-bl-paper: var(--hz8-pacific-paper);
   --hz8-bl-sand: color-mix(in srgb, var(--hz8-beige) 70%, var(--hz8-neutral));
   --hz8-bl-rust: color-mix(in srgb, var(--hz8-cta) 70%, var(--hz8-ink));
   --hz8-bl-line: color-mix(in srgb, var(--hz8-ink) 14%, transparent);
-  --hz8-bl-sans: Arial, Helvetica, sans-serif;
+  --hz8-bl-sans: var(--hz8-font-ui);
 }
-html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) body { background: var(--hz8-bl-paper); }
+html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) body #store-main {
+  background: linear-gradient(165deg, var(--hz8-pacific-cream), transparent 650px), var(--hz8-bl-paper) !important;
+}
 html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) .designer-breadcrumbs { width: var(--hz8-content); margin: 0 auto !important; }
 html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) .designer-breadcrumbs .container { width: auto !important; }
 html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) :is(.store-posts, .store-post) { width: var(--hz8-content); max-width: 1240px; margin: 0 auto; padding: 0 0 80px; }
@@ -84,15 +86,25 @@ a.hz8-blog__row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 112p
 .hz8-post, .hz8-blog { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; flex: 1 1 100%; grid-column: 1 / -1; }
 html.hz8:is([data-hz8-page="blog"], [data-hz8-page="post"]) :is(.store-posts, .store-post) :has(> :is(.hz8-post, .hz8-blog)) { display: block !important; }
 .hz8-post { color: var(--hz8-ink); }
+.hz8-post__mast {
+  display:grid; align-items:center; gap:clamp(20px,4vw,60px); padding:clamp(22px,3vw,48px);
+  margin:0 0 42px; border:1px solid var(--hz8-rim); border-radius:24px;
+  background:linear-gradient(115deg,var(--hz8-pacific-cream),var(--hz8-caramel-hi));
+  box-shadow:var(--hz8-lift);
+}
+.hz8-post__mast:has(.hz8-post__hero:not([hidden])) { grid-template-columns:minmax(0,1fr) min(33%, 360px); }
+.hz8-post__mast:has(.hz8-post__hero:not([hidden])) .hz8-post__head { justify-items:start; text-align:left; margin:0; }
 .hz8-post__head > * { max-width: 100%; }
-.hz8-post__head { display: grid; gap: 14px; justify-items: center; max-width: 860px; margin: 0 auto; padding: 36px 0 26px; text-align: center; }
+.hz8-post__head { display: grid; gap: 14px; justify-items: center; max-width: 860px; margin: 0 auto; padding: 0; text-align: center; }
 .hz8-post__crumb a { color: var(--hz8-text-muted) !important; font: 400 13px/1.4 var(--hz8-bl-sans) !important; text-decoration: underline !important; text-decoration-color: var(--hz8-bl-line) !important; text-underline-offset: 4px; }
 html.hz8 .hz8-post .hz8-post__title {
   margin: 0 !important; color: var(--hz8-text-heading) !important;
-  font: 600 clamp(34px, 5.4vw, 66px)/1.03 var(--hz8-font-display) !important; letter-spacing: -.015em !important; text-transform: none; text-wrap: balance;
+  overflow-wrap:anywhere; font: 600 clamp(33px, 3.8vw, 56px)/1.07 var(--hz8-font-display) !important; letter-spacing: -.015em !important; text-transform: none; text-wrap: balance;
 }
-.hz8-post__hero { max-width: 1100px; margin: 0 auto 40px; aspect-ratio: 21 / 9; overflow: hidden; border-radius: 18px; background: var(--hz8-bl-sand); }
-.hz8-post__hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hz8-post__hero { display:grid; place-items:center; overflow:hidden; }
+.hz8-post__hero[hidden] { display:none !important; }
+.hz8-post__hero img { display:block; max-width:100%; width:auto; height:auto; max-height:350px; border-radius:16px; }
+
 .hz8-post__grid { display: grid; grid-template-columns: 220px minmax(0, 680px) 220px; gap: 48px; justify-content: center; }
 .hz8-post__toc, .hz8-post__aside { position: sticky; top: calc(var(--hz8-top-clear, 96px) + 8px); align-self: start; padding-top: 12px; border-top: 2px solid var(--hz8-olive); }
 /* Fast placering: utan innehållsförteckning (artikel utan H2) får brödtexten
@@ -159,8 +171,10 @@ a.hz8-post__shop { display: inline-flex; align-items: center; gap: 8px; margin-t
   a.hz8-blog__row { grid-template-columns: 34px minmax(0, 1fr) 84px; gap: 12px; padding: 18px 0; }
   .hz8-blog__n { font-size: 22px !important; }
   .hz8-blog__row h3 { font-size: 19px !important; }
-  .hz8-post__head { justify-items: start; text-align: left; padding-top: 22px; }
-  .hz8-post__hero { aspect-ratio: 4 / 3; margin: 0 -16px 28px; border-radius: 0; }
+  .hz8-post__mast, .hz8-post__mast:has(.hz8-post__hero:not([hidden])) { grid-template-columns:minmax(0, 1fr); margin:0 0 24px; padding:20px; border-radius:18px; }
+  .hz8-post__head { justify-items:start; text-align:left; gap:10px; }
+  html.hz8 .hz8-post .hz8-post__title { font-size:clamp(26px,7vw,36px) !important; }
+  .hz8-post__hero img { max-height:245px; border-radius:12px; }
   .hz8-post__toc { margin-bottom: 8px; }
   .hz8-post__body > p:first-of-type { font-size: 18px !important; }
   .hz8-post__body h2 { font-size: 26px !important; }
@@ -176,53 +190,68 @@ a.hz8-post__shop { display: inline-flex; align-items: center; gap: 8px; margin-t
 }
 
 /* =================================================================
-   Biblioteket /sv/posts -- riktning B (vald 2026-11-12).
-   Skiss: HZY/design/blog-library-2026-11-12/concept-b-{393,1440}.png.
-   Grön hero (lägre än skissen så att listan syns tidigare), ämnesspalt,
-   sökfält med knapp, textlista med regler och en "Ur arkivet"-yta.
-   Endast befintliga Theme 8-tokens.
+   Kunskapsbanken. Samma kustmotiv som i startsidans länk till arkivet.
    ================================================================= */
-html.hz8[data-hz8-page="blog"] { --hz8-lib-hero: var(--hz8-olive); --hz8-lib-on: color-mix(in srgb, var(--hz8-beige) 30%, #fff); --hz8-lib-line: color-mix(in srgb, var(--hz8-ink) 16%, transparent); }
-html.hz8[data-hz8-page="blog"] body { background: var(--hz8-surface-warm); }
+html.hz8[data-hz8-page="blog"] {
+  --hz8-lib-line: color-mix(in srgb, var(--hz8-olive) 15%, transparent);
+  --hz8-lib-glass: linear-gradient(135deg, color-mix(in srgb, white 60%, transparent), transparent 78%), var(--hz8-pacific-cream);
+  --hz8-lib-lift: 0 6px 20px -10px color-mix(in srgb, var(--hz8-ink) 24%, transparent), inset 0 1px 1px white;
+}
 html.hz8[data-hz8-page="blog"] .store-posts { max-width: 1392px; }
-.hz8-lib { color: var(--hz8-ink); }
-
-/* Hero: full bredd, lägre än skissen */
-html.hz8[data-hz8-page="blog"] .store-posts > .section { padding-top: 10px !important; }
-.hz8-lib__hero { position: relative; isolation: isolate; color: var(--hz8-lib-on); padding: clamp(24px, 2.3vw, 32px) 0 clamp(26px, 2.3vw, 32px); margin-top: 0; }
-/* Bandet och ringarna ritas i samma full-bredds-pseudo så att dekoren
-   aldrig kan sticka ut ur heron. */
-.hz8-lib__hero::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-  background:
-    radial-gradient(circle at calc(100% - max(8vw, 60px)) -60px, transparent 229px, color-mix(in srgb, var(--hz8-beige) 42%, transparent) 230px, transparent 231px),
-    radial-gradient(circle at calc(100% + 40px) -120px, transparent 339px, color-mix(in srgb, var(--hz8-beige) 32%, transparent) 340px, transparent 341px),
-    var(--hz8-lib-hero); }
-.hz8-lib__heroin { position: relative; max-width: 760px; }
-.hz8-lib__eyebrow { margin: 0 0 12px !important; color: var(--hz8-beige) !important; font: 700 11px/1.3 var(--hz8-bl-sans) !important; letter-spacing: .22em !important; text-transform: uppercase; }
-html.hz8 .hz8-lib .hz8-lib__title { margin: 0 0 18px !important; color: var(--hz8-lib-on) !important; font: 600 clamp(40px, 4.6vw, 68px)/1.02 var(--hz8-font-display) !important; letter-spacing: -.035em !important; text-transform: none; text-wrap: balance; }
-.hz8-lib__lede { margin: 0 !important; max-width: 540px; color: color-mix(in srgb, var(--hz8-lib-on) 86%, transparent) !important; font: 400 17px/1.55 var(--hz8-bl-sans) !important; }
-.hz8-lib__seal { position: absolute; right: -340px; bottom: 4px; margin: 0 !important; transform: rotate(-9deg); color: var(--hz8-beige) !important; font: italic 400 23px/1.1 var(--hz8-font-display) !important; white-space: nowrap; }
+html.hz8[data-hz8-page="blog"] .store-posts > .section { padding-top: 12px !important; }
+.hz8-lib { color:var(--hz8-ink); }
+.hz8-lib__hero {
+  isolation:isolate; position:relative; overflow:hidden; border-radius:24px;
+  padding:clamp(34px,3.8vw,60px) clamp(28px,3.5vw,58px);
+  background:var(--hz8-pacific-paper) url("assets/category-vapes-hero-2026-10/category-vapes-plaster-v1.webp") left center / 73% auto;
+  box-shadow:var(--hz8-lib-lift);
+}
+.hz8-lib__hero::before {
+  content:""; position:absolute; inset:0 0 0 37%; z-index:-1;
+  background:url("assets/home-guides-2026-12/guide-coast-860.webp") 63% 53% / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 36%);
+  mask-image:linear-gradient(90deg,transparent,black 36%);
+}
+.hz8-lib__heroin { max-width:48%; }
+.hz8-lib__eyebrow {
+  display:flex; align-items:center; gap:9px; margin:0 0 16px !important;
+  color:var(--hz8-bl-rust) !important; font:700 11px/1.35 var(--hz8-bl-sans) !important;
+  letter-spacing:.16em !important; text-transform:uppercase;
+}
+.hz8-lib__hero .hz8-lib__eyebrow::before { content:""; width:25px; height:2px; background:var(--hz8-cta); }
+html.hz8 .hz8-lib .hz8-lib__title {
+  margin:0 0 14px !important; color:var(--hz8-olive) !important;
+  font:600 clamp(38px,4.45vw,69px)/1.07 var(--hz8-font-display) !important;
+  letter-spacing:-.04em !important; text-transform:none;
+}
+.hz8-lib__lede {
+  margin:0 !important; max-width:44ch; color:var(--hz8-ink) !important;
+  font:400 clamp(15px,1.14vw,17px)/1.52 var(--hz8-bl-sans) !important; text-wrap:pretty;
+}
 
 /* Arbetsyta: ämnen + resultat */
-.hz8-lib__work { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; padding: 40px 0 24px; }
-.hz8-lib__topics { position: sticky; top: calc(var(--hz8-top-clear, 96px) + 12px); align-self: start; }
-.hz8-lib__topics h2 { margin: 0 0 14px !important; color: var(--hz8-text-heading) !important; font: 600 23px/1.2 var(--hz8-font-display) !important; }
+.hz8-lib__work { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: clamp(24px, 3.2vw, 48px); padding: 32px 0 24px; }
+.hz8-lib__topics {
+  background:var(--hz8-lib-glass); box-shadow:var(--hz8-lib-lift); border:1px solid var(--hz8-lib-line);
+  border-radius:20px; padding:20px 12px 12px; position: sticky; top: calc(var(--hz8-top-clear, 96px) + 12px); align-self: start; }
+.hz8-lib__topics h2 { margin: 0 10px 14px !important; color: var(--hz8-text-heading) !important; font: 600 22px/1.2 var(--hz8-font-display) !important; }
 .hz8-lib__tlist { margin: 0 !important; padding: 0 !important; list-style: none; }
-.hz8-lib__tlist li { margin: 0 !important; border-bottom: 1px solid var(--hz8-lib-line); }
-.hz8-lib__tlist button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; padding: 0 !important; border: 0; background: none; color: var(--hz8-ink) !important; font: 400 15px/1.2 var(--hz8-bl-sans) !important; text-align: left; cursor: pointer; }
+.hz8-lib__tlist li { margin: 0 !important; }
+.hz8-lib__tlist button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; padding: 0 12px !important; border-radius:12px; border: 0; background: none; color: var(--hz8-ink) !important; font: 400 15px/1.2 var(--hz8-bl-sans) !important; text-align: left; cursor: pointer; }
 .hz8-lib__tlist button small { color: var(--hz8-text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.hz8-lib__tlist button[aria-pressed="true"] { color: var(--hz8-bl-rust) !important; font-weight: 700 !important; }
-.hz8-lib__tlist button:hover { color: var(--hz8-bl-rust) !important; }
+.hz8-lib__tlist button[aria-pressed="true"] { background:var(--hz8-olive); color:var(--hz8-pacific-cream) !important; font-weight:600 !important; box-shadow:inset 0 1px 2px var(--hz8-lib-line); }
+.hz8-lib__tlist button[aria-pressed="true"] small { color:inherit; }
+.hz8-lib__tlist button[aria-pressed="false"]:hover { background:var(--hz8-pacific-paper); }
 .hz8-lib__tlist button:focus-visible { outline: 2px solid var(--hz8-focus); outline-offset: 2px; }
 
 .hz8-lib__results { min-width: 0; }
-.hz8-lib__search { display: flex; align-items: center; gap: 12px; padding: 4px 0 14px; border-bottom: 2px solid var(--hz8-olive); }
+.hz8-lib__search { display: flex; align-items: center; gap: 12px; padding: 6px 7px 6px 18px; border:1px solid var(--hz8-lib-line); border-radius:19px; background:var(--hz8-lib-glass); box-shadow:var(--hz8-lib-lift); }
 .hz8-lib__search svg { flex: none; width: 20px; height: 20px; color: var(--hz8-olive); }
-.hz8-lib__search input { flex: 1; min-width: 0; min-height: 46px; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--hz8-ink) !important; font: 400 19px/1.3 var(--hz8-bl-sans) !important; -webkit-appearance: none; appearance: none; }
+.hz8-lib__search input { flex: 1; min-width: 0; min-height: 46px; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--hz8-ink) !important; font: 400 16px/1.3 var(--hz8-bl-sans) !important; -webkit-appearance: none; appearance: none; }
 .hz8-lib__search input::placeholder { color: var(--hz8-text-muted); opacity: 1; }
 .hz8-lib__search input:focus { outline: none; }
 .hz8-lib__search:focus-within { border-bottom-color: var(--hz8-bl-rust); }
-.hz8-lib__search button { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 2px; background: var(--hz8-olive); color: #fff !important; font: 700 13px/1 var(--hz8-bl-sans) !important; cursor: pointer; }
+.hz8-lib__search button { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--hz8-olive); color: #fff !important; font: 700 13px/1 var(--hz8-bl-sans) !important; cursor: pointer; }
 .hz8-lib__search button:hover { background: var(--hz8-secondary-hover); }
 .hz8-lib__search :is(input, button):focus-visible { outline: 2px solid var(--hz8-focus); outline-offset: 3px; }
 
@@ -234,7 +263,7 @@ html.hz8 .hz8-lib .hz8-lib__title { margin: 0 0 18px !important; color: var(--hz
 .hz8-lib__ol > li { margin: 0 !important; padding: 0 !important; }
 
 a.hz8-lib__link { color: inherit !important; text-decoration: none !important; }
-.hz8-lib__item a.hz8-lib__link { display: grid; grid-template-columns: 120px minmax(0, 1fr) 36px; gap: 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--hz8-lib-line); }
+.hz8-lib__item a.hz8-lib__link { display: grid; grid-template-columns: clamp(72px,7vw,100px) minmax(0, 1fr) 36px; gap: 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--hz8-lib-line); }
 .hz8-lib__meta { display: grid; gap: 6px; align-content: start; padding-top: 2px; }
 .hz8-lib__n { color: var(--hz8-bl-rust) !important; font: 600 26px/1 var(--hz8-font-display) !important; font-variant-numeric: tabular-nums; }
 .hz8-lib__tags { color: var(--hz8-bl-rust) !important; font: 700 11px/1.45 var(--hz8-bl-sans) !important; letter-spacing: .1em !important; text-transform: uppercase; }
@@ -249,14 +278,16 @@ a.hz8-lib__link:focus-visible { outline: 2px solid var(--hz8-focus); outline-off
 
 /* Ur arkivet */
 .hz8-lib__feature { margin: 24px 0 0 !important; }
-.hz8-lib__feature a.hz8-lib__link { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: center; padding: 26px 28px; background: var(--hz8-beige); }
+.hz8-lib__feature a.hz8-lib__link { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: center; padding:26px 28px; border-radius:20px; border:1px solid var(--hz8-lib-line);
+  background:linear-gradient(118deg,var(--hz8-pacific-cream),var(--hz8-caramel-hi));
+  box-shadow:var(--hz8-lib-lift); }
 .hz8-lib__feature--text a.hz8-lib__link { grid-template-columns: minmax(0, 1fr); }
 .hz8-lib__fbody { display: grid; gap: 10px; justify-items: start; min-width: 0; }
 .hz8-lib__feature .hz8-lib__eyebrow { margin: 0 !important; color: var(--hz8-bl-rust) !important; }
 .hz8-lib__feature h3 { font-size: clamp(24px, 2.3vw, 32px) !important; }
 .hz8-lib__feature p { color: color-mix(in srgb, var(--hz8-ink) 72%, var(--hz8-beige)) !important; }
 .hz8-lib__read { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; color: var(--hz8-ink) !important; font: 700 14px/1 var(--hz8-bl-sans) !important; }
-.hz8-lib__fmedia { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: color-mix(in srgb, var(--hz8-beige) 60%, var(--hz8-olive)); }
+.hz8-lib__fmedia { display:block; border-radius:14px; aspect-ratio: 4 / 3; overflow: hidden; background: color-mix(in srgb, var(--hz8-beige) 60%, var(--hz8-olive)); }
 .hz8-lib__fmedia img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hz8-lib__more { display: flex; justify-content: center; padding: 34px 0 8px; }
 .hz8-lib__more small { margin-left: 4px; font-weight: 400; }
@@ -264,31 +295,24 @@ a.hz8-lib__link:focus-visible { outline: 2px solid var(--hz8-focus); outline-off
 html.hz8[data-hz8-page="blog"] .hz8-lib .pagination { margin-top: 30px; }
 
 @media (min-width: 1600px) {
-  .hz8-lib__work { grid-template-columns: 260px minmax(0, 1fr); gap: 72px; }
+  .hz8-lib__work { grid-template-columns: 280px minmax(0, 1fr); gap: 52px; }
 }
-@media (max-width: 1100px) { .hz8-lib__seal { display: none; } }
 @media (max-width: 899px) {
-  .hz8-lib__hero { padding: 22px 0 24px; margin-top: 4px; }
-  .hz8-lib__hero .hz8-lib__eyebrow { margin-bottom: 10px !important; }
-  /* Ringarna ligger utanför texten på smala skärmar. */
-  .hz8-lib__hero::before { background:
-    radial-gradient(circle at calc(100% + 150px) -40px, transparent 189px, color-mix(in srgb, var(--hz8-beige) 38%, transparent) 190px, transparent 191px),
-    var(--hz8-lib-hero); }
-  /* Rubrikens rader och avståndet till ingressen: radhöjd 1,08 så att
-     å/ä/g inte möter raden under, 14px till ingressen (2026-11-12 puts). */
-  html.hz8 .hz8-lib .hz8-lib__title { margin-bottom: 14px !important; font-size: clamp(30px, 9vw, 42px) !important; line-height: 1.08 !important; letter-spacing: -.025em !important; }
-  .hz8-lib__lede { font-size: 15px !important; line-height: 1.5 !important; }
-  .hz8-lib__work { display: block; padding-top: 0; }
-  .hz8-lib__topics { position: static; margin: 0 -16px; border-bottom: 1px solid var(--hz8-lib-line); }
-  .hz8-lib__topics h2 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .hz8-lib__tlist { display: flex; gap: 18px; overflow-x: auto; padding: 0 16px !important; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .hz8-lib__tlist::-webkit-scrollbar { display: none; }
-  .hz8-lib__tlist li { flex: none; border: 0; }
-  .hz8-lib__tlist button { width: auto; gap: 6px; min-height: 48px; white-space: nowrap; }
-  /* Rytm: ämnesrad -> 16 -> sök -> 18 -> "Alla artiklar" -> 12 -> lista. */
-  .hz8-lib__tlist button { min-height: 46px; }
-  .hz8-lib__search { margin-top: 16px; padding: 2px 0 10px; }
-  .hz8-lib__search input { min-height: 44px; font-size: 16px !important; }
+  .hz8-lib__hero { padding:26px 24px; border-radius:19px; }
+  .hz8-lib__heroin { max-width:54%; }
+  .hz8-lib__hero .hz8-lib__eyebrow { margin-bottom:10px !important; font-size:10px !important; }
+  html.hz8 .hz8-lib .hz8-lib__title { margin-bottom:10px !important; font-size:clamp(28px,5vw,42px) !important; }
+  .hz8-lib__lede { font-size:15px !important; line-height:1.48 !important; }
+  .hz8-lib__work { display:block; padding-top:16px; }
+  .hz8-lib__topics { position:static; padding:5px; border-radius:17px; }
+  .hz8-lib__topics h2 { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .hz8-lib__tlist { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .hz8-lib__tlist::-webkit-scrollbar { display:none; }
+  .hz8-lib__tlist li { flex:none; }
+  .hz8-lib__tlist button { width:auto; gap:6px; min-height:44px; font-size:14px !important; white-space:nowrap; }
+  .hz8-lib__tlist button:focus-visible { outline-offset:-3px; }
+  .hz8-lib__search { margin-top:12px; padding:5px 5px 5px 13px; gap:8px; border-radius:17px; }
+  .hz8-lib__search input { min-height:44px; font-size:16px !important; }
   .hz8-lib__head { padding: 18px 0 12px; }
   .hz8-lib__head h2 { font-size: 25px !important; }
   .hz8-lib__count { font-size: 12px !important; }
@@ -298,7 +322,19 @@ html.hz8[data-hz8-page="blog"] .hz8-lib .pagination { margin-top: 30px; }
   .hz8-lib__arrow svg { width: 24px; height: 24px; }
   .hz8-lib__body p, .hz8-lib__feature p { font-size: 14px !important; }
   .hz8-lib__feature a.hz8-lib__link { grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; padding: 20px; }
+  .hz8-lib__feature--text a.hz8-lib__link { grid-template-columns: minmax(0,1fr); }
   .hz8-lib__feature .hz8-lib__fmedia { align-self: start; }
+}
+@media (max-width: 680px) {
+  .hz8-lib__hero { padding:21px 18px 112px; background-size:cover; }
+  .hz8-lib__heroin { max-width:none; }
+  .hz8-lib__hero::before {
+    inset:auto 0 0; height:135px; background-position:65% 48%;
+    -webkit-mask-image:linear-gradient(transparent,black 41%);
+    mask-image:linear-gradient(transparent,black 41%);
+  }
+  html.hz8 .hz8-lib .hz8-lib__title { font-size:clamp(27px,8.85vw,42px) !important; }
+  .hz8-lib__hero .hz8-lib__eyebrow { gap:7px; letter-spacing:.11em !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hz8-lib__arrow svg { transition: none; } }
 /* Mycket smala skärmar: resultatraden under rubriken i stället för bredvid. */
