@@ -425,7 +425,7 @@ html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown{
 }
 .hz8-dropdown__cta span, .hz8-mobile-accordion__cta span{
   display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
-  background:var(--hz8-olive); color:var(--hz8-surface); font:500 19px/1 var(--hz8-font-ui);
+  background:var(--hz8-olive); color:var(--hz8-surface); flex-shrink:0;
 }
 .hz8-dropdown__heading{
   margin:0 0 7px; color:color-mix(in srgb, var(--hz8-cta-hover) 70%, var(--hz8-ink));
@@ -697,7 +697,8 @@ body.hz8-scroll-locked{ width:100%; }
   font:600 20px/1.2 var(--hz8-font-display); color:var(--hz8-olive);
   margin-bottom:16px; padding-bottom:6px; border-bottom:1px solid color-mix(in srgb,var(--hz8-olive) 15%,transparent);
 }
-.hz8-mobile-accordion__cta span{ width:28px; height:28px; font-size:17px; }
+/* Panelen ger redan samma 4px indrag som rubriken. */
+.hz8-mobile-drawer__list .hz8-mobile-accordion__cta{ padding:14px 0; }
 .hz8-mobile-accordion__product{
   display:flex; gap:12px; align-items:center;
   margin-top:12px; padding:10px;

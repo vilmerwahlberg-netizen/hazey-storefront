@@ -586,7 +586,7 @@
         + '</div>';
     }).join("");
     var ctaHtml = content.cta
-      ? '<a class="' + ctaClass + '" href="' + content.cta.href + '">' + content.cta.label + '<span aria-hidden="true">→</span></a>'
+      ? '<a class="' + ctaClass + '" href="' + content.cta.href + '">' + content.cta.label + '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>'
       : "";
     return ctaHtml + groupsHtml;
   }
