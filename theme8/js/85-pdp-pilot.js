@@ -2160,11 +2160,13 @@
       var src = sources[i];
       return HZ8.fetchPage(src.href, HZ8.categoryCards).then(function (cards) {
         cards = cards.filter(other);
+        var peers = src.kind === "format" && HZ8.pdpPeers && HZ8.pdpPeers(readProductId(), f, brandName, cards);
+        if (peers) cards = peers.cards;
         if (cards.length < 2) return tryNext(i + 1);
         /* Rubrik och kicker följer innehållet: serie -> "Fler i serien" med
            seriens namn som kicker; format -> "Liknande produkter". */
-        var rail = HZ8.productRail({ id: "liknande", className: "hz8-pp-similar", title: src.title, href: HZ8.link(src.href), allLabel: src.all, hideCount: true, cards: cards, limit: 8, eager: true });
-        rail.setAttribute("data-hz8-similar", src.kind);
+        var rail = HZ8.productRail({ id: "liknande", className: "hz8-pp-similar", title: peers ? peers.title : src.title, href: HZ8.link(src.href), allLabel: src.all, hideCount: true, cards: cards, limit: 8, eager: true });
+        rail.setAttribute("data-hz8-similar", peers ? "peers" : src.kind);
         var head = rail.querySelector(".hz8-prail__title");
         if (src.kind === "series" && head) head.insertAdjacentHTML("beforebegin", '<p class="hz8-pp-similar__kicker">' + esc(ctxs.series.name + " · " + ctxs.format.label) + "</p>");
         slot.replaceWith(rail);

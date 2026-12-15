@@ -71,4 +71,32 @@
     }, { rootMargin: "160px" });
     observer.observe(st);
   };
+
+  /* Olikt köpvarianter har dessa produkter egna länkar. Använd befintlig
+     familj och enbart kort ur aktuellt format. Ingen extra förfrågan. */
+  H.pdpPeers = function (id, format, brand, cards) {
+    var family = H.pdpFaq && H.pdpFaq.family(id);
+    if (!family || !format || !brand) return null;
+    var heading, matches;
+    if (family.key === "cookies-buds" && format.key === "buds") {
+      heading = "Fler buds från " + brand;
+      matches = function (s) { return /\bCBD\s*30\s*%/i.test(s) && /\b3[,.]5\s*g\b/i.test(s); };
+    } else if (family.key === "cookies-dual" && format.key === "vapes") {
+      heading = "Fler " + family.label;
+      matches = function (s) { return /\bCBD\b/i.test(s) && /\b1\s*\+\s*1\s*ml\b/i.test(s); };
+    } else if (family.fmt === "battery" && format.key === "batterier") {
+      heading = "Fler batterier från " + brand;
+      matches = function (s) { return /\bbatteri\b/i.test(s) && /\b510\b/.test(s); };
+    } else return null;
+    var seen = new Set([primaryPath(location.href)]);
+    var peers = cards.filter(function (c) {
+      var entry = card(c);
+      if (!entry.path || seen.has(entry.path) || !entry.brand ||
+          entry.brand.trim().toLowerCase() !== brand.toLowerCase() ||
+          !matches(entry.name) || /\b(?:kit|startpaket|pack|kollektion)\b/i.test(entry.name)) return false;
+      seen.add(entry.path);
+      return true;
+    });
+    return peers.length >= 2 ? { title: heading, cards: peers } : null;
+  };
 })();
