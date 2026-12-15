@@ -334,9 +334,9 @@ html.hz8-collection .hz8-cat-hero { --hz8-edge-content: none; }
     width: var(--glint-w);
     transform-origin: left center;
     transform: translateX(var(--glint-x)) scaleX(var(--glint-ratio));
-    background: linear-gradient(165deg, var(--hz8-pilot-cream), var(--hz8-pilot-sand-glass));
+    background: color-mix(in srgb, var(--hz8-olive) 6%, transparent);
     border-radius: calc(14px / var(--glint-ratio)) / 14px;
-    box-shadow: inset 0 0 0 1px var(--collection-edge, #4733102b), inset 0 1px 0 white;
+    box-shadow: inset 0 0 0 1px var(--hz8-hairline);
     pointer-events: none;
   }
   html:is(.hz8-collection,.hz8-sf) .has-glint.is-gliding::before {

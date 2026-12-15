@@ -365,6 +365,15 @@
     if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) close(); sync(); });
   }
 
+  /* Samma mottagare, samtycke, validering och skydd som på startsidan.
+     Kampanjer öppnar aldrig ett formulär med enbart ?preview. */
+  HZ8.mountOffersNewsletter = function (host) {
+    if (!newsletterLive() || host.querySelector("form")) return false;
+    host.insertAdjacentHTML("beforeend", formHtml("offers"));
+    wireForm(host.querySelector("form"));
+    return true;
+  };
+
   HZ8.register("homepage-guides-newsletter", function (context) {
     if (!context.home) return;
     var home = context.home;

@@ -38,7 +38,10 @@
      (Namnet på funktionen är kvar från piloten; 82/83 läser den.) */
   HZ8.isPdpPilot = function () {
     if (!/\/products\//.test(location.pathname) || ADAPTER_OFF) return false;
-    return !!document.querySelector(".product-detail__information .brand a");
+    /* CBD Groups kontrollerade THCV-sida saknar varumärkeslänk.
+       Vidga aldrig spärren till andra namnlösa poster (t.ex. frakt). */
+    return !!document.querySelector(".product-detail__information .brand a") ||
+      (/^\/sv\/products\/thcv-vape-cbd-group-2ml(?:\/|$)/.test(location.pathname) && readProductId() === 220);
   };
   HZ8.isPdpAdapter = HZ8.isPdpPilot;
 
@@ -88,15 +91,25 @@
     });
   }
   function loadReviews(total) {
-    if (!total) return Promise.resolve([]);
+    /* Även kortmallen kan sakna den äldre räknaren i dragspelstiteln. */
+    total = Math.min(400, total || 400);
+    var pid = readProductId(), seen = new Set();
     var all = [];
     function next() {
-      return fetch("/frontend-api/product-reviews/" + readProductId() + "?offset=" + all.length, { credentials: "same-origin", headers: HZ8.apiHeaders() })
+      return fetch("/frontend-api/product-reviews/" + pid + "?offset=" + all.length, { credentials: "same-origin", headers: HZ8.apiHeaders() })
         .then(function (r) { return r.json(); }).then(function (d) {
           var list = (d && d.data) || d || [];
-          if (!list.length) return all;
-          all = all.concat(list);
-          return all.length >= total || all.length > 400 ? all : next();
+          if (!Array.isArray(list) || !list.length) return all;
+          var fresh = list.filter(function (r) {
+            if (!r || r.approved === false || (r.product_id && +r.product_id !== pid) || !(+r.rating >= 1 && +r.rating <= 5)) return false;
+            var key = r.id || [r.name, r.created_at, r.review].join("@");
+            if (seen.has(key)) return false;
+            seen.add(key); return true;
+          });
+          all = all.concat(fresh.map(function (r) {
+            return Object.assign({}, r, { rating: +r.rating, name: r.anonymous ? "" : r.name });
+          }));
+          return !fresh.length || all.length >= total || fresh.length !== list.length ? all : next();
         });
     }
     return next().catch(function () { return null; });
@@ -606,10 +619,10 @@
     var html = "";
     /* Betyg som text + riktig ankarlänk till omdömessektionen (bara när
        sektionen finns, dvs. när Nyehandels omdömen faktiskt laddats). */
-    if (!isNaN(avg) && count) {
+    if (avg >= 1 && avg <= 5 && +count > 0) {
       var a = avg.toFixed(1).replace(".", ",");
       html = '<p class="hz8-pp__rating"><span class="hz8-pp__stars" aria-hidden="true"><span style="width:' + Math.round(avg * 20) + '%"></span></span><span class="hz8-visually-hidden">Betyg ' + a + " av 5, " + count + ' omdömen</span><span aria-hidden="true">' + a + " (" + count + ")</span></p>" +
-        (document.getElementById("omdomen") ? '<a class="hz8-pp__revlink" href="#omdomen">Visa ' + count + (+count === 1 ? " omdöme" : " omdömen") + "</a>" : "");
+        (document.querySelector("#omdomen .hz8-pr") ? '<a class="hz8-pp__revlink" href="#omdomen">Visa ' + count + (+count === 1 ? " omdöme" : " omdömen") + "</a>" : "");
     }
     if (meta.innerHTML !== html) meta.innerHTML = html;
     meta.hidden = !html;
@@ -1644,15 +1657,27 @@
       var row = media.querySelector("#product-thumbnails");
       row.setAttribute("role", "group");
       row.setAttribute("aria-label", "Produktbilder");
+      /* Nyehandels galleri byter klass även när sidan saknar valbara
+         varianter. Den globala innehållsbevakningen ser inte det bytet. */
+      new MutationObserver(syncThumbs).observe(row, {
+        subtree: true, attributes: true, attributeFilter: ["class"]
+      });
+      syncThumbs();
       thumbs.forEach(function (t, i) {
         t.setAttribute("role", "button");
+        t.tabIndex = 0;
         t.setAttribute("aria-label", "Visa bild " + (i + 1) + " av " + thumbs.length);
         t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.click(); } });
       });
     }
   }
   function syncThumbs() {
-    document.querySelectorAll(".hz8-pp-theatre #product-thumbnails .thumb").forEach(function (t) { t.setAttribute("aria-pressed", t.classList.contains("active") ? "true" : "false"); });
+    document.querySelectorAll(".hz8-pp-theatre #product-thumbnails .thumb").forEach(function (t) {
+      var active = t.classList.contains("active");
+      if (String(active) === t.getAttribute("aria-pressed")) return;
+      t.setAttribute("aria-pressed", String(active));
+      if (active) revealTile(t.parentNode, t, false);
+    });
   }
 
   /* ---------------- Under köpet (PDP facit V5) ----------------
@@ -2229,7 +2254,7 @@
     del.querySelector(".hz8-acc__body").innerHTML = deliveryHtml();
     list.appendChild(del);
     var faq = acc("faq", "Vanliga frågor", "help", false);
-    list.appendChild(faq);
+    /* FAQ följer produktkaruseller och omdömen i båda läslägena. */
     /* Vapes, buds och hasch: produktens egen FAQ ur mallarna (85f).
        Övriga produkter (batterier, merch m.fl.) behåller urvalet ur
        /sv/page/faq. */
@@ -2275,6 +2300,7 @@
     var rev = node("div", "hz8-ppc__reviews"); rev.id = "omdomen"; host.appendChild(rev);
     var count = +((((document.querySelector(".accordion-button#product-reviews") || {}).textContent || "").match(/\((\d+)\)/) || [])[1] || 0);
     loadReviews(count).then(function (list2) {
+      S.reviews = list2 || [];
       var html = list2 && list2.length ? reviewsHtml(list2) : "";
       if (!html) { rev.remove(); syncStation(); return; }
       rev.innerHTML = html;
@@ -2289,6 +2315,9 @@
       });
       syncStation();
     });
+
+    var answers = node("div", "hz8-acc-list hz8-pp-answers");
+    answers.appendChild(faq); host.appendChild(answers);
 
     /* Kategorier (riktiga <a href>). Kategori vars namn är ett formats
        namn men pekar på en annan route än formatets etablerade sida (t.ex.
@@ -2506,6 +2535,7 @@
     window.dispatchEvent(new Event("resize"));
     window.setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 400);
     buildBelow(detail);
+    if (HZ8.pdpPairing) HZ8.pdpPairing(st, readProductId(), productName());
     buildSticky();
     syncStation();
     HZ8.watch(function () {

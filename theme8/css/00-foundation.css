@@ -8,6 +8,10 @@
    Rollback: ändra värdena här, eller reverta bara färg-commiten. */
 :root {
   /* ---- Palett ---- */
+  /* Samma material för produktbrunn, kampanjer och faktaband. */
+  --hz8-pacific-sand: color-mix(in srgb, var(--hz8-beige) 87%, var(--hz8-cta));
+  --hz8-pacific-paper: color-mix(in srgb, color-mix(in srgb, var(--hz8-beige) 30%, white) 96%, var(--hz8-cta));
+  --hz8-pacific-cream: color-mix(in srgb, var(--hz8-pacific-paper) 63%, white);
   --hz8-ink: #23231d;          /* primär text, mörka ytor, stark kontrast */
   --hz8-olive: #323d25;        /* varumärkesgrön, sekundära mörka ytor, kontroller */
   --hz8-neutral: #ede9e8;      /* ljus neutral bakgrund */

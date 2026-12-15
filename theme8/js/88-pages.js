@@ -161,6 +161,7 @@
     if (HZ8.isLandingPage && HZ8.isLandingPage()) return;
     var page = document.querySelector("#skip-to-main-content .store-page") || document.querySelector(".store-page");
     if (!page) return;
+    if (HZ8.mountOffers && HZ8.mountOffers(page)) return;
     var S = HZ8.service;
     /* Servicesidorna (89-service.js) äger sin egen masthead och H1. */
     if (context.page === "faq" || page.querySelector(".nh-faq")) {

@@ -235,38 +235,19 @@ html.hz8:is(.hz8-collection,.hz8-sf) #store-main :is(.hz8-ptool__desk,.hz8-sh > 
   html.hz8.hz8-collection.hz8-cat-portal #store-main .hz8-pq__field { background: var(--coast-milk); }
 }
 
-/* En riktad ljusreflex i kanten reagerar på pekaren, tangentbordet
-   och tryck. Bara reflexen flyttas, glaset räknas inte om under rörelse. */
-html.hz8-collection #store-main :is(.hz8-pguide__cta,.hz8-sh-cta),
-html.hz8 #store-main .hz8-cat-guide .hz8-btn { position: relative; }
-html.hz8-collection #store-main :is(.hz8-pguide__cta,.hz8-sh-cta)::before,
-html.hz8 #store-main .hz8-cat-guide .hz8-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  width: 48%;
-  height: 2px;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0, var(--hz8-pilot-cream), transparent 71%);
-  opacity: .48;
-}
+/* Lugn kant på glaset. Behåll tryckrörelsen och tangentbordsfokus. */
 @media (prefers-reduced-motion: no-preference) {
-  html.hz8-collection #store-main :is(.hz8-pguide__cta,.hz8-sh-cta)::before,
-  html.hz8 #store-main .hz8-cat-guide .hz8-btn::before {
-    transition: transform 280ms cubic-bezier(.2,.8,.2,1), opacity .18s ease;
-  }
   html.hz8-collection #store-main :is(.hz8-pguide__cta,.hz8-sh-cta):active,
   html.hz8 #store-main .hz8-cat-guide .hz8-btn:active {
     transform: scale(.976);
     transition-duration: 85ms;
   }
-  @media (hover: hover) and (pointer: fine) {
-    html.hz8-collection #store-main :is(.hz8-pguide__cta,.hz8-sh-cta):is(:hover,:focus-visible)::before,
-    html.hz8 #store-main .hz8-cat-guide .hz8-btn:is(:hover,:focus-visible)::before {
-      transform: translateX(58%);
-      opacity: 1;
-    }
+}
+@media (hover: hover) and (pointer: fine) and (min-width:1180px) {
+  html.hz8.hz8-sh-pilot #store-main #hz8-sh-nav .hz8-sh-chip:hover,
+  html.hz8.hz8-collection #store-main .hz8-pfam__tab:not([aria-pressed=true]):hover,
+  html.hz8.hz8-sf #store-main .hz8-sf-tab:not([aria-current]):hover {
+    background-color: color-mix(in srgb, var(--hz8-olive) 5%, transparent);
   }
 }
 

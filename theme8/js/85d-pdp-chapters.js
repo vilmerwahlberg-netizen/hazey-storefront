@@ -464,7 +464,7 @@
     var faq = node("section", "hz8-pcx hz8-pcx-faq");
     faq.id = "hz8-pcx-faq"; faq.setAttribute("aria-labelledby", "hz8-pcx-faq-h");
     faq.innerHTML = '<h2 id="hz8-pcx-faq-h">' + esc(T0 ? T0.h : (C.faq || {}).h || "Vanliga frågor") + '</h2><div class="hz8-pcx-faq__list"></div><p class="hz8-pcx-faq__more"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
-    if (T0 || C.faq) host.appendChild(faq);
+    /* Monteras efter relaterade produkter och omdömen. */
     var faqList = faq.querySelector(".hz8-pcx-faq__list");
     if (!T0 && C.faq) faqList.innerHTML = C.faq.items.map(function (it, i) {
       return '<details class="hz8-pcx-faq__item" data-i="' + i + '"><summary><h3>' + esc(it.q) + '</h3><span class="hz8-pcx-faq__mark" aria-hidden="true"></span></summary><div class="hz8-pcx-faq__a"><p></p></div></details>';
@@ -497,12 +497,7 @@
     var rev = node("div", "hz8-ppc__reviews hz8-pcx-rev"); rev.id = "omdomen"; host.appendChild(rev);
     rev.hidden = true;
     k.loadReviews(400).then(function (all) {
-      var seen = {};
-      all = (all || []).filter(function (r) {
-        var key = r && (r.id || (r.name + "@" + r.created_at + "@" + r.review));
-        if (!r || !(r.rating >= 1 && r.rating <= 5) || seen[key]) return false;
-        seen[key] = true; return true;
-      });
+      all = all || [];
       S.reviews = all;
       var html = all.length ? k.reviewsHtml(all, C.reviews && C.reviews.h) : "";
       if (!html) { rev.remove(); k.syncStation(); return; }
@@ -518,6 +513,8 @@
       });
       k.syncStation();
     });
+
+    if (T0 || C.faq) host.appendChild(faq);
 
     /* ---- 7. Relaterade kategorier + kundservice (befintliga noder) ---- */
     var rel = document.querySelector(".related-categories");

@@ -160,17 +160,8 @@ html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-s
     radial-gradient(70% 22% at 30% 18%, rgba(255, 247, 230, .95) 0%, rgba(255, 240, 212, 0) 74%),
     radial-gradient(80% 16% at 20% 84%, rgba(244, 196, 134, .34) 0%, rgba(244, 196, 134, 0) 72%),
     linear-gradient(180deg, #f8e8d2 0%, #f6e3c9 60%, #f5e3ca 100%); }
-  /* Scenen: lägre (66vw), miniatyrer som kolumn till vänster i scenen. */
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail, html.hz8-pdp-authored[data-hz8-page="product"] .product-detail > .product-detail__media { --pp-mh: 66vw !important; }
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail > .product-detail__media,
-  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail > .product-detail__media:has(#product-thumbnails .thumb + .thumb) { height: var(--pp-mh) !important; padding: 0 0 0 44px !important; }
-  html.hz8-pdp-authored .product-detail__media .product-image-slider { width: calc(var(--pp-mh) - 20px) !important; }
-  html.hz8-pdp-authored .product-detail__media #product-thumbnails { position: absolute !important; top: 10px !important; bottom: 10px !important; left: 9px !important; right: auto !important; width: 36px !important; padding: 0 !important; margin: 0 !important; grid-auto-flow: row !important; grid-auto-rows: 36px !important; grid-auto-columns: 36px !important; gap: 5px !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none; justify-items: start; }
-  html.hz8-pdp-authored .product-detail__media #product-thumbnails::-webkit-scrollbar { display: none; }
-  html.hz8-pdp-authored .product-detail__media #product-thumbnails > * { margin: 0 !important; }
-  html.hz8-pdp-authored .product-detail__media #product-thumbnails .thumb { width: 36px !important; height: 36px !important; border-radius: 6px; }
-  html.hz8-pdp-authored .product-detail__media:has(#product-thumbnails .thumb + .thumb) .hz8-pp-zoom { bottom: 10px !important; right: 10px !important; }
-  html.hz8-pdp-authored .product-detail__media .ribbons { left: 54px !important; top: 10px !important; }
+  /* Miniatyrerna ligger under bilden på båda produkttyperna. */
+  html.hz8-pdp-authored[data-hz8-page="product"] .product-detail { --pp-mh: clamp(222px, 66vw, 430px); }
   /* Köpdelen tätare. Textstorlekar och tryckytor (>= 44 px) behålls. */
   html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information { padding-top: 12px !important; }
   html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage)[data-hz8-page="product"] .product-detail__information > .hz8-pp__brand { margin-bottom: 4px !important; }
