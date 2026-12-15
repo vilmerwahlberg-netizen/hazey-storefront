@@ -945,7 +945,32 @@ html.hz8 #store-header[data-hz8-tone="dark"] .search-field:focus-within{ outline
   }
 }
 html.hz8:not([data-hz8-page="checkout"]) #store-header .main {
-  --hz8-glass-blur: blur(15px) saturate(1.14);
+  /* Samma geometri och tonval. Fast ljusbrytning i glaskanten, inga
+     animerade reflexer. Behåll mörkt läge och täckande reservfärg. */
+  --hz8-glass-blur: blur(14px) saturate(1.32);
+  --hz8-glass-border: color-mix(in srgb, white 57%, transparent);
+  --hz8-glass-bg:
+    linear-gradient(113deg, color-mix(in srgb, var(--hz8-beige) 45%, transparent), transparent 34%, color-mix(in srgb, var(--hz8-cta) 7%, transparent) 73%, transparent),
+    linear-gradient(180deg, color-mix(in srgb, white 22%, transparent), transparent 40%, color-mix(in srgb, var(--hz8-cta) 4%, transparent)),
+    color-mix(in srgb, var(--hz8-pacific-paper) 63%, transparent);
+  --hz8-glass-shadow: inset 0 1px 2px var(--hz8-rim), inset 0 -2px 6px color-mix(in srgb, var(--hz8-cta-hover) 7%, transparent),
+    0 1px 2px color-mix(in srgb, var(--hz8-ink) 10%, transparent),
+    0 10px 24px -11px color-mix(in srgb, var(--hz8-ink) 34%, transparent);
+  --hz8-glass-dark-border: color-mix(in srgb, var(--hz8-ivory) 34%, transparent);
+  --hz8-glass-dark-shadow: inset 0 1px 2px color-mix(in srgb, white 19%, transparent),
+    inset 0 -2px 6px color-mix(in srgb, var(--hz8-ink) 17%, transparent),
+    0 12px 30px -14px color-mix(in srgb, var(--hz8-ink) 47%, transparent);
+}
+html.hz8:not([data-hz8-page="checkout"]) #store-header .search-field {
+  box-shadow: inset 0 1.5px 4px -2px color-mix(in srgb, var(--hz8-ink) 34%, transparent), 0 1px var(--hz8-rim);
+}
+html.hz8:not([data-hz8-page="checkout"]) #store-header:not([data-hz8-tone="dark"]) .search-field {
+  background: color-mix(in srgb, var(--hz8-pacific-cream) 69%, transparent);
+  border-color: color-mix(in srgb, var(--hz8-ink) 17%, transparent) !important;
+}
+html.hz8:not([data-hz8-page="checkout"]) #store-header .search-field:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 /* Öppna ytor får en gemensam ljus kant och varm pappersbotten.
    Begränsa glaset till själva sökförslaget, inte hela skärmen. */

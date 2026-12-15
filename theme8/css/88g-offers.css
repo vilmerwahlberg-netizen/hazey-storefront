@@ -3,14 +3,18 @@
 html.hz8.hz8-offers[data-hz8-page="page"] body #store-main {
   --of-paper: var(--hz8-pacific-paper);
   --of-line: color-mix(in srgb, var(--hz8-olive) 18%, transparent);
-  background: var(--of-paper) !important;
+  --of-texture: url("assets/category-vapes-hero-2026-10/category-vapes-plaster-v1.webp");
+  --of-stone: url("assets/landing-thcx/product-stage-960.webp");
+  --of-rim: color-mix(in srgb, white 62%, transparent);
+  background: linear-gradient(180deg,var(--of-paper) 290px,transparent 670px,var(--of-paper) 1650px),
+    linear-gradient(110deg,color-mix(in srgb, var(--hz8-pacific-sand) 34%, transparent),color-mix(in srgb, var(--hz8-ivory) 65%, transparent)),
+    var(--of-texture) top center / 100% 1660px no-repeat, var(--of-paper) !important;
   position: relative; isolation: isolate; overflow-x: clip;
 }
 html.hz8-offers #store-main .designer-breadcrumbs { position: relative; z-index: 1; }
 html.hz8-offers #store-main .hz8-of-original,
 html.hz8-offers #store-main .hz8-of [hidden] { display: none !important; }
 html.hz8-offers #store-main .hz8-of {
-  --of-texture: url("assets/category-vapes-hero-2026-10/category-vapes-plaster-v1.webp");
   color: var(--hz8-olive); font: 400 16px/1.5 var(--hz8-font-ui);
 }
 .hz8-of-head {
@@ -34,7 +38,7 @@ html.hz8-offers #store-main .hz8-of {
   clip-path: polygon(0 0, 49% 0, 47% 21%, 47.15% 23%, 46% 28%, 46.2% 29%, 45.4% 33%, 45.3% 35%, 44% 40%, 44.1% 42%, 43% 46%, 42.8% 50%, 42.1% 54%, 42.2% 55%, 41.5% 59%, 41.6% 61%, 40.3% 67%, 40.1% 70%, 39.3% 74%, 39.2% 77%, 38.4% 80%, 38.6% 81%, 38% 85%, 36% 100%, 0 100%);
 }
 html.hz8-offers #store-main .hz8-of-head h1 {
-  margin: 0 !important; font: 500 clamp(54px, 5.5vw, 84px)/1.01 var(--hz8-font-display) !important;
+  margin: 0 !important; font: 700 clamp(54px, 5.1vw, 78px)/1.01 var(--hz8-font-display) !important;
   color: var(--hz8-olive) !important; letter-spacing: -.035em !important;
 }
 html.hz8-offers #store-main .hz8-of-head p {
@@ -42,8 +46,9 @@ html.hz8-offers #store-main .hz8-of-head p {
 }
 html.hz8-offers .hz8-of > nav {
   position: relative; margin: -38px 0 0; display: flex; padding: 6px;
-  background: color-mix(in srgb, var(--hz8-ivory) 66%, transparent);
-  border: 1px solid var(--hz8-rim); border-radius: 21px;
+  background: linear-gradient(135deg, var(--of-rim),transparent 40%,color-mix(in srgb, var(--hz8-cta) 8%, transparent)),
+    color-mix(in srgb, var(--hz8-pacific-cream) 65%, transparent);
+  border: 1px solid var(--of-rim); border-radius: 21px;
   box-shadow: var(--hz8-lift), inset 0 -7px 15px color-mix(in srgb, var(--hz8-cta-hover) 7%, transparent);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
@@ -60,7 +65,7 @@ html.hz8-offers #store-main .hz8-of a { text-decoration: none !important; color:
 .hz8-of-stock > section { margin-top: clamp(32px, 3.2vw, 52px); position: relative; }
 html.hz8-offers #store-main .hz8-of h2 {
   margin: 0 0 18px !important; color: var(--hz8-olive);
-  font: 500 clamp(31px, 2.8vw, 42px)/1.08 var(--hz8-font-display) !important; letter-spacing: -.022em;
+  font: 700 clamp(31px, 2.65vw, 40px)/1.08 var(--hz8-font-display) !important; letter-spacing: -.022em;
 }
 html.hz8-offers #store-main .hz8-of .hz8-of-time { color: var(--hz8-olive); display: flex; align-items: center; gap: .3em; flex-wrap: wrap; }
 .hz8-of-time b { margin-left: .5em; border-radius: 10px; padding: 6px 12px; font-variant-numeric: tabular-nums; background: var(--hz8-olive); color: var(--hz8-ivory); }
@@ -77,6 +82,33 @@ html.hz8-offers #store-main .hz8-of .hz8-of-time { color: var(--hz8-olive); disp
   border: 1px solid var(--hz8-rim); border-radius: 20px; box-shadow: var(--hz8-lift);
   height: clamp(208px, 16vw, 250px);
 }
+/* En sammanhängande studio för utvalda paket och mängdval.
+   Katalogens bildfiler och proportioner ändras aldrig. */
+html.hz8-offers #store-main :is(#paket,#mangdrabatt) .hz8-of-photo::after {
+  content:""; position:absolute; inset:0; z-index:-2; border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--hz8-pacific-sand) 22%, transparent) 82%),
+    var(--of-stone) center 92%/cover no-repeat;
+  filter:saturate(.64) brightness(1.09);
+  box-shadow:inset 0 1px 2px var(--of-rim),inset 0 -3px 4px var(--of-line);
+}
+html.hz8-offers #store-main #paket .hz8-of-photo::after { background-position: center, center 91%; }
+html.hz8-offers #store-main #mangdrabatt article:nth-child(even) .hz8-of-photo::after { transform:scaleX(-1); }
+html.hz8-offers #store-main #mangdrabatt article:nth-child(3n+2) .hz8-of-photo::after { background-position: center, right 89%; }
+html.hz8-offers #store-main #mangdrabatt article:nth-child(3n+1) .hz8-of-photo::after { background-position: center, 24% 94%; }
+html.hz8-offers #store-main #mangdrabatt article { display:flex; flex-direction:column; }
+html.hz8-offers #store-main #mangdrabatt .hz8-of-prices { margin-top:auto; padding-top:5px; }
+html.hz8-offers #store-main #paket .hz8-of-photo { border-color:var(--of-rim); }
+html.hz8-offers #store-main #mangdrabatt .hz8-of-photo img {
+  height:80%; object-position:center bottom; bottom:11%; filter:drop-shadow(3px 5px 5px color-mix(in srgb, var(--hz8-ink) 24%, transparent));
+}
+@media (min-width:1024px) {
+  #mangdrabatt .hz8-of-grid:has(> article:nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:1320px) {
+  #mangdrabatt .hz8-of-grid:has(> article:nth-child(6):last-child) { grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px; }
+  #mangdrabatt .hz8-of-grid:has(> article:nth-child(6):last-child) .hz8-of-photo { height:clamp(182px,14vw,212px); }
+  html.hz8-offers #store-main #mangdrabatt .hz8-of-grid:has(> article:nth-child(6):last-child) strong { font-size:20px; }
+}
 .hz8-of-photo::before {
   content: ""; position: absolute; width: 62%; height: 10%; bottom: 4%; z-index: -1;
   background: radial-gradient(ellipse, color-mix(in srgb, var(--hz8-cta-hover) 19%, transparent), transparent 70%);
@@ -88,14 +120,14 @@ html.hz8-offers #store-main .hz8-of-photo img {
 .hz8-of-feature .hz8-of-photo { height: clamp(240px, 20vw, 300px); border-radius: 24px; }
 .hz8-of-brand { display: block; font: 700 11px/1.4 var(--hz8-font-ui); text-transform: uppercase; letter-spacing: .12em; color: var(--hz8-cta-hover); }
 html.hz8-offers #store-main .hz8-of article strong {
-  display: block; margin-top: 4px; font: 500 clamp(20px, 1.6vw, 25px)/1.12 var(--hz8-font-display);
+  display: block; margin-top: 4px; font: 600 clamp(20px, 1.6vw, 25px)/1.12 var(--hz8-font-display);
   color: var(--hz8-olive); letter-spacing: -.014em; overflow-wrap: anywhere;
 }
 html.hz8-offers #store-main .hz8-of article.hz8-of-feature strong { font-size: clamp(28px, 2.35vw, 36px); }
 html.hz8-offers #store-main .hz8-of-feature p { margin: 10px 0 18px !important; font: 400 17px/1.45 var(--hz8-font-ui) !important; max-width: 40ch; }
 html.hz8-offers #store-main a.hz8-of-action {
   display: inline-flex; gap: 18px; min-height: 48px; align-items: center; padding: 0 25px;
-  border-radius: 16px; background: var(--hz8-olive); color: var(--hz8-ivory);
+  border-radius: 26px; background: var(--hz8-olive); color: var(--hz8-ivory);
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--hz8-ivory) 34%, transparent), 0 5px 12px -7px color-mix(in srgb, var(--hz8-cta-hover) 53%, transparent);
   font: 600 15px/1.25 var(--hz8-font-ui);
 }
@@ -179,10 +211,10 @@ html.hz8-offers #store-main .hz8-of-mail a { text-decoration: underline; }
   .hz8-of-mail > div { background: var(--hz8-ink); }
 }
 /* Visa paketets storlek med riktiga varianter ur produktens eget galleri. */
-html.hz8-offers #store-main .hz8-of-trio img { width: 36%; height: 75%; }
-html.hz8-offers #store-main .hz8-of-trio img:first-child { transform: translateX(-58%) rotate(-7deg); }
-html.hz8-offers #store-main .hz8-of-trio img:last-child { transform: translateX(58%) rotate(7deg); }
-html.hz8-offers #store-main .hz8-of-trio img:nth-child(2) { z-index: 1; height: 84%; }
+html.hz8-offers #store-main .hz8-of-trio img { width: 36%; height: 70%; bottom:13%; object-position: center bottom; }
+html.hz8-offers #store-main .hz8-of-trio img:first-child { transform: translateX(-59%) rotate(-3deg); }
+html.hz8-offers #store-main .hz8-of-trio img:last-child { transform: translateX(59%) rotate(3deg); }
+html.hz8-offers #store-main .hz8-of-trio img:nth-child(2) { z-index: 1; height: 81%; bottom:9%; }
 @media (max-width:767px) {
   .hz8-of-head::after {
     bottom: 106px; mask: none;

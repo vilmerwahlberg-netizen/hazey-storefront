@@ -46,8 +46,8 @@
       },
       /* Inget gemensamt intyg är identifierat (2026-11-16). Ytan listar
          exakt de PDF:er som står i produktbeskrivningen, med sina egna
-         länktexter -- inget kopplas till vald strain eller till hela
-         produkten. */
+         länktexter. Endast en match i det granskade filregistret ger
+         en direktlänk vid en enskild variant. */
       analysis: {
         h: "Labbrapporter",
         text: "Det här är de {docs} PDF-dokument som finns i produktbeskrivningen i dag. De är namngivna efter strain."
@@ -354,13 +354,13 @@
         h: "Labbrapporter",
         text: "Det här är de {docs} labbrapporter (PDF) som finns för Magic Sauce 50\u00a0% – 5\u00a0g. Varje rapport är märkt med strainens namn och ett batchnummer och gäller den batch som analyserades.",
         docs: [
-          { strain: "Yoda Ice Cream", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Yoda-Ice-Cream-50-MS_1160_A7W3N6C4.pdf" },
-          { strain: "Gorilla Cookies", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Gorilla-Cookies-50-MS_1160_F6D1R5Y1.pdf" },
-          { strain: "Tinky Winky", href: "https://www.hazey.se/wp-content/uploads/2025/07/COA_Tinky-Winky-50-MS_1160_N2I7S7A1.pdf" },
-          { strain: "Samurai Jack", href: "https://www.hazey.se/wp-content/uploads/2025/08/COA_Samourai-Jack-50-MS_1160_U8F7J3X6.pdf" },
-          { strain: "Khalifa Kush", href: "https://www.hazey.se/wp-content/uploads/2025/10/COA_Khalifa-Kush-50-MS_1160_I8Z6M0V2.pdf" },
-          { strain: "Donny Burger", href: "https://www.hazey.se/wp-content/uploads/2025/12/COA_Donny-Burger-50-MS_1160_R7S1Y8D4.pdf" },
-          { strain: "Crazy Dog", href: "https://www.hazey.se/wp-content/uploads/2026/02/COA_Crazy-Dog-50-MS_1160_U1A3S8G7.pdf" }
+          { format: "Buds", strain: "Yoda Ice Cream", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Yoda-Ice-Cream-50-MS_1160_A7W3N6C4.pdf" },
+          { format: "Buds", strain: "Gorilla Cookies", href: "https://www.hazey.se/wp-content/uploads/2025/06/COA_Gorilla-Cookies-50-MS_1160_F6D1R5Y1.pdf" },
+          { format: "Buds", strain: "Tinky Winky", href: "https://www.hazey.se/wp-content/uploads/2025/07/COA_Tinky-Winky-50-MS_1160_N2I7S7A1.pdf" },
+          { format: "Buds", strain: "Samurai Jack", href: "https://www.hazey.se/wp-content/uploads/2025/08/COA_Samourai-Jack-50-MS_1160_U8F7J3X6.pdf" },
+          { format: "Buds", strain: "Khalifa Kush", href: "https://www.hazey.se/wp-content/uploads/2025/10/COA_Khalifa-Kush-50-MS_1160_I8Z6M0V2.pdf" },
+          { format: "Buds", strain: "Donny Burger", href: "https://www.hazey.se/wp-content/uploads/2025/12/COA_Donny-Burger-50-MS_1160_R7S1Y8D4.pdf" },
+          { format: "Buds", strain: "Crazy Dog", href: "https://www.hazey.se/wp-content/uploads/2026/02/COA_Crazy-Dog-50-MS_1160_U1A3S8G7.pdf" }
         ]
       },
       chapter: {
@@ -464,14 +464,14 @@
         h: "Labbrapporter",
         text: "Det här är de {docs} labbrapporter (PDF) som finns för D10 – 5\u00a0g. Varje rapport är märkt med strainens namn och ett batchnummer och gäller den batch som analyserades.",
         docs: [
-          { strain: "Cosmic Trip", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Cosmic-Trip-50-D10_1190_R8A0Z6V9.pdf" },
-          { strain: "Porn Star OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Porn-Star-OG-50-D10_1190_D7X9L1S8.pdf" },
-          { strain: "Skywalker OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Skywalker-OG-50-D10_1190_U2M4T5N3.pdf" },
-          { strain: "White Widow", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_White-Widow-50-D10_1190_I3W6L1C2.pdf" },
-          { strain: "Blue Diamond", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Blue-Diamond-60-D10_1194_T8Y0M7A3.pdf" },
-          { strain: "Purple Storm", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Purple-Storm-60-D10_1194_D5M4I1N6.pdf" },
-          { strain: "Rosinella", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Rosinella-60-D10_1190_M7L5P0D2.pdf" },
-          { strain: "Silk Road", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Silk-Road-60-D10_1194_U3S8V1L4.pdf" }
+          { format: "Buds", strain: "Cosmic Trip", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Cosmic-Trip-50-D10_1190_R8A0Z6V9.pdf" },
+          { format: "Buds", strain: "Porn Star OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Porn-Star-OG-50-D10_1190_D7X9L1S8.pdf" },
+          { format: "Buds", strain: "Skywalker OG", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Skywalker-OG-50-D10_1190_U2M4T5N3.pdf" },
+          { format: "Buds", strain: "White Widow", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_White-Widow-50-D10_1190_I3W6L1C2.pdf" },
+          { format: "Hasch", strain: "Blue Diamond", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Blue-Diamond-60-D10_1194_T8Y0M7A3.pdf" },
+          { format: "Hasch", strain: "Purple Storm", href: "https://www.hazey.se/wp-content/uploads/2026/09/COA_Purple-Storm-60-D10_1194_D5M4I1N6.pdf" },
+          { format: "Hasch", strain: "Rosinella", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Rosinella-60-D10_1190_M7L5P0D2.pdf" },
+          { format: "Hasch", strain: "Silk Road", href: "https://www.hazey.se/wp-content/uploads/2026/08/COA_Silk-Road-60-D10_1194_U3S8V1L4.pdf" }
         ]
       },
       chapter: {

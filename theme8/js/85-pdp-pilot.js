@@ -725,6 +725,7 @@
     renderSum(st);
     renderCta(st, anyBuyable);
     syncAnalysis();
+    if (S.updateReport) S.updateReport(st, packMode() || builderActive());
   }
 
   function renderBuilder(st) {
@@ -1309,7 +1310,8 @@
         body = '<span class="hz8-pc__q">' + packWord(s.qty) + '</span><span class="hz8-pc__p">' + esc(s.formatted || "") + '</span><span class="hz8-pc__u">' + (s.price != null ? kr(Math.round(s.price / s.qty)) + "/st" : "") + "</span>" +
           (off ? '<span class="hz8-pc__tag">Inte i lager</span>' : !s.verified ? '<span class="hz8-pc__tag is-preview">Förhandsvisning</span>' : save ? '<span class="hz8-pc__save">Spara ' + kr(save) + "</span>" : "");
       }
-      var aria = s.one ? "1 st" : packWord(s.qty) + ", " + (s.formatted || "") + (!s.verified ? ", förhandsvisning, kan inte köpas" : "");
+      var aria = s.one ? "1 st" + (unit != null ? ", " + kr(unit) : "") : packWord(s.qty) + ", " + (s.formatted || "") + (!s.verified ? ", förhandsvisning, kan inte köpas" : "");
+      if (save && !off) aria += ", spara " + kr(save);
       return '<button type="button" role="radio" class="hz8-pc' + (s.verified || s.one ? "" : " is-preview") + '" data-qty="' + s.qty + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '"' + (off ? ' aria-disabled="true"' : "") + ' aria-label="' + esc(aria) + '">' + body + "</button>";
     }).join("");
     var list = choice.querySelector(".hz8-pc__list");
@@ -1778,34 +1780,6 @@
       if (prev && /^(produktinformation|specifikationer|fakta)\s*:?$/i.test(prev.textContent.trim())) prev.hidden = true;
     });
   }
-  /* Kort om produkten: de första meningarna ur den verifierade ingressen
-     (hela stycket står överst i Produktfakta) -- aldrig klippt mitt i en
-     mening, ingen fade.
-     Meningarna delas från textens början och bara vid . ! ? följt av
-     blanksteg och versal (eller textslut). Punkt inne i ett ord/tal
-     ("Magic Sauce 3.0", "1.5 g") och vanliga förkortningar ("t.ex.",
-     "ca.") är aldrig en meningsgräns. Inget tecken hoppas över: utdraget
-     är alltid ett exakt prefix av texten. */
-  var ABBR = /(?:^|[\s(])(?:t\.ex|bl\.a|m\.m|m\.fl|o\.s\.v|d\.v\.s|osv|dvs|ca|inkl|exkl|resp|ev|st|kl|nr|tex|ex|obs|jfr)\.$/i;
-  function sentences(text) {
-    var t = String(text || "").replace(/\s+/g, " ").trim();
-    var out = [], start = 0, re = /[.!?]+(?=\s+["'”»(]?[A-ZÅÄÖÉ0-9]|\s*$)/g, m;
-    while ((m = re.exec(t))) {
-      var end = m.index + m[0].length;
-      if (m[0] === "." && ABBR.test(t.slice(start, end))) continue;
-      out.push(t.slice(start, end).trim());
-      start = end;
-    }
-    if (start < t.length && t.slice(start).trim()) out.push(t.slice(start).trim());
-    return out;
-  }
-  function excerpt(text) {
-    var parts = sentences(text);
-    if (!parts.length) return "";
-    var out = parts[0];
-    for (var i = 1; i < parts.length; i++) { if ((out + " " + parts[i]).length > 200) break; out += " " + parts[i]; }
-    return out;
-  }
   /* Högst tre faktacues, bara ur produktens egna data (namn, produkttyp). */
   function cueRows() {
     var np = nameParts(productName());
@@ -1816,24 +1790,6 @@
     var t = typ ? typ[1].split("/")[0].trim() : np.type;
     if (t) cues.push(["box", t]);
     return cues.slice(0, 3);
-  }
-  /* Miljöbild för Kort om produkten (generell botanisk miljö, aldrig
-     produktbild). Övergången görs med CSS-mask, inte i bilden. */
-  /* Kort om produkten bär ingen egen bild längre: plantan och dess
-     kastskugga är CSS-lager (85-pdp-pilot.css, samma WebP för båda). */
-  function buildSummary(host, lead) {
-    var text = lead ? excerpt(lead.textContent) : "";
-    var cues = cueRows();
-    if (!text && !cues.length) return null;
-    var sum = node("section", "hz8-ppsum");
-    sum.id = "hz8-ppsum";
-    sum.setAttribute("aria-labelledby", "hz8-ppsum-h");
-    sum.innerHTML = '<h2 class="hz8-ppsum__h" id="hz8-ppsum-h"><span class="hz8-ppsum__ico">' + ICON.leaf + "</span>Kort om produkten</h2>" +
-      (text ? '<p class="hz8-ppsum__lead">' + esc(text) + "</p>" : "") +
-      (cues.length ? '<ul class="hz8-ppsum__cues" aria-label="I korthet">' + cues.map(function (c) { return "<li>" + ICON[c[0]] + "<span>" + esc(c[1]) + "</span></li>"; }).join("") + "</ul>" : "");
-    sum.innerHTML = '<div class="hz8-ppsum__text">' + sum.innerHTML + "</div>";
-    host.appendChild(sum);
-    return sum;
   }
   /* En disclosure: <details> med H2 i <summary>. Innehållet ligger i DOM
      redan stängt (sök/indexering, Ctrl+F) och öppnas utan JS. */
@@ -2013,6 +1969,7 @@
       e.preventDefault();
       if (location.hash !== a.getAttribute("href")) history.pushState(null, "", a.getAttribute("href"));
       if (a.getAttribute("data-k") === "produkt") { toProduct(true); setActive("produkt"); return; }
+      if (t.matches("details")) t.open = true;
       t.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
       var f = t.querySelector("summary, h2") || t; if (f.tagName !== "SUMMARY" && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true });
       setActive(a.getAttribute("data-k"));
@@ -2046,7 +2003,7 @@
        - nearFoot: footern närmar sig -> båda döljs. Overlays döljer båda.
        Desktop: ingen docka. */
     var deep = false, nearFoot = false;
-    var sumEl = document.getElementById("hz8-ppsum") || nav;
+    var sumEl = host.querySelector(".hz8-sheet") || nav;
     var HDR = 80;
     new IntersectionObserver(function (en) {
       var e = en[0]; if (!e.isIntersecting && e.boundingClientRect.bottom < HDR) { deep = true; sync(); }
@@ -2162,7 +2119,7 @@
     var f = ctxs.format;
     if (f && f.href) sources.push({ href: f.href, kicker: "", title: "Liknande produkter", all: "Alla " + f.label.toLowerCase(), kind: "format" });
     if (!sources.length || !HZ8.productRail) return Promise.resolve(null);
-    var slot = node("div", "hz8-pp-similar-slot"); host.appendChild(slot);
+    var slot = node("div", "hz8-pp-similar-slot"); host.querySelector(".hz8-sheet").after(slot);
     function tryNext(i) {
       if (i >= sources.length) { slot.remove(); return null; }
       var src = sources[i];
@@ -2225,26 +2182,37 @@
       S.otherSpecs = specs.filter(function (r) { return !CONTENT_LABEL.test(r[0]); });
       hideSpecList(article);
     }
-    S.summary = buildSummary(host, lead);
+    var facts = HZ8.productSheet("hz8-acc-produktfakta");
+    HZ8.productCues(facts, ICON, cueRows());
+    host.appendChild(facts);
+    HZ8.productJump(facts);
+    S.summary = facts;
     /* In-page navigation: riktiga ankare till kapitlen (sticky-kopian
        byggs i bindChapterNav). */
     host.insertAdjacentHTML("beforeend", '<nav class="hz8-ppnav" id="hz8-ppnav" aria-label="Kapitel på sidan"><ul class="hz8-ppnav__list" role="list"></ul></nav>');
 
-    /* Fyra disclosures. Innehåll och analys är kapitlets gröna material
-       och står öppen på desktop. */
+    /* Fullständig text i faktabandet. Övriga svar efter karusellen. */
     var list = node("div", "hz8-acc-list"); host.appendChild(list);
-    var facts = acc("produktfakta", "Produktfakta", "list", false), fb = facts.querySelector(".hz8-acc__body");
+    var fb = facts.querySelector(".hz8-acc__body");
     if (lead) { lead.classList.add("hz8-acc__lead"); fb.appendChild(lead); }
     if (article) { var text = node("div", "hz8-acc__text"); text.appendChild(article); fb.appendChild(text); }
     fb.insertAdjacentHTML("beforeend", '<div class="hz8-acc__facts" data-hz8-hide-empty><h3>Specifikationer</h3><dl class="hz8-acc__dl" data-hz8-facts="facts"></dl></div>');
-    list.appendChild(facts);
     /* Innehåll och analys finns alltid: verifierad PDF (per produkt eller
        vald strain) eller "Labbrapport skickas på begäran". Ingen batch,
        inget datum eller labb som inte finns i datan. */
     S.analysis = analysisProfile();
     hideUnverifiedDocs(S.analysis);
+    var family = HZ8.pdpFaq && HZ8.pdpFaq.family(readProductId());
+    /* Sortnamnet kommer ibland efter sidans första visning. Utvärdera
+       modellen när stationen uppdateras, även på vanliga pre-rolls. */
+    S.updateReport = function (station, mixed) {
+      if (S.analysis.kind === "request" && variantModel() !== "strain" &&
+          !(family && /^(cart|vape|buds|hash|hasch|flower)$/.test(family.fmt))) return;
+      HZ8.productReport(station, { name: S.analysis.kind === "variant" ? valueName(currentValue()) : "",
+        href: analysisHref(), mixed: mixed });
+    };
     {
-      var ana = acc("analys", "Innehåll och analys", "flask", !MOBILE.matches);
+      var ana = acc("analys", "Innehåll och analys", "flask", false);
       ana.querySelector(".hz8-acc__body").innerHTML = '<dl class="hz8-acc__dl" data-hz8-facts="content" data-hz8-hide-empty-self></dl>' +
         '<p class="hz8-acc__report" aria-live="polite"></p>' +
         (ASSET_BASE ? '<figure class="hz8-acc__leaf" aria-hidden="true"><img src="' + esc(ASSET_BASE + "trust-environment-2026-10/trust-environment-desktop-v1.webp") + '" alt="" width="1672" height="941" loading="lazy" decoding="async"></figure>' : "");
@@ -2292,7 +2260,7 @@
        Ingen källa -> ingen sektion. */
     var bestBox = node("section", "hz8-ppbest"); bestBox.id = "hz8-ppbest"; bestBox.hidden = true;
     bestBox.setAttribute("aria-labelledby", "hz8-ppbest-h");
-    host.appendChild(bestBox);
+    host.querySelector(".hz8-acc-list").before(bestBox);
     simReady.then(function (sim) { loadBestsellers(bestBox, sim); });
 
     /* Omdömen (fylls när Nyehandels omdömen laddats). Stabilt ID för
@@ -2529,6 +2497,12 @@
       B.open = e.target.closest(".hz8-pp__btoggle").getAttribute("aria-expanded") !== "true";
       syncStation();
     });
+    /* Reservera bildytan före galleriets första mätning. Paketpriserna
+       kommer senare och får inte flytta nästa bild in i bildfönstret. */
+    var family = PACKAGE_TABLE[readProductId()];
+    detail.classList.toggle("hz8-pp-room", !!family && family.packs.some(function (pack) {
+      return pack.verified && pack.display === "upsell";
+    }));
     buildTheatre();
     /* Nyehandels slider räknar bildbredd i px vid start -- räkna om efter
        pilotlayouten (samma resize-hantering som vid fönsterändring). */
@@ -2567,7 +2541,7 @@
   function kit() {
     return {
       S: S, esc: esc, node: node, ICON: ICON, kr: kr, MOBILE: MOBILE, assetBase: ASSET_BASE,
-      productId: readProductId, productName: productName, nameParts: nameParts,
+      productId: readProductId, productName: productName, nameParts: nameParts, verifiedDocs: analysisProfile(),
       chooseValue: chooseValue, currentValue: currentValue, valueName: valueName, strainParts: strainParts,
       isBuyable: isBuyable, variantThumb: variantThumb, tierUnit: tierUnit, currentVariant: currentVariant,
       commonUnit: commonUnit, packSizes: upSizes, packFillable: upFillable,

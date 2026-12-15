@@ -55,3 +55,5 @@ This file records durable human decisions, not agent opinions. Add an entry only
 `YYYY-MM-DD | scope | accepted/rejected | decision | reason`
 
 Do not rewrite prior entries to make later work appear consistent. Append corrections.
+
+- 2026-12-15 | Product pages | rejected | The first flat beige implementation and staged AI beach behind the product are both rejected. Keep the actual product cutout or genuine studio photography. Carry the selected reference through the plaster, light, navigation, compact facts and continuous shelf. Make real lab reports easy to find at variant selection. | The product must feel authentic, and the design must hold up next to the reference.

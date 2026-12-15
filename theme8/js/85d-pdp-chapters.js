@@ -51,8 +51,7 @@
     function contactHref() { return HZ8.link("/sv/page/kontakt"); }
     /* Labbdokument = PDF-länkar i produktens egen text vars länktext är
        en analys. Läses live -- tas en länk bort i admin försvinner den
-       här också. Inget dokument kopplas till vald strain och inget
-       påstås gälla hela produkten (se TEXT-DIFF.md). */
+       här också. Direktlänken vid köpdelen har ett snävare urval. */
     var artDocs = (article ? Array.prototype.slice.call(article.querySelectorAll("a[href]")) : []).filter(function (a) {
       return /\.pdf(\?|#|$)/i.test(a.getAttribute("href")) && /labb|analys|\bcoa\b|certifikat/i.test(a.textContent);
     }).map(function (a) {
@@ -64,9 +63,13 @@
        finns bland produktens varianter (okänd variantlista = ingen yta). */
     function docsNow() {
       if (artDocs.length || !(C.analysis && C.analysis.docs)) return artDocs;
-      var have = {}; strains().forEach(function (s) { have[s.name.toLowerCase()] = 1; });
-      return C.analysis.docs.filter(function (d) { return have[d.strain.toLowerCase()]; }).map(function (d) {
-        return { href: d.href, text: "Labbrapport – " + d.strain, name: d.strain, host: "", authored: true };
+      var ss = strains();
+      return C.analysis.docs.filter(function (d) {
+        return ss.some(function (s) {
+          return d.strain.toLowerCase() === s.name.toLowerCase() && (!d.format || s.fmt === d.format);
+        });
+      }).map(function (d) {
+        return { href: d.href, text: "Labbrapport – " + d.strain, name: d.strain, host: "", authored: true, format: d.format };
       });
     }
     var docs = docsNow();
@@ -80,7 +83,7 @@
     }
     function analysisHtml() {
       if (!docs.length) return noneHtml() || 'Labbrapporter finns inte i produktbeskrivningen just nu – <a href="' + esc(contactHref()) + '">kontakta kundservice</a> om du vill ha underlag.';
-      var where = ' under <a href="#hz8-pcx-strains">' + esc(CS.h) + "</a>.";
+      var where = ' under <a href="#hz8-reports">' + esc(CS.h) + "</a>.";
       /* "Namngivna efter strain" bara när minst ett dokumentnamn faktiskt
          är en strain; annars beskrivs dokumenten med sina egna länktexter,
          utan påstående om vad de gäller. */
@@ -159,17 +162,14 @@
     }
 
     /* ---- 1. Kort svar + snabbfakta ---- */
-    var sum = node("section", "hz8-pcx hz8-pcx-sum");
+    var sheet = HZ8.productSheet("hz8-pcx-facts");
+    var body = sheet.querySelector(".hz8-sheet__body");
+    var sum = node("section", "hz8-pcx hz8-sheet__intro");
     sum.id = "hz8-pcx-sum"; sum.setAttribute("aria-labelledby", "hz8-pcx-sum-h");
-    sum.innerHTML = '<div class="hz8-pcx-sum__paper" aria-hidden="true"></div><div class="hz8-pcx-sum__leaf hz8-pcx-sum__leaf--a" aria-hidden="true"></div><div class="hz8-pcx-sum__leaf hz8-pcx-sum__leaf--b" aria-hidden="true"></div><div class="hz8-pcx-sum__leaf hz8-pcx-sum__leaf--c" aria-hidden="true"></div><div class="hz8-pcx-sum__text"><h2 id="hz8-pcx-sum-h">' + esc(C.summary.h) + '</h2><p class="hz8-pcx-sum__lead"></p></div><ul class="hz8-pcx-sum__cues" aria-label="I korthet"></ul>';
-    host.appendChild(sum);
-    /* Ljuslagret bakom produktscen, köpdel och pappersband (85e-css): ett
-       dekorativt element först i #store-main, utan innehåll. */
-    var main = document.getElementById("store-main");
-    if (main && !main.querySelector(":scope > .hz8-pcx-light")) {
-      var light = node("div", "hz8-pcx-light"); light.setAttribute("aria-hidden", "true");
-      main.insertBefore(light, main.firstChild);
-    }
+    sum.innerHTML = '<h2 id="hz8-pcx-sum-h">' + esc(C.summary.h) + '</h2><p class="hz8-pcx-sum__lead"></p>';
+    body.appendChild(sum);
+    host.appendChild(sheet);
+    HZ8.productJump(sheet);
     function syncSummary() {
       var p = sum.querySelector(".hz8-pcx-sum__lead"), t = fill(C.summary.text);
       if (p.__h !== t) { p.innerHTML = t; p.__h = t; p.hidden = !t; }
@@ -181,10 +181,10 @@
         formats: ["bud", (function (f) { var t = list(f.map(function (x) { return x[0].toLowerCase(); })); return t.charAt(0).toUpperCase() + t.slice(1); })(formats())],
         brand: ["shop", brand], strains: ["leaf", ss.length ? ss.length + " strains" : ""]
       };
-      var h = (C.cues || []).map(function (c) { return cue[c]; }).filter(function (c) { return c && c[1]; })
-        .map(function (c) { return "<li>" + (ICONS[c[0]] || "") + "<span>" + esc(c[1]) + "</span></li>"; }).join("");
-      var ul = sum.querySelector(".hz8-pcx-sum__cues");
-      if (ul.__h !== h) { ul.innerHTML = h; ul.__h = h; ul.hidden = !h; }
+      var facts = (C.cues || []).map(function (c) { return cue[c]; }).filter(function (c) { return c && c[1]; });
+      /* Märket finns redan direkt ovanför produktnamnet. */
+      if (facts.length > 3) facts = facts.filter(function (c) { return c !== cue.brand; });
+      HZ8.productCues(sheet, ICONS, facts);
     }
 
     /* ---- 2. Strains (tre åt gången) och labbrapporter ----
@@ -209,7 +209,33 @@
       '<button type="button" class="hz8-pcx-sa__arrow" data-dir="1" aria-controls="hz8-pcx-sa-list" aria-label="Nästa tre strains">' + ICONS.next + "</button>" +
       '<p class="hz8-pcx-sa__pos" aria-live="polite"></p></div>' +
       '<aside class="hz8-pcx-ana" aria-labelledby="hz8-pcx-ana-h"><h3 id="hz8-pcx-ana-h">' + esc(A.h || "Labbrapporter") + '</h3><p class="hz8-pcx-ana__lead"></p><ul class="hz8-pcx-ana__docs" role="list">' + docsHtml() + '</ul><p class="hz8-pcx-ana__note"></p></aside></div>';
-    if (C.strains) host.appendChild(sa);
+    var reports = node("details", "hz8-fold");
+    if (C.strains) {
+      reports.id = "hz8-reports";
+      reports.innerHTML = '<summary>Strains och labbrapporter</summary>';
+      reports.appendChild(sa); host.appendChild(reports);
+      HZ8.productJump(reports);
+      reports.addEventListener("toggle", function () {
+        if (!reports.open) return;
+        saFmt = ""; saKeys = ""; saPlaced = false; syncStrains(); saGo(saPage, false);
+      });
+    }
+    /* Använd känd fil + namn för vapes. För äldre 5 g-dokument fordras
+       även provets format. Ett matchande namn ensamt räcker aldrig. */
+    S.updateReport = function (station, mixed) {
+      var ss = strains(), active = ss.find(function (x) { return String(x.id) === String(k.currentValue()); });
+      var verified = k.verifiedDocs, direct = docs.filter(function (d) {
+        if (!active || d.name.toLowerCase() !== active.name.toLowerCase()) return false;
+        if (d.authored) return !!d.format && d.format === active.fmt;
+        return verified.kind === "variant" && verified.byValue[active.full] === d.href;
+      });
+      var listed = docs.some(function (d) { return active && d.name.toLowerCase() === active.name.toLowerCase(); });
+      var named = docs.some(function (d) { return ss.some(function (s) { return d.name.toLowerCase() === s.name.toLowerCase(); }); });
+      HZ8.productReport(station, { name: active && active.name, mixed: mixed, count: docs.length,
+        href: direct.length === 1 ? direct[0].href : "", details: reports.id,
+        context: !!C.strains && docs.length && (!named || listed) });
+    };
+
     function docsHtml() {
       return docs.map(function (d) { return '<li><a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + ICONS.doc + '<span class="hz8-pcx-ana__t">' + esc(d.text) + '</span><span class="hz8-pcx-ana__m">PDF<span class="hz8-visually-hidden"> (öppnas i ny flik)</span></span>' + ICONS.ext + "</a></li>"; }).join("");
     }
@@ -343,7 +369,7 @@
     ch.innerHTML = '<h2 id="hz8-pcx-ch-h">' + esc(CH.h) + "</h2>" +
       '<div class="hz8-pcx-ch__grid"><div class="hz8-pcx-ch__col hz8-pcx-ch__col--a"></div><div class="hz8-pcx-ch__col hz8-pcx-ch__col--b"></div></div>' +
       '<details class="hz8-pcx-full" id="hz8-pcx-full"><summary><span class="hz8-pcx-full__t">' + esc(CH.fullH) + '</span><span class="hz8-pcx-full__n">' + esc(CH.fullNote) + '</span><span class="hz8-pcx-faq__mark" aria-hidden="true"></span></summary><div class="hz8-pcx-full__body"></div></details>';
-    host.appendChild(ch);
+    body.appendChild(ch);
     var colA = ch.querySelector(".hz8-pcx-ch__col--a"), colB = ch.querySelector(".hz8-pcx-ch__col--b"), fullBody = ch.querySelector(".hz8-pcx-full__body");
     var specsBox = node("div", "hz8-pcx-ch__specs", "<h3>" + esc(CH.specsH) + '</h3><dl class="hz8-pcx-ch__dl"></dl>');
     /* Författade block (CH.blocks) före produkttextens grupper: rubrik +
@@ -490,7 +516,7 @@
     }
 
     /* ---- 5. Upptäck fler (karusell, riktiga produktkort) ---- */
-    var slot = node("div", "hz8-pcx-more-slot"); host.appendChild(slot);
+    var slot = node("div", "hz8-pcx-more-slot"); sheet.after(slot);
     buildMore(slot);
 
     /* ---- 6. Kundomdömen (bara riktiga, godkända omdömen) ---- */
@@ -597,9 +623,10 @@
         });
         items = items.slice(0, M.limit || 10);
         if (items.length < 2) { slot.remove(); return; }
+        var sameMaker = brand && items.every(function (it) { return it.brand === brand; });
         var sec = node("section", "hz8-pcx hz8-pcx-more");
         sec.id = "liknande"; sec.setAttribute("aria-labelledby", "hz8-pcx-more-h"); sec.setAttribute("data-hz8-ms-rail", "");
-        sec.innerHTML = '<div class="hz8-pcx-more__head"><h2 id="hz8-pcx-more-h">' + esc(M.h) + "</h2>" + navHtml("hz8-pcx-more-list", "produkter") +
+        sec.innerHTML = '<div class="hz8-pcx-more__head"><h2 id="hz8-pcx-more-h">' + esc(sameMaker ? "Fler från " + brand : M.h) + "</h2>" + navHtml("hz8-pcx-more-list", "produkter") +
           '<a class="hz8-pcx-more__all" href="' + esc(HZ8.link(M.all.href)) + '">' + esc(M.all.label) + "</a></div>" +
           '<ul class="hz8-pcx-more__list" id="hz8-pcx-more-list" role="list">' + items.map(function (it) {
             return '<li><a class="hz8-pcx-more__card" href="' + esc(it.href) + '">' +
