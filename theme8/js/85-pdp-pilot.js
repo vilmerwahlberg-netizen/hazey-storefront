@@ -93,15 +93,17 @@
   function loadReviews(total) {
     /* Även kortmallen kan sakna den äldre räknaren i dragspelstiteln. */
     total = Math.min(400, total || 400);
-    var pid = readProductId(), seen = new Set();
+    var pid = readProductId(), seen = new Set(), offset = 0;
     var all = [];
     function next() {
-      return fetch("/frontend-api/product-reviews/" + pid + "?offset=" + all.length, { credentials: "same-origin", headers: HZ8.apiHeaders() })
+      return fetch("/frontend-api/product-reviews/" + pid + "?offset=" + offset, { credentials: "same-origin", headers: HZ8.apiHeaders() })
         .then(function (r) { return r.json(); }).then(function (d) {
           var list = (d && d.data) || d || [];
           if (!Array.isArray(list) || !list.length) return all;
+          var previous = seen.size;
+          offset += list.length;
           var fresh = list.filter(function (r) {
-            if (!r || r.approved === false || (r.product_id && +r.product_id !== pid) || !(+r.rating >= 1 && +r.rating <= 5)) return false;
+            if (!r || (r.approved != null && !/^(?:true|1)$/.test(String(r.approved))) || (r.product_id && +r.product_id !== pid) || !(+r.rating >= 1 && +r.rating <= 5)) return false;
             var key = r.id || [r.name, r.created_at, r.review].join("@");
             if (seen.has(key)) return false;
             seen.add(key); return true;
@@ -109,7 +111,7 @@
           all = all.concat(fresh.map(function (r) {
             return Object.assign({}, r, { rating: +r.rating, name: r.anonymous ? "" : r.name });
           }));
-          return !fresh.length || all.length >= total || fresh.length !== list.length ? all : next();
+          return seen.size === previous || all.length >= total || offset >= 400 ? all : next();
         });
     }
     return next().catch(function () { return null; });
@@ -606,13 +608,12 @@
     var meta = st.querySelector(".hz8-pp__meta");
     var stars = document.querySelector(".product-detail__information .price-features .rating .nh-stars[title]");
     var count = (((document.querySelector(".product-detail__information .price-features .rating") || {}).textContent || "").match(/(\d+)\s*omdöm/) || [])[1];
-    var avg = stars ? parseFloat(stars.getAttribute("title")) : NaN;
+    var avg = stars ? parseFloat(stars.getAttribute("title").replace(",", ".")) : NaN;
     /* Nyehandels andra betygsmarkup: stjärnrad med procentbredd. */
     var inner = isNaN(avg) && document.querySelector(".product-detail__information .price-features .rating .stars-inner");
     if (inner && inner.style.width) avg = Math.round(parseFloat(inner.style.width) / 20 * 10) / 10;
-    /* Reserv: Nyehandels betygsrad saknas men omdömena är hämtade ur
-       /frontend-api/product-reviews -- samma godkända omdömen. */
-    if ((isNaN(avg) || !count) && S.reviews && S.reviews.length) {
+    /* Använd samma snitt och antal som i den läsbara omdömeslistan. */
+    if (S.reviews && S.reviews.length) {
       count = String(S.reviews.length);
       avg = Math.round(S.reviews.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / S.reviews.length * 10) / 10;
     }
@@ -621,10 +622,13 @@
        sektionen finns, dvs. när Nyehandels omdömen faktiskt laddats). */
     if (avg >= 1 && avg <= 5 && +count > 0) {
       var a = avg.toFixed(1).replace(".", ",");
-      html = '<p class="hz8-pp__rating"><span class="hz8-pp__stars" aria-hidden="true"><span style="width:' + Math.round(avg * 20) + '%"></span></span><span class="hz8-visually-hidden">Betyg ' + a + " av 5, " + count + ' omdömen</span><span aria-hidden="true">' + a + " (" + count + ")</span></p>" +
-        (document.querySelector("#omdomen .hz8-pr") ? '<a class="hz8-pp__revlink" href="#omdomen">Visa ' + count + (+count === 1 ? " omdöme" : " omdömen") + "</a>" : "");
+      var jump = !!document.querySelector("#omdomen .hz8-pr");
+      var label = count + (+count === 1 ? " omdöme" : " omdömen");
+      html = (jump ? '<a class="hz8-pp__rating hz8-pp__revlink" href="#omdomen" aria-label="Läs ' + label + ', betyg ' + a + ' av 5">' : '<span class="hz8-pp__rating">') +
+        '<span class="hz8-pp__stars" aria-hidden="true"><span style="width:' + Math.round(avg * 20) + '%"></span></span>' +
+        '<span>' + a + '<span class="hz8-visually-hidden"> av 5</span></span><span>' + label + '</span>' + (jump ? '</a>' : '</span>');
     }
-    if (meta.innerHTML !== html) meta.innerHTML = html;
+    if (meta.__html !== html) { meta.innerHTML = html; meta.__html = html; }
     meta.hidden = !html;
   }
 
@@ -1581,6 +1585,9 @@
   function uncoverFocus() {
     var el = document.activeElement;
     if (!sticky || !sticky.classList.contains("is-on") || !el || el === document.body || sticky.contains(el)) return;
+    // Ett ankarmål kan vara högre än skärmen. Att försöka frilägga
+    // hela omdömessektionen avbryter då hoppet till dess rubrik.
+    if (el.id === "omdomen") return;
     var r = el.getBoundingClientRect(), top = sticky.getBoundingClientRect().top;
     if (r.bottom > top - 8 && r.top < window.innerHeight) window.scrollBy({ top: r.bottom - top + 16, behavior: "instant" });
   }
@@ -1779,6 +1786,34 @@
       while (prev && prev.tagName === "BR") prev = prev.previousElementSibling;
       if (prev && /^(produktinformation|specifikationer|fakta)\s*:?$/i.test(prev.textContent.trim())) prev.hidden = true;
     });
+  }
+  /* Kort om produkten: de första meningarna ur den verifierade ingressen
+     (hela stycket står överst i Produktfakta) -- aldrig klippt mitt i en
+     mening, ingen fade.
+     Meningarna delas från textens början och bara vid . ! ? följt av
+     blanksteg och versal (eller textslut). Punkt inne i ett ord/tal
+     ("Magic Sauce 3.0", "1.5 g") och vanliga förkortningar ("t.ex.",
+     "ca.") är aldrig en meningsgräns. Inget tecken hoppas över: utdraget
+     är alltid ett exakt prefix av texten. */
+  var ABBR = /(?:^|[\s(])(?:t\.ex|bl\.a|m\.m|m\.fl|o\.s\.v|d\.v\.s|osv|dvs|ca|inkl|exkl|resp|ev|st|kl|nr|tex|ex|obs|jfr)\.$/i;
+  function sentences(text) {
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    var out = [], start = 0, re = /[.!?]+(?=\s+["'”»(]?[A-ZÅÄÖÉ0-9]|\s*$)/g, m;
+    while ((m = re.exec(t))) {
+      var end = m.index + m[0].length;
+      if (m[0] === "." && ABBR.test(t.slice(start, end))) continue;
+      out.push(t.slice(start, end).trim());
+      start = end;
+    }
+    if (start < t.length && t.slice(start).trim()) out.push(t.slice(start).trim());
+    return out;
+  }
+  function excerpt(text) {
+    var parts = sentences(text);
+    if (!parts.length) return "";
+    var out = parts[0];
+    for (var i = 1; i < parts.length; i++) { if ((out + " " + parts[i]).length > 200) break; out += " " + parts[i]; }
+    return out;
   }
   /* Högst tre faktacues, bara ur produktens egna data (namn, produkttyp). */
   function cueRows() {
@@ -2119,7 +2154,7 @@
     var f = ctxs.format;
     if (f && f.href) sources.push({ href: f.href, kicker: "", title: "Liknande produkter", all: "Alla " + f.label.toLowerCase(), kind: "format" });
     if (!sources.length || !HZ8.productRail) return Promise.resolve(null);
-    var slot = node("div", "hz8-pp-similar-slot"); host.querySelector(".hz8-sheet").after(slot);
+    var slot = node("div", "hz8-pp-similar-slot"); host.appendChild(slot);
     function tryNext(i) {
       if (i >= sources.length) { slot.remove(); return null; }
       var src = sources[i];
@@ -2184,6 +2219,10 @@
     }
     var facts = HZ8.productSheet("hz8-acc-produktfakta");
     HZ8.productCues(facts, ICON, cueRows());
+    if (lead) {
+      var teaser = excerpt(lead.textContent);
+      if (teaser && teaser.length <= 240) HZ8.productIntro(facts, "Om produkten", "hz8-ppsum").textContent = teaser;
+    }
     host.appendChild(facts);
     HZ8.productJump(facts);
     S.summary = facts;
@@ -2260,29 +2299,10 @@
        Ingen källa -> ingen sektion. */
     var bestBox = node("section", "hz8-ppbest"); bestBox.id = "hz8-ppbest"; bestBox.hidden = true;
     bestBox.setAttribute("aria-labelledby", "hz8-ppbest-h");
-    host.querySelector(".hz8-acc-list").before(bestBox);
+    host.appendChild(bestBox);
     simReady.then(function (sim) { loadBestsellers(bestBox, sim); });
 
-    /* Omdömen (fylls när Nyehandels omdömen laddats). Stabilt ID för
-       ankarlänken vid betyget ovanför vecket. */
-    var rev = node("div", "hz8-ppc__reviews"); rev.id = "omdomen"; host.appendChild(rev);
-    var count = +((((document.querySelector(".accordion-button#product-reviews") || {}).textContent || "").match(/\((\d+)\)/) || [])[1] || 0);
-    loadReviews(count).then(function (list2) {
-      S.reviews = list2 || [];
-      var html = list2 && list2.length ? reviewsHtml(list2) : "";
-      if (!html) { rev.remove(); syncStation(); return; }
-      rev.innerHTML = html;
-      var cta = document.querySelector(".nh-review-cta a[href]");
-      if (cta) rev.querySelector(".hz8-pr__foot").insertAdjacentHTML("beforeend", '<a class="hz8-pr__leave" href="' + esc(cta.getAttribute("href")) + '" target="_blank" rel="noopener">' + esc(cta.textContent.trim()) + "</a>");
-      var all = rev.querySelector(".hz8-pr__all"), full = rev.querySelector(".hz8-pr__full");
-      all.addEventListener("click", function () {
-        var open = all.getAttribute("aria-expanded") === "true";
-        if (!full.__done) { full.innerHTML = list2.map(reviewItem).join(""); full.__done = true; }
-        full.hidden = open; all.setAttribute("aria-expanded", String(!open));
-        all.firstChild.textContent = open ? "Läs alla " + list2.length + " omdömen " : "Visa färre omdömen ";
-      });
-      syncStation();
-    });
+    mountReviews(list.nextElementSibling);
 
     var answers = node("div", "hz8-acc-list hz8-pp-answers");
     answers.appendChild(faq); host.appendChild(answers);
@@ -2326,6 +2346,46 @@
     bindChapterNav(host);
   }
 
+  /* Ett gemensamt ankare för båda mallarna, efter fakta och sorter men
+     före andra produkter. All text finns redan när betygslänken visas. */
+  function mountReviews(before, title) {
+    var rev = node("div", "hz8-ppc__reviews" + (title ? " hz8-pcx-rev" : ""));
+    rev.id = "omdomen";
+    rev.tabIndex = -1;
+    rev.hidden = true;
+    before.before(rev);
+    var count = +((((document.querySelector(".accordion-button#product-reviews") || {}).textContent || "").match(/\((\d+)\)/) || [])[1] || 0);
+    loadReviews(count).then(function (reviews) {
+      if (!rev.isConnected) return;
+      var list = S.reviews = reviews || [];
+      if (!list.length) { rev.remove(); syncStation(); return; }
+      var picks = pickReviews(list);
+      var rest = list.filter(function (r) { return picks.indexOf(r) === -1; });
+      rev.innerHTML = reviewsHtml(list, title, picks);
+      var cta = document.querySelector(".nh-review-cta a[href]");
+      if (cta) rev.querySelector(".hz8-pr__foot").insertAdjacentHTML("beforeend", '<a class="hz8-pr__leave" href="' + esc(cta.getAttribute("href")) + '" target="_blank" rel="noopener">' + esc(cta.textContent.trim()) + "</a>");
+      var all = rev.querySelector(".hz8-pr__all"), full = rev.querySelector(".hz8-pr__full");
+      if (!rest.length) {
+        full.remove();
+        all.remove();
+        if (!cta) rev.querySelector(".hz8-pr__foot").remove();
+      } else {
+        full.innerHTML = rest.map(function (r) { return reviewItem(r); }).join("");
+        var more = (picks.length ? "Läs ytterligare " : "Läs ") + rest.length + (rest.length === 1 ? " omdöme" : " omdömen");
+        all.firstChild.textContent = more + " ";
+        all.addEventListener("click", function () {
+          full.hidden = !full.hidden;
+          all.firstChild.textContent = full.hidden ? more + " " : "Visa färre omdömen ";
+          all.setAttribute("aria-expanded", String(!full.hidden));
+        });
+      }
+      rev.hidden = false;
+      syncStation();
+      if (location.hash === "#omdomen") rev.scrollIntoView({ block: "start" });
+    });
+  }
+
+
   /* Utvalda omdömen: det senaste högst betygsatta och det senaste med
      lägre betyg. Varumärkesregel (CLAUDE.md): texter med rus-/effekt-
      eller hälsopåståenden lyfts inte fram här -- de finns kvar orörda i
@@ -2355,21 +2415,20 @@
   function reviewItem(r, card) {
     var initial = String(r.anonymous ? "?" : r.name || "?").trim().charAt(0).toUpperCase();
     return '<li class="' + (card ? "hz8-pr__card" : "hz8-pr__row") + '"><div class="hz8-pr__who"><span class="hz8-pr__av" aria-hidden="true">' + esc(initial) + '</span><div><span class="hz8-pr__stars" role="img" aria-label="' + r.rating + ' av 5"><span style="width:' + (r.rating * 20) + '%"></span></span>' +
-      '<span class="hz8-pr__meta">' + esc(r.anonymous ? "Anonym" : r.name) + " · " + esc(fmtDate(r.created_at)) + "</span></div></div><p>" + esc(r.review) + "</p>" + (r.store_reply ? '<p class="hz8-pr__reply"><span>Svar från butiken:</span> ' + esc(r.store_reply) + "</p>" : "") + "</li>";
+      '<span class="hz8-pr__meta">' + esc(r.anonymous || !r.name ? "Anonym" : r.name) + " · " + esc(fmtDate(r.created_at)) + "</span></div></div><p>" + esc(r.review) + "</p>" + (r.store_reply ? '<p class="hz8-pr__reply"><span>Svar från butiken:</span> ' + esc(r.store_reply) + "</p>" : "") + "</li>";
   }
-  function reviewsHtml(list, title) {
+  function reviewsHtml(list, title, picks) {
     if (!list || !list.length) return "";
     var n = list.length;
     var dist = [5, 4, 3, 2, 1].map(function (s) { return [s, list.filter(function (r) { return Math.round(r.rating) === s; }).length]; });
     var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / n;
     var a = avg.toFixed(1).replace(".", ",");
-    var picks = pickReviews(list);
     return '<section class="hz8-pr" id="hz8-pr" aria-labelledby="hz8-pr-title"><div class="hz8-pr__head"><h2 id="hz8-pr-title">' + ICON.star + esc(title || "Omdömen") + "</h2><p>" + a + " (" + n + ")</p></div>" +
       '<div class="hz8-pr__body"><div class="hz8-pr__dist"><ul aria-label="Betygsfördelning">' + dist.map(function (d) {
         var pct = Math.round(d[1] / n * 100);
         return '<li><span class="hz8-pr__s">' + d[0] + ' <span aria-hidden="true">★</span><span class="hz8-visually-hidden"> stjärnor</span></span><span class="hz8-pr__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span><span class="hz8-pr__n">' + pct + ' %<span class="hz8-visually-hidden"> (' + d[1] + " omdömen)</span></span></li>";
       }).join("") + "</ul></div>" +
-      (picks.length ? '<ul class="hz8-pr__cards" data-picks="' + esc(picks.map(function (r) { return r.name + "@" + r.created_at; }).join("|")) + '">' + picks.map(function (r) { return reviewItem(r, true); }).join("") + "</ul>" : "") + "</div>" +
+      (picks.length ? '<ul class="hz8-pr__cards">' + picks.map(function (r) { return reviewItem(r, true); }).join("") + "</ul>" : "") + "</div>" +
       '<div class="hz8-pr__foot"><button type="button" class="hz8-pr__all" aria-expanded="false" aria-controls="hz8-pr-full">Läs alla ' + n + " omdömen " + ICON.arrow + "</button></div>" +
       '<ul class="hz8-pr__full" id="hz8-pr-full" hidden></ul></section>';
   }
@@ -2546,7 +2605,7 @@
       isBuyable: isBuyable, variantThumb: variantThumb, tierUnit: tierUnit, currentVariant: currentVariant,
       commonUnit: commonUnit, packSizes: upSizes, packFillable: upFillable,
       adoptDescription: adoptDescription, specRows: specRows,
-      loadReviews: loadReviews, reviewsHtml: reviewsHtml, reviewItem: reviewItem,
+      mountReviews: mountReviews,
       productContexts: productContexts, syncStation: syncStation, toStation: function () {
         var st = document.querySelector(".hz8-pp__strains") || document.querySelector(".hz8-pp");
         if (st) st.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });

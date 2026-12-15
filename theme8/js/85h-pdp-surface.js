@@ -14,6 +14,20 @@
     return sheet;
   };
 
+  /* Ett läsbart svar redan i stängt läge. Hela produkttexten ligger kvar. */
+  H.productIntro = function (sheet, label, id) {
+    var title = sheet.querySelector("h2 > span");
+    title.textContent = label;
+    title.id = id + "-h";
+    // Separera fakta från rubriktexten för skärmläsare och sökmotorer.
+    sheet.querySelector("summary").appendChild(sheet.querySelector(".hz8-sheet__facts"));
+    var lead = document.createElement("span");
+    lead.className = "hz8-sheet__lead";
+    lead.id = id;
+    sheet.querySelector("h2").after(lead);
+    return lead;
+  };
+
   H.productCues = function (sheet, icons, cues) {
     var el = sheet.querySelector(".hz8-sheet__facts");
     var seen = new Set();

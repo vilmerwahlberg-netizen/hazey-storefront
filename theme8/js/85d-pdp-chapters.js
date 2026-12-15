@@ -5,11 +5,8 @@
    ur innehållsposten eller ur Nyehandels egen produktdata.
 
    Ordning (samma i HTML på mobil och desktop):
-   1 Vad är …? (kort svar + fakta)   2 Strains och analys (gemensam analys)
-   3 Om produkten (specifikationer + hela befintliga produkttexten)
-   4 Vanliga frågor (<details>, svaren i DOM)   5 Upptäck fler (karusell)
-   6 Kundomdömen (#omdomen, bara med riktiga omdömen)
-   7 Relaterade kategorier + kundservice (befintliga).
+   Produktfakta, egna strains och dokument, produktomdömen, andra
+   produkter, FAQ, relaterade kategorier och kundservice.
 
    Regler: inga påhittade siffror, strains, omdömen eller dokument. Saknas
    data döljs raden/modulen (aldrig tom stjärnrad eller tomma kort). */
@@ -164,14 +161,11 @@
     /* ---- 1. Kort svar + snabbfakta ---- */
     var sheet = HZ8.productSheet("hz8-pcx-facts");
     var body = sheet.querySelector(".hz8-sheet__body");
-    var sum = node("section", "hz8-pcx hz8-sheet__intro");
-    sum.id = "hz8-pcx-sum"; sum.setAttribute("aria-labelledby", "hz8-pcx-sum-h");
-    sum.innerHTML = '<h2 id="hz8-pcx-sum-h">' + esc(C.summary.h) + '</h2><p class="hz8-pcx-sum__lead"></p>';
-    body.appendChild(sum);
+    var sum = HZ8.productIntro(sheet, C.summary.h, "hz8-pcx-sum");
     host.appendChild(sheet);
     HZ8.productJump(sheet);
     function syncSummary() {
-      var p = sum.querySelector(".hz8-pcx-sum__lead"), t = fill(C.summary.text);
+      var p = sum, t = fill(C.summary.text);
       if (p.__h !== t) { p.innerHTML = t; p.__h = t; p.hidden = !t; }
       var nm = k.nameParts(k.productName()), ss = strains();
       var cue = {
@@ -187,174 +181,168 @@
       HZ8.productCues(sheet, ICONS, facts);
     }
 
-    /* ---- 2. Strains (tre åt gången) och labbrapporter ----
-       Strainraden visar exakt tre hela kort per grupp: 1–3, 4–6, 7–9 …
-       Antalet, bilderna, namnen och lagret läses ur de riktiga varianterna.
-       En sista grupp med färre än tre fylls ut med tomma (dolda) celler så
-       att bara de riktiga korten syns. Pilarna står direkt före och efter
-       korten, inom modulen, och är avstängda vid början och slutet. Svep
-       fungerar (scroll-snap per grupp). Klick väljer strain i köpdelen utan
-       att sidan scrollar; slutsålda strains syns men går inte att välja. */
-    var sa = node("section", "hz8-pcx hz8-pcx-sa");
-    sa.id = "hz8-pcx-strains"; sa.setAttribute("aria-labelledby", "hz8-pcx-sa-h");
-    var A = C.analysis || {};
-    var FMT = !!CS.formats;
-    /* Sidklass för formatsidornas egna justeringar (85i-css). */
-    if (FMT) document.documentElement.classList.add("hz8-pdp-formats");
-    sa.innerHTML = '<div class="hz8-pcx-sa__head"><h2 id="hz8-pcx-sa-h">' + esc(CS.h) + '</h2><p>' + esc(CS.lead) + "</p>" +
-      (FMT ? '<div class="hz8-pcx-sa__fmt" role="group" aria-label="Visa strains efter format" hidden></div>' : "") + "</div>" +
-      '<div class="hz8-pcx-sa__grid"><div class="hz8-pcx-sa__strip" role="group" aria-roledescription="karusell" aria-label="Strains, tre åt gången">' +
-      '<button type="button" class="hz8-pcx-sa__arrow" data-dir="-1" aria-controls="hz8-pcx-sa-list" aria-label="Föregående tre strains">' + ICONS.prev + "</button>" +
-      '<ul class="hz8-pcx-sa__list" id="hz8-pcx-sa-list" role="list"></ul>' +
-      '<button type="button" class="hz8-pcx-sa__arrow" data-dir="1" aria-controls="hz8-pcx-sa-list" aria-label="Nästa tre strains">' + ICONS.next + "</button>" +
-      '<p class="hz8-pcx-sa__pos" aria-live="polite"></p></div>' +
-      '<aside class="hz8-pcx-ana" aria-labelledby="hz8-pcx-ana-h"><h3 id="hz8-pcx-ana-h">' + esc(A.h || "Labbrapporter") + '</h3><p class="hz8-pcx-ana__lead"></p><ul class="hz8-pcx-ana__docs" role="list">' + docsHtml() + '</ul><p class="hz8-pcx-ana__note"></p></aside></div>';
-    var reports = node("details", "hz8-fold");
-    if (C.strains) {
-      reports.id = "hz8-reports";
-      reports.innerHTML = '<summary>Strains och labbrapporter</summary>';
-      reports.appendChild(sa); host.appendChild(reports);
-      HZ8.productJump(reports);
-      reports.addEventListener("toggle", function () {
-        if (!reports.open) return;
-        saFmt = ""; saKeys = ""; saPlaced = false; syncStrains(); saGo(saPage, false);
+    /* ---- 2. Den här produktens egna varianter. Inga kategorianrop. ----
+       Både köpdelen och sortlistan använder samma entydiga koppling.
+       Osäkra och gemensamma dokument kan läsas i listan, aldrig som en
+       enskild sorts rapport. Att öppna en PDF ändrar inte köpet. */
+    function reportFor(s) {
+      if (!s) return "";
+      var verified = k.verifiedDocs;
+      var matches = docs.filter(function (d) {
+        if (d.name.toLowerCase() !== s.name.toLowerCase()) return false;
+        if (d.authored) return !!d.format && d.format === s.fmt;
+        return verified.kind === "variant" && verified.byValue[s.full] === d.href;
       });
+      return matches.length === 1 ? matches[0].href : "";
     }
-    /* Använd känd fil + namn för vapes. För äldre 5 g-dokument fordras
-       även provets format. Ett matchande namn ensamt räcker aldrig. */
+    var A = C.analysis || {}, sa, reports, grid, more, fmtBox;
+    var saFmt = "", saKeys = "", expanded = false, shownFor = "";
+    var narrow = window.matchMedia("(max-width: 679px)");
+    var medium = window.matchMedia("(max-width: 1023px)");
+    if (C.strains) {
+      if (CS.formats) document.documentElement.classList.add("hz8-pdp-formats");
+      sa = node("section", "hz8-sorts");
+      sa.id = "hz8-pcx-strains";
+      sa.setAttribute("aria-labelledby", "hz8-pcx-sa-h");
+      sa.innerHTML = '<div class="hz8-sorts__head"><h2 id="hz8-pcx-sa-h">' + esc(CS.h) +
+        '</h2><div class="hz8-sorts__formats" role="group" aria-label="Visa strains efter format" hidden></div></div>' +
+        '<p class="hz8-sorts__lead">' + esc(CS.lead) + '</p>' +
+        '<ul class="hz8-sorts__grid" id="hz8-pcx-sa-list" role="list"></ul>' +
+        '<button class="hz8-sorts__more" type="button" aria-controls="hz8-pcx-sa-list" hidden></button>';
+      host.appendChild(sa);
+      grid = sa.querySelector("ul");
+      more = sa.querySelector(".hz8-sorts__more");
+      fmtBox = sa.querySelector(".hz8-sorts__formats");
+      reports = node("details", "hz8-fold");
+      reports.id = "hz8-reports";
+      reports.innerHTML = '<summary id="hz8-pcx-ana-h"></summary><div class="hz8-docs"><p></p><ul class="hz8-pcx-ana__docs" role="list"></ul><p></p></div>';
+      sa.appendChild(reports);
+      HZ8.productJump(reports);
+      fmtBox.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b || b.dataset.fmt === saFmt) return;
+        saFmt = b.dataset.fmt;
+        expanded = false;
+        syncStrains();
+      });
+      more.addEventListener("click", function () {
+        var first = grid.querySelector("li[hidden]");
+        expanded = !expanded;
+        showRows();
+        if (!expanded) sa.scrollIntoView({ block: "start" });
+        else {
+          if (first) (first.querySelector("a") || first).focus({ preventScroll: true });
+        }
+      });
+      grid.addEventListener("click", function (e) {
+        var b = e.target.closest("a[data-value]");
+        if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        k.chooseValue(b.dataset.value);
+        window.setTimeout(function () { k.syncStation(); syncStrains(); k.toStation(); }, 80);
+      });
+      grid.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var li = e.target.closest("li[data-sort]");
+        if (!li) return;
+        var next = e.key === "ArrowRight" ? li.nextElementSibling : li.previousElementSibling;
+        if (!next) return;
+        e.preventDefault();
+        if (next.hidden) { expanded = true; showRows(); }
+        (next.querySelector("a") || next).focus();
+      });
+      [narrow, medium].forEach(function (mq) { mq.addEventListener("change", showRows); });
+    }
     S.updateReport = function (station, mixed) {
       var ss = strains(), active = ss.find(function (x) { return String(x.id) === String(k.currentValue()); });
-      var verified = k.verifiedDocs, direct = docs.filter(function (d) {
-        if (!active || d.name.toLowerCase() !== active.name.toLowerCase()) return false;
-        if (d.authored) return !!d.format && d.format === active.fmt;
-        return verified.kind === "variant" && verified.byValue[active.full] === d.href;
-      });
       var listed = docs.some(function (d) { return active && d.name.toLowerCase() === active.name.toLowerCase(); });
       var named = docs.some(function (d) { return ss.some(function (s) { return d.name.toLowerCase() === s.name.toLowerCase(); }); });
       HZ8.productReport(station, { name: active && active.name, mixed: mixed, count: docs.length,
-        href: direct.length === 1 ? direct[0].href : "", details: reports.id,
+        href: reportFor(active), details: reports && reports.id,
         context: !!C.strains && docs.length && (!named || listed) });
     };
 
-    function docsHtml() {
-      return docs.map(function (d) { return '<li><a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + ICONS.doc + '<span class="hz8-pcx-ana__t">' + esc(d.text) + '</span><span class="hz8-pcx-ana__m">PDF<span class="hz8-visually-hidden"> (öppnas i ny flik)</span></span>' + ICONS.ext + "</a></li>"; }).join("");
+    function limit() { return narrow.matches ? 3 : medium.matches ? 6 : 9; }
+    function showRows() {
+      // Visa alltid vald sort, också när den är långt ned i listan.
+      // Fäll aldrig ut hela sortimentet automatiskt vid variantbyte.
+      var rows = Array.prototype.slice.call(grid.children), n = rows.length, max = limit();
+      shownFor = String(k.currentValue());
+      var selected = rows.findIndex(function (li) { return li.dataset.sort === shownFor; });
+      var count = selected >= max ? max - 1 : max;
+      rows.forEach(function (li, i) {
+        li.hidden = !expanded && i >= count && i !== selected;
+      });
+      more.hidden = n <= max;
+      more.setAttribute("aria-expanded", String(expanded));
+      var label = expanded ? "Visa färre" : "Visa alla " + n + " strains";
+      if (more.textContent !== label) more.textContent = label;
     }
-    var saList = sa.querySelector(".hz8-pcx-sa__list"), saArrows = sa.querySelectorAll(".hz8-pcx-sa__arrow"), saPos = sa.querySelector(".hz8-pcx-sa__pos");
-    var PER = 3, saPage = 0, saKeys = "", saPlaced = false, saFmt = "";
-    /* Strains som visas i raden: alla, eller bara valt format. */
-    function vis() {
-      var ss = strains();
-      if (saFmt) return ss.filter(function (s) { return s.fmt === saFmt; });
-      /* "Alla" med formatväljare: formaten i följd (buds, sedan hasch),
-         i övrigt Nyehandels egen ordning. */
-      if (!FMT) return ss;
-      var order = formats().map(function (f) { return f[0]; });
-      return ss.map(function (s, i) { return [s, i]; }).sort(function (a, b) { return (order.indexOf(a[0].fmt) - order.indexOf(b[0].fmt)) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
-    }
-    var fmtBox = sa.querySelector(".hz8-pcx-sa__fmt");
-    function syncFormats() {
-      if (!fmtBox) return;
-      var f = formats(), total = strains().length;
-      if (f.length < 2) { fmtBox.hidden = true; saFmt = ""; return; }
-      if (saFmt && !f.some(function (x) { return x[0] === saFmt; })) saFmt = "";
-      var h = [["", "Alla", total]].concat(f.map(function (x) { return [x[0], x[0], x[1]]; })).map(function (x) {
-        return '<button type="button" class="hz8-pcx-sa__fbtn" data-fmt="' + esc(x[0]) + '" aria-pressed="' + (saFmt === x[0]) + '"' + (x[0] ? ' data-kind="' + esc(x[0].toLowerCase()) + '"' : "") + '>' + esc(x[1]) + ' <span class="hz8-pcx-sa__fn">' + x[2] + "</span></button>";
-      }).join("");
-      if (fmtBox.__h !== h) { fmtBox.innerHTML = h; fmtBox.__h = h; }
-      fmtBox.hidden = false;
-    }
-    if (fmtBox) fmtBox.addEventListener("click", function (e) {
-      var b = e.target.closest(".hz8-pcx-sa__fbtn"); if (!b) return;
-      var f = b.getAttribute("data-fmt"); if (f === saFmt) return;
-      saFmt = f; syncFormats(); saKeys = ""; saPage = 0; syncStrains(); saGo(0, false);
-    });
-    function saGap() { return parseFloat(getComputedStyle(saList).columnGap) || 0; }
-    function saPages() { return Math.max(1, Math.ceil(vis().length / PER)); }
-    function saStep() { return saList.clientWidth + saGap(); }
-    /* Exakt startläge för grupp pg: första kortets läge i listan. */
-    function saLeft(pg) { var c = saList.children[pg * PER], f = saList.firstElementChild; return c && f ? c.offsetLeft - f.offsetLeft : pg * saStep(); }
-    function saGo(pg, smooth) {
-      saPage = Math.max(0, Math.min(saPages() - 1, pg));
-      saList.scrollTo({ left: saLeft(saPage), behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
-      saUi();
-    }
-    function saUi() {
-      var n = vis().length, last = saPages() - 1, had = document.activeElement;
-      saArrows[0].disabled = saPage <= 0; saArrows[1].disabled = saPage >= last;
-      if (had === saArrows[0] && saArrows[0].disabled && !saArrows[1].disabled) saArrows[1].focus();
-      if (had === saArrows[1] && saArrows[1].disabled && !saArrows[0].disabled) saArrows[0].focus();
-      sa.querySelector(".hz8-pcx-sa__strip").classList.toggle("is-single", last <= 0);
-      var from = saPage * PER + 1, to = Math.min(n, from + PER - 1);
-      var t = n ? (from === to ? from : from + "–" + to) + " av " + n + " strains" : "";
-      if (saPos.textContent !== t) saPos.textContent = t;
-      /* Kort utanför aktuell grupp kan inte fångas av Tab (de syns inte). */
-      saList.querySelectorAll(".hz8-pcx-sa__item").forEach(function (b, i) { var on = Math.floor(i / PER) === saPage; b.tabIndex = on ? 0 : -1; b.closest("li").setAttribute("aria-hidden", on ? "false" : "true"); });
+    function sortRow(s) {
+      var name = esc(s.name), format = s.fmt ? esc(s.fmt) + " · " : "";
+      var stock = s.ok === null ? "" : s.ok ? "I lager" : "Slutsåld";
+      var img = s.v && k.variantThumb(s.v), pdf = reportFor(s);
+      /* v.id = Nyehandels variantadress, s.id = värdet i dess väljare. */
+      var route = s.ok && s.v && +s.v.id > 0 ? HZ8.link(here + "/" + s.v.id) : "";
+      var tag = route ? "a" : "span";
+      var who = (s.fmt ? esc(s.fmt) + " " : "") + name;
+      var doc = pdf ? '<a class="hz8-sorts__pdf" href="' + esc(pdf) + '" target="_blank" rel="noopener" aria-label="Labbrapport för ' +
+        who + ' (PDF, öppnas i ny flik)">' + ICONS.doc + 'Labbrapport' + ICONS.ext + '</a>' : "";
+      return '<li tabindex="-1" data-sort="' + esc(s.id) + '"><' + tag + ' class="hz8-sorts__pick"' +
+        (route ? ' href="' + esc(route) + '" data-value="' + esc(s.id) + '" aria-label="Välj ' + who + ' i köpdelen"' : "") + '>' +
+        (img ? '<span class="hz8-sorts__image"><img loading="lazy" decoding="async" alt="" width="90" height="90" src="' + esc(img) + '"></span>' : "") +
+        '<span class="hz8-sorts__name">' + name + '</span><span class="hz8-sorts__stock">' + format + stock +
+        '</span></' + tag + '>' + doc + '</li>';
     }
     function syncStrains() {
-      syncFormats();
-      var ss = vis(), cur = String(k.currentValue());
-      var keys = saFmt + ":" + ss.map(function (s) { return s.id; }).join(",");
-      if (keys !== saKeys) {
-        saKeys = keys;
-        var pad = (PER - ss.length % PER) % PER, h = ss.map(function (s) {
-          return '<li><button type="button" class="hz8-pcx-sa__item" data-value="' + esc(s.id) + '" aria-pressed="false"><span class="hz8-pcx-sa__img"><img alt="" width="200" height="200" loading="lazy" decoding="async" hidden></span>' + (FMT && s.fmt ? '<span class="hz8-pcx-sa__kind" data-kind="' + esc(s.fmt.toLowerCase()) + '">' + esc(s.fmt) + "</span>" : "") + '<span class="hz8-pcx-sa__name">' + esc(s.name) + '</span><span class="hz8-pcx-sa__stock"></span></button></li>';
-        }).join("");
-        for (var f = 0; f < pad; f++) h += '<li class="hz8-pcx-sa__filler" aria-hidden="true"></li>';
-        saList.innerHTML = h;
+      if (!sa) return;
+      var all = strains(), fs = CS.formats ? formats() : [], cur = String(k.currentValue());
+      if (fs.length < 2) saFmt = "";
+      var ss = saFmt ? all.filter(function (s) { return s.fmt === saFmt; }) : all;
+      // Samma grupper som tidigare, med butikens ordning i varje format.
+      if (!saFmt && fs.length > 1) {
+        var order = fs.map(function (f) { return f[0]; });
+        ss.sort(function (a, b) { return order.indexOf(a.fmt) - order.indexOf(b.fmt); });
       }
-      /* Uppdateras på plats: ingen ny markup, inget fokus- eller scrollhopp. */
-      ss.forEach(function (s, i) {
-        var b = saList.children[i] && saList.children[i].firstChild; if (!b) return;
-        var img = b.querySelector("img"), src = s.v ? k.variantThumb(s.v) : "";
-        if (src && img.getAttribute("src") !== src) { img.src = src; img.hidden = false; }
-        var stock = s.ok === null ? "" : s.ok ? "I lager" : "Slut";
-        var st = b.querySelector(".hz8-pcx-sa__stock"); if (st.textContent !== stock) st.textContent = stock;
-        b.classList.toggle("is-out", s.ok === false);
-        if (s.ok === false) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
-        b.setAttribute("aria-pressed", String(String(s.id) === cur));
-        b.setAttribute("aria-label", s.name + (FMT && s.fmt ? ", " + s.fmt.toLowerCase() : "") + (stock ? ", " + stock.toLowerCase() : "") + (s.ok === false ? " – kan inte väljas" : " – välj i köpdelen"));
+      var key = JSON.stringify([fs, saFmt, ss.map(function (s) {
+        return [s.id, s.v && s.v.id, s.full, s.ok, s.v && s.v.image_id];
+      }), docs]);
+      if (key !== saKeys) {
+        saKeys = key;
+        fmtBox.hidden = fs.length < 2;
+        if (!fmtBox.hidden) {
+          var opts = [["", all.length]].concat(fs);
+          var markup = opts.map(function (x) {
+            return '<button type="button" data-fmt="' + esc(x[0]) + '">' + esc(x[0] || "Alla") + ' <span>' + x[1] + "</span></button>";
+          }).join("");
+          if (fmtBox.__html !== markup) { fmtBox.innerHTML = markup; fmtBox.__html = markup; }
+          fmtBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fmt === saFmt)); });
+        }
+        grid.innerHTML = ss.map(sortRow).join("");
+        grid.hidden = !ss.length;
+        sa.querySelector(".hz8-sorts__lead").hidden = !ss.length;
+        sa.hidden = !all.length && !docs.length && !A.none;
+        var listBox = reports.querySelector("ul"), note = reports.querySelector("p:last-child");
+        var missing = docsMissing();
+        reports.querySelector("summary").textContent = docs.length ? (docs.length === 1 ? "Analysunderlag (1)" : "Alla labbrapporter (" + docs.length + ")") : "Saknar du en labbrapport?";
+        listBox.innerHTML = docs.map(function (d) {
+          return '<li><a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + ICONS.doc + '<span>' + esc((d.format ? d.format + " · " : "") + d.text) + '</span> PDF' + ICONS.ext + "</a></li>";
+        }).join("");
+        listBox.hidden = !docs.length;
+        reports.querySelector("p").innerHTML = docs.length ? fill(A.text || "") : "";
+        note.innerHTML = !docs.length ? noneHtml() || 'Det finns inga labbrapporter i produktbeskrivningen just nu. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.'
+          : missing.length ? "Ingen egen rapport här för " + esc(list(missing)) + '. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.' : "";
+        note.hidden = !note.textContent;
+        showRows();
+      }
+      if (shownFor !== cur) showRows();
+      Array.prototype.forEach.call(grid.children, function (li) {
+        var link = li.querySelector("a[data-value]");
+        if (!link) return;
+        if (li.dataset.sort === cur) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
       });
-      sa.querySelector(".hz8-pcx-sa__grid").classList.toggle("is-empty", !ss.length);
-      if (!saPlaced && ss.length && ss.every(function (s) { return s.ok !== null; })) {
-        /* Första gången: visa gruppen med vald strain. Sedan aldrig automatiskt. */
-        saPlaced = true;
-        var idx = ss.map(function (s) { return String(s.id); }).indexOf(cur);
-        saGo(idx > 0 ? Math.floor(idx / PER) : 0, false);
-      } else saUi();
-      var dh = docsHtml(), dl = sa.querySelector(".hz8-pcx-ana__docs");
-      if (dl.__h !== dh) { dl.innerHTML = dh; dl.__h = dh; dl.hidden = !dh; }
-      var miss = docsMissing(), lead = docs.length ? fill(A.text || "") : "", note;
-      note = !docs.length ? noneHtml() || 'Det finns inga labbrapporter i produktbeskrivningen just nu. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.'
-        : miss.length && ss.length ? "Ingen egen rapport här för " + esc(list(miss)) + '. <a href="' + esc(contactHref()) + '">Kontakta kundservice</a> om du vill ha underlag.' : "";
-      var lp = sa.querySelector(".hz8-pcx-ana__lead"), np = sa.querySelector(".hz8-pcx-ana__note");
-      if (lp.__h !== lead) { lp.innerHTML = lead; lp.__h = lead; lp.hidden = !lead; }
-      if (np.__h !== note) { np.innerHTML = note; np.__h = note; np.hidden = !note; }
     }
-    saList.addEventListener("click", function (e) {
-      var b = e.target.closest(".hz8-pcx-sa__item"); if (!b || b.getAttribute("aria-disabled") === "true") return;
-      var v = b.getAttribute("data-value");
-      saList.querySelectorAll(".hz8-pcx-sa__item").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      k.chooseValue(v);
-      window.setTimeout(function () { k.syncStation(); syncAll(); }, 80);
-    });
-    /* Tangentbord: vänster/höger mellan kort; vid gruppkant byts grupp. */
-    saList.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var items = Array.prototype.slice.call(saList.querySelectorAll(".hz8-pcx-sa__item")), i = items.indexOf(document.activeElement);
-      if (i < 0) return;
-      var j = Math.max(0, Math.min(items.length - 1, i + (e.key === "ArrowRight" ? 1 : -1)));
-      if (j === i) return;
-      e.preventDefault();
-      if (Math.floor(j / PER) !== saPage) saGo(Math.floor(j / PER), true);
-      items[j].tabIndex = 0; items[j].focus({ preventScroll: true });
-    });
-    saArrows.forEach(function (btn) { btn.addEventListener("click", function () { if (!btn.disabled) saGo(saPage + +btn.getAttribute("data-dir"), true); }); });
-    var saRaf = 0;
-    saList.addEventListener("scroll", function () {
-      if (saRaf) return;
-      saRaf = window.requestAnimationFrame(function () { saRaf = 0; var pg = Math.round(saList.scrollLeft / saStep()); if (pg !== saPage) { saPage = pg; saUi(); } });
-    }, { passive: true });
-    window.addEventListener("resize", function () { saList.scrollTo({ left: saLeft(saPage) }); }, { passive: true });
+
 
     /* ---- 3. Om produkten ----
        Produkttexten delas vid sina EGNA rubriker (h2-h4 och fristående
@@ -490,7 +478,7 @@
     var faq = node("section", "hz8-pcx hz8-pcx-faq");
     faq.id = "hz8-pcx-faq"; faq.setAttribute("aria-labelledby", "hz8-pcx-faq-h");
     faq.innerHTML = '<h2 id="hz8-pcx-faq-h">' + esc(T0 ? T0.h : (C.faq || {}).h || "Vanliga frågor") + '</h2><div class="hz8-pcx-faq__list"></div><p class="hz8-pcx-faq__more"><a href="' + esc(HZ8.link("/sv/page/faq")) + '">Alla vanliga frågor</a></p>';
-    /* Monteras efter relaterade produkter och omdömen. */
+    /* Monteras efter omdömen och relaterade produkter. */
     var faqList = faq.querySelector(".hz8-pcx-faq__list");
     if (!T0 && C.faq) faqList.innerHTML = C.faq.items.map(function (it, i) {
       return '<details class="hz8-pcx-faq__item" data-i="' + i + '"><summary><h3>' + esc(it.q) + '</h3><span class="hz8-pcx-faq__mark" aria-hidden="true"></span></summary><div class="hz8-pcx-faq__a"><p></p></div></details>';
@@ -516,29 +504,11 @@
     }
 
     /* ---- 5. Upptäck fler (karusell, riktiga produktkort) ---- */
-    var slot = node("div", "hz8-pcx-more-slot"); sheet.after(slot);
-    buildMore(slot);
+    var slot = node("div", "hz8-pcx-more-slot"); host.appendChild(slot);
 
     /* ---- 6. Kundomdömen (bara riktiga, godkända omdömen) ---- */
-    var rev = node("div", "hz8-ppc__reviews hz8-pcx-rev"); rev.id = "omdomen"; host.appendChild(rev);
-    rev.hidden = true;
-    k.loadReviews(400).then(function (all) {
-      all = all || [];
-      S.reviews = all;
-      var html = all.length ? k.reviewsHtml(all, C.reviews && C.reviews.h) : "";
-      if (!html) { rev.remove(); k.syncStation(); return; }
-      rev.innerHTML = html; rev.hidden = false;
-      var btn = rev.querySelector(".hz8-pr__all"), full = rev.querySelector(".hz8-pr__full");
-      /* Alla omdömen ligger i DOM från början (sök/indexering); knappen
-         visar dem bara. */
-      full.innerHTML = all.map(function (r) { return k.reviewItem(r); }).join("");
-      btn.addEventListener("click", function () {
-        var open = btn.getAttribute("aria-expanded") === "true";
-        full.hidden = open; btn.setAttribute("aria-expanded", String(!open));
-        btn.firstChild.textContent = open ? "Läs alla " + all.length + " omdömen " : "Visa färre omdömen ";
-      });
-      k.syncStation();
-    });
+    k.mountReviews(slot, C.reviews && C.reviews.h);
+    buildMore(slot);
 
     if (T0 || C.faq) host.appendChild(faq);
 

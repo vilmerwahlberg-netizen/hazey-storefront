@@ -79,33 +79,6 @@ html.hz8-pdp-authored .hz8-pcx-sum__leaf--c { display: none; }
   html.hz8-pdp-authored .hz8-pcx-sum__leaf--b { width: clamp(210px, 15vw, 270px) !important; }
 }
 
-/* ---------- Strains: ljusa plattor i scenljus ---------- */
-html.hz8-pdp-authored .hz8-pcx-sa__item {
-  background: radial-gradient(90% 70% at 40% 18%, rgba(255, 252, 246, .95) 0%, rgba(255, 247, 236, .72) 60%, rgba(252, 240, 224, .55) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, .85) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(120, 78, 34, .1), 0 16px 26px -20px rgba(110, 66, 24, .55) !important;
-}
-html.hz8-pdp-authored .hz8-pcx-sa__item:not(.is-out):hover { background: radial-gradient(90% 70% at 40% 18%, #fffdf9 0%, rgba(255, 249, 240, .85) 100%) !important; box-shadow: var(--r6-lift-hover) !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__item[aria-pressed="true"] { border: 1.5px solid #d9782f !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(217, 120, 47, .12), 0 18px 30px -20px rgba(150, 76, 26, .6) !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__item[aria-pressed="true"] .hz8-pcx-sa__name { color: #a8521a !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__item.is-out { background: radial-gradient(90% 70% at 40% 18%, rgba(250, 244, 236, .8) 0%, rgba(240, 228, 212, .5) 100%) !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__img::after { background: radial-gradient(closest-side, rgba(92, 58, 24, .38), rgba(92, 58, 24, 0)) !important; }
-/* Analysen infälld i samma komposition: samma höjd som kortraden,
-   varmt sidoljus och en svag lövskugga i ytan. */
-html.hz8-pdp-authored .hz8-pcx-sa__grid { align-items: stretch !important; }
-html.hz8-pdp-authored .hz8-pcx-ana {
-  align-self: center; isolation: isolate;
-  background:
-    radial-gradient(70% 60% at 100% 0%, rgba(232, 178, 104, .3) 0%, rgba(232, 178, 104, 0) 65%),
-    radial-gradient(80% 70% at 0% 100%, rgba(18, 24, 12, .35) 0%, rgba(18, 24, 12, 0) 70%),
-    linear-gradient(160deg, #47562f 0%, #34421f 55%, #2b361b 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 244, 220, .14), 0 2px 4px rgba(40, 30, 10, .18), 0 26px 40px -26px rgba(60, 40, 14, .7) !important;
-}
-html.hz8-pdp-authored .hz8-pcx-ana::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-  background: url("assets/pdp-botanical-composites-2026-10/pdp-media-light-shadow-runtime-v1.webp") 100% 0 / 120% auto no-repeat; mix-blend-mode: soft-light; opacity: .35;
-}
-
 /* ---------- Om-uppslaget: balanserade spalter ---------- */
 html.hz8-pdp-authored #hz8-pcx-om { padding-top: 34px !important; border-top: 1px solid rgba(150, 106, 60, .22); }
 html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored #hz8-pcx-om > h2 { font-size: clamp(22px, 1.6vw, 26px) !important; color: #8a5a32 !important; font-family: var(--hz8-font-ui) !important; font-weight: 600 !important; letter-spacing: .02em !important; }

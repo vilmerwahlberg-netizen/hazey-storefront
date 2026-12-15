@@ -55,52 +55,6 @@ html.hz8-pdp-authored .hz8-pcx-sum__leaf--b::after { background-image: url("asse
   html.hz8-pdp-authored .hz8-pcx-sum__leaf--b { width: 250px !important; right: calc((100% - 100vw) / 2 - 18px) !important; left: auto !important; top: auto !important; bottom: -30px !important; }
 }
 
-/* ---------- Strains: tre hela kort per grupp, pilar bredvid ---------- */
-html.hz8-pdp-authored .hz8-pcx-sa__head { display: block !important; margin-bottom: 14px !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__grid { grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr) !important; align-items: center !important; gap: clamp(20px, 3vw, 48px) !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__strip { --sa-g: 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center; column-gap: 6px; min-width: 0; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__list {
-  display: grid !important; grid-auto-flow: column !important; grid-auto-columns: calc((100% - 2 * var(--sa-g)) / 3) !important; gap: var(--sa-g) !important;
-  margin: 0 !important; padding: 8px 0 10px !important; list-style: none !important;
-  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 !important; scrollbar-width: none;
-}
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__list > li { margin: 0 !important; padding: 0 !important; scroll-snap-align: none !important; min-width: 0; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__list > li:nth-child(3n + 1) { scroll-snap-align: start !important; scroll-snap-stop: always; }
-html.hz8-pdp-authored .hz8-pcx-sa__filler { visibility: hidden; }
-html.hz8-pdp-authored .hz8-pcx-sa__item {
-  display: grid !important; justify-items: center; gap: 3px !important; width: 100%; padding: 6px 4px 10px !important;
-  border: 1.5px solid transparent !important; border-radius: 16px !important; background: transparent !important; box-shadow: none !important;
-}
-html.hz8-pdp-authored .hz8-pcx-sa__item:not(.is-out):hover { background: rgba(255, 252, 246, .3) !important; border-color: rgba(255, 255, 255, .6) !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__item[aria-pressed="true"] { border-color: rgba(217, 120, 47, .9) !important; background: rgba(255, 250, 242, .4) !important; box-shadow: 0 12px 24px -20px rgba(150, 80, 20, .55) !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__item.is-out { cursor: not-allowed; }
-/* Förpackningen direkt i den varma scenen: ingen bildruta, bara en mjuk
-   kontaktskugga under. Bilden är orörd. */
-html.hz8-pdp-authored .hz8-pcx-sa__img { position: relative; display: grid !important; place-items: center; width: 100%; aspect-ratio: 1 / 1.05; border-radius: 0 !important; overflow: visible !important; background: none !important; }
-html.hz8-pdp-authored .hz8-pcx-sa__img::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 2%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92, 58, 24, .3), rgba(92, 58, 24, 0)); }
-html.hz8-pdp-authored .hz8-pcx-sa__img img { position: absolute; z-index: 1; inset: 0 6% 4%; width: 88% !important; height: 96% !important; max-width: none; object-fit: contain; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__name { font: 600 14px/1.2 var(--hz8-font-ui) !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__item.is-out .hz8-pcx-sa__name { color: #5f574a !important; }
-/* Pilarna: små, nästan genomskinliga, direkt före och efter korten. */
-html.hz8-pdp-authored .hz8-pcx-sa__arrow { display: grid; place-items: center; width: 34px; height: 44px; padding: 0; border: 0; background: none; color: var(--pp-green); cursor: pointer; }
-html.hz8-pdp-authored .hz8-pcx-sa__arrow svg { width: 32px; height: 32px; padding: 8px; border: 1px solid var(--r4-glass-edge); border-radius: 50%; background: rgba(255, 251, 244, .32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 6px 14px -10px rgba(92, 58, 24, .45); }
-html.hz8-pdp-authored .hz8-pcx-sa__arrow:hover:not(:disabled) svg { background: rgba(255, 251, 244, .62); }
-html.hz8-pdp-authored .hz8-pcx-sa__arrow:disabled { cursor: default; }
-html.hz8-pdp-authored .hz8-pcx-sa__arrow:disabled svg { opacity: .3; box-shadow: none; }
-html.hz8-pdp-authored .hz8-pcx-sa__strip.is-single .hz8-pcx-sa__arrow { visibility: hidden; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__pos { grid-column: 1 / -1; margin: 2px 0 0 !important; color: var(--pp-muted) !important; font-size: 12px !important; text-align: center; }
-
-/* ---------- Labbrapporter: kompakt lista, alla fem länkar ---------- */
-html.hz8-pdp-authored .hz8-pcx-ana { gap: 8px !important; padding: 18px 20px 16px !important; border-radius: 14px !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ana h3 { font-size: 22px !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ana p { font-size: 13px !important; line-height: 1.45 !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx.hz8-pcx-sa .hz8-pcx-ana__docs a { min-height: 36px !important; padding: 5px 2px !important; gap: 8px !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ana__t { font-size: 13px !important; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ana__m { font-size: 11.5px !important; }
-html.hz8-pdp-authored .hz8-pcx-ana__docs svg:first-child { width: 17px; height: 17px; }
-html.hz8-pdp-authored .hz8-pcx-ana__docs svg:last-child { width: 13px; height: 13px; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ana__note { font-size: 12px !important; color: rgba(255, 255, 255, .72) !important; }
-
 /* ---------- Om-uppslaget: läsbar spalt, hierarki, en stämningsbild ---------- */
 html.hz8-pdp-authored .hz8-pcx-ch__grid { column-gap: 0 !important; margin-top: 26px !important; }
 html.hz8-pdp-authored .hz8-pcx-ch__col { gap: 30px !important; }
@@ -156,16 +110,9 @@ html.hz8.hz8-pdp-authored[data-hz8-page="product"] #store-main .hz8-ppc--authore
   html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-more__list { grid-auto-columns: calc((100% - 5 * var(--mo-g)) / 6); }
 }
 @media (max-width: 1023px) {
-  html.hz8-pdp-authored .hz8-pcx-sa__grid { grid-template-columns: minmax(0, 1fr) !important; }
   html.hz8-pdp-authored .hz8-pcx-ch__col--b { padding-top: 30px !important; margin-top: 30px !important; }
 }
 @media (max-width: 767px) {
-  html.hz8-pdp-authored .hz8-pcx-sa__strip { --sa-g: 6px; grid-template-columns: 30px minmax(0, 1fr) 30px; column-gap: 2px; }
-  html.hz8-pdp-authored .hz8-pcx-sa__arrow { width: 30px; }
-  html.hz8-pdp-authored .hz8-pcx-sa__arrow svg { width: 28px; height: 28px; padding: 7px; }
-  html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__name { font-size: 12.5px !important; }
-  html.hz8-pdp-authored .hz8-pcx-sa__item { padding: 4px 2px 8px !important; border-radius: 12px !important; }
-  html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx.hz8-pcx-sa .hz8-pcx-ana__docs a { min-height: 44px !important; }
   html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-ch .hz8-pcx-ch__sec p { font-size: 15.5px !important; line-height: 1.68 !important; }
   html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-more__list { --mo-g: 10px; grid-auto-columns: 148px; }
   /* Mobil: växten i arkets nedre hörn (rubriken får sin vanliga topp). */
@@ -262,7 +209,3 @@ html.hz8-pdp-authored :is(.hz8-pcx-faq__item, .hz8-pcx-full) > summary { box-siz
 /* Om-uppslaget med bara en spalt innehåll. */
 html.hz8-pdp-authored .hz8-pcx-ch__grid.is-single { grid-template-columns: minmax(0, 1fr) !important; }
 html.hz8-pdp-authored .hz8-pcx-ch__grid.is-single > .hz8-pcx-ch__col--b { display: none; }
-/* Långa svenska variantnamn: bryts (avstavning, annars var som helst) och
-   kläms till tre rader -- kortet och bilden behåller gruppens bredd. */
-html.hz8-pdp-authored .hz8-pcx-sa__item { min-width: 0; overflow: hidden; }
-html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-sa__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
