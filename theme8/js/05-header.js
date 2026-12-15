@@ -326,10 +326,8 @@
       product: {
         badge: "UTVALD PRODUKT",
         name: "Magic Sauce 3.0 - 2ml",
-        price: "575 kr",
         image: "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtdmFwZXMtZXJzYXR0LXRoY2EtMm1sLW1hZ2ljLWZhcm1lcnMtY2Y1YjA3ZmUuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
-        url: "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml",
-        stock: null
+        url: "https://hazeyse.nyehandel.se/sv/products/vape-magic-sauce-magic-farmers-2ml"
       }
     },
     buds: {
@@ -357,10 +355,8 @@
       product: {
         badge: "UTVALD PRODUKT",
         name: "Magic Sauce 50% – Yoda Ice Cream – 5g",
-        price: "495 kr",
         image: "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtYnVkcy10aGNhLWJ1ZHMteW9kYS1pY2UtY3JlYW0tbWFnaWMtZmFybWVycy10aGMtYnVkcy1pLXN2ZXJpZ2UtY2RjYmQyYzQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjQwMCwiZml0IjoiaW5zaWRlIn19fQ==",
-        url: "https://hazeyse.nyehandel.se/sv/products/magic-sauce-buds-yoda-ice-cream-5-gram",
-        stock: null
+        url: "https://hazeyse.nyehandel.se/sv/products/magic-sauce-50-5g/482"
       }
     },
     hasch: {
@@ -393,10 +389,8 @@
       product: {
         badge: "UTVALD PRODUKT",
         name: "Magic Sauce 50% – KitKat – 5g",
-        price: "495 kr",
         image: "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvbWFnaWMtc2F1Y2UtMzAtaGFzaC1raXRrYXQtbWFnaWMtZmFybWVycy10aGNhLWhhc2gtc3ZlcmlnZS03Y2ZkMjkzZS5qcGVnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
-        url: "https://hazeyse.nyehandel.se/sv/products/magic-sauce-hash-kitkat-5g",
-        stock: null
+        url: "https://hazeyse.nyehandel.se/sv/products/magic-sauce-50-5g/492"
       }
     },
     cbd: {
@@ -446,10 +440,8 @@
       product: {
         badge: "UTVALD PRODUKT",
         name: "CBD 30% – Tequila Sunrise – 3,5g",
-        price: "395 kr",
         image: "https://d3dnwnveix5428.cloudfront.net/eyJrZXkiOiJzdG9yZV8xODNhNTExYS0wZGVkLTQ0YzktODI5ZC0yMTA5OWIwMTU4ZjlcL2ltYWdlc1wvY29va2llcy1jYmQtYnVkcy10ZXF1aWxhLXN1bnJpc2UtY2FubmFiaXMtaW5kdXN0cmktaGFtcGEtOGE5YmRkMDAucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo0MDAsImhlaWdodCI6NDAwLCJmaXQiOiJpbnNpZGUifX19",
-        url: "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-tequila-sunrise-35-gram",
-        stock: null
+        url: "https://hazeyse.nyehandel.se/sv/products/cbd-buds-cookies-tequila-sunrise-35-gram"
       }
     }
   };
@@ -518,7 +510,7 @@
     if (!node || typeof node !== "object") return;
     Object.keys(node).forEach(function (k) {
       var v = node[k];
-      if (k === "href" && typeof v === "string") node[k] = v.replace(/^https:\/\/hazeyse\.nyehandel\.se(?=\/)/, "");
+      if ((k === "href" || k === "navHref" || k === "url") && typeof v === "string") node[k] = v.replace(/^https:\/\/hazeyse\.nyehandel\.se(?=\/)/, "");
       else if (v && typeof v === "object") relativize(v);
     });
   })({ c: CATEGORIES, d: DROPDOWN_CONTENT });
@@ -528,36 +520,48 @@
   }
 
   function renderProductCard(product, variant) {
-    if (!product || !product.name) return "";
-    var cls = variant === "mobile" ? "hz8-mobile-accordion__product" : "hz8-dropdown__product";
-    var img = product.image
-      ? '<img src="' + product.image + '" alt="" loading="lazy">'
-      : "";
-    var stock = product.stock
-      ? '<span class="' + cls + '-stock">' + product.stock + '</span>'
-      : "";
-    if (variant === "mobile") {
-      return '<a class="' + cls + '" href="' + product.url + '">'
-        + '<span class="' + cls + '-media">' + img + '</span>'
-        + '<span class="' + cls + '-body">'
-        + '<span class="' + cls + '-badge">' + product.badge + '</span>'
-        + '<span class="' + cls + '-name">' + product.name + '</span>'
-        + '<span class="' + cls + '-price">' + product.price + '</span>'
-        + '</span>'
-        + '</a>';
-    }
-    return '<a class="' + cls + '" href="' + product.url + '">'
-      + '<span class="' + cls + '-media">'
-      + img
-      + '</span>'
+    if (!product || !product.name || !product.url) return "";
+    var mobile = variant === "mobile";
+    var cls = mobile ? "hz8-mobile-accordion__product" : "hz8-dropdown__product";
+    var img = product.image ? '<img src="' + product.image + '" alt="" loading="lazy">' : "";
+    return '<a data-hz8-feature class="' + cls + '" href="' + product.url + '">'
+      + '<span class="' + cls + '-media">' + img + '</span>'
       + '<span class="' + cls + '-body">'
       + '<span class="' + cls + '-badge">' + product.badge + '</span>'
       + '<span class="' + cls + '-name">' + product.name + '</span>'
-      + '<span class="' + cls + '-price">' + product.price + '</span>'
-      + stock
-      + '<span class="' + cls + '-link">Visa produkten</span>'
-      + '</span>'
-      + '</a>';
+      + '<span data-feature-price class="' + cls + '-price"></span>'
+      + (mobile ? "" : '<span class="' + cls + '-link">Visa produkten <span aria-hidden="true">→</span></span>')
+      + '</span></a>';
+  }
+
+  /* Direktlänken är tillgänglig direkt. Hämta pris och bild först när
+     panelen öppnas. De två 5 g-valen delar samma svar från Nyehandel. */
+  function showFeature(container) {
+    var card = container.querySelector("[data-hz8-feature]");
+    if (!card || card.dataset.hz8Feature || !window.HZ8.productState) return;
+    var path = card.pathname.replace(/\/$/, "");
+    var variant = path.match(/\/(\d+)$/);
+    card.dataset.hz8Feature = "loading";
+    window.HZ8.productState(path.replace(/\/\d+$/, "")).then(function (st) {
+      var id = variant ? +variant[1] : st.variantId;
+      var selected = st.variantList.find(function (v) { return +v.id === +id; });
+      if (variant && !selected) {
+        var column = card.closest(".hz8-dropdown__col--product");
+        (column || card).remove();
+        return;
+      }
+      var price = selected ? selected.price : st.unitPrice;
+      var image = (selected && selected.image) || st.image;
+      var img = card.querySelector("img");
+      if (image && img && img.src !== image) {
+        var next = new Image();
+        next.alt = "";
+        next.onload = function () { img.replaceWith(next); };
+        next.src = image;
+      }
+      card.querySelector("[data-feature-price]").textContent = price || "";
+      card.dataset.hz8Feature = "ready";
+    }).catch(function () { card.dataset.hz8Feature = ""; });
   }
 
   /* Bygger den GEMENSAMMA gruppmarkupen (rubriker + länklistor + CTA)
@@ -582,9 +586,9 @@
         + '</div>';
     }).join("");
     var ctaHtml = content.cta
-      ? '<a class="' + ctaClass + '" href="' + content.cta.href + '">' + content.cta.label + '</a>'
+      ? '<a class="' + ctaClass + '" href="' + content.cta.href + '">' + content.cta.label + '<span aria-hidden="true">→</span></a>'
       : "";
-    return groupsHtml + ctaHtml;
+    return ctaHtml + groupsHtml;
   }
 
   function buildDesktopDropdownPanel(cat) {
@@ -726,6 +730,7 @@
       function doOpen() {
         if (current && current !== item) closeItem(current, true);
         item.classList.add("is-open");
+        showFeature(item);
         var trigger = item.querySelector(".hz8-cat");
         if (trigger) trigger.setAttribute("aria-expanded", "true");
         current = item;
@@ -856,6 +861,7 @@
         });
         panel.classList.toggle("is-open", !isOpen);
         setInert(panel, isOpen);
+        if (!isOpen) showFeature(panel);
         trigger.setAttribute("aria-expanded", String(!isOpen));
       });
     });

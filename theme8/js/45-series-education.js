@@ -1,49 +1,24 @@
-/* "Utvalda serier" (startsidan, sektion 4, 2026-12-02). Ersätter de
-   mörka split-panelerna (2026-10-08, före-snapshot i
-   theme8/review/home-sedu-2026-12/before-snapshot/).
-   Facit: home-desktop-concept.png (fyra ljusa seriekort i en rad, vykort +
-   duk vid högra ytterkanten) och mobile-lower-393.png (liggande kort, text
-   vänster / produkt höger, glimt av nästa, positionsmarkörer).
-
-   Urval = samma fyra serier som serieremsan ovanför, verifierade mot
-   katalogen 2026-12-02:
-     Magic Sauce  /sv/categories/magic-sauce  (H1 "Magic Sauce")
-     Hero's Core  /sv/products/thc-x-vape-hero-core-2ml (H1 "Hero's Core -
-                  2ml"). Ingen ren seriekategori finns; /hero-vapes blandar
-                  High Life/El Gringo, så kortet går till seriens egen PDP
-                  (länken tas ur katalogen när produkten hittas).
-     D10          /sv/categories/d10-1        (H1 "D10")
-     THCbA        /sv/categories/thcba        (H1 "THCbA")
-   Produktmotivet hämtas från seriens sida ("Mest populära"): första
-   frilagda produktbilden, med två undantag -- Hero's Core = produkten som
-   heter Hero's Core, D10 = vapen (förpackningen säger "DELTA10"; alla
-   D10-påsar bär bara "MAGIC FARMERS" och läses som en annan serie).
-   Inget ritas eller gissas. Saknas data eller går bilden inte att ladda
-   visas kortet utan bild (namn, formatrad och CTA kvar).
-
-   Mobil (< 768): svepbar rad med scroll-snap, positionsmarkörer (knappar)
-   och piltangenter. Ingen autoplay. */
+/* Startsidan använder hela kategorin, även när flera format samsas på
+   en produktsida. Hero samlar Core, High Life och El Gringo. */
 (function () {
   "use strict";
 
   var HZ8 = window.HZ8;
   var SERIES = [
     { key: "magic", name: "Magic Sauce", shop: "/sv/categories/magic-sauce" },
-    { key: "core", name: "Hero’s Core", shop: "/sv/products/thc-x-vape-hero-core-2ml", source: "/sv/categories/hero-vapes", match: /hero.?s\s*core/i, cta: "Visa produkten", linkFromMatch: true },
+    { key: "core", name: "Hero", shop: "/sv/categories/hero-vapes", prefer: /hero-core/i },
     { key: "d10", name: "D10", shop: "/sv/categories/d10-1", prefer: /vape/i },
     { key: "thcba", name: "THCbA", shop: "/sv/categories/thcba" }
   ];
   var MOBILE = "(max-width: 767px)";
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 
-  /* Formatord ur produktens egen adress/namn (Nyehandels slugs och namn
-     bär formatet: "-buds-", "-hash-", "vape", "cart", "pre-roll"). */
   var FORMATS = [
     { re: /vape/i, label: "Vapes" },
-    { re: /cart/i, label: "Carts" },
-    { re: /\bbuds?\b|-buds-|-buds$/i, label: "Buds" },
+    { re: /\bbuds?\b/i, label: "Buds" },
     { re: /hash|hasch/i, label: "Hasch" },
-    { re: /pre-?roll/i, label: "Pre-rolls" }
+    { re: /cart/i, label: "Carts" },
+    { re: /pre[- ]?roll/i, label: "Pre-rolls" }
   ];
   var seriesCards = {
     key: "sedu-cards1",
@@ -60,13 +35,28 @@
       });
     }
   };
-  function formatsOf(list) {
-    var count = {};
+  function fillFormats(card, list) {
+    var labels = card.querySelector("[data-hz8-sedu-formats]");
+    var formats = new Set();
+    function collect(text) {
+      FORMATS.forEach(function (f) { if (f.re.test(text)) formats.add(f.label); });
+    }
+    function render() {
+      labels.textContent = FORMATS.map(function (f) { return f.label; })
+        .filter(function (name) { return formats.has(name); }).join(" · ");
+    }
+    /* 5 g-sidorna delar adress för buds och hasch. Även en tillfälligt
+       slutsåld variant hör till serien. Återanvänd hyllans produktdata. */
     list.forEach(function (p) {
-      var t = (p.href || "").split("/products/")[1] + " " + p.name;
-      FORMATS.forEach(function (f) { if (f.re.test(t)) count[f.label] = (count[f.label] || 0) + 1; });
+      var text = HZ8.path(p.href) + " " + p.name;
+      collect(text);
+      if (!/\b5\s*g\b/i.test(text) || /buds?|hash|hasch/i.test(text)) return;
+      HZ8.productState(p.href).then(function (st) {
+        st.variantList.forEach(function (v) { if (v.format) collect(v.format); });
+        render();
+      }).catch(function () { /* Behåll bara de format som katalogen styrker. */ });
     });
-    return Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 3).join(" · ");
+    render();
   }
 
   function cardHtml(s, i, total) {
@@ -86,7 +76,7 @@
     return '<section class="hz8-home__section hz8-sedu" aria-labelledby="hz8-sedu-title">' +
       '<span class="hz8-sedu__deco" aria-hidden="true"></span>' +
       '<div class="hz8-sedu__head"><div class="hz8-sedu__titles"><p class="hz8-sedu__eyebrow">Kollektioner</p><h2 id="hz8-sedu-title">Utvalda serier</h2></div>' +
-      '<p class="hz8-sedu__lede">Buds, hasch och vapes, sorterade efter serie. Öppna ett kort för att se seriens produkter.</p></div>' +
+      '<p class="hz8-sedu__lede">Välj en serie för att se alla format och varianter.</p></div>' +
       '<div class="hz8-sedu__viewport" aria-label="Utvalda serier">' +
       '<ul class="hz8-sedu__track">' + SERIES.map(function (s, i) { return cardHtml(s, i, SERIES.length); }).join("") + '</ul></div>' +
       '<div class="hz8-sedu__dots" role="group" aria-label="Välj serie">' + SERIES.map(function (s, i) { return '<button type="button" class="hz8-sedu__dot" data-hz8-sedu-dot="' + i + '" aria-label="Visa serie ' + (i + 1) + ' av ' + SERIES.length + ': ' + HZ8.esc(s.name) + '"><span aria-hidden="true"></span></button>'; }).join("") + '</div>' +
@@ -98,12 +88,11 @@
   function hydrate(section) {
     SERIES.forEach(function (s) {
       var card = section.querySelector('[data-hz8-sedu-key="' + s.key + '"]');
-      HZ8.fetchPage((s.source || s.shop) + "?sort=popular", seriesCards).then(function (list) {
-        var own = list.filter(function (p) { return p.image && (!s.match || s.match.test(p.name)); });
+      HZ8.fetchPage(s.shop + "?sort=popular", seriesCards).then(function (list) {
+        list = list.filter(function (p) { return p.href && !HZ8.retiredCatalogEntry(p.href, p.name); });
+        var own = list.filter(function (p) { return p.image; });
         var pick = (s.prefer && own.filter(function (p) { return s.prefer.test((p.href || "").split("/products/")[1] || ""); })[0]) || own[0];
-        if (pick && s.linkFromMatch && pick.href) card.querySelector(".hz8-sedu-card__go").setAttribute("href", HZ8.link(HZ8.path(pick.href)));
-        var f = formatsOf(s.match ? list.filter(function (p) { return s.match.test(p.name); }) : list);
-        if (f) card.querySelector("[data-hz8-sedu-formats]").textContent = f;
+        fillFormats(card, list);
         if (!pick) { card.classList.add("is-noimg"); return; }
         var media = card.querySelector(".hz8-sedu-card__media");
         var img = new Image();

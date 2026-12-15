@@ -434,6 +434,7 @@
           option: opt ? String(opt.name || "").trim() : "",
           variantList: variantList,
           variantId: sv.id || null,
+          unitPrice: sv.price ? sv.price.formatted_price : "",
           variants: variants.length,
           buyable: inStock,
           inStock: inStock,

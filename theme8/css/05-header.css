@@ -388,125 +388,100 @@ html.hz8 .hz8-header-nav .hz8-cat-item{ position:relative; }
    klick utanför). CSS här sköter bara det VISUELLA (opacity/transform),
    aldrig show/hide-logiken själv. */
 html.hz8 .hz8-header-nav .hz8-dropdown{
-  position:absolute; top:calc(100% + 14px); left:50%;
-  transform:translateX(-50%) translateY(4px);
-  background:color-mix(in srgb, var(--hz8-surface) 98%, transparent);
-  border:1px solid color-mix(in srgb, var(--hz8-ink) 9%, transparent);
-  border-radius:18px;
-  box-shadow:0 20px 48px color-mix(in srgb, var(--hz8-ink) 16%, transparent);
-  padding:22px;
-  width:min(72vw, 560px);
-  color:var(--hz8-ink);
-  opacity:0; visibility:hidden; pointer-events:none;
-  transition:opacity 150ms var(--hz8-ease), transform 150ms var(--hz8-ease);
-  z-index:5;
-  /* KORRIGERING (2026-09-24, Serier+Format-utökningen gjorde panelen
-     betydligt högre): Nyehandels egen native ".main-wrapper" har
-     overflow:hidden och klipper allt som sticker ut ur dess box --
-     bekräftat live vid låg fönsterhöjd, oavsett att headern/panelen
-     själv ligger position:fixed. Att ändra en native platform-
-     wrapper vore både riskabelt (påverkar hela sajtens layout) och
-     utanför uppdragets scope. Den säkra, självförsörjande fixen är
-     att panelen ALDRIG växer högre än tillgängligt utrymme under
-     headern -- den kan då aldrig nå wrapperns klippgräns -- och
-     scrollar internt om innehållet ändå inte får plats. */
-  max-height:calc(100vh - 140px);
-  overflow-y:auto;
-  overscroll-behavior:contain;
+  --menu-rim: color-mix(in srgb, white 78%, transparent);
+  --menu-tint: color-mix(in srgb, var(--hz8-caramel-hi) 66%, var(--hz8-surface));
+  --menu-shadow: color-mix(in srgb, var(--hz8-ink) 16%, transparent);
+  --menu-x:-50%;
+  position:absolute; top:calc(100% + 14px); left:50%; z-index:5;
+  box-sizing:border-box; width:min(64vw, 710px); padding:16px;
+  max-height:calc(100vh - 122px); overflow-y:auto; overscroll-behavior:contain;
+  background:linear-gradient(115deg, var(--hz8-pacific-cream), var(--menu-tint));
+  color:var(--hz8-ink); border:1px solid var(--menu-rim); border-radius:24px;
+  box-shadow:inset 0 1px var(--menu-rim), 0 22px 52px var(--menu-shadow), 0 3px 9px var(--menu-shadow);
+  opacity:0; visibility:hidden; pointer-events:none; transform:translate(var(--menu-x), 5px);
+  transition:opacity 160ms var(--hz8-ease), transform 180ms var(--hz8-ease);
 }
 html.hz8 .hz8-header-nav .hz8-cat-item.is-open .hz8-dropdown{
-  opacity:1; visibility:visible; pointer-events:auto;
-  transform:translateX(-50%) translateY(0);
+  opacity:1; visibility:visible; pointer-events:auto; transform:translate(var(--menu-x), 0);
 }
-/* CBD sitter näst längst till höger i navet -- ett centrerat 560px-brett
-   Kort skulle skjuta ut över headerns högerkant vid 1440px (uppmätt).
-   Höger-ankrat i stället för sina egna, smalare gruppstorlekar. */
-html.hz8 .hz8-header-nav .hz8-cat-item[data-hz8-cat="cbd"] .hz8-dropdown{
-  left:auto; right:-24px;
-  transform:translateY(4px);
+html.hz8 .hz8-header-nav .hz8-cat-item[data-hz8-cat="hasch"] .hz8-dropdown{ width:526px; }
+html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown{
+  width:720px; --menu-x:0px;
 }
-html.hz8 .hz8-header-nav .hz8-cat-item[data-hz8-cat="cbd"].is-open .hz8-dropdown{
-  transform:translateY(0);
-}
-
 .hz8-dropdown__grid{
-  display:flex; gap:28px; align-items:flex-start;
+  display:grid; grid-template-columns:minmax(0, 1fr) 216px; gap:24px;
 }
 .hz8-dropdown__col--links{
-  flex:1 1 auto; min-width:0;
-  display:flex; flex-direction:column; gap:20px;
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px 22px;
+  align-content:start; align-items:start; padding:6px 0 6px 12px;
 }
-.hz8-dropdown__group{ display:flex; flex-direction:column; gap:2px; }
+.hz8-dropdown__col--links:only-child{ grid-column:1 / -1; }
+.hz8-dropdown__group:only-of-type{ grid-column:1 / -1; }
+.hz8-dropdown__cta{
+  grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between;
+  min-height:46px; padding:0 0 14px; text-decoration:none;
+  font:600 26px/1.12 var(--hz8-font-display); letter-spacing:-.025em; color:var(--hz8-olive);
+  border-bottom:1px solid color-mix(in srgb, var(--hz8-olive) 15%, transparent);
+}
+.hz8-dropdown__cta span, .hz8-mobile-accordion__cta span{
+  display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+  background:var(--hz8-olive); color:var(--hz8-surface); font:500 19px/1 var(--hz8-font-ui);
+}
 .hz8-dropdown__heading{
-  margin:0 0 8px;
-  font:700 11px/1 Arial, sans-serif;
-  letter-spacing:.12em; text-transform:uppercase;
-  color:color-mix(in srgb, var(--hz8-olive) 72%, var(--hz8-neutral));
+  margin:0 0 7px; color:color-mix(in srgb, var(--hz8-cta-hover) 70%, var(--hz8-ink));
+  font:700 10.5px/1.3 var(--hz8-font-ui); text-transform:uppercase; letter-spacing:.12em;
 }
 .hz8-dropdown__list{ list-style:none; margin:0; padding:0; }
 .hz8-dropdown__list a{
-  display:block; padding:7px 0;
-  font:600 14px/1.2 Arial, sans-serif;
-  color:var(--hz8-ink);
-  border-radius:6px;
-  transition:color 140ms var(--hz8-ease), opacity 140ms var(--hz8-ease);
+  display:flex; align-items:center; padding:6px 9px; margin-inline:-9px;
+  min-height:35px; box-sizing:border-box; border-radius:9px;
+  font:500 15px/1.28 var(--hz8-font-ui); color:var(--hz8-ink); text-decoration:none;
 }
-.hz8-dropdown__list a:hover,
-.hz8-dropdown__list a:focus-visible{ color:var(--hz8-orange); }
-.hz8-dropdown__cta{
-  display:inline-flex; align-items:center; gap:6px;
-  margin-top:4px;
-  font:700 13px/1 Arial, sans-serif;
-  color:var(--hz8-orange);
+.hz8-dropdown__list a:is(:hover,:focus-visible){
+  color:var(--hz8-olive); background:color-mix(in srgb, var(--hz8-olive) 8%, transparent);
 }
-.hz8-dropdown__cta:hover,
-.hz8-dropdown__cta:focus-visible{ text-decoration:underline; text-underline-offset:3px; }
-
-.hz8-dropdown__col--product{ flex:0 0 210px; }
+.hz8-dropdown a:focus-visible, .hz8-mobile-accordion__cta:focus-visible{
+  outline:2px solid var(--hz8-olive); outline-offset:3px;
+}
 .hz8-dropdown__product{
-  display:flex; flex-direction:column;
-  border-radius:14px; overflow:hidden;
-  background:color-mix(in srgb, #fff 55%, transparent);
-  border:1px solid color-mix(in srgb, var(--hz8-ink) 8%, transparent);
-  transition:transform 180ms var(--hz8-ease), box-shadow 180ms var(--hz8-ease);
-}
-.hz8-dropdown__product:hover,
-.hz8-dropdown__product:focus-visible{
-  transform:translateY(-2px);
-  box-shadow:0 10px 24px color-mix(in srgb, var(--hz8-ink) 14%, transparent);
+  box-sizing:border-box; height:100%; min-height:244px;
+  display:flex; flex-direction:column; text-decoration:none; overflow:hidden;
+  color:var(--hz8-ink); border-radius:16px; border:1px solid var(--menu-rim);
+  background:linear-gradient(180deg,var(--hz8-caramel-mid),var(--hz8-caramel-hi) 58%,var(--hz8-surface));
+  box-shadow:inset 0 1px var(--menu-rim), 0 3px 8px color-mix(in srgb,var(--hz8-ink) 7%,transparent);
 }
 .hz8-dropdown__product-media{
-  aspect-ratio:1/1; background:var(--hz8-surface);
+  display:grid; place-items:center; position:relative; flex:1 1 auto; min-height:127px;
+  background:radial-gradient(ellipse at 50% 30%, var(--hz8-surface), transparent 75%);
+}
+.hz8-dropdown__product-media::before{
+  content:""; position:absolute; bottom:1%; width:66%; height:12%;
+  background:radial-gradient(ellipse,var(--menu-shadow),transparent 70%);
 }
 .hz8-dropdown__product-media img{
-  width:100%; height:100%; object-fit:contain; display:block;
+  position:absolute; top:8%; width:86%; height:84%; max-height:208px; object-fit:contain;
+  filter:drop-shadow(0 5px 5px var(--menu-shadow));
 }
-/* Badgen ligger i kort-KROPPEN, inte ovanpå bilden -- riktiga
-   produktfoton har ofta ett eget, inbakat pris-/styrka-märke nära
-   bildens överkant (uppmätt på flera riktiga produkter 2026-09-24,
-   t.ex. "19% THCX · 2ml"), som annars visuellt kolliderar med en
-   absolut-positionerad badge ovanpå bilden. Se renderProductCard(). */
+.hz8-dropdown__product-body{ display:block; padding:10px 16px 15px; }
 .hz8-dropdown__product-badge{
-  display:inline-block; margin-bottom:6px;
-  padding:4px 8px; border-radius:999px;
-  background:var(--hz8-orange); color:var(--hz8-text-on-dark);
-  font:700 9px/1 Arial, sans-serif; letter-spacing:.06em; text-transform:uppercase;
+  display:block; font:700 10px/1.4 var(--hz8-font-ui); letter-spacing:.13em;
+  color:color-mix(in srgb, var(--hz8-cta-hover) 65%, var(--hz8-ink));
 }
-.hz8-dropdown__product-body{ padding:10px 12px 12px; }
 .hz8-dropdown__product-name{
-  display:block; margin:0 0 2px;
-  font:700 13px/1.25 Arial, sans-serif; color:var(--hz8-ink);
+  display:block; margin:4px 0 10px; text-wrap:balance;
+  font:600 18px/1.18 var(--hz8-font-display); color:var(--hz8-olive);
 }
-.hz8-dropdown__product-price{
-  display:block; font:700 14px/1 Arial, sans-serif; color:var(--hz8-ink);
+.hz8-dropdown__product-price, .hz8-dropdown__product-link{
+  display:inline-block; font:600 13px/1.45 var(--hz8-font-ui);
 }
-.hz8-dropdown__product-stock{
-  display:block; margin-top:3px;
-  font:600 11px/1 Arial, sans-serif; color:color-mix(in srgb, var(--hz8-olive) 72%, var(--hz8-neutral));
-}
-.hz8-dropdown__product-link{
-  display:block; margin-top:8px;
-  font:700 12px/1 Arial, sans-serif; color:var(--hz8-orange);
+.hz8-dropdown__product-price{ float:right; color:var(--hz8-ink); }
+.hz8-dropdown__product-link{ color:var(--hz8-cta-hover); }
+.hz8-dropdown__product:is(:hover,:focus-visible) .hz8-dropdown__product-link{ text-decoration:underline; text-underline-offset:3px; }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .hz8-dropdown__product-media img,.hz8-dropdown__cta span{ transition:transform 230ms var(--hz8-ease); }
+  .hz8-dropdown__list a{ transition:background-color 160ms var(--hz8-ease); }
+  .hz8-dropdown__product:hover img{ transform:translateY(-3px) scale(1.025); }
+  .hz8-dropdown__cta:hover span{ transform:translateX(3px); }
 }
 
 /* (reduced-motion redan hanterad av headerns gemensamma block längre ner i filen) */
@@ -718,10 +693,11 @@ body.hz8-scroll-locked{ width:100%; }
   border-bottom:0; padding:0;
 }
 .hz8-mobile-accordion__cta{
-  display:inline-flex; align-items:center; min-height:44px;
-  font:700 14px/1 Arial, sans-serif; color:var(--hz8-orange);
-  margin-top:4px;
+  display:flex; align-items:center; justify-content:space-between; min-height:50px;
+  font:600 20px/1.2 var(--hz8-font-display); color:var(--hz8-olive);
+  margin-bottom:16px; padding-bottom:6px; border-bottom:1px solid color-mix(in srgb,var(--hz8-olive) 15%,transparent);
 }
+.hz8-mobile-accordion__cta span{ width:28px; height:28px; font-size:17px; }
 .hz8-mobile-accordion__product{
   display:flex; gap:12px; align-items:center;
   margin-top:12px; padding:10px;
@@ -854,16 +830,6 @@ html.hz8 .hz8-header-nav .hz8-cat svg{ transition:transform 180ms var(--hz8-ease
 html.hz8 #store-header[data-hz8-tone="dark"] .hz8-header-nav button.hz8-cat{ color:#fffaf0 !important; }
 @media (min-width:768px){ html.hz8 .hz8-header-nav button.hz8-cat{ min-height:44px; min-width:44px; justify-content:center; } }
 
-/* Bred panel: fyra korta grupper i två kolumner (Cannabinoider | Serier
-   och blandningar, CBD-familjen | CBD efter format) + produktkortet. Höger-ankrad
-   som tidigare CBD-panel (sitter näst längst till höger). */
-html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown{ width:min(calc(100vw - 48px), 720px); }
-html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown__col--links{
-  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 28px; align-items:start;
-}
-html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown__cta{ grid-column:1 / -1; justify-self:start; }
-html.hz8 .hz8-header-nav .hz8-cat-item--wide .hz8-dropdown__col--product{ flex-basis:190px; }
-
 /* Desktop: Nyehandels breda förslagspanel ersätts av popovern nedan. */
 @media (min-width:1180px){
   html.hz8 #store-header .store-search__dropdown{ display:none !important; }
@@ -974,7 +940,7 @@ html.hz8:not([data-hz8-page="checkout"]) #store-header .search-field:focus-withi
 }
 /* Öppna ytor får en gemensam ljus kant och varm pappersbotten.
    Begränsa glaset till själva sökförslaget, inte hela skärmen. */
-html.hz8:not([data-hz8-page="checkout"]) :is(.hz8-dsearch__panel, .hz8-header-nav .hz8-dropdown) {
+html.hz8:not([data-hz8-page="checkout"]) .hz8-dsearch__panel {
   border: 1px solid var(--hz8-rim);
   border-radius: 20px;
   background: color-mix(in srgb, var(--hz8-ivory) 96%, transparent);

@@ -120,10 +120,9 @@ html.hz8-pdp-pilot .product-detail__media[data-hz8-media="environment"]:not(#hz8
 
 /* ---------- 5. Kategorikort: varm karamellglasscen (TASK 17D, 2026-11-05) ----------
    Prototyp: varm sand/karamell i stället för fas 1:s elfenben; samma form.
-   Kategorier och seriehubbar. Bygget delar även med sökträffarna.
-   Bästsäljare-sidan körs också som kategori, .hz8-bs-page, och undantas.
-   Startsida, Bästsäljare, relaterat och Butik behåller 9b296e1 tills
-   kategorikorten är godkända. Formen efter bildbrunnen före d2cf40e och
+   Kategorier, Bästsäljare, kampanjkort och seriehubbar delar samma scen.
+   Bygget delar den även med sökträffar och relaterade produkter.
+   Formen efter bildbrunnen före d2cf40e och
    målskissen (hazey-task-briefs/17d-glass-correction): ett grunt, varmt
    glasobjekt med rundade hörn, ljust toppljus, en upplyft nedre volym
    som tonar uppåt, låg kontaktskugga under produkten och en mjuk skugga
@@ -131,7 +130,7 @@ html.hz8-pdp-pilot .product-detail__media[data-hz8-media="environment"]:not(#hz8
    under bilden; inget lager, filter eller blandning ovanpå
    produktpixlarna (utom siluettskuggan på frilagda bilder). Bilden står
    något över mitten (större nedre luft) så att nederkanten alltid syns. */
-html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__image:not(#hz8-media):not(#hz8-media) {
+html.hz8:is([data-hz8-page="category"], .hz8-offers) #store-main .product-card__image:not(#hz8-media):not(#hz8-media) {
   --hz8-glass-r: 16px;
   --hz8-glass-t: 5%;
   --hz8-glass-x: 7%;
@@ -167,23 +166,23 @@ html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__
   --hz8-caramel-rim: rgba(255, 236, 210, .95);
   --hz8-stage-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E %3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='1' seed='6' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 2 -1.28'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)' opacity='.16'/%3E%3C/svg%3E");
 }
-html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__image:not(#hz8-media):not(#hz8-media) img {
+html.hz8:is([data-hz8-page="category"], .hz8-offers) #store-main .product-card__image:not(#hz8-media):not(#hz8-media) img {
   inset: var(--hz8-glass-t) var(--hz8-glass-x) var(--hz8-glass-b) !important;
   max-width: calc(100% - 2 * var(--hz8-glass-x)) !important;
   max-height: calc(100% - var(--hz8-glass-t) - var(--hz8-glass-b)) !important;
 }
 /* Frilagd: naturlig skugga från produktens egen siluett. */
-html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__image[data-hz8-media="transparent"]:not(#hz8-media):not(#hz8-media) img {
+html.hz8:is([data-hz8-page="category"], .hz8-offers) #store-main .product-card__image[data-hz8-media="transparent"]:not(#hz8-media):not(#hz8-media) img {
   filter: drop-shadow(0 8px 6px rgba(62, 42, 20, .2)) drop-shadow(0 2px 2px rgba(62, 42, 20, .1)) !important;
 }
 /* Miljöbild: hela fotot, mjuk radie i samma familj som scenen. */
-html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__image[data-hz8-media="environment"]:not(#hz8-media):not(#hz8-media) img { border-radius: 10px; }
+html.hz8:is([data-hz8-page="category"], .hz8-offers) #store-main .product-card__image[data-hz8-media="environment"]:not(#hz8-media):not(#hz8-media) img { border-radius: 10px; }
 /* Inbakad/vit: kanttoningen inom uppmätt marginal är oförändrad. Bakom
    bilden (z-index 0 mot bildens 1) ligger en kraftigt fjädrad glöd i
    bildens egen kantton, med samma mått som bilden (alla inbakade/vita
    primärbilder är 1:1). Den löser upp fotots kanter där marginalen är
    0 % i stället för att teckna en inre fyrkant. */
-html.hz8:not(.hz8-bs-page)[data-hz8-page="category"] #store-main .product-card__image:is([data-hz8-media="white"], [data-hz8-media="embedded"]):not(.hz8-img-broken):not(#hz8-media):not(#hz8-media)::before {
+html.hz8:is([data-hz8-page="category"], .hz8-offers) #store-main .product-card__image:is([data-hz8-media="white"], [data-hz8-media="embedded"]):not(.hz8-img-broken):not(#hz8-media):not(#hz8-media)::before {
   content: "";
   position: absolute;
   z-index: 0;

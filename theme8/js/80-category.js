@@ -2026,7 +2026,13 @@
        inte av att headern råkar ha en serie x format-länk. Legacy
        (THCV/HHCPM/THCNM) är aldrig kandidater. */
     if (cartShelf(ctx)) {
-      var carts = HZ8.catalog.build().series.filter(function (s) { return !!s.routes.carts; });
+      var series = HZ8.catalog.build().series;
+      var carts = series.filter(function (s) { return !!s.routes.carts; });
+      /* THCbA har en riktig seriehubb men ingen egen carts-adress.
+         Som för CBD krävs träff i BÅDE serien och Alla carts. En vape
+         eller den pensionerade THCA-B-produkten räknas aldrig som cart. */
+      var thcba = series.find(function (s) { return s.name === "THCbA"; });
+      if (thcba && thcba.hub && !thcba.routes.carts) carts.push({ name: thcba.name, routes: { carts: thcba.hub } });
       if (!carts.some(function (s) { return s.name === "CBD"; })) {
         carts.push({ name: "CBD", routes: { carts: "/sv/categories/cbd" } });
       }

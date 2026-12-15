@@ -323,7 +323,8 @@
     /* Core-familjen: Core-vapes och familjens buds/hasch i Nyehandels
        Core-kategori. Copyn namnger inga varumärken som inte finns live. */
     "Core": {
-      lead: "{formats} från Core-familjen.",
+      displayName: "Hero",
+      lead: "{formats} från Hero.",
       hero: {
         dir: "series-core-family-hero-2026-10/",
         wide: ["core-family-hero-1920x744.webp", 1920, 744],
@@ -560,10 +561,17 @@
       var c = crumbs.cloneNode(true);
       c.removeAttribute("id");
       c.querySelectorAll("[id]").forEach(function (e) { e.removeAttribute("id"); });
+      if (cfg.displayName) {
+        var nativeTitle = root.querySelector("article.category-description h1");
+        if (nativeTitle) c.querySelectorAll("*").forEach(function (label) {
+          if (!label.childElementCount && label.textContent.trim() === nativeTitle.textContent.trim()) label.textContent = cfg.displayName;
+        });
+      }
       copy.insertBefore(c, copy.firstChild);
     }
     /* Sidans enda H1 (kategorins egen, serverrenderade) flyttas in. */
     var h1 = root.querySelector("article.category-description h1");
+    if (h1 && cfg.displayName) h1.textContent = cfg.displayName;
     if (h1) { h1.id = "hz8-sh-h1"; copy.insertBefore(h1, copy.querySelector(".hz8-sh-hero__lead")); }
     /* En mall med {formats} fylls först när datan finns (under
        beredskapsmasken, samtidigt som antalet). */
@@ -879,6 +887,7 @@
     var html = document.documentElement;
     html.classList.add("hz8-sh-pilot");
     if (cfg.categoryHub) html.classList.add("hz8-sh-category-hub");
+    var displayName = cfg.displayName || series.name;
     var isMagicSauce = series.name === "Magic Sauce";
     html.classList.toggle("hz8-sh-magic-sauce", isMagicSauce);
     html.classList.add("hz8-collection");
@@ -895,7 +904,7 @@
     wrap.appendChild(hero);
     /* Formatraden finns från start (reserverad höjd); chippen fylls när
        datan finns. */
-    wrap.insertAdjacentHTML("beforeend", shNavHtml("hz8-sh-nav", series.name + " efter format"));
+    wrap.insertAdjacentHTML("beforeend", shNavHtml("hz8-sh-nav", displayName + " efter format"));
     var nav = wrap.querySelector("#hz8-sh-nav");
     var shelves = document.createElement("div");
     shelves.className = "hz8-sh-shelves is-loading";
@@ -923,7 +932,7 @@
 
     var dock = document.createElement("div");
     dock.className = "hz8-sh-dock";
-    dock.innerHTML = shNavHtml("hz8-sh-dock", "Snabbval: " + series.name + " efter format", "hz8-sh-nav--dock");
+    dock.innerHTML = shNavHtml("hz8-sh-dock", "Snabbval: " + displayName + " efter format", "hz8-sh-nav--dock");
     dock.setAttribute("aria-hidden", "true");
     dock.inert = true;
     document.body.appendChild(dock);
@@ -973,7 +982,7 @@
         var rail = HZ8.productRail({
           id: slug + "-" + k,
           className: "hz8-sh-shelf",
-          title: series.name + " " + f.label,
+          title: cfg.displayName ? f.label + " från " + displayName : series.name + " " + f.label,
           href: route ? HZ8.link(route) : null,
           cards: u.byFormat[k],
           limit: cfg.nativeCategory ? u.byFormat[k].length : 30,
@@ -981,7 +990,7 @@
         });
         rail.setAttribute("data-sh", k);
         var t = rail.querySelector(".hz8-prail__title");
-        if (t && f.sub && !cfg.nativeCategory) t.insertAdjacentHTML("afterend", '<p class="hz8-sh-shelf__sub">' + HZ8.esc(f.sub.replace("{s}", series.name)) + "</p>");
+        if (t && f.sub && !cfg.nativeCategory && !cfg.displayName) t.insertAdjacentHTML("afterend", '<p class="hz8-sh-shelf__sub">' + HZ8.esc(f.sub.replace("{s}", series.name)) + "</p>");
         shelves.appendChild(rail);
         (cfg.siblings || []).filter(function (sb) { return sb.format === k && siblingOn(sb, "hub"); }).forEach(function (sb) {
           var slot = document.createElement("div");

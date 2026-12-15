@@ -13,7 +13,7 @@
      hero-vapes 6 (Core-familjen, 06-catalog-map.js), d10-1 9, thcba 1. */
   var STRIP_LINKS = [
     { name: "Magic Sauce", href: "/sv/categories/magic-sauce" },
-    { name: "Hero\u2019s Core", href: "/sv/categories/hero-vapes" },
+    { name: "Hero", href: "/sv/categories/hero-vapes" },
     { name: "D10", href: "/sv/categories/d10-1" },
     { name: "THCbA", href: "/sv/categories/thcba" }
   ];
@@ -31,7 +31,7 @@
       '<div class="hz8-sstrip__panel">' +
       '<div class="hz8-sstrip__lead">' +
       '<p class="hz8-sstrip__eyebrow"><span class="hz8-sstrip__d">Utforska våra serier</span><span class="hz8-sstrip__m">Våra serier</span></p>' +
-      '<h2 class="hz8-sstrip__title" id="hz8-sstrip-title"><span class="hz8-sstrip__d">Hitta din favoritserie</span><span class="hz8-sstrip__m">Magic Sauce /<br>Hero\u2019s Core / D10</span></h2>' +
+      '<h2 class="hz8-sstrip__title" id="hz8-sstrip-title"><span class="hz8-sstrip__d">Hitta din favoritserie</span><span class="hz8-sstrip__m">Magic Sauce /<br>Hero / D10</span></h2>' +
       '<p class="hz8-sstrip__text hz8-sstrip__m">Hitta rätt serie för dig.</p>' +
       '</div>' +
       /* Pilen: på mobil sträcks dess klickyta över hela kortet (::after). */
@@ -103,7 +103,7 @@
     var seen = {};
     return list.filter(function (p) {
       var k = pkey(p);
-      if (!p.href || !p.name || !p.price || !p.brand || seen[k] || /frakt|avgift|presentkort/i.test(p.name) || PAUSED.test(p.name + " " + p.brand)) return false;
+      if (!p.href || !p.name || !p.price || !p.brand || HZ8.retiredCatalogEntry(p.href, p.name) || seen[k] || /frakt|avgift|presentkort/i.test(p.name) || PAUSED.test(p.name + " " + p.brand)) return false;
       seen[k] = true;
       return true;
     });
@@ -112,6 +112,22 @@
     var href = route + (route.indexOf("?") === -1 ? "?" : "&") + "sort=popular";
     return HZ8.fetchPage(href, shelfCards).then(usable);
   }
+  function hasStock(st) {
+    return st.buyable || st.variantList.some(function (v) { return v.orderable; });
+  }
+
+  /* Carts har få basprodukter. Visa även tillfälligt slutsålda modeller,
+     efter köpbara. Statusfel får aldrig skapa en köpknapp. */
+  function cartShelf(list) {
+    return Promise.all(list.slice(0, CHECK_MAX).map(function (p) {
+      return HZ8.productState(p.href).then(function (st) {
+        return Object.assign({}, p, { soldOut: !hasStock(st) });
+      }, function () { return Object.assign({}, p, { variants: true }); });
+    })).then(function (cards) {
+      return cards.sort(function (a, b) { return Number(!!a.soldOut) - Number(!!b.soldOut); }).slice(0, PICK);
+    });
+  }
+
   /* De n första KÖPBARA i listans ordning (populärast först). Lagret
      prövas i omgångar parallellt; listans ordning behålls. Färre än n
      köpbara = färre kort, aldrig tomma platser. */
@@ -122,7 +138,7 @@
       if (picked.length >= n || from >= pool.length) return Promise.resolve(picked.slice(0, n));
       var batch = pool.slice(from, from + (n - picked.length) + 2);
       return Promise.all(batch.map(function (p) {
-        return HZ8.productState(p.href).then(function (st) { return st.buyable ? p : null; }, function () { return null; });
+        return HZ8.productState(p.href).then(function (st) { return hasStock(st) ? p : null; }, function () { return null; });
       })).then(function (res) {
         res.forEach(function (p) { if (p && picked.length < n) picked.push(p); });
         return round(from + batch.length);
@@ -162,7 +178,7 @@
             if (i >= list.length || i >= TRIES) return Promise.resolve(null);
             var p = list[i];
             i += 1;
-            return HZ8.productState(p.href).then(function (st) { return st.buyable ? p : next(); }, next);
+            return HZ8.productState(p.href).then(function (st) { return hasStock(st) ? p : next(); }, next);
           }
           return next();
         }
@@ -217,7 +233,7 @@
       '<p class="hz8-pcard__meta">' + HZ8.esc(meta) + '</p>' +
       '<p class="hz8-pcard__rating is-pending"></p>' +
       '<p class="hz8-pcard__price">' + (p.was ? '<del aria-label="Tidigare pris">' + HZ8.esc(p.was) + '</del> ' : '') + '<strong' + (p.was ? ' class="is-sale"' : '') + '>' + HZ8.esc(p.price) + '</strong></p>' +
-      '<div class="hz8-pcard__action">' + ctaHtml(p.variants ? "choose" : "buy", p) + '</div>' +
+      '<div class="hz8-pcard__action">' + ctaHtml(p.soldOut ? "soldout" : p.variants ? "choose" : "buy", p) + '</div>' +
       '</div></article>';
   }
 
@@ -282,7 +298,8 @@
     if (!current || current.getAttribute("aria-busy") === "true" || current.classList.contains("is-done")) return;
     var p = { href: card.getAttribute("data-src"), name: card.querySelector(".hz8-pcard__name a").getAttribute("title") };
     var isChoose = current.classList.contains("hz8-pcard__cta--choose");
-    if (!isChoose && st.variants > 1) action.innerHTML = ctaHtml("choose", p);
+    if (!hasStock(st)) action.innerHTML = ctaHtml("soldout", p);
+    else if (!isChoose && st.variants > 1) action.innerHTML = ctaHtml("choose", p);
     else if (!isChoose && (!st.buyable || !st.variantId)) action.innerHTML = ctaHtml("soldout", p);
   }
 
@@ -350,7 +367,9 @@
     function show(key, announce) {
       var my = ++seq;
       grid.setAttribute("aria-busy", "true");
-      var source = cache[key] || (cache[key] = (key === "all" ? curated(routes) : listFor(routes[key]).then(function (list) { return pickBuyable(list, PICK); })));
+      var source = cache[key] || (cache[key] = (key === "all" ? curated(routes) : listFor(routes[key]).then(function (list) {
+        return key === "carts" ? cartShelf(list) : pickBuyable(list, PICK);
+      })));
       source.catch(function () { delete cache[key]; });
       return source.then(function (list) {
         /* Ett senare val har redan startat: det äldre svaret skriver inte över. */
