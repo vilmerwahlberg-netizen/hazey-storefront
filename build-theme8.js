@@ -14,7 +14,7 @@ const OUT = path.join(__dirname, "dist", "theme8");
    startsidan. 85-pdp-pilot.js ligger kvar: varukorgen (84-cart.js) läser
    paketregistret därifrån på alla sidor. Övriga sidor laddar hela bundlen. */
 const HOME_SKIP = new Set([
-  "80-category.css", "80b-series-format.css", "81-series-hub.css", "81b-collection.css", "81c-coast.css", "82-product.css",
+  "80-category.css", "80b-series-format.css", "81-series-hub.css", "81b-collection.css", "81c-coast.css", "81d-label.css", "82-product.css",
   "85-pdp-pilot.css", "85b-pdp-upsell.css", "85c-pdp-chapters.css", "85e-pdp-stage-authored.css",
   "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "85i-pdp-formats.css", "97-product-surface.css", "88g-offers.css", "86-checkout.css",
   "87-shop.css", "88a-bestsellers.css", "88b-landing.css", "88c-landing-format.css", "88d-landing-guide.css",

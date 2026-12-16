@@ -17,7 +17,7 @@
 const PDP_MAIN = "html.hz8.hz8-pdp-pilot #store-main .hz8-pp-sibling";
 // Sök använder samma kort och bildytor, men inga hyllor eller
 // variantuppslag. :where bevarar kategorireglernas specificitet.
-const CARD_TARGETS = PDP_MAIN + ", html.hz8.hz8-svc-search #store-main";
+const CARD_TARGETS = PDP_MAIN + ", html.hz8.hz8-svc-search #store-main, html.hz8.hz8-label #store-main";
 const PREFIXES = [ // [hubbprefix, PDP-motsvarighet] -- längsta först
   ['html.hz8:is(.hz8-cat-pilot, .hz8-sh-pilot, .hz8-sf)[data-hz8-page="category"] #store-main', CARD_TARGETS],
   ['html.hz8.hz8-sh-pilot[data-hz8-page="category"] #store-main .hz8-sh', PDP_MAIN],

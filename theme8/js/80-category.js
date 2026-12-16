@@ -3972,6 +3972,7 @@
   HZ8.register("category", function (context) {
     if (context.page !== "category") return;
     var root = document.getElementById("skip-to-main-content");
+    if (root && HZ8.mountLabel && HZ8.mountLabel(root)) return;
     var h1 = root && root.querySelector("article.category-description h1");
     if (!root || !h1 || root.querySelector(".hz8-cat-hero")) return;
     if (location.pathname.replace(/\/$/, "") === "/sv/categories/prerolled") {
