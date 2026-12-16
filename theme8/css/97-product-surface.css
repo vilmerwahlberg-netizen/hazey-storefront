@@ -471,3 +471,51 @@ html.hz8-pdp-pilot #store-main .hz8-pp:has(.hz8-pdp-compat) + .hz8-pair { displa
     html.hz8-pdp-pilot #store-main :is(.hz8-pc,.hz8-pp__tile,.hz8-pair,#product-thumbnails .thumb):not(:disabled):hover { transform:translateY(-2px); }
   }
 }
+
+/* Fristående val. Behåll köpstationens ordning och låt hela produktnamnet vara en länk. */
+html.hz8-pdp-pilot #store-main .hz8-pair-bud {
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:7px 15px;margin:17px 0 0!important;padding:10px 21px 16px;
+  background:linear-gradient(116deg,color-mix(in srgb,white 56%,transparent),transparent 54%),
+    linear-gradient(to top, color-mix(in srgb,var(--hz8-pacific-sand) 45%,transparent),color-mix(in srgb,var(--hz8-ivory) 66%,transparent) 70%);
+  border:1px solid color-mix(in srgb,white 90%,transparent);border-radius:19px;
+  box-shadow:inset 0 1px 5px white,inset 0 -7px 15px color-mix(in srgb,var(--hz8-cta) 6%,transparent),
+    0 16px 27px -19px color-mix(in srgb,var(--hz8-cta-hover) 44%,transparent),0 4px 8px -5px var(--hz8-shadow-color);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--hz8-olive)
+}
+.hz8-pair-top,.hz8-pair-bud [role=status] {grid-column:1/-1}
+.hz8-pair-top {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+html.hz8 #store-main .hz8-pair-top span {font:550 clamp(21px,1.55vw,26px)/1.14 var(--hz8-font-display);letter-spacing:-.02em}
+html.hz8 #store-main .hz8-pair-top a {display:flex;align-items:center;min-height:40px;font:550 14px/1.3 var(--hz8-font-ui);color:inherit;text-decoration:underline;text-underline-offset:3px}
+html.hz8 #store-main .hz8-pair-item {display:flex;align-items:center;gap:16px;min-width:0;color:inherit;text-decoration:none}
+html.hz8.hz8-pdp-pilot #store-main .hz8-pair-bud .hz8-pair-item img {flex:0 0 auto;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 3px var(--hz8-shadow-color))}
+html.hz8 #store-main .hz8-pair-item strong {display:block;font:600 21px/1.16 var(--hz8-font-display);overflow-wrap:anywhere}
+html.hz8 #store-main .hz8-pair-item small {display:block;font:450 14px/1.4 var(--hz8-font-ui);margin:3px 0;color:var(--hz8-text-muted)}
+html.hz8 #store-main .hz8-pair-item b {display:block;font:650 17px/1.2 var(--hz8-font-ui);color:var(--hz8-ink)}
+html.hz8 #store-main .hz8-pair-bud button {
+  min-height:46px;color:var(--hz8-text-on-dark);border:1px solid var(--pdp-rule);padding:10px 21px;border-radius:26px;
+  font:600 15px/1.2 var(--hz8-font-ui);cursor:pointer;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--hz8-olive) 75%,var(--hz8-beige)),var(--hz8-olive) 76%);
+  box-shadow:inset 0 1px 2px var(--hz8-rim), 0 5px 11px -4px var(--hz8-overlay)
+}
+html.hz8 #store-main .hz8-pair-bud button:disabled {opacity:.78;cursor:default}
+html.hz8 #store-main .hz8-pair-bud :focus-visible {outline:3px solid var(--hz8-cta-hover);outline-offset:3px}
+.hz8-pair-bud [role=status] {font-size:13px;margin:0}
+.hz8-pair-bud [role=status]:empty {display:none}
+@media(max-width:520px){
+  html.hz8-pdp-pilot #store-main .hz8-pair-bud {padding:5px 13px 13px;gap:5px 8px;border-radius:16px}
+  html.hz8 #store-main .hz8-pair-top span {font-size:18px}
+  html.hz8 #store-main .hz8-pair-top a {font-size:12px}
+  html.hz8 #store-main .hz8-pair-item {gap:9px}
+  html.hz8.hz8-pdp-pilot #store-main .hz8-pair-bud .hz8-pair-item img {width:56px;height:62px}
+  html.hz8 #store-main .hz8-pair-item strong {font-size:18px}
+  html.hz8 #store-main .hz8-pair-item small {font-size:12px}
+  html.hz8 #store-main .hz8-pair-item b {font-size:15px}
+  html.hz8 #store-main .hz8-pair-bud button {font-size:14px;padding:8px 13px;min-height:42px}
+}
+@media(max-width:359px){.hz8-pair-bud button {grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference) {
+  html.hz8 #store-main .hz8-pair-bud button {transition:transform .19s var(--hz8-slide)}
+  html.hz8 #store-main .hz8-pair-bud button:active {transform:scale(.97)}
+  html.hz8.hz8-pdp-pilot #store-main aside.hz8-pair-bud:is(:active,:hover) {transform:none}
+}

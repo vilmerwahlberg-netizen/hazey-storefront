@@ -41,14 +41,64 @@
     }).catch(function () {});
   }
 
+  // Endast en separat, köpbar enkelprodukt utan variantval kan snabbköpas.
+  function offerBuds(st, rows, path) {
+    var candidates = rows.map(card).filter(function (x) {
+      return x.image && x.path && H.isCbdBud(x.name, x.path, x.brand);
+    });
+    function active() {
+      return st.isConnected && !st.querySelector(".hz8-pdp-compat") &&
+        !(st.nextElementSibling && st.nextElementSibling.matches(".hz8-pair"));
+    }
+    var attempts = 0;
+    function next() {
+      if (!active() || !candidates.length || attempts++ >= 3) return;
+      var item = candidates.shift();
+      return H.productState(item.path).then(function (s) {
+        if (!active()) return;
+        if (!s || s.isPackage || !s.variantId || s.variants !== 1 || !s.buyable || !s.unitPrice || !s.name ||
+            !H.isCbdBud(s.name, item.path, item.brand)) return next();
+        var box = document.createElement("aside");
+        box.className = "hz8-pair hz8-pair-bud"; box.setAttribute("aria-label", "Separat tillval");
+        var name = H.esc(s.name), url = H.esc(H.link(item.path));
+        var parts = s.name.split(/\s+[–-]\s+/);
+        var main = parts.length === 3 ? parts[1] : s.name;
+        var description = [item.brand.trim(), "CBD-buds", parts.length === 3 ? parts[2] : ""].filter(Boolean).join(" · ");
+        box.innerHTML = '<div class="hz8-pair-top"><span>Vi rekommenderar</span><a href="' + H.esc(H.link(path)) + '">Alla CBD-buds ↗</a></div>' +
+          '<a class="hz8-pair-item" href="' + url + '"><img width="58" height="58" loading="lazy" decoding="async" alt="" src="' + H.esc(item.image) + '">' +
+          '<span><strong>' + H.esc(main) + '</strong><small>' + H.esc(description) + '</small><b>' + H.esc(s.unitPrice) + '</b></span></a>' +
+          '<button type="button" aria-label="Lägg till en förpackning ' + name + '">+ Lägg till</button>' +
+          '<p role="status" aria-live="polite"></p>';
+        var add = box.querySelector("button"), note = box.querySelector("[role=status]");
+        add.addEventListener("click", function () {
+          if (add.disabled) return;
+          add.disabled = true;
+          add.setAttribute("aria-busy","true"); add.textContent = "Lägger till…"; note.textContent = "";
+          Promise.resolve().then(function () { return H.addVariant(s.variantId, 1); }).then(function () {
+            add.textContent = "Tillagd ✓";
+            note.textContent = "En förpackning har lagts till i varukorgen.";
+            window.setTimeout(function () { add.disabled = false; add.textContent = "+ Lägg till"; }, 2200);
+          }, function (e) {
+            var empty = e && (e.status === 406 || /406/.test(e.message || ""));
+            add.textContent = empty ? "Ej tillgänglig" : "Försök igen";
+            add.disabled = !!empty;
+            note.textContent = empty ? "Antalet som går att beställa har ändrats." : "Varan kunde inte läggas till.";
+          }).then(function () { add.removeAttribute("aria-busy"); });
+        });
+        st.after(box);
+      }, next);
+    }
+    return next();
+  }
+
   H.pdpPairing = function (st, id, name) {
     var here = primaryPath(location.href), f = H.pdpFaq && H.pdpFaq.family(id);
     size(st, name, here);
     var cart = f && f.fmt === "cart";
     if (!cart && id !== 278 && id !== 281) return;
     var path = cart ? "/sv/categories/pennor" : "/sv/categories/cbd-buds-1";
-    var title = cart ? "510-batterier från CCELL" : "CBD-buds";
-    var sub = cart ? "Passar våra 1 ml-carts" : "Upptäck fler sorter";
+    var title = "510-batterier från CCELL";
+    var sub = "Passar våra 1 ml-carts";
     var link = document.createElement("a");
     link.className = "hz8-pair"; link.href = H.link(path);
     link.innerHTML = '<span><small>' + sub + '</small><strong>' + title + '</strong></span><span aria-hidden="true">→</span>';
@@ -56,9 +106,9 @@
        närheten av skärmen behövs kategoriläsningen. */
     function show() {
       H.fetchPage(path, H.categoryCards).then(function (rows) {
+        if (!cart) return offerBuds(st, rows, path);
         var item = rows.map(card).find(function (x) {
-          return x.image && x.path && (cart ? /\bccell\b/i.test(x.brand + " " + x.name) && /\b510\b/.test(x.name) :
-            /\bcbd\b/i.test(x.name) && /\bbuds\b/i.test(x.name + " " + x.path));
+          return x.image && x.path && /\bccell\b/i.test(x.brand + " " + x.name) && /\b510\b/.test(x.name);
         });
         if (!item || !st.isConnected || st.querySelector(".hz8-pair,.hz8-pdp-compat")) return;
         link.insertAdjacentHTML("afterbegin", '<img width="56" height="56" decoding="async" loading="lazy" alt="" src="' + H.esc(item.image) + '">');
