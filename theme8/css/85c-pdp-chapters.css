@@ -161,14 +161,14 @@ html.hz8.hz8-pdp-pilot[data-hz8-page=product] #store-main .hz8-sorts__name {
   font:650 clamp(16px,1.35vw,21px)/1.12 var(--hz8-font-display) !important; text-wrap:balance;
   letter-spacing:-.02em !important; color:var(--hz8-olive) !important; overflow-wrap:anywhere;
 }
-html.hz8-pdp-pilot #store-main .hz8-sorts [aria-current=true] .hz8-sorts__name {
+html.hz8-pdp-pilot #store-main .hz8-sorts [aria-current] .hz8-sorts__name {
   color:var(--hz8-cta-hover) !important; text-decoration:underline; text-underline-offset:4px;
 }
 html.hz8-pdp-pilot #store-main .hz8-sorts__meta {
   display:flex; flex-wrap:wrap; gap:0 12px; align-items:center; justify-content:center;
   min-height:44px; margin-top:-1px;
 }
-html.hz8-pdp-pilot #store-main .hz8-sorts__stock {
+html.hz8-pdp-pilot #store-main :is(.hz8-sorts__stock,.hz8-sorts__price) {
   font:400 13px/1.35 var(--hz8-font-ui) !important; color:var(--hz8-text-muted) !important;
 }
 html.hz8-pdp-pilot #store-main a.hz8-sorts__pick + .hz8-sorts__meta .hz8-sorts__stock::before {

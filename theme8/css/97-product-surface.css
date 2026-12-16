@@ -51,7 +51,7 @@ html.hz8-pdp-pilot[data-hz8-page="product"] #store-main #product-page .product-d
   display: grid !important; place-items: center; grid-template-columns: minmax(0,1fr);
   overflow: visible !important;
 }
-html.hz8-pdp-pilot #store-main .hz8-pp-theatre.has-thumbs { --strip: 70px !important; }
+html.hz8-pdp-pilot #store-main .hz8-pp-theatre:is(.has-thumbs,.hz8-has-pages) { --strip: 70px !important; }
 html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre::before,
 html.hz8-pdp-pilot #store-main #product-page .product-detail > .hz8-pp-theatre::after {
   content: "" !important; position: absolute; inset: 0 0 var(--strip); width: auto; height: auto;
@@ -79,19 +79,19 @@ html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre[data-hz8-media="tra
   filter:drop-shadow(-7px 10px 12px color-mix(in srgb,var(--hz8-ink) 12%,transparent)) !important;
 }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre:is([data-hz8-media=white],[data-hz8-media=embedded],[data-hz8-media=environment])::after { background:none; }
-html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails {
+html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) {
   display: flex !important; gap: 10px; position: absolute; inset: auto 0 0;
   width: auto; height: var(--strip); padding: 8px 4px 6px !important; justify-content: safe center; align-items: center;
   overflow: auto hidden; overscroll-behavior-x: contain; scroll-padding-inline: 5px;
   scrollbar-width: thin; scrollbar-color: var(--pdp-rule) transparent;
 }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre:not(.has-thumbs) #product-thumbnails { display: none !important; }
-html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails .thumb {
+html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) .thumb {
   width: 54px !important; flex: 0 0 54px; height: 54px !important;
   background: var(--pdp-porcelain) !important; border: 1px solid var(--pdp-edge);
   border-radius: 9px !important; overflow: hidden; opacity: 1; padding: 3px; box-shadow: var(--pdp-line);
 }
-html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails .thumb.active {
+html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) .thumb.active {
   border: 2px solid var(--hz8-cta-fill); background: var(--hz8-ivory) !important;
 }
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre .hz8-pp-zoom { bottom: calc(var(--strip) + 15px); right: 16px; }
@@ -99,9 +99,9 @@ html.hz8-pdp-pilot #store-main .hz8-pp-theatre .ribbons { top: 10px; left: 18px;
 html.hz8-pdp-pilot #store-main .hz8-pp-theatre .ribbons .ribbon { border-radius: 7px !important; }
 @media (max-width:1023px) {
   html.hz8-pdp-pilot[data-hz8-page="product"] #store-main #product-page .product-detail > .hz8-pp-theatre { --shot-h: clamp(214px,min(64vw,28.5svh),386px); }
-  html.hz8-pdp-pilot #store-main .hz8-pp-theatre.has-thumbs { --strip: 60px !important; }
-  html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails { gap: 7px; }
-  html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre #product-thumbnails .thumb { width: 45px !important; height: 45px !important; flex-basis: 45px; }
+  html.hz8-pdp-pilot #store-main .hz8-pp-theatre:is(.has-thumbs,.hz8-has-pages) { --strip: 60px !important; }
+  html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) { gap: 7px; }
+  html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) .thumb { width: 45px !important; height: 45px !important; flex-basis: 45px; }
 }
 
 @media (max-width:365px) {
@@ -154,7 +154,7 @@ html.hz8-pdp-pilot #store-main :is(.hz8-pc[aria-checked=true],.hz8-pp-volume a[a
   box-shadow: inset 0 0 0 1px var(--hz8-olive),var(--pdp-line) !important;
 }
 html.hz8-pdp-pilot #store-main .hz8-pc[aria-checked=true]::after { top:-6px; right:0; width:18px; height:18px; }
-html.hz8-pdp-pilot #store-main .hz8-pp__tile[aria-pressed=true] {
+html.hz8-pdp-pilot #store-main .hz8-pp__tile:is([aria-pressed=true],[aria-current=page]) {
   border-color: var(--hz8-cta-fill) !important; background: linear-gradient(170deg, var(--pdp-cream),color-mix(in srgb, var(--pdp-paper) 70%,transparent)),var(--pdp-porcelain) !important;
   box-shadow: inset 0 0 0 1px var(--hz8-cta-fill),var(--pdp-line) !important;
 }
@@ -305,7 +305,7 @@ html.hz8-pdp-pilot #store-main .hz8-fold > summary {
   list-style:none; display:flex; cursor:pointer; justify-content:space-between; align-items:center;
   padding:16px 12px; color:var(--hz8-olive) !important; font:600 clamp(21px,1.65vw,26px)/1.2 var(--hz8-font-display) !important;
 }
-html.hz8-pdp-pilot #store-main .hz8-pp-theatre #product-thumbnails .thumb:focus-visible { outline:2px solid var(--hz8-olive); outline-offset:2px; }
+html.hz8-pdp-pilot #store-main .hz8-pp-theatre :is(#product-thumbnails,.hz8-page-thumbs) .thumb:focus-visible { outline:2px solid var(--hz8-olive); outline-offset:2px; }
 html.hz8-pdp-pilot #store-main :is(.hz8-sheet,.hz8-fold) > summary:focus-visible,
 html.hz8-pdp-pilot #store-main .hz8-report a:focus-visible {
   outline: 2px solid var(--hz8-olive) !important; outline-offset:3px;
@@ -519,3 +519,8 @@ html.hz8 #store-main .hz8-pair-bud :focus-visible {outline:3px solid var(--hz8-c
   html.hz8 #store-main .hz8-pair-bud button:active {transform:scale(.97)}
   html.hz8.hz8-pdp-pilot #store-main aside.hz8-pair-bud:is(:active,:hover) {transform:none}
 }
+
+/* Egna produktadresser delar bildlistans mått utan att bli galleribilder. */
+html.hz8-pdp-pilot #store-main .hz8-page-thumbs .thumb img { width:100%; height:100%; object-fit:contain; }
+html.hz8-pdp-pilot #store-main a.hz8-pp__tile { text-decoration:none; text-align:center; }
+html.hz8-pdp-pilot #store-main .hz8-series-slot { min-width:0; }

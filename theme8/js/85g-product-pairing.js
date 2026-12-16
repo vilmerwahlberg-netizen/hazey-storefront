@@ -122,6 +122,24 @@
     observer.observe(st);
   };
 
+  /* En katalogserie består av egna PDP:er. Kräver rätt familj, märke,
+     format och en entydig träff för aktuell sida i butikens egen lista.
+     Pris är jämförbar metadata. Ett produktkort är inget lagerbesked. */
+  H.budPages = function (id, cards) {
+    var family = H.pdpFaq && H.pdpFaq.family(id);
+    if (!family || family.key !== "cookies-buds") return [];
+    var here = primaryPath(location.href), pages = [], seen = new Set();
+    cards.forEach(function (row) {
+      var c = card(row), m = c.name.trim().match(/^CBD\s*30\s*%\s*[-–]\s*(.+?)\s*[-–]\s*3[.,]5\s*g$/i);
+      if (!m || !c.path || !c.image || !/^cookies$/i.test(c.brand.trim()) || seen.has(c.path)) return;
+      seen.add(c.path);
+      var d = H.cardContent(row.html), amount = d.querySelector(".price ins") || d.querySelector(".price");
+      pages.push({ id: c.path, path: c.path, href: H.link(c.path), img: c.image, name: m[1],
+        current: c.path === here, meta: amount ? amount.textContent.trim() : "", ok: null });
+    });
+    return pages.length > 1 && seen.has(here) ? pages : [];
+  };
+
   /* Olikt köpvarianter har dessa produkter egna länkar. Använd befintlig
      familj och enbart kort ur aktuellt format. Ingen extra förfrågan. */
   H.pdpPeers = function (id, format, brand, cards) {
