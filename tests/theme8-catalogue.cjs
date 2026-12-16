@@ -63,8 +63,21 @@ async function test(browser, width, target, failPage) {
       await page.goBack();
       assert.equal(await cards.count(),total);
     } else {
-      await page.locator(".hz8-field-nav").getByRole("button",{name:"CBN",exact:true}).click();
-      assert.match(await page.locator(".hz8-field h2").innerText(),/CBN/);
+      const guide=page.locator(".hz8-subject-guide");
+      await guide.locator(".hz8-field-read summary").click();
+      const explanations=new Set();
+      for(const name of ["CBD","CBN","CBG","THC-V"]) {
+        await guide.getByRole("button",{name,exact:true}).click();
+        assert((await guide.locator("h2").innerText()).includes(name));
+        const more=guide.locator(".hz8-field-read[open]");
+        const text=await more.locator("p").first().innerText();
+        assert(text.length>90);
+        explanations.add(text);
+        assert.match(await more.locator("a").first().getAttribute("href"),/^https:/);
+        if(width<600)assert(await guide.evaluate(g=>g.querySelector(".hz8-field-copy > div > p").getBoundingClientRect().width<g.clientWidth*.62));
+      }
+      assert.equal(explanations.size,4);
+      assert.equal(await cards.count(),total);
       await page.locator(".hz8-inv-rail").getByRole("button",{name:"Carts",exact:true}).click();
       assert(await cards.count()>0 && await cards.count()<total);
     }

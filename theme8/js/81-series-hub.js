@@ -849,13 +849,37 @@
 
   function subjectNav(nav, hero) {
     var topics = [
-      ["CBD","cannabidiol","CBD kan stå tillsammans med andra ämnen på etiketten."],
-      ["CBN","cannabinol","CBN och CBD anges var för sig när båda ingår."],
-      ["CBG","cannabigerol","CBG och CBG9 är olika beteckningar. Kontrollera vilken som står på produkten."],
-      ["THC-V","tetrahydrocannabivarin","THC-V skrivs även THCV."]
+      {
+        abbr: "CBD",
+        name: "cannabidiol",
+        lead: "På en etikett kan CBD stå för sig eller tillsammans med till exempel CBN.",
+        more: "CBD och CBDA hör ihop. I hampaplantan bildas först CBDA (cannabidiolsyra), som kan omvandlas till CBD. I en labbrapport kan de därför stå på varsin rad. Står det i stället CBD och CBN är det två olika cannabinoider.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225410/"
+      },
+      {
+        abbr: "CBN",
+        name: "cannabinol",
+        lead: "CBN har ett annat ursprung än CBD.",
+        more: "CBN kan bildas när THC bryts ned i kontakt med syre. CBD bildas i stället från CBDA (cannabidiolsyra). Om ett analysintyg visar en halt för CBN behöver du läsa raden för THC separat för att se om även det ämnet har mätts.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225410/"
+      },
+      {
+        abbr: "CBG",
+        name: "cannabigerol",
+        lead: "CBG och CBD har ett gemensamt ursprung i hampaplantan.",
+        more: "I plantan finns CBGA (cannabigerolsyra). Det kan omvandlas till CBG eller ingå i växtens bildning av CBDA, som i sin tur kan bli CBD. På etiketten är det värt att läsa hela namnet. CBG och CBG9 är olika beteckningar.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8669157/"
+      },
+      {
+        abbr: "THC-V",
+        name: "tetrahydrocannabivarin",
+        lead: "THC-V skrivs också THCV. Det är ett annat ämne än THC.",
+        more: "Skillnaden sitter i en liten del av molekylen som kallas sidokedja. Hos THC-V har den tre kolatomer, hos THC fem. I en labbrapport behöver du därför leta efter just THCV. Ett värde för THC säger inget om halten THCV.",
+        url: "https://pubs.acs.org/doi/full/10.1021/acs.jcim.3c01054"
+      }
     ];
     var guide = document.createElement("section");
-    guide.className = "hz8-field";
+    guide.className = "hz8-subject-guide";
     guide.setAttribute("aria-label","Ämnesguide");
     guide.innerHTML = '<div class="hz8-field-nav" role="group" aria-label="Välj ämne"><strong>Ämnesguide</strong></div>' +
       '<div class="hz8-field-copy"><div><h2></h2><p></p></div><div class="hz8-field-more">' +
@@ -866,7 +890,7 @@
     info.setAttribute("aria-live","polite");
     var more = document.createElement("details");
     more.className = "hz8-field-read";
-    more.innerHTML = "<summary></summary><p></p>";
+    more.innerHTML = '<summary></summary><p></p><a target="_blank" rel="noopener noreferrer"></a>';
     info.appendChild(more);
     var paths = ['<path d="M5 2h10l4 4v16H5zM14 2v6h5M9 17v-2m3 2v-5m3 5v-7"/>','<path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.25"/>'];
     guide.querySelectorAll(".hz8-field-more summary").forEach(function (summary,i) {
@@ -875,15 +899,17 @@
     function select(i) {
       var t = topics[i];
       buttons.querySelectorAll("button").forEach(function (b,j) { b.setAttribute("aria-pressed",String(i === j)); });
-      guide.querySelector("h2").textContent = "Vad är " + t[0] + "?";
-      guide.querySelector("p").textContent = t[0] + " är en förkortning av " + t[1] + ".";
-      more.open = false;
-      more.querySelector("summary").textContent = "Läs mer om " + t[0];
-      more.querySelector("p").textContent = t[2];
+      guide.querySelector("h2").textContent = "Vad är " + t.abbr + "?";
+      guide.querySelector("p").textContent = t.abbr + " står för " + t.name + ". " + t.lead;
+      more.querySelector("summary").textContent = "Läs mer om " + t.abbr;
+      more.querySelector("p").textContent = t.more;
+      var source = more.querySelector("a");
+      source.href = t.url;
+      source.textContent = "Faktakälla om " + t.abbr + " (på engelska) ↗";
     }
     topics.forEach(function (topic,i) {
       var b = document.createElement("button");
-      b.type = "button"; b.textContent = topic[0];
+      b.type = "button"; b.textContent = topic.abbr;
       b.addEventListener("click",function () { select(i); });
       buttons.appendChild(b);
     });
