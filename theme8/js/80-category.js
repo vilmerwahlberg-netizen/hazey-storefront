@@ -1135,6 +1135,32 @@
      disclosure: hopfälld visas början av texten med mjuk toning, knappen
      växlar "Visa mer"/"Visa mindre" (aria-expanded). Utan riktig text döljs
      hela blocket. */
+  /* Fyra godkända stycken i Woo-importen. Rätta bara kända fraser i
+     brödtexten tills kategoriernas källtexter är uppdaterade i Nyehandel. */
+  function applyCategoryCopy(nodes) {
+    var path = location.pathname.replace(/\/$/, "");
+    if (path !== "/sv/categories/hasch" && path !== "/sv/categories/blommor-buds") return;
+    nodes.forEach(function (part) {
+      if (part.nodeType !== 3) return;
+      var text = part.data;
+      if (path === "/sv/categories/hasch") {
+        text = text
+          .replace("lagligt hasch för en säker och spännande konsumtion.", "lagligt hasch för samlare.")
+          .replace("perfekt för dem som söker en genuin cannabisupplevelse.", "perfekt för dem som söker en genuin cannabiskaraktär.")
+          .replace("den karakteristiska smaken och konsistensen hos haschish", "den karakteristiska doften och konsistensen hos haschish")
+          .replace("Lagligt haschish ger en säker och ansvarsfull konsumtion för dem", "Lagligt haschish är ett alternativ för dem")
+          .replace("Att välja lagligt haschish från vårt sortiment innebär en säker och trygg konsumtion.",
+            "Lagligt haschish från vårt sortiment säljs som samlar- och prydnadsföremål.");
+      } else if (text.indexOf("THC-fria buds är perfekta för dem som söker") !== -1) {
+        text = text
+          .replace("en mild och friktionsfri cannabisupplevelse.", "en laglig och friktionsfri cannabiskaraktär.")
+          .replace("de olika smakerna och dofterna av cannabis utan oro för överdrivna effekter.",
+            "de olika dofterna hos cannabis utan oro för juridiska konsekvenser.");
+      }
+      if (text !== part.data) part.data = text;
+    });
+  }
+
   /* Flytta originalnoder, inte textkopior. En del importer har rubriker,
      andra har en titel i strong och avsnitt i em. Okända strukturer
      använder den vanliga Visa mer-knappen. */
@@ -1160,6 +1186,7 @@
     });
     if (parts.some(function (part) { return !part.some(function (n) { return n.textContent.trim(); }); })) return false;
 
+    applyCategoryCopy(nodes);
     box.classList.add("hz8-book");
     var intro = node("div", "hz8-book__intro");
     var list = node("div", "hz8-book__list");
