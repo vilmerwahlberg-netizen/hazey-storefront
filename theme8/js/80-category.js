@@ -1135,7 +1135,7 @@
      disclosure: hopfälld visas början av texten med mjuk toning, knappen
      växlar "Visa mer"/"Visa mindre" (aria-expanded). Utan riktig text döljs
      hela blocket. */
-  /* Fyra godkända stycken i Woo-importen. Rätta bara kända fraser i
+  /* Godkända stycken i Woo-importen. Rätta bara kända fraser i
      brödtexten tills kategoriernas källtexter är uppdaterade i Nyehandel. */
   function applyCategoryCopy(nodes) {
     var path = location.pathname.replace(/\/$/, "");
@@ -1151,6 +1151,14 @@
           .replace("Lagligt haschish ger en säker och ansvarsfull konsumtion för dem", "Lagligt haschish är ett alternativ för dem")
           .replace("Att välja lagligt haschish från vårt sortiment innebär en säker och trygg konsumtion.",
             "Lagligt haschish från vårt sortiment säljs som samlar- och prydnadsföremål.");
+      } else if (text.indexOf("HHC-fria buds tar ett steg längre") !== -1) {
+        text = text.replace("Hydroxyhexahydrocannabinol (HHC)", "hexahydrocannabinol (HHC)");
+      } else if (text.indexOf("Att utforska lagliga buds öppnar") !== -1) {
+        text = text
+          .replace("av smaker, dofter och cannabinoidprofiler.", "av dofter och cannabinoidprofiler.")
+          .replace("anpassa sin cannabisupplevelse", "anpassa sin cannabissamling")
+          .replace("Innan du börjar, se till att vara informerad om lokala lagar och riktlinjer och välj produkter som är i överensstämmelse med dessa för en trygg och ansvarsfull användning.",
+            "Vi på Hazey ansvarar för att vårt sortiment följer svensk lag. Vi bevakar lagändringar löpande och tar bort produkter som inte längre får säljas.");
       } else if (text.indexOf("THC-fria buds är perfekta för dem som söker") !== -1) {
         text = text
           .replace("en mild och friktionsfri cannabisupplevelse.", "en laglig och friktionsfri cannabiskaraktär.")
@@ -1158,6 +1166,32 @@
             "de olika dofterna hos cannabis utan oro för juridiska konsekvenser.");
       }
       if (text !== part.data) part.data = text;
+    });
+  }
+
+  // Lägg bara till notiser vid de äldre importtexterna. Behåll källans rubriker.
+  function categoryNotices(intro, rows) {
+    var path = location.pathname.replace(/\/$/, "");
+    if (path === "/sv/categories/alla-vapes" && intro.textContent.includes("THCH vape, THCJD vape, 10-OH-HHC vape") &&
+        !intro.textContent.includes("narkotikaklassade")) {
+      var note = node("p", null, "THCH och THCJD (både delta-8 och delta-9) är numera narkotikaklassade i Sverige. 10-OH-HHC är klassat som hälsofarlig vara. Det är som huvudregel förbjudet att inneha de här ämnena. Vi följer lagändringar löpande och har därför tagit bort produkterna ur vårt sortiment.");
+      var more = node("p", null, '<a href="/sv/page/thca" style="text-decoration:underline">THCA-vapes</a> med delta-9-THCA-A finns inte heller kvar i vårt sortiment. Ämnet är narkotikaklassat i Sverige sedan den 14 juli 2026.');
+      var all = node("a", null, "Utforska våra alternativ");
+      all.href = HZ8.link("/sv/categories/alla-produkter");
+      all.style.textDecoration = "underline";
+      more.append(" ", all);
+      intro.querySelector(".hz8-book__toggle").before(note, more);
+    }
+    if (path !== "/sv/categories/hasch" && path !== "/sv/categories/blommor-buds") return;
+    rows.forEach(function (row) {
+      var body = row.querySelector(".hz8-book__body");
+      if (path === "/sv/categories/hasch" && body.textContent.trim().startsWith("Vårt THCH hasch tar")) {
+        body.prepend(node("p", null, "THCH hasch ingår inte längre i vårt sortiment. Sedan den 10 december 2024 är både delta-8-THCH och delta-9-THCH narkotikaklassade i Sverige och innehav är som huvudregel förbjudet."), node("strong", null, "Tidigare produktbeskrivning"), node("br"));
+      }
+      if (path === "/sv/categories/blommor-buds" && body.textContent.trim().startsWith("HHC-fria buds tar ett steg längre") &&
+          !body.textContent.includes("HHC är narkotikaklassat")) {
+        body.appendChild(node("p", null, "HHC är narkotikaklassat i Sverige sedan den 11 juli 2023 och får som huvudregel inte innehas. Här avses HHC-fria buds."));
+      }
     });
   }
 
@@ -1223,6 +1257,7 @@
       list.appendChild(details);
       return details;
     });
+    categoryNotices(intro, rows);
     function update() {
       var all = rows.every(function (d) { return d.open; });
       expand.textContent = all ? "Fäll ihop alla" : "Läs hela texten";
