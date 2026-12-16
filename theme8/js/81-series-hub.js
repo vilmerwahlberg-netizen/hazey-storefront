@@ -794,7 +794,8 @@
     "/sv/categories/cbn": { name: "CBN" }
   };
   var CBD_COAST = {
-    dir: "knowledge-thcb/",wide:["umbel-coast-1774.webp",1774,887],desk:["umbel-coast-1774.webp",1774,887],mobile:["umbel-coast-1100.webp",1100,733],pos:"50% 50%",posMobile:"70% 50%"
+    dir: "coastal-guide/", wide:["meadow.webp",2098,749], desk:["meadow.webp",2098,749],
+    mobile:["meadow.webp",2098,749], pos:"52% 55%", posMobile:"67% 50%"
   };
   var COAST_HERO = {
     dir: "category-vapes-hero-2026-10/",
@@ -861,11 +862,24 @@
       '<details><summary>Så läser du en labbrapport</summary><p>Jämför produktnamn och sort med rapporten. Kontrollera analysdatum, vilka ämnen som mätts och vilken enhet som används.</p></details>' +
       '<details><summary>Vad står på etiketten?</summary><p>Leta efter ämnesnamn och halter. Gram och milliliter anger mängden i förpackningen. Procent anger andelen av ett ämne.</p></details></div></div>';
     var buttons = guide.firstChild;
+    var info = guide.querySelector(".hz8-field-copy > div");
+    info.setAttribute("aria-live","polite");
+    var more = document.createElement("details");
+    more.className = "hz8-field-read";
+    more.innerHTML = "<summary></summary><p></p>";
+    info.appendChild(more);
+    var paths = ['<path d="M5 2h10l4 4v16H5zM14 2v6h5M9 17v-2m3 2v-5m3 5v-7"/>','<path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.25"/>'];
+    guide.querySelectorAll(".hz8-field-more summary").forEach(function (summary,i) {
+      summary.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" width="30" height="30" aria-hidden="true">' + paths[i] + '</svg>');
+    });
     function select(i) {
       var t = topics[i];
       buttons.querySelectorAll("button").forEach(function (b,j) { b.setAttribute("aria-pressed",String(i === j)); });
       guide.querySelector("h2").textContent = "Vad är " + t[0] + "?";
-      guide.querySelector("p").textContent = t[0] + " är en förkortning av " + t[1] + ". " + t[2];
+      guide.querySelector("p").textContent = t[0] + " är en förkortning av " + t[1] + ".";
+      more.open = false;
+      more.querySelector("summary").textContent = "Läs mer om " + t[0];
+      more.querySelector("p").textContent = t[2];
     }
     topics.forEach(function (topic,i) {
       var b = document.createElement("button");
@@ -881,57 +895,8 @@
     nav.tabIndex = -1;
   }
 
-  /* Serierna har egna landningssidor. Bara kort som finns i varumärkets
-     katalog får en ingång. Sortering och filter ägs fortsatt av Nyehandel. */
-  function labelSeries(hero, root, path) {
-    if (path !== "/sv/brand/magic-farmers") return;
-    var cards = Array.from(root.querySelectorAll("#category-products .product-card"));
-    var row = document.createElement("nav");
-    row.className = "hz8-label-series"; row.setAttribute("aria-label","Serier från Magic Farmers");
-    function render(data) {
-      if (!hero.isConnected) return;
-      var defs = [
-        ["Magic Sauce","magic-sauce",/magic-sauce|^ms-/, "home-series-strip-2026-12/series-coast-desktop-v2.webp"],
-        ["D10","d10-1",/^d10-/, "knowledge-thcb/umbel-coast-band-1014.webp"]
-      ];
-      defs.forEach(function (s) {
-        var seen = new Set(), media = [];
-        data.forEach(function (card) {
-          var href = card.querySelector('a[href*="/products/"]');
-          var slug = href && href.pathname.split("/products/")[1].split("/")[0];
-          if (!slug || !s[2].test(slug) || /pack|kollektion|startpaket/.test(slug)) return;
-          var type = /pre-roll/.test(slug) ? "Pre-rolls" : /cart/.test(slug) ? "Carts" :
-            /10ml/.test(slug) ? "Refillvätska" : /5g/.test(slug) ? "5g" : /vape/.test(slug) ? "Vapes" : "";
-          var img = card.querySelector("img");
-          if (img && (type === "5g" || type === "Vapes") && !seen.has(type)) {
-            var url = img.getAttribute("data-src") || img.getAttribute("src");
-            if (url) media.push(url);
-          }
-          if (type) seen.add(type);
-        });
-        if (!seen.size) return;
-        var a = document.createElement("a");
-        a.href = HZ8.link("/sv/categories/" + s[1]);
-        var labels = ["Vapes","Carts","5g","Pre-rolls","Refillvätska"].filter(function (x) { return seen.has(x); });
-        a.innerHTML = '<img class="hz8-scene" alt=""><span><b>' + s[0] + '</b><small>' + labels.join(" · ").replace("5g","Buds · Hasch") + '</small></span><i aria-hidden="true">→</i>';
-        a.firstChild.src = assetUrl(s[3]);
-        media.slice(0,2).forEach(function (url) {
-          var im = new Image(); im.alt = ""; im.className = "hz8-packshot"; im.src = url;
-          im.onerror = function () { im.remove(); }; a.appendChild(im);
-        });
-        row.appendChild(a);
-      });
-      if (row.children.length) { hero.after(row); hero.classList.add("hz8-has-series"); }
-    }
-    if (location.search && /[?&](?:page|filters|sort)/.test(location.search)) {
-      HZ8.fetchPage(path,HZ8.categoryCards).then(function (rows) {
-        render(rows.map(function (c) { return HZ8.cardContent(c.html); }));
-      }).catch(function () { render(cards); });
-    } else render(cards);
-  }
-
-  /* Varumärkessidorna har en tom brand-description och ingen H1.
-     Behåll den ursprungliga listan, dess filter, länkar och paginering. */
+  /* Nya gridden visas först när alla sidor kan verifieras. Den vanliga
+     listan används för plattformens egna filter- och pagineringslänkar. */
   HZ8.mountLabel = function (root) {
     var path = location.pathname.replace(/\/$/, "");
     var buds = path === "/sv/categories/cbd-buds-1";
@@ -943,7 +908,12 @@
     var name = buds ? "CBD-buds" : ((h1 || crumb || {}).textContent || "").trim();
     if (!name || !container || !article) return false;
     var grid = root.querySelector("#category-products");
-    var hero = shHero(root, { hero: COAST_HERO, lead: "", guide: {
+    var brandArt = {
+      dir: "coastal-guide/", wide:["cliffs.webp",2098,749],
+      desk:["cliffs.webp",2098,749], mobile:["cliffs.webp",2098,749],
+      pos:"50% 62%", posMobile:"67% 50%"
+    };
+    var hero = shHero(root, { hero: buds ? CBD_COAST : brandArt, lead: "", guide: {
       title: name, text: "", cta: "Visa produkter", href: "#hz8-sortiment"
     } });
     hero.querySelector(".hz8-sh-guide").remove();
@@ -960,7 +930,7 @@
     html.classList.add("hz8-sh-masthead","hz8-collection","hz8-label");
     root.prepend(hero);
     fitSeriesHero(hero);
-    labelSeries(hero,root,path);
+
     var shelf = document.createElement("div");
     shelf.className = "hz8-label-tools"; shelf.id = "hz8-sortiment";
     var before = container.querySelector(".category-sort");
@@ -977,7 +947,7 @@
     if (!article.textContent.trim() && !article.querySelector("img,video,a")) article.hidden = true;
     var last = "";
     function refresh() {
-      if (!hero.isConnected) return;
+      if (!hero.isConnected || shelf.hidden) return;
       var entries = [], current = root.querySelector("#category-products");
       if (current) current.querySelectorAll(".product-card").forEach(function (el) {
         var a = el.querySelector('a[href*="/products/"]');
@@ -1018,6 +988,9 @@
     HZ8.cardLabels = {add:"Lägg till",addShort:"Lägg till",variants:"Välj alternativ",variantsShort:"Välj",variantsAria:"Välj alternativ"};
     HZ8.relabelCards();
     HZ8.watch(refresh);
+    if (grid && HZ8.labelCatalogue && !/[?&](?:page|filters|sort)(?:=|%5B|\[)/i.test(location.search)) {
+      HZ8.labelCatalogue.brand({root:root, hero:hero, shelf:shelf, grid:grid, buds:buds, name:name, path:path});
+    }
     if (!grid && !buds) {
       var back = document.createElement("a");
       back.href = HZ8.link("/sv/categories/alla-produkter"); back.textContent = "Alla produkter →";
@@ -1099,7 +1072,11 @@
        datan finns. */
     wrap.insertAdjacentHTML("beforeend", shNavHtml("hz8-sh-nav", displayName + " efter format"));
     var nav = wrap.querySelector("#hz8-sh-nav");
-    if (isCbd) { html.classList.add("hz8-cbd-index"); subjectNav(nav,hero); }
+    if (isCbd) {
+      html.classList.add("hz8-cbd-index");
+      hero.querySelector("#hz8-sh-h1").textContent = "CBD & andra cannabinoider";
+      subjectNav(nav,hero);
+    }
     var shelves = document.createElement("div");
     shelves.className = "hz8-sh-shelves is-loading";
     shelves.id = "hz8-sh-shelves";
@@ -1138,6 +1115,8 @@
       html.classList.add("hz8-hub-grid-open");
       shelves.remove();
       nav.remove();
+      var jump = hero.querySelector(".hz8-field-jump");
+      if (jump) jump.href = "#category-products";
       hero.querySelector(".hz8-sh-guide").hidden = true;
       hero.querySelector(".hz8-sh-hero__lead").textContent = "";
       return true;
@@ -1156,6 +1135,15 @@
         shelves.innerHTML = '<p class="hz8-state hz8-state--error">Produkterna kunde inte laddas just nu. <a href="' + HZ8.esc(HZ8.link(series.hub || location.pathname)) + '">Ladda om sidan</a></p>';
         nav.hidden = true;
         return;
+      }
+      if (isCbd && HZ8.labelCatalogue) {
+        var cbdGrid = HZ8.labelCatalogue.cbd(u.byFormat);
+        if (cbdGrid) {
+          nav.replaceWith(cbdGrid);
+          shelves.remove();
+          dock.remove();
+          return;
+        }
       }
       count.textContent = HZ8.countLabel(u.total);
       /* Guidekortet (formatval) bara när serien har minst två format med

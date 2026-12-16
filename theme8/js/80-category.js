@@ -357,6 +357,9 @@
     });
   }
 
+  /* Samma kontroll av antal, dubbletter och sortering på varumärkessidorna. */
+  HZ8.categoryInventory = { load: allCards, sort: orderUnion };
+
   /* Aktuella native filter utom Serie (serierna styrs av växlarna). */
   function nativeFilterTokens() {
     var raw = new URLSearchParams(location.search).get("filters") || "";
