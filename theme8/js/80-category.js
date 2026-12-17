@@ -1276,7 +1276,7 @@
       rows.forEach(function (d) { d.open = open; });
       update();
     });
-    editor.append(intro, list);
+    editor.replaceChildren(intro, list);
     update();
     return true;
   }
