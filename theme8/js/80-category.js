@@ -1204,6 +1204,14 @@
     var label = root.querySelector(".hz8-cat-about-head");
     if (!editor || !box || !label || editor.querySelector(".hz8-book__intro")) return false;
     var nodes = Array.from(editor.childNodes);
+    // Nyehandels redigerare kan samla flera importerade em-rubriker
+    // i samma p. Återställ indelningen innan vi bygger läsraderna.
+    if (/\/categories\/(alla-produkter|thcv|cbd-buds)\/?$/.test(location.pathname)) {
+      nodes = nodes.flatMap(function (n) {
+        return n.nodeName === "P" && n.querySelectorAll(":scope > em").length >= 2
+          ? Array.from(n.childNodes) : [n];
+      });
+    }
     var first = nodes.find(function (n) { return n.textContent.trim(); });
     if (!first || first.nodeType !== 1 || !first.matches("h2,h3,strong")) return false;
     var headings = nodes.filter(function (n) {

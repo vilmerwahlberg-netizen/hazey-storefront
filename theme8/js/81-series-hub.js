@@ -292,6 +292,7 @@
        fast formatlista i copyn. */
     "THCbA": {
       lead: "{formats} samlade i en tydlig serieöversikt.",
+      vapeOnlyLead: "Här hittar du THCbA-vapes från Faraoh. På produktsidan ser du vilka strains som finns och kan läsa mer om innehållet.",
       hero: {
         dir: "series-thcba-hero-2026-10/",
         wide: ["thcba-hero-1920x744.webp", 1920, 744],
@@ -1178,8 +1179,13 @@
       if (keys.length < 2) { var guideEl = hero.querySelector(".hz8-sh-guide"); if (guideEl) guideEl.hidden = true; hero.classList.add("is-one-format"); }
       var labels = keys.map(function (k) { return fmtDef(k).label.toLowerCase(); });
       var fl = joinSv(labels);
-      hero.querySelector(".hz8-sh-hero__lead").textContent = cfg.lead.indexOf("{formats}") === -1 ? cfg.lead + " Utforska " + fl + "." :
-        cfg.lead.replace("{formats}", cfg.lead.indexOf("{formats}") === 0 ? fl.charAt(0).toUpperCase() + fl.slice(1) : fl);
+      var lead = hero.querySelector(".hz8-sh-hero__lead");
+      if (cfg.vapeOnlyLead && !u.failed && keys[0] === "vapes" && Object.keys(u.byFormat).length === 1) {
+        lead.textContent = cfg.vapeOnlyLead;
+      } else {
+        lead.textContent = cfg.lead.indexOf("{formats}") === -1 ? cfg.lead + " Utforska " + fl + "." :
+          cfg.lead.replace("{formats}", cfg.lead.indexOf("{formats}") === 0 ? fl.charAt(0).toUpperCase() + fl.slice(1) : fl);
+      }
       var slug = (series.hub ? HZ8.path(series.hub).split("/").pop() : series.name.toLowerCase().replace(/\s+/g, "-"));
       var items = keys.map(function (k) { return { key: k, id: slug + "-" + k, label: fmtDef(k).label, n: u.byFormat[k].length }; });
       var all = { key: "all", id: "hz8-sh-shelves", label: "Alla", n: u.total };
