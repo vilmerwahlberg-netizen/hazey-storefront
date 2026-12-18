@@ -360,17 +360,6 @@
     var groups = {};
     items.forEach(function (d) {
       var q = (d.querySelector("summary") || d).textContent.trim();
-      // Fristående FAQ-blocket kan fortfarande ha den gamla sortimentsraden.
-      // Rör endast den exakta äldre listan och behåll kontaktlänken.
-      if (q === "Vilka cannabinoider säljer ni?") {
-        var answer = d.querySelector(".nh-faq__a");
-        if (answer && answer.firstChild && answer.firstChild.nodeType === 3) {
-          answer.firstChild.data = answer.firstChild.data.replace(
-            /bland annat THCA, THCB, THCV,\s+CBD, CBN, H4CBD, 10-OH-THC och Magic Sauce – i form av/,
-            "bland annat THCB, THCV, CBD, CBN, H4CBD, 10-OH-THC samt våra serier Magic Sauce, Nano11 och THCX – i form av"
-          );
-        }
-      }
       var a = d.textContent.replace(q, "");
       var k = classify(q, a);
       (groups[k] = groups[k] || []).push(d);
