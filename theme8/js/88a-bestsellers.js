@@ -41,7 +41,9 @@
   var TP_TEMPLATE = "5419b637fa0340045cd0c936";
   var TP_UNIT = "6479dc28f0b041b3c79af588";
   var TP_REVIEW = "https://se.trustpilot.com/review/hazey.se";
-  var SWISH_IMG = "https://www.hazey.se/wp-content/uploads/2023/04/Swish-Logo-Secondary-Light-BG.png";
+  /* Lokal kopia (360 px WebP) i stället för WooCommerce-sajtens PNG: 12 kB i
+     stället för 37 kB och inget beroende av www.hazey.se efter domänflytten. */
+  var SWISH_IMG = (window.HZ8_ASSET_BASE || "") + "swish-logo-360.webp";
   var FAQ_PICK = [/hur snabbt/i, /diskret/i, /hur betalar/i];
   var PORTAL_LABEL = { batterier: "Tillbehör" };
 
