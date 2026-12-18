@@ -1109,7 +1109,7 @@
     band.className = "hz8-band hz8-cat-guide";
     band.setAttribute("data-hz8-cat", "guide");
     band.setAttribute("aria-labelledby", "hz8-cat-guide-title");
-    band.innerHTML = '<div class="hz8-cat-guide__art" aria-hidden="true"><img src="' + HZ8.esc((window.HZ8_ASSET_BASE || "") + "hero-2026-12-desktop-1920.webp") + '" loading="lazy" decoding="async" fetchpriority="low" width="1920" height="1080" alt=""></div>' +
+    band.innerHTML = '<div class="hz8-cat-guide__art" aria-hidden="true"><img src="' + HZ8.esc((window.HZ8_ASSET_BASE || "") + "hero-2026-12-desktop-1920.webp") + '" srcset="' + HZ8.esc((window.HZ8_ASSET_BASE || "") + "hero-2026-12-desktop-1100.webp") + ' 1100w, ' + HZ8.esc((window.HZ8_ASSET_BASE || "") + "hero-2026-12-desktop-1920.webp") + ' 1920w" sizes="(max-width: 767px) 540px, 1920px" loading="lazy" decoding="async" fetchpriority="low" width="1920" height="1080" alt=""></div>' +
       '<div class="hz8-cat-guide__copy"><span class="hz8-kicker">Kundservice</span>' +
       '<h2 id="hz8-cat-guide-title">Frågor om leverans, betalning eller våra produkter?</h2>' +
       "<p>Vi har samlat svaren på det kunder oftast undrar. Hittar du inte det du söker hjälper kundservice dig gärna.</p>" +
@@ -3538,6 +3538,12 @@
         picture.decoding = "async";
         picture.fetchPriority = "low";
         picture.src = (window.HZ8_ASSET_BASE || "") + (XD_SCENES[scene] || XD_SCENES.coast);
+        /* Perf 2026-12-17: hasch-bilden är 932 px/150 kB men visas ca 187 px
+           bred på mobil. Mobil får en 466 px-version (samma beskärning). */
+        if ((XD_SCENES[scene] || "") === XD_SCENES.hasch) {
+          picture.srcset = (window.HZ8_ASSET_BASE || "") + "knowledge-hhc/coast-slope-466.webp 466w, " + picture.src + " 932w";
+          picture.sizes = "(max-width: 767px) 233px, 932px";
+        }
         a.setAttribute("data-hz8-series-art", it.art);
         a.querySelector(".hz8-sf-serie__media").appendChild(picture);
       }
