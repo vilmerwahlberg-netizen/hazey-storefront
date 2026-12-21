@@ -359,7 +359,9 @@
     var page = null;
     stateInflight[key] = pageText(HZ8.link(productUrl), STATES, priority)
       .then(function (html) {
-        var m = html.match(/window\.visitor\.viewProduct\('(\d+)'\)/);
+        /* Nyehandel skriver sedan december 2026 viewProduct('<produkt>', '<variant>')
+           -- variant-argumentet är valfritt så båda formaten fungerar. */
+        var m = html.match(/window\.visitor\.viewProduct\('(\d+)'(?:\s*,\s*'[^']*')?\)/);
         if (!m) throw new Error("no product id");
         page = new DOMParser().parseFromString(html, "text/html");
         return withTimeout(function (signal) {

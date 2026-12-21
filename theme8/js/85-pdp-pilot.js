@@ -889,8 +889,7 @@
     if (ps.missing.length) return "Välj " + label() + " för plats " + ps.missing.join(", ").replace(/, (\d+)$/, " och $1") + ".";
     return "";
   }
-  /* En enda källa för köpknappens text och läge -- ordinarie CTA och
-     stickybaren visar alltid samma. */
+  /* Köpstationen äger läget. I den fasta raden står paketstorleken vid priset. */
   function ctaLabel(anyBuyable) {
     if (packMode()) {
       var ps1 = upSize();
@@ -1577,7 +1576,11 @@
     sticky = node("div", "hz8-pp-sticky");
     sticky.setAttribute("role", "region");
     sticky.setAttribute("aria-label", "Snabbköp");
-    sticky.innerHTML = '<img class="hz8-pp-sticky__img" alt="" width="44" height="44" hidden><p class="hz8-pp-sticky__sum"><span class="hz8-pp-sticky__price"></span><span class="hz8-pp-sticky__sel"></span></p><button type="button" class="hz8-pp-sticky__cta">Lägg i varukorgen</button>';
+    sticky.innerHTML = '<img class="hz8-pp-sticky__img" alt="" width="44" height="44" hidden>' +
+      '<p class="hz8-pp-sticky__sum" id="hz8-sticky-summary"><span class="hz8-pp-sticky__price"></span><span class="hz8-pp-sticky__sel"></span></p>' +
+      '<button type="button" class="hz8-pp-sticky__cta" aria-describedby="hz8-sticky-summary">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-2 10a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19zM8 9l4-6 4 6M10 13v3.5M14 13v3.5"/></svg>' +
+      '<span>Lägg i varukorgen</span></button>';
     sticky.setAttribute("aria-hidden", "true");
     sticky.inert = true;
     document.body.appendChild(sticky);
@@ -1651,7 +1654,7 @@
     if (src && im.getAttribute("src") !== src) { im.src = src; im.hidden = false; }
     /* Val: strain och paket ur stationens state (ingen egen tolkning). */
     var parts = [];
-    if (packMode()) parts.push(packWord(UPS.qty) + ", " + UPS.qty + " st");
+    if (packMode()) parts.push(packWord(UPS.qty));
     else {
       /* Författade PDP:er (85c) med formatprefix ("Buds – Yoda Ice Cream"):
          bara strainnamnet, som på 2 ml-referensen -- annars trycks
@@ -1662,12 +1665,15 @@
     var sel = parts.join(" · "), se = sticky.querySelector(".hz8-pp-sticky__sel");
     if (se.textContent !== sel) se.textContent = sel;
     var b = sticky.querySelector("button");
-    if (b.textContent !== cta.textContent) b.textContent = cta.textContent;
+    var state = cta.getAttribute("data-state") || "ready";
+    var caption = b.querySelector("span");
+    var text = packMode() && state === "ready" ? "Lägg i varukorgen" : cta.textContent;
+    if (caption.textContent !== text) caption.textContent = text;
     /* "Välj alternativ" är en handling (för till väljaren) -- inte inaktiv.
        "Slutsåld" ser inaktiv ut men leder ändå till strainvalet. */
     b.setAttribute("aria-disabled", /^(soldout|blocked)$/.test(cta.getAttribute("data-state")) ? "true" : "false");
     b.setAttribute("aria-busy", cta.getAttribute("aria-busy") || "false");
-    b.setAttribute("data-state", cta.getAttribute("data-state") || "ready");
+    b.setAttribute("data-state", state);
   }
 
   /* ---------------- Produktteater ---------------- */

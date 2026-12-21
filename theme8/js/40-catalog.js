@@ -71,9 +71,13 @@
   function text(el) { return el ? el.textContent.replace(/\s+/g, " ").replace(/&amp;/g, "&").trim() : ""; }
 
   var shelfCards = {
-    key: "shelf-cards1",
+    key: "shelf-cards2",
     run: function (doc) {
-      return Array.prototype.map.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
+      var cards = doc.querySelectorAll("#category-products .product-card");
+      var count = doc.querySelector("#products_count");
+      /* Lagra bara ett tomt svar om sidan själv bekräftar noll produkter. */
+      if (!cards.length && !(count && /^\s*0\b/.test(count.textContent))) throw new Error("Missing category cards");
+      return Array.prototype.map.call(cards, function (card) {
         var link = card.querySelector("a[href*='/products/']");
         var img = card.querySelector(".product-card__image img");
         var price = card.querySelector(".price");
@@ -136,7 +140,7 @@
     var pool = list.filter(function (p) { return !(skip && skip[pkey(p)]); }).slice(0, CHECK_MAX);
     function round(from) {
       if (picked.length >= n || from >= pool.length) return Promise.resolve(picked.slice(0, n));
-      var batch = pool.slice(from, from + (n - picked.length) + 2);
+      var batch = pool.slice(from, from + (n === 1 ? 1 : n - picked.length + 2));
       return Promise.all(batch.map(function (p) {
         return HZ8.productState(p.href).then(function (st) { return hasStock(st) ? p : null; }, function () { return null; });
       })).then(function (res) {
@@ -167,34 +171,38 @@
   }
   function curated(routes) {
     var keys = ROUND.filter(function (k) { return routes[k]; });
-    return Promise.all([listFor(routes.all)].concat(keys.map(function (k) { return listFor(routes[k]).catch(function () { return []; }); })))
-      .then(function (lists) {
-        var picked = [];
-        var seen = {};
-        function firstBuyable(list, k) {
-          var i = 0;
-          function next() {
-            while (i < list.length && (seen[pkey(list[i])] || !fitsFormat(list[i], k))) i += 1;
-            if (i >= list.length || i >= TRIES) return Promise.resolve(null);
-            var p = list[i];
-            i += 1;
-            return HZ8.productState(p.href).then(function (st) { return hasStock(st) ? p : next(); }, next);
-          }
-          return next();
-        }
-        return keys.reduce(function (chain, k, n) {
-          return chain.then(function () {
-            return firstBuyable(lists[n + 1], k).then(function (p) { if (p) { seen[pkey(p)] = true; p.source = k; picked.push(p); } });
-          });
-        }, Promise.resolve()).then(function () {
-          /* Resten ur den globala populära listan -- också lagerprövad. */
-          if (picked.length >= PICK) return picked.slice(0, PICK);
-          return pickBuyable(lists[0], PICK - picked.length, seen).then(function (rest) {
-            rest.forEach(function (p) { p.source = "all"; picked.push(p); });
-            return picked.slice(0, PICK);
-          });
-        });
+    var picked = [], seen = {};
+    /* Starta första lagerkontrollen så snart respektive lista kommer.
+       HZ8 delar pågående anrop och begränsar kön. Välj i hyllans ordning
+       även på långsamt nät, så att två format inte får samma produkt. */
+    var choices = keys.map(function (key) {
+      var pool = listFor(routes[key]).then(function (list) {
+        return list.slice(0, TRIES).filter(function (p) { return fitsFormat(p, key); });
+      }).catch(function () { return []; });
+      function first() {
+        return pool.then(function (list) { return pickBuyable(list, 1, seen); })
+          .then(function (cards) { return cards[0]; });
+      }
+      var pending = first();
+      return function () {
+        return pending.then(function (p) { return p && seen[pkey(p)] ? first() : p; });
+      };
+    });
+    return choices.reduce(function (chain, choose, i) {
+      return chain.then(choose).then(function (p) {
+        if (p) { seen[pkey(p)] = true; p.source = keys[i]; picked.push(p); }
       });
+    }, Promise.resolve()).then(function () {
+      /* Helkatalogen behövs bara vid luckor. Ett fel där får aldrig
+         slå ut kort som redan har verifierats. */
+      if (picked.length >= PICK) return picked;
+      return listFor(routes.all).then(function (list) {
+        return pickBuyable(list, PICK - picked.length, seen);
+      }).then(function (rest) {
+        rest.forEach(function (p) { p.source = "all"; picked.push(p); });
+        return picked;
+      }, function () { return picked; });
+    });
   }
 
   /* "Buds – THCA 22% – Orange Small Buds – 5 gram" -> namn + storlek.
@@ -364,39 +372,49 @@
         a.querySelector("[data-hz8-all-label]").textContent = ALL_LABEL[key] || ALL_LABEL.all;
       });
     }
+    function unavailable(key) {
+      delete cache[key];
+      shownKey = key;
+      grid.setAttribute("aria-busy", "false");
+      grid.removeAttribute("data-count");
+      grid.innerHTML = '<div class="hz8-products__empty">Kunde inte visa produkter just nu. ' +
+        '<button type="button" class="hz8-products__retry">Försök igen</button></div>';
+      status.textContent = "Kunde inte visa produkter just nu. Försök igen eller öppna kategorin.";
+    }
     function show(key, announce) {
       var my = ++seq;
+      setLinks(key);
+      /* Vid långsamma svar är kategorilänken alltid tillgänglig. */
+      var slow = window.setTimeout(function () {
+        if (my !== seq) return;
+        grid.removeAttribute("data-count");
+        grid.innerHTML = '<div class="hz8-products__empty">Det tar lite längre tid att hämta produkterna.</div>';
+        status.textContent = "Hämtar produkter. Du kan också öppna kategorin direkt.";
+      }, 5000);
       grid.setAttribute("aria-busy", "true");
+      var retry = grid.querySelector(".hz8-products__retry");
+      if (retry) { retry.textContent = "Hämtar…"; retry.disabled = true; }
       var source = cache[key] || (cache[key] = (key === "all" ? curated(routes) : listFor(routes[key]).then(function (list) {
         return key === "carts" ? cartShelf(list) : pickBuyable(list, PICK);
       })));
-      source.catch(function () { delete cache[key]; });
       return source.then(function (list) {
+        window.clearTimeout(slow);
         /* Ett senare val har redan startat: det äldre svaret skriver inte över. */
         if (my !== seq) return;
+        /* Tomt urval kan betyda att lagersvaret saknas. Behåll
+           rubrik, flikar och kategorilänk utan att påstå att lagret är slut. */
+        if (!list.length) { unavailable(key); return; }
         grid.setAttribute("aria-busy", "false");
-        setLinks(key);
-        if (!list.length) {
-          if (!grid.querySelector(".hz8-pcard[data-src]") && key === "all") { section.remove(); return; }
-          grid.innerHTML = '<p class="hz8-products__empty">Inga produkter i lager just nu.</p>';
-          shownKey = key;
-          if (announce) status.textContent = "Inga produkter i lager just nu.";
-          return;
-        }
         render(key, list);
-        if (announce) {
+        if (announce || status.textContent) {
           var n = Math.min(list.length, shownCount());
           var lab = section.querySelector('[data-hz8-shelf="' + key + '"]').getAttribute("data-label");
           status.textContent = "Visar " + n + (n === 1 ? " produkt" : " populära produkter") + ": " + lab + ".";
         }
       }).catch(function () {
-        if (my !== seq) return;
-        grid.setAttribute("aria-busy", "false");
-        /* Första laddningen misslyckades och inga riktiga kort finns: hela
-           sektionen döljs (samma reservläge som bästsäljarna) i stället
-           för en tom ruta. Misslyckas ett senare filterklick ligger de
-           redan visade korten kvar. */
-        if (!grid.querySelector(".hz8-pcard[data-src]")) section.remove();
+        window.clearTimeout(slow);
+        if (cache[key] === source) delete cache[key];
+        if (my === seq) unavailable(key);
       });
     }
     /* Bredden passerar 1024: samma urval, 4 eller 5 kort (ingen ny hämtning). */
@@ -413,6 +431,7 @@
       });
     });
     grid.addEventListener("click", function (e) {
+      if (e.target.closest(".hz8-products__retry")) { show(shownKey, true); return; }
       var btn = e.target.closest("[data-hz8-buy]");
       if (btn) buy(btn, btn.closest(".hz8-pcard"), status);
     });

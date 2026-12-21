@@ -625,8 +625,7 @@ html.hz8-pdp-pilot :is(.hz8-pp__unit, .hz8-pp__save):empty { display: none; }
    off-white #fffdf8 -- 3,10:1, därför 19 px fet (WCAG "stor text", krav
    3:1). Toppljusreflex, varm skugga, radie 9, snabb hover/press. Aldrig
    grön text på orange, ingen pill. */
-html.hz8-pdp-pilot .hz8-pp__cta,
-html.hz8-pdp-pilot .hz8-pp-sticky__cta {
+html.hz8-pdp-pilot .hz8-pp__cta {
   position: relative;
   display: flex; align-items: center; justify-content: center;
   width: 100%;
@@ -642,15 +641,15 @@ html.hz8-pdp-pilot .hz8-pp-sticky__cta {
   box-shadow: 0 10px 20px rgba(150, 76, 26, .18), inset 0 1px rgba(255, 255, 255, .24), inset 0 -1px rgba(103, 53, 18, .16);
   transition: background-color .14s var(--hz8-ease), transform .14s var(--hz8-ease), box-shadow .14s var(--hz8-ease);
 }
-html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta):not([aria-disabled="true"]):hover {
+html.hz8-pdp-pilot .hz8-pp__cta:not([aria-disabled="true"]):hover {
   background: linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 34%), var(--pp-orange-hover);
   transform: translateY(-1px);
   box-shadow: 0 13px 24px rgba(150, 76, 26, .22), inset 0 1px rgba(255, 255, 255, .22), inset 0 -1px rgba(103, 53, 18, .16);
 }
-html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta):not([aria-disabled="true"]):active { transform: translateY(1px); background: var(--pp-orange-hover); box-shadow: inset 0 2px 4px rgba(90, 38, 5, .3); }
+html.hz8-pdp-pilot .hz8-pp__cta:not([aria-disabled="true"]):active { transform: translateY(1px); background: var(--pp-orange-hover); box-shadow: inset 0 2px 4px rgba(90, 38, 5, .3); }
 html.hz8.hz8-pdp-pilot[data-hz8-page="product"] :is(.hz8-pp__cta, .hz8-pp-sticky__cta):focus-visible { outline: 3px solid var(--pp-green) !important; outline-offset: 3px !important; }
 html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta)[aria-busy="true"] { cursor: progress; }
-html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta)[data-state="added"] { background: var(--pp-orange-hover); }
+html.hz8-pdp-pilot .hz8-pp__cta[data-state="added"] { background: var(--pp-orange-hover); }
 /* Inaktiv (val saknas/slutsåld): varm taupe, läsbar (6,25:1), ingen hover. */
 html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta)[aria-disabled="true"] { border-color: #cfc3b1; background: #e2d8c8; color: #4f4a3f !important; box-shadow: none; cursor: not-allowed; transform: none; }
 html.hz8-pdp-pilot .hz8-pp__cta[hidden] { display: none; }
@@ -785,7 +784,7 @@ html.hz8-pdp-pilot .hz8-totop {
 html.hz8-pdp-pilot .hz8-totop svg { width: 18px; height: 18px; transform: rotate(180deg); }
 html.hz8-pdp-pilot .hz8-totop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--hz8-ease), transform .2s var(--hz8-ease), bottom .2s var(--hz8-ease), visibility 0s; }
 html.hz8.hz8-pdp-pilot .hz8-totop:focus-visible { outline: 3px solid var(--pp-green) !important; outline-offset: 2px !important; }
-html.hz8-pdp-pilot.hz8-pp-sticky-on .hz8-totop { bottom: calc(86px + env(safe-area-inset-bottom)); }
+html.hz8-pdp-pilot.hz8-pp-sticky-on .hz8-totop { bottom: calc(var(--pp-sticky-space) + 10px); }
 html.hz8-pdp-pilot.hz8-ppnav-deep .hz8-totop { bottom: calc(80px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { html.hz8-pdp-pilot :is(.hz8-ppnav-dock, .hz8-ppnav-dock.is-on, .hz8-totop, .hz8-totop.is-on) { transition: none; } }
 /* Post-push: på desktop finns bara den riktiga inline-raden (ingen fast
@@ -1089,37 +1088,71 @@ html.hz8-pdp-pilot .hz8-ppc .hz8-pdp-help__actions .hz8-btn { min-height: 44px; 
 html.hz8-pdp-pilot .hz8-ppc .hz8-pdp-help__actions .hz8-btn:hover { background: rgba(44, 54, 32, .06) !important; }
 
 /* ---------- Sticky köpbar (mobil) ----------
-   Spegel av köpstationen (85-pdp-pilot.js syncSticky). Cream-papper med
-   svag blur, tunn varm överkant, uppåtriktad varm skugga. In/ut med
-   transform/opacity (180 ms); dold = inert och utanför vyn. */
+   Pris + val på en gemensam glasyta med samma primärfärg som köpstationen.
+   Låt långa besked radbrytas, även på produkter med formatväljare. */
+html.hz8-pdp-pilot.hz8-pp-sticky-on { --pp-sticky-space: calc(80px + env(safe-area-inset-bottom, 0px)); }
 html.hz8-pdp-pilot .hz8-pp-sticky {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 14px;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  border-top: 1px solid #e3d5bf;
-  background: rgba(255, 252, 245, .94);
-  -webkit-backdrop-filter: blur(8px) saturate(1.05);
-  backdrop-filter: blur(8px) saturate(1.05);
-  box-shadow: 0 -10px 22px -16px rgba(72, 52, 29, .45);
-  transform: translateY(105%);
-  opacity: 0;
-  visibility: hidden;
+  position: fixed; z-index: 60;
+  left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box; margin: 0 auto; max-width: 520px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; gap: clamp(8px, 2.6vw, 14px); padding: 8px;
+  border: 1px solid color-mix(in srgb, white 80%, transparent); border-radius: 24px;
+  background: var(--hz8-pacific-cream);
+  box-shadow: inset 0 1px white, inset 0 -2px 3px color-mix(in srgb, var(--hz8-beige) 45%, transparent),
+    0 2px 5px var(--hz8-shadow-color), 0 8px 26px color-mix(in srgb, var(--hz8-ink) 17%, transparent);
+  transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px)));
+  opacity: 0; visibility: hidden;
   transition: transform .18s var(--hz8-ease), opacity .18s var(--hz8-ease), visibility 0s linear .18s;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html.hz8-pdp-pilot .hz8-pp-sticky {
+    background: linear-gradient(155deg, color-mix(in srgb, white 48%, transparent), transparent 49%),
+      linear-gradient(90deg, color-mix(in srgb, var(--hz8-pacific-cream) 94%, transparent) 49%, transparent 64%),
+      color-mix(in srgb, var(--hz8-pacific-paper) 74%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.42);
+    backdrop-filter: blur(20px) saturate(1.42);
+  }
 }
 html.hz8-pdp-pilot .hz8-pp-sticky.is-on { transform: none; opacity: 1; visibility: visible; transition: transform .18s var(--hz8-ease), opacity .18s var(--hz8-ease), visibility 0s; }
 @media (min-width: 1024px) { html.hz8-pdp-pilot .hz8-pp-sticky { display: none; } }
-/* Miniatyr av produktens riktiga huvudbild (V5), dekorativ. */
-html.hz8-pdp-pilot .hz8-pp-sticky:has(.hz8-pp-sticky__img:not([hidden])) { grid-template-columns: 44px minmax(0, auto) minmax(0, 1fr); gap: 12px; }
-html.hz8-pdp-pilot .hz8-pp-sticky__img { width: 44px; height: 44px; border-radius: 4px; object-fit: cover; background: #e8dcc7; }
+html.hz8-pdp-pilot .hz8-pp-sticky:has(.hz8-pp-sticky__img:not([hidden])) { grid-template-columns: auto auto minmax(0, 1fr); }
+html.hz8-pdp-pilot .hz8-pp-sticky__img {
+  width: clamp(36px, 11vw, 48px); height: 48px; object-fit: contain;
+  filter: drop-shadow(0 2px 2px var(--hz8-shadow-color));
+}
 html.hz8-pdp-pilot .hz8-pp-sticky__img[hidden] { display: none; }
 html.hz8-pdp-pilot .hz8-pp-sticky__sum { display: grid; gap: 2px; min-width: 0; margin: 0; }
-html.hz8-pdp-pilot .hz8-pp-sticky__price { color: var(--pp-ink); font: 700 21px/1.1 var(--hz8-font-ui) !important; white-space: nowrap; }
-html.hz8-pdp-pilot .hz8-pp-sticky__sel { overflow: hidden; color: var(--pp-muted); font: 400 12.5px/1.25 var(--hz8-font-ui) !important; white-space: nowrap; text-overflow: ellipsis; max-width: 42vw; }
+html.hz8-pdp-pilot .hz8-pp-sticky__price {
+  color: var(--hz8-olive); font: 700 clamp(17px, 4.9vw, 20px)/1.12 var(--hz8-font-ui) !important;
+  white-space: nowrap; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+html.hz8-pdp-pilot .hz8-pp-sticky__sel {
+  max-width: min(26vw, 148px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--hz8-text-muted); font: 500 13px/1.2 var(--hz8-font-ui) !important;
+}
 html.hz8-pdp-pilot .hz8-pp-sticky__sel:empty { display: none; }
-html.hz8-pdp-pilot .hz8-pp-sticky__cta { min-height: 50px; font-size: 18.7px !important; }
-html.hz8-pdp-pilot.hz8-pp-sticky-on body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-/* Fokus som scrollas i vy (Tab, ankarlänkar) hamnar ovanför baren. */
-html.hz8-pdp-pilot.hz8-pp-sticky-on { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+html.hz8-pdp-pilot .hz8-pp-sticky__cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 0; min-height: 50px; padding: 6px 9px; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--hz8-cta-hover) 68%, transparent); border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, white 17%, transparent), transparent 20%, color-mix(in srgb, var(--hz8-ink) 8%, transparent)), var(--hz8-cta-fill);
+  box-shadow: inset 0 1px 1px color-mix(in srgb, white 44%, transparent),
+    inset 0 -1px 2px var(--hz8-shadow-color), 0 4px 10px -3px color-mix(in srgb, var(--hz8-cta-hover) 43%, transparent);
+  color: var(--hz8-cta-text) !important; font: 700 clamp(14px, 4vw, 16px)/1.16 var(--hz8-font-ui) !important;
+  white-space: normal; text-align: center; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer;
+}
+html.hz8-pdp-pilot .hz8-pp-sticky__cta svg { width: 19px; height: 19px; flex: none; }
+html.hz8-pdp-pilot .hz8-pp-sticky__cta:not([data-state="ready"]) svg { display: none; }
+@media (max-width: 379px) { html.hz8-pdp-pilot .hz8-pp-sticky__cta svg { display: none; } }
+@media (hover: hover) {
+  html.hz8-pdp-pilot .hz8-pp-sticky__cta:hover:not([aria-disabled="true"]) { background-color: var(--hz8-cta-hover); }
+}
+html.hz8-pdp-pilot .hz8-pp-sticky__cta:active:not([aria-disabled="true"]),
+html.hz8-pdp-pilot .hz8-pp-sticky__cta[data-state="added"] { background-color: var(--hz8-cta-hover); }
+html.hz8-pdp-pilot.hz8-pp-sticky-on body { padding-bottom: var(--pp-sticky-space); }
+html.hz8-pdp-pilot.hz8-pp-sticky-on { scroll-padding-bottom: calc(var(--pp-sticky-space) + 12px); }
 @media (prefers-reduced-motion: reduce) { html.hz8-pdp-pilot .hz8-pp-sticky, html.hz8-pdp-pilot .hz8-pp-sticky.is-on { transition: none; transform: none; } }
 
 /* ---------- Mobil och platta (en kolumn upp till 1023) ---------- */
