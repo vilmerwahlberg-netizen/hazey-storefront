@@ -1762,6 +1762,9 @@
     var raf = 0;
     new MutationObserver(function () { if (!raf) raf = window.requestAnimationFrame(function () { raf = 0; syncSticky(); }); })
       .observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "aria-modal", "open", "inert"] });
+    /* Modala lager som tonar ut (t.ex. samtyckesrutan) är fortfarande synliga
+       när klassen byts -- kontrollera igen när övergången är klar. */
+    document.addEventListener("transitionend", function () { if (!raf) raf = window.requestAnimationFrame(function () { raf = 0; syncSticky(); }); }, { passive: true });
   }
   function uncoverFocus() {
     var el = document.activeElement;

@@ -33,8 +33,12 @@ async function check(engine, width) {
     await page.goto(site + "/sv", { waitUntil: "domcontentloaded" });
     const retry = page.locator(".hz8-products__retry");
     await retry.waitFor();
+    /* Samtyckesrutan dyker upp med fördröjning. En omedelbar isVisible()
+       missade den ibland; då låg den (aria-modal) kvar på produktsidan och
+       temat döljer medvetet köpbaren under modala lager. Vänta på den. */
     const deny = page.locator("button.cc-secondary:visible").first();
-    if (await deny.isVisible()) await deny.click();
+    await deny.waitFor({ timeout: 10000 }).then(() => deny.click(), () => {});
+    await page.waitForFunction(() => !document.documentElement.classList.contains("show--consent"), null, { timeout: 5000 }).catch(() => {});
     assert.ok(localScripts > 0);
     assert.ok(await page.locator(".hz8-products__all:visible").isVisible());
     offline = false;
