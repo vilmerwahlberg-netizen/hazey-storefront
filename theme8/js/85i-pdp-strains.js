@@ -65,6 +65,12 @@
       var id = li.dataset.value;
       close(true);
       if (id !== cur) opt.pick(id);
+      /* Plattformens variantbyte kan flytta fokus. Hämta tillbaka det om
+         kunden inte själv har gått vidare. */
+      window.setTimeout(function () {
+        var a = document.activeElement;
+        if (!isOpen() && (!a || a === document.body || a.tagName === "SELECT")) btn.focus({ preventScroll: true });
+      }, 150);
     }
     btn.addEventListener("click", function () { if (isOpen()) close(true); else open(true); });
     btn.addEventListener("keydown", function (e) {

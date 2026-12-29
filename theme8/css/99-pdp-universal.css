@@ -30,6 +30,9 @@ html.hz8-pdp-pilot #store-main .hz8-dd__pop {
   box-shadow:inset 0 1px 0 var(--pdp-rule),inset 0 -3px 8px var(--pdp-tint),0 24px 34px -20px var(--pdp-shade),0 7px 14px -8px var(--pdp-shade);
   clip-path:inset(0 -40px 100% -40px); transition:clip-path .24s var(--hz8-ease),opacity .16s ease,visibility 0s .24s;
 }
+/* Ärvd synlighet får inte tonas in rad för rad: då går det inte att
+   sätta fokus i listan i samma ögonblick som den öppnas. */
+html.hz8-pdp-pilot #store-main .hz8-dd__pop :is(ul,li,a,span,svg) { transition:none!important; }
 html.hz8-pdp-pilot #store-main .hz8-dd.is-open .hz8-dd__pop {
   visibility:visible; opacity:1; clip-path:inset(0 -40px -50px -40px); transition:clip-path .26s var(--hz8-ease),opacity .14s ease,visibility 0s;
 }
