@@ -658,7 +658,8 @@
       /* Roving tabindex: fokuserat kort (piltangenter) annars valt kort. */
       b.tabIndex = (focused ? b === focused : on) ? 0 : -1;
       b.classList.toggle("is-out", out);
-      b.setAttribute("aria-disabled", out ? "true" : "false");
+      /* Slutsålda val går att öppna (bevakning + alternativ i lager). */
+      b.setAttribute("aria-disabled", out && !S.product ? "true" : "false");
       var s = b.querySelector(".hz8-pp__tile-stock");
       /* Storlek: värdets eget pris (storlekar har egna priser). Övriga:
          lagerstatus. Bara känd status -- före API-svaret ingen rad. */
@@ -972,13 +973,74 @@
     var m = packMode() ? (UPS.msg || (reason && UPS.tried && !blockedPack ? reason : "")) : B.msg || (reason && B.tried ? reason : "");
     if (msg.textContent !== m) msg.textContent = m;
     msg.classList.toggle("is-warn", !!(m && (reason || (packMode() && !UPS.added))));
+    syncAlternatives(st, soldOut);
     syncSticky();
+  }
+
+  /* Vald variant slut men andra i lager: knapp till första köpbara valet,
+     bilder till alla köpbara val och variantens namn på Nyehandels Bevaka.
+     Allt härleds ur aktuellt lager. Valen är riktiga variantlänkar; ett
+     vanligt klick byter variant på plats, inget läggs i varukorgen. */
+  function syncAlternatives(st, soldOut) {
+    var alts = soldOut && S.product && !isBuyable(currentVariant()) ? buyableValues() : [];
+    var nav = document.querySelector(".hz8-pp-alts"), go = document.querySelector(".hz8-pp-altgo");
+    var monitor = document.querySelector(".product-detail__information .buy-controls .monitor__button");
+    var name = soldOut && S.values.length > 1 ? valueName(currentValue()) : "";
+    if (monitor && (monitor.getAttribute("data-hz8-variant") || "") !== name) {
+      if (name) monitor.setAttribute("data-hz8-variant", name); else monitor.removeAttribute("data-hz8-variant");
+    }
+    if (!alts.length) { if (nav) nav.hidden = true; if (go) go.hidden = true; return; }
+    if (!nav || !go) {
+      nav = node("nav", "hz8-pp-alts"); go = node("a", "hz8-pp-altgo");
+      /* Batteritipset (85g) ska ligga kvar direkt efter stationen. */
+      var tip = st.nextElementSibling;
+      (tip && tip.matches(".hz8-pair") ? tip : st).after(nav, go);
+      [nav, go].forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          var a = e.target.closest("a[data-value]");
+          if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          chooseValue(a.getAttribute("data-value"));
+          B.msg = "";
+          window.setTimeout(function () {
+            syncStation();
+            var cta = st.querySelector(".hz8-pp__cta");
+            if (cta && !cta.hidden) cta.focus({ preventScroll: true });
+          }, 60);
+        });
+      });
+    }
+    var base = location.pathname.replace(/\/+$/, "").replace(/\/\d+$/, "");
+    var price = function (x) { return x.variant.price ? x.variant.price.formatted_price : ""; };
+    /* Pris bara när det skiljer sig från den valda variantens. */
+    var here = currentVariant(), ref = here && here.price ? here.price.formatted_price : "";
+    var differs = alts.some(function (x) { return price(x) && price(x) !== ref; });
+    var first = alts[0], title = "Välj " + (/^(alternativ)$/.test(label()) ? "ett annat " : "en annan ") + label() + " i lager";
+    var html = '<p class="hz8-pp-alts__title">' + esc(title) + '</p><div class="hz8-pp-alts__row">' + alts.map(function (x) {
+      var src = variantThumb(x.variant);
+      return '<a class="hz8-pp-alts__item" data-value="' + esc(x.id) + '" href="' + esc(base + "/" + x.variant.id) + '">' +
+        (src ? '<img alt="" width="58" height="58" decoding="async" src="' + esc(src) + '">' : "") +
+        "<span>" + esc(x.name) + "</span>" + (differs && price(x) ? "<small>" + esc(price(x)) + "</small>" : "") + "</a>";
+    }).join("") + "</div>";
+    if (nav.__html !== html) { nav.innerHTML = html; nav.__html = html; nav.setAttribute("aria-label", title); }
+    nav.hidden = alts.length < 2;
+    var text = "Visa " + first.name + " · " + (differs && price(first) ? price(first) : "I lager");
+    if (go.textContent !== text) go.textContent = text;
+    go.setAttribute("data-value", first.id);
+    go.setAttribute("href", base + "/" + first.variant.id);
+    go.hidden = false;
   }
 
   /* Förval = första köpbara värdet, när Nyehandel förvalt ett slutsålt
      och URL:en inte pekar ut en variant (/products/<slug>/<variant-id>). */
+  /* Adressen kunden gick in på. Nyehandel skriver själv in huvudvariantens
+     id i adressen efter laddning, så location säger inte vad kunden valde. */
+  function landingPath() {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    try { return nav && nav.name ? new URL(nav.name).pathname : location.pathname; } catch (e) { return location.pathname; }
+  }
   function preferBuyable() {
-    if (!S.values.length || /\/products\/[^/?#]+\/\d+/.test(location.pathname)) return;
+    if (!S.values.length || /\/products\/[^/?#]+\/\d+/.test(landingPath())) return;
     if (isBuyable(currentVariant())) return;
     var first = S.values.filter(function (x) { return isBuyable(x.variant); })[0];
     if (first) chooseValue(first.id);
