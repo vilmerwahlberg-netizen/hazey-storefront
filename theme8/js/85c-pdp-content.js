@@ -1,6 +1,7 @@
 /* Författat produktinnehåll per produkt-id (MS 2 ml-piloten, 2026-11-16).
-   Bara produkter som står här får kapitlen i 85d-pdp-chapters.js; alla
-   andra behåller standardflödet i 85-pdp-pilot.js. Ingen text här kopieras
+   Alla produktsidor använder kapitlen i 85d-pdp-chapters.js. Produkter som
+   står här får egen text; övriga får en post som räknas fram ur
+   produktdatan (defaultRecord i 85-pdp-pilot.js). Ingen text här kopieras
    mellan produkter -- en ny produkt får en egen post med egen, granskad
    copy. Siffror, strains, lager, priser och omdömen skrivs ALDRIG här: de
    läses live (token i {klamrar} fylls av 85d ur Nyehandels data).
@@ -587,6 +588,37 @@
         limit: 10
       },
       reviews: { h: "Kundomdömen" }
+    }
+  };
+
+  /* Befintliga introduktioner för två produktfamiljer (FAQ-familjens
+     nyckel). Övriga familjer använder produktens egen korttext. */
+  HZ8.pdpContent.families = {
+    "cookies-buds": {
+      h: "Vad är Cookies CBD-buds?",
+      text: function (name) {
+        return (name.split(/\s+[-–]\s+/)[1] || "Den här sorten") + " ingår i Cookies serie med CBD-buds. Varje förpackning innehåller 3,5 g blomknoppar.";
+      },
+      /* Importen på Cereal Milk har fel korttext. Använd produktens egen
+         långa text endast medan just den felskrivningen finns kvar. */
+      repair: function (name, lead, article, firstP) {
+        if (!/Cereal Milk/i.test(name)) return lead;
+        if (lead && /Triple Scoop/i.test(lead.textContent)) lead = firstP(article);
+        // Ta endast bort den importerade meningen om en annan produkt.
+        // Flytta aldrig över dess påståenden till Cereal Milk.
+        if (article) article.querySelectorAll("p").forEach(function (p) {
+          Array.prototype.forEach.call(p.childNodes, function (n) {
+            if (n.nodeType === 3 && n.data.indexOf("Triple Scoop innehåller") !== -1) {
+              n.data = n.data.replace(/ *Triple Scoop innehåller endast lagliga cannabinoider och är THC-fri, vilket gör den till ett tryggt och modernt val\./, "");
+            }
+          });
+        });
+        return lead;
+      }
+    },
+    "cookies-cart": {
+      h: "Vad är Cookies CBD-cart?",
+      text: "En förfylld patron från Cookies med 510-gänga och 1 ml innehåll. Batteriet säljs separat."
     }
   };
 })();

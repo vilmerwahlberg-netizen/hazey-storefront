@@ -1,0 +1,229 @@
+/* Strainval och strainbilder för alla produktsidor med flera strains.
+   Båda ytorna ritas ur samma lista (HZ8.strainItems i 85-pdp-pilot.js):
+   namn, format, lager, bild och adress kommer ur Nyehandels produktdata.
+   Inga produkt-ID:n, inga egna lagerbesked, inget eget köpflöde. */
+(function () {
+  "use strict";
+  var H = window.HZ8;
+  var LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 10 10 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function thumb(it) {
+    return it.img ? '<img alt="" width="40" height="46" decoding="async" src="' + H.esc(it.img) + '">' : LEAF;
+  }
+  function stockText(it) {
+    if (it.path) return it.meta || "";
+    return it.ok === null ? "" : it.ok ? "I lager" : it.watch ? "Slutsåld · Bevaka" : "Slutsåld";
+  }
+
+  /* ---- Rullista ----
+     Köpvarianter: knapp + listbox. Egna produktsidor (linked): knapp + en
+     vanlig länklista, eftersom ett val där är en navigering. */
+  H.strainPicker = function (field, opt) {
+    var linked = !!opt.linked, items = [], cur = "", sig = "", typed = "", typedAt = 0;
+    var box = document.createElement("div");
+    box.className = "hz8-dd";
+    box.innerHTML = '<button type="button" class="hz8-variant-trigger" id="hz8-dd-btn" aria-expanded="false" aria-controls="hz8-dd-list"' +
+      (linked ? "" : ' aria-haspopup="listbox"') + '></button><div class="hz8-dd__pop" inert><ul class="hz8-dd__list" id="hz8-dd-list" ' +
+      (linked ? 'role="list"' : 'role="listbox"') + "></ul></div>";
+    field.appendChild(box);
+    var btn = box.querySelector("button"), pop = box.querySelector(".hz8-dd__pop"), list = box.querySelector("ul");
+    list.setAttribute("aria-label", opt.label);
+
+    function targets() { return Array.prototype.slice.call(list.querySelectorAll(linked ? "a" : "[role=option]")); }
+    function isOpen() { return box.classList.contains("is-open"); }
+    function open(focus) {
+      if (isOpen()) return;
+      var r = btn.getBoundingClientRect(), room = window.innerHeight - r.bottom - 16;
+      /* För lite plats under knappen: rulla upp sidan i stället för att
+         lägga listan utanför skärmen. */
+      var need = Math.min(list.scrollHeight, 300);
+      if (room < need) {
+        window.scrollBy({ top: Math.min(need - room, Math.max(0, r.top - 90)), behavior: "instant" });
+        room = window.innerHeight - btn.getBoundingClientRect().bottom - 16;
+      }
+      box.style.setProperty("--dd-max", Math.max(180, Math.min(room, 372)) + "px");
+      box.classList.add("is-open");
+      pop.inert = false;
+      btn.setAttribute("aria-expanded", "true");
+      var on = list.querySelector(linked ? "[aria-current]" : '[aria-selected="true"]') || targets()[0];
+      if (on) {
+        var row = on.closest("li");
+        list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+        if (focus) on.focus({ preventScroll: true });
+      }
+    }
+    function close(back) {
+      if (!isOpen()) return;
+      box.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (back) btn.focus({ preventScroll: true });
+      pop.inert = true;
+    }
+    function pick(li) {
+      var id = li.dataset.value;
+      close(true);
+      if (id !== cur) opt.pick(id);
+    }
+    btn.addEventListener("click", function () { if (isOpen()) close(true); else open(true); });
+    btn.addEventListener("keydown", function (e) {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !isOpen()) { e.preventDefault(); open(true); }
+    });
+    if (!linked) list.addEventListener("click", function (e) { var li = e.target.closest("[role=option]"); if (li) pick(li); });
+    box.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); return; }
+      if (e.key === "Tab" && !linked) { close(true); return; }
+      var all = targets(), i = all.indexOf(document.activeElement.closest(linked ? "a" : "[role=option]")), n = -1;
+      if (i < 0) return;
+      if (e.key === "ArrowDown") n = Math.min(all.length - 1, i + 1);
+      else if (e.key === "ArrowUp") n = Math.max(0, i - 1);
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = all.length - 1;
+      else if (!linked && (e.key === "Enter" || e.key === " " && !typed)) { e.preventDefault(); pick(all[i]); return; }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        /* Skriv början på namnet för att hoppa dit. */
+        var now = Date.now(); typed = (now - typedAt > 700 ? "" : typed) + e.key.toLowerCase(); typedAt = now;
+        window.setTimeout(function () { if (Date.now() - typedAt >= 700) typed = ""; }, 720);
+        n = items.findIndex(function (it) { return it.name.toLowerCase().indexOf(typed) === 0; });
+      }
+      if (n < 0) return;
+      e.preventDefault();
+      all[n].focus({ preventScroll: true });
+      all[n].closest("li").scrollIntoView({ block: "nearest" });
+    });
+    document.addEventListener("pointerdown", function (e) { if (isOpen() && !box.contains(e.target)) close(false); });
+    box.addEventListener("focusout", function (e) { if (isOpen() && e.relatedTarget && !box.contains(e.relatedTarget)) close(false); });
+
+    function sync(next, value) {
+      items = next; cur = String(value);
+      var on = items.filter(function (it) { return it.id === cur; })[0] || items[0];
+      if (!on) return;
+      var st = stockText(on);
+      var html = '<span class="hz8-dd__img">' + thumb(on) + '</span><span class="hz8-dd__name"><span class="hz8-visually-hidden">' + H.esc(opt.label) + ": </span>" + H.esc(on.name) +
+        (on.fmt ? " <small>" + H.esc(on.fmt) + "</small>" : "") + "</span>" +
+        (st ? '<span class="hz8-dd__stock' + (on.ok === false ? " is-out" : on.ok == null ? " is-meta" : "") + '">' + H.esc(on.ok === false ? "Slutsåld" : st) + "</span>" : "") + "<b>Byt " + CHEV + "</b>";
+      if (btn.__html !== html) { btn.innerHTML = html; btn.__html = html; }
+      var key = JSON.stringify(items.map(function (it) { return [it.id, it.name, it.fmt, it.ok, it.img, it.meta]; }));
+      if (key !== sig) {
+        sig = key;
+        list.innerHTML = items.map(function (it) {
+          var inner = '<span class="hz8-dd__img">' + thumb(it) + '</span><span class="hz8-dd__name">' + H.esc(it.name) + (it.fmt ? " <small>" + H.esc(it.fmt) + "</small>" : "") + "</span>" +
+            '<span class="hz8-dd__stock' + (it.ok === false ? " is-out" : it.ok == null ? " is-meta" : "") + '">' + H.esc(stockText(it)) + '</span><span class="hz8-dd__mark">' + CHECK + "</span>";
+          return linked ? '<li><a class="hz8-dd__opt" href="' + H.esc(it.href) + '" data-value="' + H.esc(it.id) + '">' + inner + "</a></li>" :
+            '<li class="hz8-dd__opt" role="option" tabindex="-1" data-value="' + H.esc(it.id) + '">' + inner + "</li>";
+        }).join("");
+      }
+      list.querySelectorAll(".hz8-dd__opt").forEach(function (o) {
+        var hit = o.dataset.value === cur;
+        if (!linked) o.setAttribute("aria-selected", String(hit));
+        else if (hit) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current");
+      });
+    }
+    return { sync: sync, open: function () { open(true); }, close: close, button: btn };
+  };
+
+  /* ---- Bildraden under huvudbilden ----
+     En ruta per strain i samma ordning som rullistan, sedan produktens
+     övriga bilder. Nyehandels egna miniatyrer ligger kvar i DOM och
+     används för att byta huvudbild; de visas inte dubbelt. */
+  H.strainStrip = function (media, items, opt) {
+    var row = media.querySelector("#product-thumbnails");
+    var native = row ? Array.prototype.slice.call(row.querySelectorAll(".thumb")) : [];
+    var file = function (src) { return decodeURIComponent(String(src || "").split(/[?#]/)[0].split("/").pop()); };
+    var nativeFiles = native.map(function (t) { var i = t.querySelector("img"); return file(i && (i.getAttribute("src") || i.getAttribute("data-src"))); });
+    var own = {};
+    items.forEach(function (it) { if (it.img) (own[file(it.img)] = own[file(it.img)] || []).push(it.id); });
+    var alts = native.map(function (t, i) { return { el: t, i: i, file: nativeFiles[i] }; }).filter(function (a) { return a.file && !own[a.file]; });
+    /* Delar flera strains bild, eller saknar någon egen bild, räcker inte
+       bilden för att skilja dem åt: då står namnen under rutorna. */
+    var named = items.some(function (it) { return !it.ownImg; });
+
+    var strip = document.createElement("div");
+    strip.className = "hz8-page-thumbs hz8-strain-thumbs" + (named ? " has-names" : "");
+    strip.setAttribute("role", "group");
+    strip.setAttribute("aria-label", "Välj strain eller bild");
+    strip.innerHTML = items.map(function (it) {
+      var label = it.name + (it.fmt ? ", " + it.fmt : "") + (it.ok === false ? ", slutsåld" : "");
+      return '<button type="button" class="thumb" data-value="' + H.esc(it.id) + '" aria-pressed="false" aria-label="Välj ' + H.esc(label) + '" title="' + H.esc(it.name) + '"><span class="hz8-st__img">' +
+        (it.img ? '<img alt="" width="54" height="54" loading="lazy" decoding="async" src="' + H.esc(it.img) + '">' : LEAF) + "</span>" +
+        (named ? '<span class="hz8-st__name">' + H.esc(it.name) + "</span>" : "") + "</button>";
+    }).join("") + alts.map(function (a, n) {
+      var src = a.el.querySelector("img");
+      return '<button type="button" class="thumb is-alt" data-alt="' + a.i + '" aria-pressed="false" aria-label="Visa produktbild ' + (n + 1) + '"><span class="hz8-st__img"><img alt="" width="54" height="54" loading="lazy" decoding="async" src="' +
+        H.esc(src.getAttribute("src") || src.getAttribute("data-src")) + '"></span>' + (named ? '<span class="hz8-st__name">Produktbild</span>' : "") + "</button>";
+    }).join("");
+    media.classList.add("hz8-has-pages", "hz8-has-strains");
+    media.classList.toggle("hz8-has-names", named);
+    media.appendChild(strip);
+    H.productArrows(media, strip, opt.arrow, false);
+
+    var alt = -1, cur = "", swiped = 0, tiles = Array.prototype.slice.call(strip.children);
+    var note = document.createElement("p");
+    note.className = "hz8-img-note"; note.hidden = true;
+    media.appendChild(note);
+
+    function shownFile() {
+      var i = native.findIndex(function (t) { return t.classList.contains("active"); });
+      return i >= 0 ? nativeFiles[i] : "";
+    }
+    function reveal(t) {
+      var a = strip.getBoundingClientRect(), b = t.getBoundingClientRect();
+      if (b.left < a.left || b.right > a.right) strip.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+    }
+    function paint() {
+      var shown = "";
+      tiles.forEach(function (t) {
+        var strain = !t.dataset.alt, picked = strain && t.dataset.value === cur;
+        var on = alt >= 0 ? t.dataset.alt === String(alt) : picked;
+        t.setAttribute("aria-pressed", String(strain ? picked : on));
+        t.classList.toggle("is-picked", picked);
+        if (on !== t.classList.contains("active")) { t.classList.toggle("active", on); if (on) shown = t; }
+      });
+      if (shown) reveal(shown);
+      var it = items.filter(function (x) { return x.id === cur; })[0];
+      var text = it && !it.ownImg && alt < 0 ? "Egen bild saknas för " + it.name : "";
+      if (note.textContent !== text) note.textContent = text;
+      note.hidden = !text;
+    }
+    strip.addEventListener("click", function (e) {
+      var t = e.target.closest(".thumb");
+      if (!t) return;
+      if (t.dataset.alt) { alt = +t.dataset.alt; native[alt].click(); paint(); return; }
+      var same = t.dataset.value === cur;
+      alt = -1;
+      if (!same) opt.pick(t.dataset.value);
+      show(t.dataset.value);
+      paint();
+    });
+    /* Huvudbilden följer strainens egen bild. Utan egen bild ligger den
+       bild som redan visas kvar, med en rad om att den saknas. */
+    function show(id) {
+      var it = items.filter(function (x) { return x.id === id; })[0];
+      var i = it && it.img ? nativeFiles.indexOf(file(it.img)) : -1;
+      if (i >= 0 && !native[i].classList.contains("active")) native[i].click();
+    }
+    /* Svep på huvudbilden: samma sak som ett tryck på strainens ruta. */
+    var slides = media.querySelector("#product-slides") || media;
+    ["touchstart", "pointerdown"].forEach(function (ev) { slides.addEventListener(ev, function () { swiped = Date.now(); }, { passive: true }); });
+    if (row) new MutationObserver(function () {
+      if (Date.now() - swiped > 2500) return;
+      var f = shownFile(), ids = own[f];
+      if (!f) return;
+      if (!ids) { var a = alts.filter(function (x) { return x.file === f; })[0]; if (a && a.i !== alt) { alt = a.i; paint(); } return; }
+      alt = -1;
+      if (ids.indexOf(cur) === -1) opt.pick(ids[0]); else paint();
+    }).observe(row, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+    return {
+      sync: function (value) {
+        value = String(value);
+        if (value === cur) return;
+        cur = value; alt = -1;
+        show(cur);
+        paint();
+      }
+    };
+  };
+})();

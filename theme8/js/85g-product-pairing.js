@@ -134,46 +134,22 @@
   /* En katalogserie består av egna PDP:er. Kräver rätt familj, märke,
      format och en entydig träff för aktuell sida i butikens egen lista.
      Pris är jämförbar metadata. Ett produktkort är inget lagerbesked. */
-  H.budPages = function (id, cards) {
-    var family = H.pdpFaq && H.pdpFaq.family(id);
-    if (!family || family.key !== "cookies-buds") return [];
+  var SERIES = {
+    "cookies-buds": /^CBD\s*30\s*%\s*[-–]\s*(.+?)\s*[-–]\s*3[.,]5\s*g$/i,
+    "cookies-dual": /^CBD\s*\d+\s*%\s*[-–]\s*(.+?)\s*[-–]\s*1\s*\+\s*1\s*ml$/i
+  };
+  H.seriesPages = function (id, cards) {
+    var family = H.pdpFaq && H.pdpFaq.family(id), rule = family && SERIES[family.key];
+    if (!rule) return [];
     var here = primaryPath(location.href), pages = [], seen = new Set();
     cards.forEach(function (row) {
-      var c = card(row), m = c.name.trim().match(/^CBD\s*30\s*%\s*[-–]\s*(.+?)\s*[-–]\s*3[.,]5\s*g$/i);
+      var c = card(row), m = c.name.replace(/&amp;/g, "&").trim().match(rule);
       if (!m || !c.path || !c.image || !/^cookies$/i.test(c.brand.trim()) || seen.has(c.path)) return;
       seen.add(c.path);
       var d = H.cardContent(row.html), amount = d.querySelector(".price ins") || d.querySelector(".price");
-      pages.push({ id: c.path, path: c.path, href: H.link(c.path), img: c.image, name: m[1],
+      pages.push({ id: c.path, path: c.path, href: H.link(c.path), img: c.image, name: m[1].replace(/&amp;/g, "&"),
         current: c.path === here, meta: amount ? amount.textContent.trim() : "", ok: null });
     });
     return pages.length > 1 && seen.has(here) ? pages : [];
-  };
-
-  /* Olikt köpvarianter har dessa produkter egna länkar. Använd befintlig
-     familj och enbart kort ur aktuellt format. Ingen extra förfrågan. */
-  H.pdpPeers = function (id, format, brand, cards) {
-    var family = H.pdpFaq && H.pdpFaq.family(id);
-    if (!family || !format || !brand) return null;
-    var heading, matches;
-    if (family.key === "cookies-buds" && format.key === "buds") {
-      heading = "Fler buds från " + brand;
-      matches = function (s) { return /\bCBD\s*30\s*%/i.test(s) && /\b3[,.]5\s*g\b/i.test(s); };
-    } else if (family.key === "cookies-dual" && format.key === "vapes") {
-      heading = "Fler " + family.label;
-      matches = function (s) { return /\bCBD\b/i.test(s) && /\b1\s*\+\s*1\s*ml\b/i.test(s); };
-    } else if (family.fmt === "battery" && format.key === "batterier") {
-      heading = "Fler batterier från " + brand;
-      matches = function (s) { return /\bbatteri\b/i.test(s) && /\b510\b/.test(s); };
-    } else return null;
-    var seen = new Set([primaryPath(location.href)]);
-    var peers = cards.filter(function (c) {
-      var entry = card(c);
-      if (!entry.path || seen.has(entry.path) || !entry.brand ||
-          entry.brand.trim().toLowerCase() !== brand.toLowerCase() ||
-          !matches(entry.name) || /\b(?:kit|startpaket|pack|kollektion)\b/i.test(entry.name)) return false;
-      seen.add(entry.path);
-      return true;
-    });
-    return peers.length >= 2 ? { title: heading, cards: peers } : null;
   };
 })();

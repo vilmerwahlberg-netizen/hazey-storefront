@@ -325,6 +325,7 @@
 
   HZ8.pdpFaq = {
     family: function (id) { return byId[+id] || null; },
+    common: [DEFECT, LOST],
     /* p = { id, name, strains: [namn], lab: {...} } -> { h, family, fmt, items: [{ key, q, a }] } */
     build: function (p) {
       var f = byId[+p.id]; if (!f) return null;
