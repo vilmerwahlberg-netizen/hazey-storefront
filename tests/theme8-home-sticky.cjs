@@ -58,15 +58,12 @@ async function check(engine, width) {
     await page.waitForFunction(() => window.__HZ8_DIAGNOSTICS__?.readyReason);
     await page.locator('.hz8-pc[data-qty="5"]').click();
     assert.ok(localScripts > 0);
-    const slots = page.locator("select[data-upslot]");
-    await slots.first().waitFor({ state: "attached" });
-    assert.equal(await slots.count(), 5);
-    for (let i = 0; i < 5; i++) {
-      const slot = slots.nth(i);
-      const values = await slot.evaluate(s => Array.from(s.options).filter(o => o.value && !o.disabled).map(o => o.value));
-      const value = values[i % values.length];
-      await slot.selectOption(value, { force: true });
-    }
+    const sheet = page.locator(".hz8-mix-sheet[open]"), add = sheet.locator('[data-step="1"]');
+    await sheet.waitFor();
+    assert.equal(await sheet.locator(".hz8-mix__slots button").count(), 5);
+    for (let i = 0; i < 5; i++) await add.nth(i % await add.count()).click();
+    assert.match(await sheet.locator(".hz8-mix__count").textContent(), /5 av 5 valda/);
+    await sheet.locator(".hz8-mix-sheet__top button").click();
     await page.evaluate(() => document.fonts.ready);
     for (const w of [320, 393, 430]) {
       await page.setViewportSize({ width: w, height: 852 });

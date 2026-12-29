@@ -37,7 +37,7 @@ async function scenario(browser, width, target, inStock, check, early, platformL
     await check(p);
   } finally { release(); await ctx.close(); }
 }
-const go = ".hz8-pp-altgo", items = ".hz8-pp-alts__item", buy = ".hz8-pp__cta", watch = ".monitor__button";
+const go = ".hz8-pp-altgo", buy = ".hz8-pp__cta", watch = ".monitor__button";
 /* Strainvalet är en rullista (85i); övriga varianter är kort. */
 const pick = async (p, name) => {
   await p.locator("#hz8-dd-btn").click();
@@ -64,10 +64,13 @@ const top = async (p, s) => (await p.locator(s).first().boundingBox()).y;
         assert.equal(await p.locator(go + ":visible").count(), 0);
       }),
       scenario(b, 1372, home + "/" + MAIN, [559, 564], async (p) => {
-        assert.match(await p.locator(go).textContent(), /^Visa Samurai Jack/);
-        assert.deepEqual(await p.locator(items).allInnerTexts(), ["Samurai Jack", "Kowa Bunga"]);
-        assert(await top(p, items) < await top(p, go) && await top(p, go) < await top(p, watch));
+        /* EN knapp som öppnar samma rullista; det länkade valet står kvar. */
+        assert.match(await p.locator(go).textContent(), /^Visa 2 strains i lager/);
+        assert(await top(p, go) < await top(p, watch));
         await p.locator(go).click();
+        assert(p.url().endsWith("/" + MAIN), "knappen byter inte val åt kunden");
+        assert.match(await p.evaluate(() => document.activeElement.textContent), /Samurai Jack/);
+        await p.locator(".hz8-dd__opt", { hasText: "Samurai Jack" }).click();
         await p.locator(buy).waitFor();
         assert(p.url().endsWith("/559"));
         await pick(p, "Crazy Dog");
@@ -75,17 +78,16 @@ const top = async (p, s) => (await p.locator(s).first().boundingBox()).y;
         await p.locator(watch + '[data-hz8-variant="Crazy Dog"]').waitFor();
       }),
       scenario(b, 393, home + "/" + MAIN, [559, 564], async (p) => {
-        assert(await top(p, go) < await top(p, watch) && await top(p, watch) < await top(p, items));
+        assert(await top(p, go) < await top(p, watch));
         assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }),
       scenario(b, 393, home + "/" + MAIN, [564], async (p) => {
-        assert.match(await p.locator(go).textContent(), /^Visa Kowa Bunga/);
-        assert.equal(await p.locator(items + ":visible").count(), 0);
+        assert.match(await p.locator(go).textContent(), /^Visa 1 strain i lager/);
       }),
       /* Kundens eget val före lagersvaret får inte skrivas över. */
       scenario(b, 1372, home, [558], async (p) => {
         assert.equal(await p.locator(watch).getAttribute("data-hz8-variant"), "Crazy Dog");
-        assert.match(await p.locator(go).textContent(), /^Visa High Pepito/);
+        assert.match(await p.locator(go).textContent(), /^Visa 1 strain i lager/);
       }, async (p) => assert((await whenListed(p, "Crazy Dog")).early)),
       /* En öppen rullista får inte sorteras om under kundens finger. */
       scenario(b, 1372, home, [558], async (p) => {
