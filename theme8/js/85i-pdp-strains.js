@@ -60,6 +60,7 @@
       btn.setAttribute("aria-expanded", "false");
       if (back) btn.focus({ preventScroll: true });
       pop.inert = true;
+      if (api.onClose) { window.setTimeout(api.onClose, 0); api.onClose = null; }
     }
     function pick(li) {
       var id = li.dataset.value;
@@ -104,6 +105,10 @@
 
     function sync(next, value) {
       items = next; cur = String(value);
+      /* Lagersvaret sorterar om valen. Är listan öppen ligger raderna kvar
+         där kunden ser dem; ny ordning gäller nästa gång den ritas. */
+      var rows = isOpen() ? targets().map(function (o) { return o.dataset.value; }) : [];
+      if (rows.length) items = next.slice().sort(function (a, b) { return rows.indexOf(a.id) - rows.indexOf(b.id); });
       var on = items.filter(function (it) { return it.id === cur; })[0] || items[0];
       if (!on) return;
       var st = stockText(on);
@@ -114,12 +119,16 @@
       var key = JSON.stringify(items.map(function (it) { return [it.id, it.name, it.fmt, it.ok, it.img, it.meta]; }));
       if (key !== sig) {
         sig = key;
+        var held = list.contains(document.activeElement) && document.activeElement.closest(".hz8-dd__opt"), at = list.scrollTop;
+        held = held && held.dataset.value;
         list.innerHTML = items.map(function (it) {
           var inner = '<span class="hz8-dd__img">' + thumb(it) + '</span><span class="hz8-dd__name">' + H.esc(it.name) + (it.fmt ? " <small>" + H.esc(it.fmt) + "</small>" : "") + "</span>" +
             '<span class="hz8-dd__stock' + (it.ok === false ? " is-out" : it.ok == null ? " is-meta" : "") + '">' + H.esc(stockText(it)) + '</span><span class="hz8-dd__mark">' + CHECK + "</span>";
           return linked ? '<li><a class="hz8-dd__opt" href="' + H.esc(it.href) + '" data-value="' + H.esc(it.id) + '">' + inner + "</a></li>" :
             '<li class="hz8-dd__opt" role="option" tabindex="-1" data-value="' + H.esc(it.id) + '">' + inner + "</li>";
         }).join("");
+        if (held) targets().forEach(function (o) { if (o.dataset.value === held) o.focus({ preventScroll: true }); });
+        if (rows.length) list.scrollTop = at;
       }
       list.querySelectorAll(".hz8-dd__opt").forEach(function (o) {
         var hit = o.dataset.value === cur;
@@ -127,7 +136,8 @@
         else if (hit) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current");
       });
     }
-    return { sync: sync, open: function () { open(true); }, close: close, button: btn };
+    var api = { sync: sync, open: function () { open(true); }, isOpen: isOpen, close: close, button: btn, onClose: null };
+    return api;
   };
 
   /* ---- Bildraden under huvudbilden ----
