@@ -176,9 +176,13 @@
       if (p.__h !== t) { p.innerHTML = t; p.__h = t; p.hidden = !t; }
       var nm = k.nameParts(k.productName()), ss = strains();
       var cue = {
-        content: ["leaf", C.auto ? nm.content.replace(/(\d)\s*%/g, "$1\u00a0%") : ""],
+        content: ["leaf", C.auto ? nm.content.replace(/%\s+(?!\+).*$/, "%").replace(/(\d)\s*%/g, "$1\u00a0%") : ""],
+        pack: ["shop", C.auto ? (k.productName().match(/\d+-pack|kollektion(?:en)?/i) || [""])[0].replace(/^k/, "K") : ""],
         type: (function (t) { if (C.auto && /\d/.test(t)) t = ""; return /^(hash|hasch)$/i.test(t) ? ["bud", "Hasch"] : /^(buds?|blommor)$/i.test(t) ? ["bud", "Buds"] : ["pen", t]; })((spec(/produkttyp/i) || nm.type || "").split("/")[0].trim()),
-        size: (function (z) { return [/\bg$/i.test(z) ? "scale" : "drop", z]; })(spec(/innehållsmängd|volym/i) || nm.size),
+        size: (function (z) {
+          /* Vikten väljs i köpdelen när den är själva varianten. */
+          if (C.auto) z = k.variantModel() === "size" ? "" : (String(z || k.productName()).match(/\d+(?:[.,]\d+)?(?:\s*\+\s*\d+)?\s*(?:ml|gram|g)\b/i) || [""])[0];
+          return [/g(?:ram)?$/i.test(z) ? "scale" : "drop", z]; })(spec(/innehållsmängd|volym/i) || nm.size),
         /* "Buds och hasch" ur variantprefixen (5 g-familjebaser). */
         formats: ["bud", (function (f) { var t = list(f.map(function (x) { return x[0].toLowerCase(); })); return t.charAt(0).toUpperCase() + t.slice(1); })(formats())],
         brand: ["shop", brand], strains: ["leaf", ss.length ? ss.length + " strains" : ""]

@@ -2056,6 +2056,7 @@
   function leadText(p) {
     var c = p.cloneNode(true);
     c.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
+    c.querySelectorAll("a,button").forEach(function (a) { if (/^läs mer/i.test(a.textContent.trim())) a.remove(); });
     var rows = c.textContent.split("\n").map(function (t) { return t.replace(/\s+/g, " ").trim(); }).filter(Boolean);
     while (rows.length > 1 && !/[.!?:]$/.test(rows[0])) rows.shift();
     return excerpt(rows.join(" "));
@@ -2073,7 +2074,13 @@
     var firstP = function (root) { return root ? Array.prototype.filter.call(root.querySelectorAll("p"), function (p) { return p.textContent.trim().length > 40; })[0] || null : null; };
     var lead = firstP(short) || firstP(article);
     if (fixed && fixed.repair) lead = fixed.repair(productName(), lead, article, firstP);
+    /* Uppradade "Etikett: värde" är specifikationer, ingen ingress. */
+    var listy = function (t) { return /^(produktinformation|specifikation)/i.test(t) || (t.match(/[A-ZÅÄÖ][a-zåäö-]+(?: [a-zåäö-]+)?:/g) || []).length > 2; };
     var teaser = lead ? leadText(lead) : "";
+    if (listy(teaser)) {
+      var prose = Array.prototype.filter.call(article ? article.querySelectorAll("p") : [], function (p) { var t = p.textContent.trim(); return t.length > 60 && /[.!?]/.test(t) && !listy(t); })[0];
+      teaser = prose ? leadText(prose) : "";
+    }
     /* Korttext som inte står i den långa texten får inte försvinna. */
     if (article && lead && !article.contains(lead)) {
       /* Korttexten är ofta samma text, avkortad och utan radbrytningar.
@@ -2097,7 +2104,7 @@
     return {
       auto: true, goods: goods,
       summary: fixed ? { h: fixed.h, text: typeof fixed.text === "function" ? fixed.text(productName()) : fixed.text } : { h: "Om produkten", text: teaser.length <= 260 ? teaser : "" },
-      cues: ["content", "size", "strains", "type"],
+      cues: ["content", "size", "pack", "strains", "type"],
       strains: strain ? { h: "Strains och analys", lead: "Välj en strain för att visa den i köpdelen.", formats: true } : null,
       analysis: {},
       chapter: { h: "Om " + productName(), specsH: "Specifikationer", fullH: "Full produktinformation", fullNote: "Produkttexten i butiken", auto: 900 },
