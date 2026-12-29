@@ -45,7 +45,7 @@ const path = require("node:path");
       HZ8.isCbdBud=()=>true;
       HZ8.productState=async route=>({isPackage:false,variantId:12,variants:1,buyable:route.endsWith("b"),unitPrice:"100 kr",name:"B"});
       HZ8.addVariant=async()=>{throw {status:406};};
-      HZ8.pdpPairing(document.querySelector("#st"),278,"Produkt");
+      HZ8.pdpPairing(document.querySelector("#st"),278,"Produkt",{budPairing:true});
     });
     assert.equal(await p.locator(".hz8-pair-item").getAttribute("href"),"/sv/products/b");
     await p.locator(".hz8-pair button").click();

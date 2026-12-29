@@ -53,40 +53,44 @@ async function check(browser, width) {
       await find(".hz8-pcx-more__card").first().waitFor();
       await page.waitForFunction(()=>window.HZ8?.pdpProfile?.().loaded);
       assert.equal(await find("h1:visible").count(),1);
-      assert.equal(await find(".hz8-pp__cta:visible").count(),1);
+      /* Lagret är levande data: slutsåld vara visar Bevaka i stället för köpknappen. */
+      const out=await page.evaluate(()=>document.documentElement.classList.contains("hz8-pp-soldout"));
+      assert.equal(await find(".hz8-pp__cta:visible").count(),out?0:1);
+      if(out)assert(await page.getByRole("button",{name:"Bevaka"}).first().isVisible());
       assert.equal(await find(".hz8-sorts:visible").count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-      const names=await find(".hz8-pp__tile-name").allTextContents();
+      const names=await find(".hz8-dd__opt").evaluateAll(els=>els.map(e=>e.querySelector(".hz8-dd__name").firstChild.data.trim()));
       assert(names.length>=2);
       assert.deepEqual(await find(".hz8-sorts__name").allTextContents(),names);
       assert.equal(await find(".hz8-pp-theatre .thumb:visible").count(),names.length);
-      const faq=find(".hz8-acc--faq");
+      const faq=find(".hz8-pcx-faq__item").first();
       await faq.locator("summary").first().focus();
       await page.keyboard.press("Enter");
       assert(await faq.evaluate(e=>e.open && /Cookies/.test(e.innerText)));
       if (route===bud) {
         const urls=s=>find(s).evaluateAll(els=>els.map(e=>e.pathname));
-        const links=await urls("a.hz8-pp__tile");
+        const links=await urls("a.hz8-dd__opt");
         assert.equal(new Set(links).size,names.length);
         assert.deepEqual(await urls(".hz8-page-thumbs a"),links);
         assert.deepEqual(await urls(".hz8-sorts__pick"),links);
-        assert.equal(await find(".hz8-pp__tile[aria-current]").evaluate(a=>a.pathname),bud);
+        assert.equal(await find(".hz8-dd__opt[aria-current]").evaluate(a=>a.pathname),bud);
         assert.doesNotMatch(await find(".hz8-sheet").textContent(),/Triple Scoop/);
-        const other=find(".hz8-pp__tile:not([aria-current])").first(), target=await other.evaluate(a=>a.pathname);
+        const other=find(".hz8-dd__opt:not([aria-current])").first(), target=await other.evaluate(a=>a.pathname);
+        await find("#hz8-dd-btn").click();
         await other.click();
         await page.waitForURL(base+target);
-        await find(".hz8-pp__tile[aria-current]").waitFor();
-        assert.equal(await find(".hz8-pp__tile[aria-current]").evaluate(a=>a.pathname),target);
+        await find(".hz8-dd__opt[aria-current]").waitFor({state:"attached"});
+        assert.equal(await find(".hz8-dd__opt[aria-current]").evaluate(a=>a.pathname),target);
         await page.goBack({waitUntil:"domcontentloaded"});
-        await find(".hz8-pp__tile[aria-current]").waitFor();
+        await find(".hz8-dd__opt[aria-current]").waitFor({state:"attached"});
         assert.equal(new URL(page.url()).pathname,bud);
       } else {
-        const chosen=find(".hz8-pp__tile[aria-pressed=true] .hz8-pp__tile-name");
+        const chosen=find("#hz8-dd-btn .hz8-dd__name");
         const pick=find(".hz8-sorts__pick[aria-current]");
         await pick.waitFor();
-        assert.equal(await pick.innerText(),await chosen.innerText());
-        assert.equal(await find(".hz8-sorts__pick[href]").count(),await find(".hz8-pp__tile[aria-disabled=false]").count());
-        await find(".hz8-pdp-compat").first().waitFor();
+        assert((await chosen.textContent()).endsWith(await pick.innerText()));
+        assert.equal(await find(".hz8-sorts__pick[href]").count(),names.length);
+        if(!out)await find(".hz8-pdp-compat").first().waitFor();
         // Testdata i den egna fliken, utan att skapa verklig historik.
         const mock=await page.evaluate(()=>{
           const rec=document.querySelector(".product-page-lists__recently-visited-products");
@@ -99,8 +103,10 @@ async function check(browser, width) {
           return true;
         });
         if(mock){
-          await find("#liknande h2").filter({hasText:"Senast besökta"}).waitFor();
-          assert.equal(await find("#liknande .hz8-pcx-more__card").count(),2);
+          /* Den gemensamma mallen har bara en karusell; Senast besökta visas inte. */
+          await page.waitForTimeout(500);
+          assert.equal(await find(".product-page-lists__recently-visited-products:visible").count(),0);
+          assert.equal(await find("#liknande h2").filter({hasText:"Senast besökta"}).count(),0);
           assert.equal(await find("#liknande").count(),1);
         }
       }

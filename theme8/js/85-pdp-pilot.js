@@ -2076,9 +2076,17 @@
     var teaser = lead ? leadText(lead) : "";
     /* Korttext som inte står i den långa texten får inte försvinna. */
     if (article && lead && !article.contains(lead)) {
-      var norm = function (t) { return t.replace(/\s+/g, " ").trim(); };
-      if (norm(article.textContent).indexOf(norm(lead.textContent)) === -1) {
-        (article.querySelector(":scope > .content") || article).prepend(lead.cloneNode(true));
+      /* Korttexten är ofta samma text, avkortad och utan radbrytningar.
+         Bara meningar som verkligen saknas i den långa texten räknas. */
+      var norm = function (t) { return t.toLowerCase().replace(/[^a-zåäö0-9]/g, ""); }, long = norm(article.textContent);
+      var copy = lead.cloneNode(true);
+      copy.querySelectorAll("a,button").forEach(function (a) { if (/^läs mer/i.test(a.textContent.trim())) a.remove(); });
+      var unique = copy.textContent.split(/[.!?:…\n]+/).map(norm).some(function (t) { return t.length > 12 && long.indexOf(t.slice(0, 40)) === -1; });
+      /* Har produkten en egen lång text läses den först; korttexten ligger
+         sist i Full produktinformation så att inget innehåll försvinner. */
+      if (unique) {
+        copy.classList.add("hz8-pcx-short");
+        (article.querySelector(":scope > .content") || article)[long.length > 200 ? "append" : "prepend"](copy);
       }
     }
     var strain = variantModel() === "strain";
@@ -2104,7 +2112,21 @@
     if (document.querySelector(".hz8-ppc")) return;
     var host = node("div", "hz8-ppc hz8-ppc--authored");
     detail.parentNode.insertBefore(host, detail.nextSibling);
-    HZ8.pdpChapters(host, authored() || defaultRecord(), kit());
+    /* Den framräknade posten behöver variantlistan, och Vue fyller den
+       ibland efter temats start. Vänta på product/state (högst 2,5 s). */
+    var done = false, chapters = function () {
+      if (done || !host.isConnected) return;
+      done = true;
+      if (!S.values.length) domValues();
+      HZ8.pdpChapters(host, authored() || defaultRecord(), kit());
+      host.removeAttribute("aria-busy");
+    };
+    if (authored()) chapters();
+    else {
+      host.setAttribute("aria-busy", "true");
+      S.stateReady = chapters;
+      window.setTimeout(chapters, 2500);
+    }
 
     /* Bra tillsammans med: i köpstationen, bara när 83-pdp-purchase hittar
        verifierad kompatibilitet (cart -> CCELL-batteri). Dold vid 3/5-pack. */
@@ -2263,10 +2285,9 @@
     var rule = VERIFIED_DOCS[readProductId()] || null;
     var links = textLinks().filter(function (a) { return DOC_LINK.test(a.getAttribute("href")) && LAB_TEXT.test(a.textContent) && !/folkhalsomyndigheten/i.test(a.href); });
     var byFile = {}; links.forEach(function (a) { if (!byFile[fileOf(a.href)]) byFile[fileOf(a.href)] = a; });
+    var map = {};
     if (rule && rule.variants) {
-      var map = {};
       Object.keys(rule.variants).forEach(function (k) { if (byFile[rule.variants[k]]) map[k] = byFile[rule.variants[k]].href; });
-      if (Object.keys(map).length && Object.keys(map).length >= links.length) return { kind: "variant", byValue: map, links: links };
     }
     /* Ny eller ändrad produkt utan granskad rad: en rapport kopplas bara
        när BÅDE länktexten och filnamnet anger exakt en av produktens
@@ -2283,8 +2304,9 @@
         });
       });
       Object.keys(count).forEach(function (k) { if (count[k] > 1) delete auto[k]; });
-      if (Object.keys(auto).length) return { kind: "variant", byValue: auto, links: links };
+      Object.keys(auto).forEach(function (k) { if (!map[k]) map[k] = auto[k]; });
     }
+    if (Object.keys(map).length) return { kind: "variant", byValue: map, links: links };
     if (rule && rule.doc) {
       var hit = [].concat(rule.doc).map(function (f) { return byFile[f]; }).filter(Boolean)[0];
       if (hit) return { kind: "product", href: hit.href, links: links };
@@ -2457,6 +2479,6 @@
     })();
     /* API-svaret förfinar lager per strain, pristrappa per variant och
        variantnamn; misslyckas det fortsätter stationen på sidans egen data. */
-    loadState().then(function () { preferBuyable(); syncStation(); return loadPackages(); }).catch(function () { if (S.nativeArrows && !S.strip) S.nativeArrows(); });
+    loadState().then(function () { preferBuyable(); if (S.stateReady) S.stateReady(); syncStation(); return loadPackages(); }).catch(function () { if (S.stateReady) S.stateReady(); if (S.nativeArrows && !S.strip) S.nativeArrows(); });
   });
 })();

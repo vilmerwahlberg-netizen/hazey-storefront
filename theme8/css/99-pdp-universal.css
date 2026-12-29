@@ -73,6 +73,7 @@ html.hz8-pdp-pilot #store-main .hz8-dd__opt:focus-visible { outline:2px solid va
 
 html.hz8-pdp-pilot #store-main .hz8-dd__stock.is-meta::before { content:none; }
 html.hz8-pdp-pilot #store-main .hz8-pair { margin-bottom:12px; }
+html.hz8-pdp-pilot.hz8-pp-soldout #store-main .hz8-pp { margin-bottom:12px; }
 
 /* ---- Strainraden under huvudbilden ---- */
 html.hz8-pdp-pilot #store-main #product-page .hz8-pp-theatre.hz8-has-strains #product-thumbnails {
@@ -121,9 +122,16 @@ html.hz8-pdp-pilot #store-main .hz8-sorts__image.is-empty::before { content:none
 html.hz8-pdp-pilot #store-main .hz8-sorts__image.is-empty svg { box-sizing:content-box; width:44px; height:44px; padding:26px; border-radius:50%; opacity:.7; background:var(--pdp-porcelain); box-shadow:var(--pdp-line); }
 
 /* ---- Om produkten ---- */
+html.hz8-pdp-pilot #store-main .hz8-pcx-ch__auto :is(h2,h3,h4) { margin:26px 0 8px!important; font-size:23px!important; line-height:1.2!important; }
+html.hz8-pdp-pilot #store-main .hz8-pcx-ch__auto > :first-child { margin-top:0!important; }
+html.hz8-pdp-pilot #store-main .hz8-pcx-short br { display:inline!important; }
+html.hz8-pdp-pilot #store-main #hz8-pcx-full .hz8-pcx-short { margin-top:18px!important; padding-top:16px; border-top:1px solid var(--pdp-rule); }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__del { padding:0!important; margin:0!important; list-style:none; }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__del h3 { margin:0!important; font:600 15px/1.35 var(--hz8-font-ui)!important; }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__del p { margin:0 0 4px!important; }
+html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__del { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:14px!important; }
+html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__del > * { border:0!important; padding:0!important; margin:0!important; }
+html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del > h3 { font-size:22px!important; margin:0 0 12px!important; }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__del .hz8-acc__links { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:10px!important; }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__grid.is-short { grid-template-columns:minmax(0,1fr); }
 html.hz8-pdp-pilot #store-main .hz8-pcx-ch__grid.is-short .hz8-pcx-ch__col--a { display:none; }
@@ -138,3 +146,7 @@ html.hz8:not(.hz8-pdp-pilot)[data-hz8-page="product"] #store-main .hz8-pdp-help 
 }
 html.hz8:not(.hz8-pdp-pilot)[data-hz8-page="product"] #store-main .hz8-pdp-help .hz8-btn { border-radius:6px; }
 html.hz8:not(.hz8-pdp-pilot)[data-hz8-page="product"] #store-main .hz8-pdp-nav { background:none; }
+
+/* Innan produktdatan har svarat: håll platsen, visa inte råtexten. */
+html.hz8-pdp-pilot #store-main .hz8-ppc[aria-busy=true] { min-height:900px; }
+html.hz8-pdp-pilot #store-main .hz8-ppc[aria-busy=true] ~ * { visibility:hidden; }

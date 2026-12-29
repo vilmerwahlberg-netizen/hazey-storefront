@@ -176,7 +176,7 @@
       if (p.__h !== t) { p.innerHTML = t; p.__h = t; p.hidden = !t; }
       var nm = k.nameParts(k.productName()), ss = strains();
       var cue = {
-        content: ["leaf", C.auto ? nm.content.replace(/(\d)%/, "$1 %") : ""],
+        content: ["leaf", C.auto ? nm.content.replace(/(\d)\s*%/g, "$1\u00a0%") : ""],
         type: (function (t) { if (C.auto && /\d/.test(t)) t = ""; return /^(hash|hasch)$/i.test(t) ? ["bud", "Hasch"] : /^(buds?|blommor)$/i.test(t) ? ["bud", "Buds"] : ["pen", t]; })((spec(/produkttyp/i) || nm.type || "").split("/")[0].trim()),
         size: (function (z) { return [/\bg$/i.test(z) ? "scale" : "drop", z]; })(spec(/innehållsmängd|volym/i) || nm.size),
         /* "Buds och hasch" ur variantprefixen (5 g-familjebaser). */
@@ -186,6 +186,8 @@
       var facts = (C.cues || []).map(function (c) { return cue[c]; }).filter(function (c) { return c && c[1]; });
       /* Märket finns redan direkt ovanför produktnamnet. */
       if (facts.length > 3) facts = facts.filter(function (c) { return c !== cue.brand; });
+      /* Högst tre fakta, som i de författade mallarna -- fler bryter orden. */
+      if (C.auto) facts = facts.slice(0, 3).map(function (c) { return [c[0], c[1].replace(/^(\d+(?:[.,]\d+)?)(ml|g)\b/i, "$1 $2")]; });
       HZ8.productCues(sheet, ICONS, facts);
     }
 
@@ -396,7 +398,7 @@
          ligger i Full produktinformation. Allt i originalordning. */
       if (CH.auto) {
         k.hideSpecList(article);
-        var first = node("div", "hz8-pcx-ch__sec"), used0 = 0;
+        var first = node("div", "hz8-pcx-ch__sec hz8-pcx-ch__auto"), used0 = 0;
         groups.some(function (g, i) {
           var len = g.nodes.reduce(function (n, x) { return n + (x.hidden ? 0 : x.textContent.replace(/\s+/g, " ").trim().length); }, 0);
           if (used0 && used0 + len > CH.auto) return true;
@@ -451,7 +453,9 @@
       colB.appendChild(node("div", "hz8-pcx-ch__sec hz8-pcx-ch__del", "<h3>Leverans och retur</h3>" + k.deliveryInfo()));
       colB.querySelectorAll(".hz8-acc__del h3").forEach(function (h) { h.setAttribute("aria-level", "4"); });
     }
-    if (CH.auto && !fullBody.innerText.trim()) ch.querySelector("#hz8-pcx-full").hidden = true;
+    /* innerText är tomt i en stängd <details>: räkna texten utanför [hidden]. */
+    var shownText = function (el) { var c = el.cloneNode(true); c.querySelectorAll("[hidden]").forEach(function (x) { x.remove(); }); return c.textContent.trim(); };
+    if (CH.auto && !shownText(fullBody)) ch.querySelector("#hz8-pcx-full").hidden = true;
     else if (fullBody.textContent.trim().length <= 700 && !fullBody.querySelector("table, iframe, video, details")) {
       var nested = ch.querySelector("#hz8-pcx-full");
       var inline = node("section", "hz8-pcx-full hz8-full-inline");
