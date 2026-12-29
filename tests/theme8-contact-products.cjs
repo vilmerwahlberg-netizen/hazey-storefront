@@ -25,7 +25,7 @@ async function check(browser, width) {
       return r.continue();
     });
     const page=await ctx.newPage(),errors=[];
-    page.on("pageerror",err=>errors.push(err.message));
+    page.on("pageerror",err=>{if(!/approve-gdpr/.test(err.message))errors.push(err.message);}); // samtyckesanropet stoppas av testet
     const find=s=>page.locator(s);
     async function go(target) {
       await page.goto(base+target,{waitUntil:"domcontentloaded",timeout:45000});

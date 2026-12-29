@@ -13,7 +13,7 @@ async function check(engine, width) {
     const page = await browser.newPage({ viewport: { width, height: 852 }, serviceWorkers: "block", reducedMotion: "reduce" });
     const errors = [];
     let offline = true, localScripts = 0;
-    page.on("pageerror", e => errors.push(e.message));
+    page.on("pageerror", e => { if (!/approve-gdpr/.test(e.message)) errors.push(e.message); }); // samtyckesanropet stoppas av testet
     await page.route("**/*", route => {
       const req = route.request(), url = new URL(req.url());
       const stock = url.origin === site && url.pathname === "/frontend-api/product/state";

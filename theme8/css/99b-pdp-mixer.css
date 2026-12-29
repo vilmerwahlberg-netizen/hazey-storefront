@@ -154,7 +154,7 @@ html.hz8-pdp-pilot .hz8-totop svg { transform:rotate(-90deg); }
 
 /* ---- Bildscen: ingen färgad platta bakom miniatyrerna på mobil ---- */
 @media (max-width:1023px) {
-  html.hz8-pdp-pilot[data-hz8-page="product"] #store-main #product-page .hz8-pp-theatre.hz8-gallery-nav:not(#hz8-media):not(#hz8-media):not(#hz8-media) { background:none!important; }
+  html.hz8-pdp-pilot[data-hz8-page="product"] #store-main #product-page .hz8-pp-theatre:not(#hz8-media):not(#hz8-media):not(#hz8-media) { background:none!important; }
 }
 /* Pris per styck på samma rad som rapporterna när paketet är klart (dator). */
 @media (min-width:1024px) {
