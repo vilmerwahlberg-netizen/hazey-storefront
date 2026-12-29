@@ -448,8 +448,7 @@ html.hz8 #cartAside .section.footer .button.buy:focus-visible { outline-color: v
 .hz8-trust b { color: var(--hz8-ink); font: 700 11.5px/1.25 var(--hz8-font-ui) !important; }
 .hz8-trust__logo { flex: 0 0 auto; display: block; background: left center / contain no-repeat; }
 .hz8-trust__logo.is-swish { width: 46px; height: 14px; margin: 1px 0 2px; background-image: url("assets/minicart-2026-10/swish-logo-official.svg"); }
-.hz8-trust__icon { display: grid; color: var(--hz8-ink); }
-.hz8-trust__icon svg { width: 26px; height: 26px; stroke-width: 1.4; }
+.hz8-trust__logo.is-postnord { width: 74px; height: 14px; object-fit: contain; margin: 1px 0 2px; }
 .hz8-trust__check { display: grid; color: var(--hz8-ink); }
 .hz8-trust__check svg { width: 19px; height: 19px; stroke-width: 1.8; }
 

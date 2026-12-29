@@ -999,13 +999,18 @@
       t = document.createElement("ul");
       t.className = "hz8-trust";
       t.setAttribute("aria-label", "Trygghet");
-      /* PostNord: ingen godkänd PostNord-bilasset finns (sökt i projektet,
-         Task 15-referenserna och hazey.se) -- Theme 8:s befintliga
-         outline-lastbil (HZ8.icon) bredvid texten, aldrig en ritad logotyp.
-         Swish: den officiella logotypen står som rad ovanför texten. */
-      t.innerHTML = '<li><span class="hz8-trust__icon">' + HZ8.icon("truck") + '</span><span><b>PostNord</b>Skickas från Sverige</span></li>' +
+      t.innerHTML = '<li><span><b>PostNord</b>Skickas från Sverige</span></li>' +
         '<li class="is-swish"><span><span class="hz8-trust__logo is-swish" role="img" aria-label="Swish"></span>Trygg betalning</span></li>' +
         '<li><span class="hz8-trust__check">' + ICON.check + "</span><span>Diskret paket</span></li>";
+      // Behåll transportörens namn om temats lokala logotyp inte kan laddas.
+      if (window.HZ8_ASSET_BASE) {
+        var carrier = t.querySelector("b");
+        var logo = new Image(74, 14);
+        logo.className = "hz8-trust__logo is-postnord";
+        logo.alt = carrier.textContent;
+        logo.onload = function () { carrier.replaceWith(logo); };
+        logo.src = window.HZ8_ASSET_BASE + "minicart-2026-10/postnord-official.png";
+      }
     }
     var btn = footer.querySelector(".button.buy");
     if (btn && t.previousElementSibling !== btn) btn.parentNode.insertBefore(t, btn.nextSibling);
