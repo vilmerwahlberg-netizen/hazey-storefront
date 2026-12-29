@@ -42,7 +42,7 @@
   }
 
   // Endast en separat, köpbar enkelprodukt utan variantval kan snabbköpas.
-  function offerBuds(st, rows, path) {
+  function offerBuds(st, rows, path, linkLabel) {
     var candidates = rows.map(card).filter(function (x) {
       return x.image && x.path && H.isCbdBud(x.name, x.path, x.brand);
     });
@@ -64,7 +64,7 @@
         var parts = s.name.split(/\s+[–-]\s+/);
         var main = parts.length === 3 ? parts[1] : s.name;
         var description = [item.brand.trim(), "CBD-buds", parts.length === 3 ? parts[2] : ""].filter(Boolean).join(" · ");
-        box.innerHTML = '<div class="hz8-pair-top"><span>Vi rekommenderar</span><a href="' + H.esc(H.link(path)) + '">Alla CBD-buds ↗</a></div>' +
+        box.innerHTML = '<div class="hz8-pair-top"><span>Vi rekommenderar</span><a href="' + H.esc(H.link(path)) + '">' + H.esc(linkLabel || 'Alla CBD-buds') + ' ↗</a></div>' +
           '<a class="hz8-pair-item" href="' + url + '"><img width="58" height="58" loading="lazy" decoding="async" alt="" src="' + H.esc(item.image) + '">' +
           '<span><strong>' + H.esc(main) + '</strong><small>' + H.esc(description) + '</small><b>' + H.esc(s.unitPrice) + '</b></span></a>' +
           '<button type="button" aria-label="Lägg till en förpackning ' + name + '">+ Lägg till</button>' +
@@ -91,11 +91,11 @@
     return next();
   }
 
-  H.pdpPairing = function (st, id, name) {
+  H.pdpPairing = function (st, id, name, content) {
     var here = primaryPath(location.href), f = H.pdpFaq && H.pdpFaq.family(id);
     size(st, name, here);
     var cart = f && f.fmt === "cart";
-    if (!cart && id !== 278 && id !== 281) return;
+    if (!cart && !(content && content.budPairing)) return;
     var path = cart ? "/sv/categories/pennor" : "/sv/categories/cbd-buds-1";
     var title = "510-batterier från CCELL";
     var sub = "Passar våra 1 ml-carts";
@@ -106,6 +106,15 @@
        närheten av skärmen behövs kategoriläsningen. */
     function show() {
       H.fetchPage(path, H.categoryCards).then(function (rows) {
+        // Efter en import kan CBD-kategorin vara tom trots att varorna finns i
+        // Alla buds. Återanvänd samma lista som sidans produktkarusell och låt
+        // offerBuds verifiera kategori, variant, lager och pris som vanligt.
+        if (!cart && !rows.length) {
+          var allBuds = "/sv/categories/blommor-buds";
+          return H.fetchPage(allBuds, H.categoryCards).then(function (all) {
+            return offerBuds(st, all, allBuds, "Alla buds");
+          });
+        }
         if (!cart) return offerBuds(st, rows, path);
         var item = rows.map(card).find(function (x) {
           return x.image && x.path && /\bccell\b/i.test(x.brand + " " + x.name) && /\b510\b/.test(x.name);

@@ -239,7 +239,7 @@ html.hz8-pdp-pilot .hz8-pp-stage-echo { display: none; }
     z-index: 3;
     box-shadow: 0 0 0 1px rgba(255, 248, 236, .55), 0 0 44px 6px rgba(255, 238, 212, .38), 0 18px 34px -24px rgba(72, 52, 29, .5);
   }
-  html.hz8-pdp-pilot .product-detail__media :is(#product-thumbnails, .hz8-pp-zoom, .ribbons) { z-index: 4; }
+  html.hz8-pdp-pilot .product-detail__media :is(#product-thumbnails, .ribbons) { z-index: 4; }
 }
 
 html.hz8-pdp-pilot .product-detail__media .product-image-slider__slide .ratio img { object-fit: contain !important; }
@@ -271,23 +271,6 @@ html.hz8-pdp-pilot .product-detail__media #product-thumbnails .thumb.active { op
 html.hz8-pdp-pilot .product-detail__media #product-thumbnails { grid-auto-rows: 54px; width: 54px; gap: 6px; }
 html.hz8-pdp-pilot .product-detail__media #product-thumbnails .thumb { width: 54px; height: 54px; }
 html.hz8-pdp-pilot .product-detail__media #product-thumbnails .thumb:focus-visible { outline: 2px solid var(--pp-green); outline-offset: 2px; }
-html.hz8-pdp-pilot .hz8-pp-zoom {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  z-index: 2;
-  display: grid; place-items: center;
-  width: 44px; height: 44px;
-  border: 1px solid rgba(150, 112, 64, .28);
-  border-radius: 50%;
-  background: rgba(255, 252, 245, .82);
-  color: var(--pp-green);
-  cursor: zoom-in;
-  box-shadow: 0 2px 6px rgba(72, 52, 29, .14);
-  transition: background-color .16s var(--hz8-ease);
-}
-html.hz8-pdp-pilot .hz8-pp-zoom:hover { background: #fffdf8; border-color: rgba(150, 112, 64, .5); }
-html.hz8-pdp-pilot .hz8-pp-zoom:focus-visible { outline: 2px solid var(--pp-green); outline-offset: 3px; }
 /* Trasig/saknad bild: neutral platta, samma mått, diskret märke. */
 html.hz8-pdp-pilot .product-detail__media.hz8-pp-img-broken #product-slides img { visibility: hidden; }
 html.hz8-pdp-pilot .product-detail__media.hz8-pp-img-broken .product-image-slider__main::after {
@@ -1198,8 +1181,6 @@ html.hz8-pdp-pilot.hz8-pp-sticky-on { scroll-padding-bottom: calc(var(--pp-stick
   html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail > .product-detail__media:has(#product-thumbnails .thumb + .thumb) { height: calc(var(--pp-mh) + 66px); padding-bottom: 80px !important; }
   html.hz8-pdp-pilot .product-detail__media #product-thumbnails { top: auto; bottom: 12px; left: 14px; right: 14px; width: auto; grid-auto-flow: column; grid-auto-columns: 54px; grid-auto-rows: 54px; overflow-x: auto; }
   html.hz8-pdp-pilot .product-detail__media #product-thumbnails .thumb { width: 54px; height: 54px; }
-  html.hz8-pdp-pilot .hz8-pp-zoom { right: 12px; bottom: 12px; }
-  html.hz8-pdp-pilot .product-detail__media:has(#product-thumbnails .thumb + .thumb) .hz8-pp-zoom { bottom: 76px; }
   html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__information { padding: 16px 0 0 !important; margin: 0 !important; border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important; clip-path: none; }
   html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__information > h1 { max-width: none; font-size: clamp(26px, 7.6vw, 32px) !important; line-height: 1.12 !important; }
   html.hz8-pdp-pilot .hz8-pp__stock { margin-bottom: 14px; }
@@ -1277,7 +1258,7 @@ html.hz8-pdp-pilot.hz8-pp-sticky-on { scroll-padding-bottom: calc(var(--pp-stick
   /* Nyehandels html{scroll-behavior:smooth} (ankarlänkar) -- temats
      reduced-motion-regel (html.hz8 *) träffar inte html självt. */
   html.hz8.hz8-pdp-pilot { scroll-behavior: auto !important; }
-  html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta, .hz8-pp__tile, .hz8-pp__pack, .hz8-pp-zoom, #product-thumbnails .thumb) { transition: none !important; }
+  html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta, .hz8-pp__tile, .hz8-pp__pack, #product-thumbnails .thumb) { transition: none !important; }
   html.hz8-pdp-pilot :is(.hz8-pp__cta, .hz8-pp-sticky__cta):is(:hover, :active) { transform: none !important; }
 }
 

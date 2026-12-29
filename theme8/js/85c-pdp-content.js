@@ -327,6 +327,7 @@
        laglighet, testning eller effekt. Underlag och luckor:
        theme8/review/ms5g-pdp-pilot-2026-12/RAPPORT.md. */
     278: {
+      budPairing: true,
       trust: "terms",
       summary: {
         h: "Vad är Magic Sauce 50\u00a0%?",
@@ -402,6 +403,7 @@
        alla strains; den är ett namnlöst destillattest (SFP, 2025-10) utan
        strain och används inte här. */
     281: {
+      budPairing: true,
       trust: "terms",
       summary: {
         h: "Vad är 7\u00a0% Nano11?",

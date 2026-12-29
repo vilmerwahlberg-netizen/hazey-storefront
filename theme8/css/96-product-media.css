@@ -255,7 +255,7 @@ html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__media .product-imag
     opacity: .5;
   }
   html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__media .product-image-slider__main { position: relative; z-index: 3; }
-  html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__media :is(#product-thumbnails, .hz8-pp-zoom, .ribbons) { z-index: 4; }
+  html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail__media :is(#product-thumbnails, .ribbons) { z-index: 4; }
   /* Inbakad/vit bild på mobil: bildens kantton närmast bilden, som
      klingar av i karamellen (ersätter avsnitt 4:s sandbrunn). */
   html.hz8-pdp-pilot[data-hz8-page="product"] .product-detail > .product-detail__media:is([data-hz8-media="white"], [data-hz8-media="embedded"]):not(#hz8-media):not(#hz8-media) {

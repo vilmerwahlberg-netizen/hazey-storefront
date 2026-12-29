@@ -4,6 +4,89 @@
   "use strict";
   var H = window.HZ8;
 
+  /* Använd Nyehandels riktiga bildval även för pilarna. Raden med separata
+     produktsidor får bara rullas, aldrig välja en ny vara åt kunden. */
+  H.productArrows = function (media, row, svg, links) {
+    var tiles = Array.from(row.querySelectorAll(".thumb"));
+    if (tiles.length < 2 || media.querySelector(".hz8-gallery-step")) return;
+    if (!row.id) row.id = "hz8-product-pages";
+    function move(step, focus) {
+      if (links) {
+        var stride = Math.max(1, tiles[1].offsetLeft - tiles[0].offsetLeft);
+        var jump = Math.max(1, Math.floor(row.clientWidth / stride));
+        row.scrollBy({ left: step * jump * stride,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        return;
+      }
+      var from = tiles.findIndex(function (t) { return t.classList.contains("active"); });
+      var target = tiles[(Math.max(0, from) + step + tiles.length) % tiles.length];
+      target.click();
+      if (focus) target.focus({ preventScroll: true });
+    }
+    function button(step, label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hz8-gallery-step " + (step < 0 ? "is-back" : "is-next");
+      b.setAttribute("aria-label", label);
+      b.setAttribute("aria-controls", row.id);
+      b.innerHTML = svg;
+      b.addEventListener("click", function () { move(step, false); });
+      media.appendChild(b);
+      return b;
+    }
+    var prev = button(-1, links ? "Visa föregående sorter" : "Föregående bild");
+    var next = button(1, links ? "Visa fler sorter" : "Nästa bild");
+    if (links) {
+      function syncLinks() {
+        var fits = row.scrollWidth <= media.clientWidth + 1;
+        media.classList.toggle("hz8-gallery-nav", !fits);
+        prev.hidden = next.hidden = fits;
+        prev.disabled = row.scrollLeft < 1;
+        next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+      }
+      row.addEventListener("scroll", syncLinks, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(syncLinks).observe(media);
+      else window.addEventListener("resize", syncLinks, { passive: true });
+      syncLinks();
+      return;
+    }
+    media.classList.add("hz8-gallery-nav");
+    // När en bild har en egen variant väljer plattformen den också.
+    // Samma kontroll används för mus, touch och tangentbord.
+    var hint = document.createElement("span");
+    hint.className = "hz8-visually-hidden";
+    hint.id = "hz8-gallery-hint";
+    hint.textContent = "Om bilden hör till en variant väljs även den varianten. Färdiga paketval ligger kvar.";
+    media.appendChild(hint);
+    prev.setAttribute("aria-describedby", hint.id);
+    next.setAttribute("aria-describedby", hint.id);
+    row.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+          (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1, true);
+    });
+  };
+
+  /* Följ den synliga bildens proportioner vid klick, svep och variantbyte. */
+  H.productShadow = function (media) {
+    function refresh() {
+      var selected = media.querySelector("#product-thumbnails .thumb.active");
+      var index = selected ? Array.prototype.indexOf.call(selected.parentNode.children, selected) : 0;
+      var img = media.querySelectorAll("#product-slides .slide img")[Math.max(0, index)];
+      if (!img || !img.naturalHeight) return;
+      var ratio = img.naturalWidth / img.naturalHeight;
+      media.dataset.hz8Shape = ratio < .72 ? "tall" : ratio < .96 ? "portrait" : "wide";
+      if (H.productMedia) H.productMedia.sync(media, img);
+    }
+    media.addEventListener("load", function (e) {
+      if (e.target.matches("#product-slides img")) refresh();
+    }, true);
+    var row = media.querySelector("#product-thumbnails");
+    if (row) new MutationObserver(refresh).observe(row, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    refresh();
+  };
+
   H.productSheet = function (id) {
     var sheet = document.createElement("details");
     sheet.className = "hz8-sheet";

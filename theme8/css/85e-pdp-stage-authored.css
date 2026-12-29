@@ -57,7 +57,7 @@ html.hz8-pdp-authored .hz8-ppc--authored::after { content: none !important; }
     box-shadow: inset 0 1px 0 rgba(255, 252, 244, .8), inset 0 0 50px rgba(176, 108, 48, .12), 0 20px 30px -24px rgba(92, 54, 20, .5) !important;
   }
   html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .product-detail__media .product-image-slider__main { position: relative; z-index: 2; }
-  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .product-detail__media :is(#product-thumbnails, .hz8-pp-zoom, .ribbons) { z-index: 3 !important; }
+  html:is(.hz8-pdp-authored, .hz8-pdp-buds-stage) .product-detail__media :is(#product-thumbnails, .ribbons) { z-index: 3 !important; }
 }
 
 /* ---------- 3. Köpdelen: skala + glas (oförändrat från etapp 1) ---------- */

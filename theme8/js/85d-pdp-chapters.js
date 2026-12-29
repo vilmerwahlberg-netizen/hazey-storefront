@@ -407,6 +407,17 @@
          blir en spalt i stället för en tom halva. */
       ch.querySelector(".hz8-pcx-ch__grid").classList.toggle("is-single", !colB.querySelector(".hz8-pcx-ch__sec") && fig.hidden);
     } else { colA.appendChild(specsBox); colB.appendChild(fig); }
+    /* Korta originalbeskrivningar ryms i den första utfällningen.
+       Längre texter behåller sin egen öppnare. Samma ankare och DOM-noder. */
+    if (fullBody.textContent.trim().length <= 700 && !fullBody.querySelector("table, iframe, video, details")) {
+      var nested = ch.querySelector("#hz8-pcx-full");
+      var inline = node("section", "hz8-pcx-full hz8-full-inline");
+      inline.id = nested.id;
+      inline.appendChild(node("h3", "hz8-pcx-full__t", esc(CH.fullH)));
+      inline.appendChild(node("span", "hz8-pcx-full__n", esc(CH.fullNote)));
+      inline.appendChild(nested.querySelector(".hz8-pcx-full__body"));
+      nested.replaceWith(inline);
+    }
     function syncSpecs() {
       var rows = (C.specs || []).map(function (lab) { var r = specs.filter(function (x) { return x[0].toLowerCase() === lab.toLowerCase(); })[0]; return r ? [r[0] === "Innehållsmängd" ? "Volym" : r[0], esc(r[1])] : null; }).filter(Boolean);
       (C.specsLive || []).forEach(function (r) { var v = fill(r[1]); if (v) rows.push([r[0], v]); });
