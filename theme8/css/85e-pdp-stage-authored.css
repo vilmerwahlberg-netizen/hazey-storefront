@@ -209,7 +209,7 @@ html.hz8.hz8-pdp-authored[data-hz8-page="product"] .hz8-ppc--authored .hz8-pcx-s
 
 /* Fast ytterkant på varje val även när markeringen växlar.
    Begränsa rörelsen till kontrollen som faktiskt används. */
-html.hz8-pdp-pilot :is(.hz8-pc, .hz8-pp__tile, .hz8-pp__qty, .hz8-pp__cta, .hz8-up__slots) { border-radius: 13px; }
+html.hz8-pdp-pilot :is(.hz8-pc, .hz8-pp__tile, .hz8-pp__qty, .hz8-pp__cta) { border-radius: 13px; }
 @media (prefers-reduced-motion: no-preference) {
   html.hz8-pdp-pilot :is(.hz8-pc, .hz8-pp__tile, .hz8-pp__cta, .hz8-pp-sticky__cta) {
     transition: scale 210ms var(--hz8-spring), transform 160ms var(--hz8-slide), border-color 115ms ease, background-color 115ms ease;

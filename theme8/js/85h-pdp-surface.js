@@ -163,8 +163,7 @@
         '" aria-label="Visa labbrapport' + label + ' (PDF, öppnas i ny flik)">' + mark +
         '<span>Labbrapport' + (state.name ? " · " + H.esc(state.name) : "") + ' <small>PDF ↗</small></span></a>';
     } else if (!state.mixed && !state.context) {
-      html = '<span class="hz8-report__missing">' + mark + '<span>' + (state.name ? 'Ingen uppladdad PDF för vald sort' : 'Ingen labbrapport uppladdad') +
-        ' · <a href="' + H.esc(H.link("/sv/page/kontakt")) + '">Fråga oss</a></span></span>';
+      html = '<a class="hz8-report__ask" href="' + H.esc(H.link("/sv/page/kontakt")) + '">' + mark + "<span>Fråga om labbrapport</span></a>";
     }
     if (state.count && target) {
       var text = html ? "Alla (" + state.count + ")" : state.count === 1 ? "Visa analysunderlag" : "Labbrapporter (" + state.count + ")";

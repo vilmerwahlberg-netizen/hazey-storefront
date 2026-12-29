@@ -691,11 +691,14 @@
     S.picker.sync(strainItems(), cur);
     if (S.product && !S.strip) {
       var media = document.querySelector(".hz8-pp-theatre");
-      if (media) S.strip = HZ8.strainStrip(media, strainItems(), { arrow: ICON.arrow, pick: pickStrain });
+      if (media && strainItems().some(function (it) { return it.ownImg; })) S.strip = HZ8.strainStrip(media, strainItems(), { arrow: ICON.arrow, pick: pickStrain });
+      /* Ingen strain har egen bild: produktens vanliga bilder, valet görs i listan. */
+      else { S.strip = { sync: function () {} }; if (media && S.nativeArrows) S.nativeArrows(); }
     }
     if (S.strip) S.strip.sync(cur);
   }
-  function pickStrain(id) {
+  function pickStrain(id, browsing) {
+    if (!browsing) S.explicit = String(id); // svep i galleriet är inget paketval
     chooseValue(id);
     B.msg = ""; B.added = false;
     window.setTimeout(syncStation, 60);
@@ -746,6 +749,9 @@
     var stTxt = !anyBuyable || nativeOut && isBuyable(v) ? "Slutsåld" : isBuyable(v) ? (S.values.length > 1 && S.product && inStock < S.values.length ? "I lager · " + inStock + " av " + S.values.length + " " + labelPlural() : "I lager") : valueName(cur) + " är slut i lager";
     if (stock.textContent !== stTxt) stock.textContent = stTxt;
     stock.classList.toggle("is-out", !isBuyable(v) || nativeOut);
+    /* Rullistan visar redan "Slutsåld" vid namnet. Raden finns kvar för
+       skärmläsare men skrivs inte ut två gånger. */
+    stock.classList.toggle("hz8-visually-hidden", !!S.picker && !S.pages && !isBuyable(v) && !packMode());
     /* Strainval: bara med minst två strains (en strain = ingen väljare). */
     var sf = st.querySelector(".hz8-pp__strains");
     if (S.pages && S.values.length < 2) syncPageLinks(sf);
@@ -867,7 +873,7 @@
       var ps0 = upSize(), pr0 = upPrices(ps0);
       price.classList.toggle("is-missing", false);
       upSet(price, "textContent", ps0.formatted || "");
-      upSet(unit, "textContent", ps0.verified ? "" : "(förhandsvisning)");
+      upSet(unit, "textContent", ps0.verified ? kr(Math.round(ps0.price / ps0.qty)) + "/st" : "(förhandsvisning)");
       upSet(save, "textContent", pr0.save ? "Spara " + kr(pr0.save) : "");
       cmp.hidden = !pr0.save;
       if (pr0.save) upSet(cmp, "textContent", kr(pr0.ord));
@@ -919,7 +925,8 @@
       if (!ps1.verified) return packWord(ps1.qty) + " kan inte köpas än";
       if (UPS.busy) return "Lägger till…";
       if (UPS.added) return "Tillagd ✓";
-      if (upMissing().length) return "Välj " + labelPlural() + " för alla platser";
+      var left = upMissing().length;
+      if (left) return !isMobile() ? "Välj " + left + " till" : left < ps1.qty ? "Fortsätt välja" : "Välj " + left + " " + labelPlural();
       if (upProblems().length) return "Ändra valen – lagret räcker inte";
       if (ps1.formatted) return "Lägg i varukorgen";
       return "Lägg " + packWord(ps1.qty) + " i varukorgen";
@@ -958,97 +965,63 @@
       bs[0].disabled = B.qty <= 1; bs[1].disabled = B.qty >= maxQty();
     }
     var reason = blockReason();
-    cta.setAttribute("aria-disabled", reason && !(packMode() ? UPS.busy : B.busy) ? "true" : "false");
+    /* Mobil: med ett ofärdigt paket öppnar knappen väljaren. */
+    var choose = packMode() && upSize().verified && !!reason && isMobile() && !UPS.busy && !UPS.added && !upSolo();
+    cta.setAttribute("aria-disabled", reason && !choose && !(packMode() ? UPS.busy : B.busy) ? "true" : "false");
     /* Spärrat paket (granskningsläge): riktigt avstängd -- inte klickbar,
        inte fokuserbar, inget varukorgsanrop. */
     var blockedPack = (builderActive() && reviewPack()) || (packMode() && !upSize().verified);
     if (cta.disabled !== blockedPack) cta.disabled = blockedPack;
-    cta.classList.toggle("is-blocked", !!reason);
+    cta.classList.toggle("is-blocked", !!reason && !choose);
     var busy = packMode() ? UPS.busy : B.busy, added = packMode() ? UPS.added : B.added;
     cta.setAttribute("aria-busy", busy ? "true" : "false");
     var lbl = ctaLabel(anyBuyable);
     if (cta.textContent !== lbl) cta.textContent = lbl;
-    cta.setAttribute("data-state", busy ? "busy" : added ? "added" : !packMode() && (!anyBuyable || (!builderActive() && !isBuyable(currentVariant()))) ? "soldout" : blockedPack ? "blocked" : reason ? "missing" : "ready");
-    // Samma verifierade pris i knappen på dator och bredvid knappen på mobil.
+    cta.setAttribute("data-state", busy ? "busy" : added ? "added" : !packMode() && (!anyBuyable || (!builderActive() && !isBuyable(currentVariant()))) ? "soldout" : blockedPack ? "blocked" : choose ? "choose" : reason ? "missing" : "ready");
+    // Paketets verifierade pris står i knappen (CSS läser data-total).
     var pack = packMode() && upSize();
-    var note = buyRow.querySelector(".hz8-pack-price");
     if (pack && pack.formatted && cta.getAttribute("data-state") === "ready") {
-      if (!note) {
-        note = node("div", "hz8-pack-price", '<span></span><strong></strong>');
-        note.setAttribute("aria-hidden", "true");
-        buyRow.insertBefore(note, cta);
-      }
-      note.hidden = false;
-      upSet(note.firstChild, "textContent", packWord(pack.qty));
-      upSet(note.lastChild, "textContent", pack.formatted);
       cta.dataset.total = pack.formatted;
       cta.setAttribute("aria-label", lbl + ", " + packWord(pack.qty) + ", " + pack.formatted);
     } else {
-      if (note) note.hidden = true;
       cta.removeAttribute("data-total");
       cta.removeAttribute("aria-label");
     }
     var msg = st.querySelector(".hz8-pp__msg");
-    var m = packMode() ? (UPS.msg || (reason && UPS.tried && !blockedPack ? reason : "")) : B.msg || (reason && B.tried ? reason : "");
+    var m = packMode() ? (UPS.msg || (reason && (UPS.tried || !upMissing().length) && !blockedPack ? reason : "")) : B.msg || (reason && B.tried ? reason : "");
     if (msg.textContent !== m) msg.textContent = m;
     msg.classList.toggle("is-warn", !!(m && (reason || (packMode() && !UPS.added))));
     syncAlternatives(st, soldOut);
     syncSticky();
   }
 
-  /* Vald variant slut men andra i lager: knapp till första köpbara valet,
-     bilder till alla köpbara val och variantens namn på Nyehandels Bevaka.
-     Allt härleds ur aktuellt lager. Valen är riktiga variantlänkar; ett
-     vanligt klick byter variant på plats, inget läggs i varukorgen. */
+  /* Vald variant slut men andra i lager: en knapp som öppnar produktens
+     vanliga väljare vid första köpbara valet, och variantens namn på
+     Nyehandels Bevaka. Inget byts och inget läggs i varukorgen här. */
   /* Samma skrivning som i rullistan: "Buds – Yoda" -> "Yoda Buds". */
   function strainLabel(name) { return strainParts(name).filter(Boolean).join(" "); }
   function syncAlternatives(st, soldOut) {
     var alts = soldOut && S.product && !isBuyable(currentVariant()) ? buyableValues() : [];
-    var nav = document.querySelector(".hz8-pp-alts"), go = document.querySelector(".hz8-pp-altgo");
+    var go = document.querySelector(".hz8-pp-altgo");
     var monitor = document.querySelector(".product-detail__information .buy-controls .monitor__button");
     var name = soldOut && S.values.length > 1 ? strainLabel(valueName(currentValue())) : "";
     if (monitor && (monitor.getAttribute("data-hz8-variant") || "") !== name) {
       if (name) monitor.setAttribute("data-hz8-variant", name); else monitor.removeAttribute("data-hz8-variant");
     }
-    if (!alts.length) { if (nav) nav.hidden = true; if (go) go.hidden = true; return; }
-    if (!nav || !go) {
-      nav = node("nav", "hz8-pp-alts"); go = node("a", "hz8-pp-altgo");
+    if (!alts.length) { if (go) go.hidden = true; return; }
+    if (!go) {
+      go = node("button", "hz8-pp-altgo"); go.type = "button";
       /* Batteritipset (85g) ska ligga kvar direkt efter stationen. */
       var tip = st.nextElementSibling;
-      (tip && tip.matches(".hz8-pair") ? tip : st).after(nav, go);
-      [nav, go].forEach(function (el) {
-        el.addEventListener("click", function (e) {
-          var a = e.target.closest("a[data-value]");
-          if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          chooseValue(a.getAttribute("data-value"));
-          B.msg = "";
-          window.setTimeout(function () {
-            syncStation();
-            var cta = st.querySelector(".hz8-pp__cta");
-            if (cta && !cta.hidden) cta.focus({ preventScroll: true });
-          }, 60);
-        });
+      (tip && tip.matches(".hz8-pair") ? tip : st).after(go);
+      go.addEventListener("click", function () {
+        if (S.picker) { S.picker.open(true); return; }
+        var t = st.querySelector(".hz8-pp__tile:not(.is-out)");
+        if (t) { t.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); t.focus({ preventScroll: true }); }
       });
     }
-    var base = location.pathname.replace(/\/+$/, "").replace(/\/\d+$/, "");
-    var price = function (x) { return x.variant.price ? x.variant.price.formatted_price : ""; };
-    /* Pris bara när det skiljer sig från den valda variantens. */
-    var here = currentVariant(), ref = here && here.price ? here.price.formatted_price : "";
-    var differs = alts.some(function (x) { return price(x) && price(x) !== ref; });
-    var first = alts[0], title = "Välj " + (/^(alternativ)$/.test(label()) ? "ett annat " : "en annan ") + label() + " i lager";
-    var html = '<p class="hz8-pp-alts__title">' + esc(title) + '</p><div class="hz8-pp-alts__row">' + alts.map(function (x) {
-      var src = variantThumb(x.variant);
-      return '<a class="hz8-pp-alts__item" data-value="' + esc(x.id) + '" href="' + esc(base + "/" + x.variant.id) + '">' +
-        (src ? '<img alt="" width="58" height="58" decoding="async" src="' + esc(src) + '">' : "") +
-        "<span>" + esc(strainLabel(x.name)) + "</span>" + (differs && price(x) ? "<small>" + esc(price(x)) + "</small>" : "") + "</a>";
-    }).join("") + "</div>";
-    if (nav.__html !== html) { nav.innerHTML = html; nav.__html = html; nav.setAttribute("aria-label", title); }
-    nav.hidden = alts.length < 2;
-    var text = "Visa " + strainLabel(first.name) + " · " + (differs && price(first) ? price(first) : "I lager");
-    if (go.textContent !== text) go.textContent = text;
-    go.setAttribute("data-value", first.id);
-    go.setAttribute("href", base + "/" + first.variant.id);
+    var text = "Visa " + alts.length + " " + (alts.length === 1 ? label() : labelPlural()) + " i lager";
+    if (go.__text !== text) { go.__text = text; go.innerHTML = "<span>" + esc(text) + "</span>" + ICON.chev; }
     go.hidden = false;
   }
 
@@ -1301,36 +1274,39 @@
          Nyehandel-paketartikel med lästa pivot_id, köpbar;
        - förhandsvisade (PACKAGE_PREVIEW, bara ?hz8-pkg-review=1): pris
          ur referensprodukten, märkt "Förhandsvisning", knappen avstängd.
-     Växling 3 <-> 5: valda platser behålls i ordning, nya fylls utifrån
-     tillgängligt lager. Bilder = Nyehandels egen variantbild. Ordinarie
+     Valen ligger i ett utkast per storlek (85j-pdp-mixer.js). Bilder = Nyehandels egen variantbild. Ordinarie
      pris = summan av platsernas styckpriser. Inga serie- eller produktnamn
      i koden. */
-  var NUMWORD = { 2: "två", 3: "tre", 4: "fyra", 5: "fem", 6: "sex", 9: "nio", 10: "tio" };
   var NBH = "‑"; /* hårt bindestreck: "3-pack" bryts aldrig */
-  var UPS = { qty: 0, slots: [], busy: false, added: false, tried: false, msg: "" };
+  var UPS = { qty: 0, slots: [], mixer: null, busy: false, added: false, tried: false, msg: "" };
   function upSizes() { return PK.upsells || []; }
   function packWord(q) { return q + NBH + "pack"; }
   /* avail = lager minus det som redan ligger i varukorgen (lagerspärren). */
   function upOptions() {
-    var res = reservedInCart(cartItemsNow());
-    return S.values.map(function (x) {
+    var res = reservedInCart(cartItemsNow()), vs = (S.product && S.product.variants) || [];
+    /* Produkt utan val: paketet är samma vara flera gånger. */
+    var values = S.values.length || vs.length !== 1 ? S.values : [{ id: "v" + vs[0].id, name: productName(), variant: vs[0] }];
+    return values.map(function (x) {
       var stock = stockOf(x.variant), inCart = x.variant ? res[String(x.variant.id)] || 0 : 0;
       return { id: x.id, name: x.name, ok: isBuyable(x.variant), stock: stock, inCart: inCart, avail: stock === Infinity ? Infinity : Math.max(0, stock - inCart), variant: x.variant };
     });
   }
   function upOpt(id) { return upOptions().filter(function (o) { return o.id === id; })[0] || null; }
+  function upSolo() { return upOptions().length === 1; }
   /* En storlek kan bara väljas när platserna faktiskt kan fyllas. */
   function upFillable(qty) {
     var n = 0;
     upOptions().forEach(function (o) { if (o.ok) n += Math.min(o.avail, qty); });
-    return !!S.product && S.values.length > 0 && n >= qty;
+    return !!S.product && n >= qty;
   }
   function slotVariantIds() { return UPS.slots.map(function (id) { var o = id && upOpt(id); return o && o.variant ? o.variant.id : (id ? "?" + id : ""); }); }
   function upProblems() {
     return S.product ? stockProblems(S.product.variants || [], slotVariantIds(), 1, reservedInCart(cartItemsNow())) : [];
   }
   function shortName(n) { return strainParts(n)[0]; }
-  function upSize() { return UPS.qty ? upSizes().filter(function (s) { return s.qty === UPS.qty && upFillable(s.qty); })[0] || null : null; }
+  /* Ett valt paket ligger kvar även om lagret minskar: köpet spärras med
+     en förklaring, och knappen blir aldrig ett oväntat köp av 1 st. */
+  function upSize() { return UPS.qty ? upSizes().filter(function (s) { return s.qty === UPS.qty; })[0] || null : null; }
   function packMode() { return !!upSize(); }
   /* "Gelato - Indica" -> ["Gelato", "Indica"]; övriga namn oförändrade.
      TASK 26: 5 g-familjebaser har formatet först ("Buds – Yoda Ice Cream",
@@ -1371,28 +1347,30 @@
     var units = upOptions().map(function (o) { return tierUnit(o.variant, 1); });
     return units.length && units.every(function (u) { return u != null && u === units[0]; }) ? units[0] : null;
   }
-  /* Byte av paket: behåll valda platser och fyll nya platser med tillgängliga
-     strains. Börja med den valda, sedan övriga köpbara i visningsordning. */
+  function mixer() {
+    if (!UPS.mixer) UPS.mixer = HZ8.packMixer({
+      productId: readProductId, options: upOptions, label: label, word: packWord, kr: kr,
+      parts: strainParts, thumb: variantThumb, price: upPrices, problems: upProblems, reason: upReason,
+      status: function () { return { busy: UPS.busy, added: UPS.added, msg: UPS.msg }; },
+      changed: function () { UPS.msg = ""; UPS.added = false; UPS.tried = false; syncStation(); },
+      buy: buyUpsell,
+      refresh: function () { loadState().then(syncStation, function () { }); }
+    });
+    return UPS.mixer;
+  }
   function setPack(q) {
     UPS.msg = ""; UPS.added = false; UPS.tried = false;
     UPS.qty = q;
-    if (!q) { UPS.slots = []; return; }
-    UPS.slots = UPS.slots.slice(0, q);
-    var opts = upOptions(), cur = currentValue();
-    var ordered = opts.filter(function (o) { return o.id === cur; }).concat(opts.filter(function (o) { return o.id !== cur; }));
-    while (UPS.slots.length < q) {
-      var next = ordered.filter(function (o) {
-        return o.ok && UPS.slots.filter(function (id) { return id === o.id; }).length < o.avail;
-      })[0];
-      UPS.slots.push(next ? next.id : "");
-    }
+    mixer().size(q, S.explicit);
+    upNormalize(q);
   }
-  /* Okända val töms. Slutsålda val och val över lagret töms INTE tyst --
-     de markeras och spärrar köpet med ett begripligt fel (lagerspärren). */
+  /* Platserna läses alltid ur utkastet. Produkt utan val fylls direkt. */
   function upNormalize(q) {
-    var opts = upOptions();
-    while (UPS.slots.length < q) UPS.slots.push("");
-    UPS.slots = UPS.slots.slice(0, q).map(function (id) { return id && opts.some(function (x) { return x.id === id; }) ? id : ""; });
+    UPS.slots = [];
+    if (!q) return;
+    if (upSolo()) { while (UPS.slots.length < q) UPS.slots.push(upOptions()[0].id); return; }
+    mixer().clean(q);
+    UPS.slots = mixer().slots(q);
   }
   function upPrices(size) {
     var same = commonUnit(), sum = 0, ok = true;
@@ -1403,42 +1381,40 @@
   function upMissing() { var m = []; UPS.slots.forEach(function (v, i) { if (!v) m.push(i + 1); }); return m; }
   function upReason() {
     var m = upMissing();
-    if (m.length) return "Välj " + label() + " för plats " + m.join(", ").replace(/, (\d+)$/, " och $1") + ".";
+    if (m.length) return "Välj " + m.length + " till.";
     var pr = upProblems();
     return pr.length ? stockMessage(pr, shortName) : "";
   }
-  /* Platser över lagret: de sista platserna med en variant som inte räcker. */
-  function overSlots() {
-    var over = {}, pr = upProblems();
-    pr.forEach(function (p) {
-      var allowed = p.soldOut ? 0 : Math.max(0, p.stock - p.inCart), seen = 0;
-      UPS.slots.forEach(function (id, i) { var o = id && upOpt(id); if (o && o.variant && String(o.variant.id) === p.id) { seen++; if (seen > allowed) over[i] = true; } });
-    });
-    return over;
-  }
   function upSet(el, prop, v) { if (el[prop] !== v) el[prop] = v; }
-  // Flytta vyn enbart vid ett aktivt paketval och håll väljaren synlig.
+  /* Mängdpris på samma vara (prissteg i Nyehandel): stegen visas som val
+     av antal. Köpet är plattformens vanliga köp av N st. */
+  function tierSizes() {
+    if (upSizes().length || PK.steps.length || !PK.loaded) return [];
+    var t = tiersOf(currentVariant()), one = tierUnit(currentVariant(), 1);
+    return t.filter(function (x) { return x.min > 1 && one != null && x.unit < one && x.min <= maxQty(); })
+      .map(function (x) { return { qty: x.min, tier: true, verified: true, price: x.unit * x.min, formatted: kr(x.unit * x.min) }; });
+  }
+  function choosePack(qty, open) {
+    if (tierSizes().length) { B.qty = qty || 1; B.msg = ""; B.added = false; syncStation(); return; }
+    if (qty !== UPS.qty) { setPack(qty); B.msg = ""; B.added = false; syncStation(); }
+    if (qty && open && !upSolo()) {
+      if (isMobile()) mixer().open();
+      else revealPack(document.querySelector(".hz8-pp"));
+    }
+  }
+  function isMobile() { return window.matchMedia("(max-width: 1023px)").matches; }
+  // Flytta vyn enbart vid ett aktivt paketval, så att köpknappen syns.
   function revealPack(st) {
     window.requestAnimationFrame(function () {
-      var mod = st.querySelector(".hz8-up"), choice = st.querySelector(".hz8-pp__choice");
-      if (!mod || mod.hidden || !choice) return;
-      if (!window.matchMedia("(max-width: 1023px)").matches) {
-        var cta = st.querySelector(".hz8-pp__cta");
-        var gap = cta && cta.getBoundingClientRect().bottom + 16 - window.innerHeight;
-        if (gap > 0) window.scrollBy({top: Math.min(gap, Math.max(0, choice.getBoundingClientRect().top - 100)), behavior: reduced() ? "instant" : "smooth"});
-        return;
-      }
-      var buy = st.querySelector(".hz8-pp__buy");
-      if (!buy || buy.hidden) return;
-      var safe = sticky ? parseFloat(getComputedStyle(sticky).bottom) || 10 : 10;
-      var delta = Math.min(buy.getBoundingClientRect().bottom + safe - window.innerHeight,
-        choice.getBoundingClientRect().top - 84);
-      if (delta > 2) window.scrollBy({top: delta, behavior: reduced() ? "instant" : "smooth"});
+      var cta = st.querySelector(".hz8-pp__cta"), choice = st.querySelector(".hz8-pp__choice");
+      if (!cta || !choice) return;
+      var gap = cta.getBoundingClientRect().bottom + 16 - window.innerHeight;
+      if (gap > 0) window.scrollBy({top: Math.min(gap, Math.max(0, choice.getBoundingClientRect().top - 100)), behavior: reduced() ? "instant" : "smooth"});
     });
   }
   function renderUpsells(st, anyBuyable) {
-    var choice = st.querySelector(".hz8-pp__choice"), mod = st.querySelector(".hz8-up");
-    if (!upSizes().length) {
+    var choice = st.querySelector(".hz8-pp__choice"), mod = st.querySelector(".hz8-pack");
+    if (!upSizes().length && !tierSizes().length) {
       if (choice) choice.remove(); if (mod) mod.remove();
       UPS.qty = 0; st.classList.remove("hz8-pp--pack");
       return;
@@ -1450,92 +1426,54 @@
       strains.parentNode.insertBefore(choice, strains);
       choice.addEventListener("click", function (e) {
         var b = e.target.closest(".hz8-pc");
-        if (!b || b.getAttribute("aria-disabled") === "true") return;
-        var qty = +b.getAttribute("data-qty");
-        if (qty === UPS.qty) return;
-        setPack(qty); B.msg = ""; B.added = false; syncStation();
-        if (qty) revealPack(st);
+        if (b && b.getAttribute("aria-disabled") !== "true") choosePack(+b.getAttribute("data-qty"), true);
       });
       choice.addEventListener("keydown", function (e) {
         var it = e.target.closest(".hz8-pc");
         if (!it || ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].indexOf(e.key) === -1) return;
         var items = Array.prototype.filter.call(choice.querySelectorAll(".hz8-pc"), function (x) { return x.getAttribute("aria-disabled") !== "true"; });
         var nx = items[(items.indexOf(it) + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length];
-        e.preventDefault(); nx.click(); window.setTimeout(function () { var again = choice.querySelector('.hz8-pc[data-qty="' + nx.getAttribute("data-qty") + '"]'); if (again) again.focus(); }, 40);
+        e.preventDefault(); choosePack(+nx.getAttribute("data-qty"), false);
+        window.setTimeout(function () { var again = choice.querySelector('.hz8-pc[data-qty="' + nx.getAttribute("data-qty") + '"]'); if (again) again.focus(); }, 40);
       });
     }
     if (!mod) {
-      mod = node("div", "hz8-up");
-      mod.setAttribute("role", "group"); mod.setAttribute("aria-labelledby", "hz8-up-t");
-      mod.innerHTML = '<div class="hz8-up__top"><p class="hz8-up__title" id="hz8-up-t"></p></div>' +
-        '<p class="hz8-up__lede"></p><ol class="hz8-up__slots" role="list"></ol><p class="hz8-up__sum" aria-live="polite"></p><p class="hz8-up__note" hidden></p>';
+      mod = node("div", "hz8-pack");
       strains.parentNode.insertBefore(mod, strains.nextSibling);
-      installPackModes(mod);
-      mod.addEventListener("change", function (e) {
-        var s = e.target.closest("select[data-upslot]");
-        if (!s) return;
-        UPS.slots[+s.getAttribute("data-upslot")] = s.value; UPS.msg = ""; UPS.added = false; syncStation();
-      });
     }
-    /* ?hz8-pack=N (från paketsidans omdirigering): förvälj storleken en gång. */
-    if (!UPS.paramDone && S.values.length) {
+    /* Paketsidans omdirigering (?hz8-pack=N) eller ett påbörjat paket från
+       samma besök. Panelen öppnas aldrig av sig själv. */
+    if (!UPS.paramDone && upSizes().length && S.product) {
       UPS.paramDone = true;
-      var want = +(location.search.match(/[?&]hz8-pack=(\d+)/) || [])[1] || 0;
-      if (want && upSizes().some(function (x) { return x.qty === want; }) && upFillable(want)) setPack(want);
+      var ask = +(location.search.match(/[?&]hz8-pack=(\d+)/) || [])[1] || 0, has = function (q) { return upSizes().some(function (x) { return x.qty === q; }); };
+      var want = has(ask) && upFillable(ask) ? ask : mixer().qty();
+      if (want && has(want) && anyBuyable) setPack(want);
     }
-    if (UPS.qty && !packMode()) UPS.qty = 0; /* storleken gick inte längre att fylla */
-    choice.hidden = !anyBuyable;
-    renderChoice(choice);
     var on = packMode();
+    choice.hidden = !anyBuyable && !on;
+    renderChoice(choice);
     st.classList.toggle("hz8-pp--pack", on);
-    mod.hidden = !on;
-    if (on) renderModule(mod);
-    else UPS.editing = false;
-  }
-  function installPackModes(mod) {
-    var modes = node("div", "hz8-modes",
-      '<button type="button" data-mode="same">Samma ' + esc(label()) + '</button>' +
-      '<button type="button" data-mode="mix">Blanda själv</button>');
-    mod.prepend(modes);
-    var single = node("label", "hz8-pack-one",
-      '<span></span><b>Byt ' + ICON.chev + '</b><select aria-label="Välj samma ' + esc(label()) + ' för hela paketet"></select>');
-    modes.after(single);
-    single.querySelector("select").addEventListener("change", function (event) {
-      var opt = upOpt(event.target.value);
-      if (!opt || !opt.ok || opt.avail < UPS.qty) { syncStation(); return; }
-      UPS.slots = UPS.slots.map(function () { return opt.id; });
-      UPS.msg = ""; UPS.added = false;
-      chooseValue(opt.id);
-      syncStation();
-    });
-    mod.addEventListener("click", function (e) {
-      var mode = e.target.closest("[data-mode]");
-      if (!mode) return;
-      if (mode.dataset.mode === "same") {
-        var cur = samePackValue(), option = upOpt(cur);
-        if (!option || !option.ok || option.avail < UPS.qty) return;
-        UPS.slots = UPS.slots.map(function () { return cur; });
-        UPS.msg = ""; UPS.added = false;
-      }
-      UPS.editing = mode.dataset.mode === "mix";
-      syncStation();
-      if (UPS.editing) revealPack(mod.closest(".hz8-pp"));
-    });
+    if (on) upNormalize(UPS.qty);
+    mod.hidden = !on || upSolo();
+    if (!mod.hidden) mixer().render(mod, upSize());
   }
   /* Paketkort: 1 st + varje storlek. Pris, styckpris och verklig
      besparing (bara verifierade); förhandsvisning märks tydligt. */
   function renderChoice(choice) {
     var unit = tierUnit(currentVariant(), 1);
     if (unit == null) unit = commonUnit();
-    var cards = [{ qty: 0, one: true }].concat(upSizes());
+    var cards = [{ qty: 0, one: true }].concat(upSizes(), tierSizes());
     var oneDetail = nameParts(productName()).size.replace(/ /g, "\u00a0") || "Valfri " + label();
     var html = cards.map(function (s) {
-      var on = s.one ? !packMode() : UPS.qty === s.qty && packMode();
-      var off = !s.one && !upFillable(s.qty);
+      var on = s.tier ? B.qty === s.qty : s.one ? !packMode() && !tierSizes().some(function (t) { return t.qty === B.qty; }) : UPS.qty === s.qty && packMode();
+      var off = !s.one && !s.tier && !upFillable(s.qty);
       var body;
       if (s.one) body = '<span class="hz8-pc__q">1 st</span><span class="hz8-pc__p">' + (unit != null ? kr(unit) : "") + '</span><span class="hz8-pc__u">' + esc(oneDetail) + "</span>";
       else {
-        var same = commonUnit(), save = s.verified && same != null && s.qty * same - s.price >= 0.5 ? s.qty * same - s.price : 0;
+        /* Olika styckpris: besparingen visas när valen är gjorda. */
+        var same = s.tier ? unit : commonUnit(), chosen = on && !s.tier && same == null && !upMissing().length ? upPrices(s).ord : null;
+        if (chosen != null) same = chosen / s.qty;
+        var save = s.verified && same != null && s.qty * same - s.price >= 0.5 ? s.qty * same - s.price : 0;
         body = '<span class="hz8-pc__q">' + packWord(s.qty) + '</span><span class="hz8-pc__p">' + esc(s.formatted || "") + '</span><span class="hz8-pc__u">' + (s.price != null ? kr(Math.round(s.price / s.qty)) + "/st" : "") + "</span>" +
           (off ? '<span class="hz8-pc__tag">Inte i lager</span>' : !s.verified ? '<span class="hz8-pc__tag is-preview">Förhandsvisning</span>' : save ? '<span class="hz8-pc__save">Spara ' + kr(save) + "</span>" : "");
       }
@@ -1546,99 +1484,19 @@
       return '<button type="button" role="radio" class="hz8-pc' + (s.verified || s.one ? "" : " is-preview") + '" data-qty="' + s.qty + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '"' + (off ? ' aria-disabled="true"' : "") + ' aria-label="' + esc(aria) + '">' + body + "</button>";
     }).join("");
     var list = choice.querySelector(".hz8-pc__list");
+    list.setAttribute("data-n", String(cards.length));
     if (list.__html !== html) {
       var hadFocus = document.activeElement && list.contains(document.activeElement);
       list.innerHTML = html; list.__html = html;
       if (hadFocus) { var f0 = list.querySelector('[aria-checked="true"]'); if (f0) f0.focus({ preventScroll: true }); }
     }
   }
-  /* Ett bildbyte får inte göra om kundens färdigvalda paket. */
-  function samePackValue() {
-    var first = UPS.slots[0];
-    return !UPS.editing && first && UPS.slots.every(function (x) { return x === first; }) ? first : currentValue();
-  }
-  function syncPackModes(mod, opts, q) {
-    var cur = samePackValue(), curOpt = upOpt(cur);
-    var enough = !!(curOpt && curOpt.ok && curOpt.avail >= q);
-    var same = enough && UPS.slots.every(function (x) { return x === cur; });
-    var compact = same && !UPS.editing && !upReason();
-    mod.querySelector('[data-mode="same"]').disabled = !enough;
-    mod.querySelector('[data-mode="same"]').setAttribute("aria-pressed", String(compact));
-    mod.querySelector('[data-mode="mix"]').setAttribute("aria-pressed", String(!compact));
-    mod.classList.toggle("is-single", compact);
-    var one = mod.querySelector(".hz8-pack-one");
-    one.hidden = !compact;
-    if (compact) {
-      var pick = one.querySelector("select");
-      upSet(one.querySelector("span"), "textContent", q + " × " + shortName(curOpt.name));
-      var choices = opts.map(function (o) {
-        var unavailable = !o.ok || o.avail < q;
-        return '<option value="' + esc(o.id) + '"' + (unavailable ? ' disabled' : '') + '>' +
-          esc(o.name) + (unavailable ? ' (för få i lager)' : '') + '</option>';
-      }).join("");
-      if (pick.__choices !== choices) { pick.innerHTML = choices; pick.__choices = choices; }
-      pick.value = cur;
-    }
-    mod.querySelector(".hz8-up__slots").hidden = compact;
-  }
-  function renderModule(mod) {
-    var size = upSize(), q = size.qty;
-    upNormalize(q);
-    var opts = upOptions(), missing = upMissing(), lbl = label(), lbls = labelPlural();
-    mod.classList.toggle("is-preview", !size.verified);
-    upSet(mod.querySelector(".hz8-up__title"), "textContent", "Bygg ditt " + packWord(q));
-    upSet(mod.querySelector(".hz8-up__lede"), "textContent", "Välj " + (NUMWORD[q] || q) + " " + lbls + " – samma eller olika.");
-    syncPackModes(mod, opts, q);
-    /* Platser: synlig rad + osynlig native <select> över hela raden. */
-    var ol = mod.querySelector(".hz8-up__slots");
-    ol.setAttribute("data-n", String(q));
-    var over = overSlots();
-    var html = UPS.slots.map(function (val, idx) {
-      var o = val && upOpt(val), parts = o ? strainParts(o.name) : ["Välj " + lbl, ""], src = o ? variantThumb(o.variant) : "";
-      return '<li class="hz8-up__slot' + (val ? " is-set" : " is-empty") + ((UPS.tried && !val) || over[idx] ? " is-warn" : "") + (over[idx] ? " is-over" : "") + '">' +
-        '<span class="hz8-up__num" aria-hidden="true">' + (idx + 1) + "</span>" +
-        '<span class="hz8-up__img" aria-hidden="true">' + (src ? '<img src="' + esc(src) + '" alt="" width="48" height="48" loading="lazy" decoding="async">' : '<span class="hz8-up__plus"></span>') + "</span>" +
-        '<span class="hz8-up__name" aria-hidden="true"><span>' + esc(parts[0]) + "</span>" + (parts[1] ? "<small>" + esc(parts[1]) + "</small>" : "") + "</span>" +
-        '<span class="hz8-up__edit" aria-hidden="true">' + (val ? "Byt" : "Välj") + ICON.chev + "</span>" +
-        '<select data-upslot="' + idx + '" aria-label="Plats ' + (idx + 1) + " av " + q + ", " + esc(lbl) + '"><option value="">Välj ' + esc(lbl) + "</option>" +
-        opts.map(function (x) {
-          /* Lagerspärr i väljaren: andra platser + varukorgen räknas in. */
-          var used = UPS.slots.filter(function (y, j) { return y === x.id && j !== idx; }).length;
-          var full = x.ok && x.id !== val && used >= x.avail;
-          var why = !x.ok ? " (slut i lager)" : full ? (x.inCart ? " (inga fler – " + x.inCart + " i varukorgen)" : " (inga fler i lager)") : "";
-          return '<option value="' + esc(x.id) + '"' + (x.id === val ? " selected" : "") + ((!x.ok || full) && x.id !== val ? " disabled" : "") + ">" + esc(x.name) + why + "</option>";
-        }).join("") + "</select></li>";
-    }).join("");
-    if (ol.__html !== html) {
-      var active = document.activeElement && ol.contains(document.activeElement) ? document.activeElement.getAttribute("data-upslot") : null;
-      ol.innerHTML = html; ol.__html = html;
-      if (active != null) { var again = ol.querySelector('select[data-upslot="' + active + '"]'); if (again) again.focus({ preventScroll: true }); }
-    }
-    /* Vad som läggs i korgen: paket, antal, innehåll (totalpriset står
-       direkt under, i stationens prisrad). */
-    var groups = [], seen = {};
-    UPS.slots.forEach(function (id) { if (!id) return; if (!(id in seen)) { seen[id] = groups.length; groups.push([id, 0]); } groups[seen[id]][1]++; });
-    var head = "Läggs i varukorgen: " + packWord(q) + ", " + q + " st";
-    var stockTxt = !missing.length ? upReason() : "";
-    var tail = missing.length || stockTxt ? upReason() : groups.map(function (g) { return g[1] + " × " + strainParts((upOpt(g[0]) || {}).name)[0]; }).join(", ");
-    var sum = mod.querySelector(".hz8-up__sum"), sh = "<strong>" + esc(head) + "</strong><span>" + esc(tail) + "</span>";
-    if (sum.__html !== sh) { sum.innerHTML = sh; sum.__html = sh; }
-    sum.classList.toggle("is-warn", !!((missing.length && UPS.tried) || stockTxt));
-    var note = mod.querySelector(".hz8-up__note");
-    var nt = size.verified ? "" : "Designförhandsvisning: " + packWord(q) + " finns inte som fungerande paketartikel i Nyehandel och kan inte köpas. Priset " + (size.formatted || "") + " kommer från den importerade produkten " + (size.refSku || "") + " och är inte verifierat.";
-    upSet(note, "textContent", nt); note.hidden = !nt;
-  }
-  function focusFirstUpMissing() {
-    var idx = UPS.slots.findIndex(function (s) { return !s; });
-    var el = document.querySelector('.hz8-up select[data-upslot="' + (idx < 0 ? 0 : idx) + '"]');
-    if (el) { el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }); el.focus({ preventScroll: true }); }
-  }
   function buyUpsell() {
     var size = upSize();
     if (UPS.busy || !size || !size.verified) return;
     UPS.added = false;
-    if (upMissing().length) { UPS.tried = true; UPS.msg = ""; syncStation(); focusFirstUpMissing(); return; }
-    if (upProblems().length) { UPS.tried = true; UPS.msg = ""; syncStation(); return; }
+    if (upMissing().length) { UPS.tried = true; UPS.msg = ""; syncStation(); mixer().open(); return; }
+    if (upProblems().length) { UPS.tried = true; UPS.msg = ""; syncStation(); if (!upSolo()) mixer().open(); return; }
     var rows = UPS.slots.map(function (id) { var o = upOpt(id); return o && o.variant ? o.variant.id : null; });
     if (rows.some(function (x) { return !x; })) { UPS.tried = true; syncStation(); return; }
     var packName = size.qty + "-pack";
@@ -1651,6 +1509,9 @@
       }
       return postPackage(size, rows, packName);
     }).then(function () {
+      /* Köpet är klart: nästa paket börjar tomt. */
+      if (UPS.mixer) { UPS.mixer.close(); UPS.mixer.clear(size.qty); }
+      S.explicit = "";
       UPS.busy = false; UPS.added = true; UPS.tried = false; UPS.msg = packName + " har lagts i varukorgen.";
       window.clearTimeout(UPS.addedT); UPS.addedT = window.setTimeout(function () { UPS.added = false; syncStation(); }, 2600);
       window.clearTimeout(UPS.msgT); UPS.msgT = window.setTimeout(function () { if (!UPS.busy && !UPS.added) { UPS.msg = ""; syncStation(); } }, 5000);
@@ -1739,7 +1600,8 @@
       var tile = e.target.closest(".hz8-pp__tile");
       if (tile && tile.hasAttribute("data-value")) {
         if (tile.getAttribute("aria-disabled") === "true") return;
-        chooseValue(tile.getAttribute("data-value"));
+        S.explicit = tile.getAttribute("data-value");
+        chooseValue(S.explicit);
         B.msg = ""; window.setTimeout(function () { syncStation(); revealTile(tile.parentNode, tile, true); }, 60); return;
       }
       var pack = e.target.closest(".hz8-pp__pack");
@@ -1866,11 +1728,8 @@
     /* Längre ned tar kapitelnavigeringen över platsen -- aldrig båda. */
     sticky.__mobile = window.matchMedia("(max-width: 1023px)").matches;
     sticky.__side = cta ? ctaSide(cta) : 0;
-    var outside = sticky.__side < 0 || (sticky.__side > 0 && st.classList.contains("hz8-pp--pack"));
-    var show = !!(outside && cta && !cta.hidden && cta.getAttribute("data-state") !== "blocked" && sticky.__mobile && !overlayOpen() && !document.documentElement.classList.contains("hz8-ppnav-deep") && !document.documentElement.classList.contains("hz8-pp-nearfoot") && !document.documentElement.classList.contains("hz8-pp-to-product"));
+    var show = !!(sticky.__side < 0 && cta && !cta.hidden && cta.getAttribute("data-state") !== "blocked" && sticky.__mobile && !overlayOpen() && !document.documentElement.classList.contains("hz8-ppnav-deep") && !document.documentElement.classList.contains("hz8-pp-nearfoot") && !document.documentElement.classList.contains("hz8-pp-to-product"));
     if (cta) {
-      var docked = show && sticky.__side > 0 && document.activeElement !== cta;
-      cta.classList.toggle("is-docked", docked);
       sticky.classList.toggle("is-package", !!cta.dataset.total);
     }
     if (!show && !sticky.classList.contains("is-on")) return;
@@ -1883,14 +1742,18 @@
     document.documentElement.classList.toggle("hz8-pp-sticky-on", show);
     if (!st) return;
     var p = st.querySelector(".hz8-pp__price").textContent;
-    var pe = sticky.querySelector(".hz8-pp-sticky__price"); if (pe.textContent !== p) pe.textContent = p;
+    var pe = sticky.querySelector(".hz8-pp-sticky__price"), choosing = packMode() && cta.getAttribute("data-state") === "choose";
+    if (choosing) p = UPS.slots.filter(Boolean).length + " av " + UPS.qty + " valda";
+    if (pe.textContent !== p) pe.textContent = p;
+    sticky.classList.toggle("is-choosing", choosing);
     /* Produktens riktiga huvudbild som miniatyr (dekorativ). */
     var main = document.querySelector("#product-slides .slide.active img") || document.querySelector("#product-slides img"), im = sticky.querySelector(".hz8-pp-sticky__img"), src = main && (main.currentSrc || main.src);
     if (src && im.getAttribute("src") !== src) { im.src = src; im.hidden = false; }
     /* Val: strain och paket ur stationens state (ingen egen tolkning). */
     var parts = [];
-    if (packMode()) parts.push(packWord(UPS.qty));
-    else {
+    if (packMode()) {
+      parts.push(packWord(UPS.qty));
+    } else {
       /* Författade PDP:er (85c) med formatprefix ("Buds – Yoda Ice Cream"):
          bara strainnamnet, som på 2 ml-referensen -- annars trycks
          knappen till två rader på mobil. Övriga PDP:er oförändrade. */
@@ -1909,6 +1772,49 @@
     b.setAttribute("aria-disabled", /^(soldout|blocked)$/.test(cta.getAttribute("data-state")) ? "true" : "false");
     b.setAttribute("aria-busy", cta.getAttribute("aria-busy") || "false");
     b.setAttribute("data-state", state);
+  }
+
+  /* ---------------- Tillbaka till produkten (mobil) ----------------
+     Rund pil när produktdelen är passerad och kunden rullat ungefär två
+     skärmar. Rullar bara: val, adress, antal och paket är orörda. */
+  function buildTop() {
+    var top = node("button", "hz8-totop", ICON.arrow), raf = 0;
+    top.type = "button"; top.setAttribute("aria-label", "Tillbaka till produkten");
+    top.inert = true;
+    document.body.appendChild(top);
+    var target = function () { return document.querySelector(".hz8-pp-theatre") || document.querySelector(".product-detail"); };
+    var headerH = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hz8-header-reserve")) || 84; };
+    top.addEventListener("click", function () {
+      var t = target(); if (!t) return;
+      window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - headerH() - 12), behavior: reduced() ? "instant" : "smooth" });
+      var h1 = document.querySelector(".product-detail__information h1");
+      if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    });
+    function sync() {
+      raf = 0;
+      var st = document.querySelector(".hz8-pp"), on = false;
+      if (st && isMobile() && !overlayOpen() && window.scrollY > window.innerHeight * 1.75 && st.getBoundingClientRect().bottom < 0) {
+        var bar = sticky && sticky.classList.contains("is-on") ? window.innerHeight - sticky.getBoundingClientRect().top : 0;
+        /* Barens läge under inglidning räknas från dess viloplats. */
+        if (bar) bar = sticky.offsetHeight + (parseFloat(getComputedStyle(sticky).bottom) || 0);
+        top.style.setProperty("--top-bottom", bar ? bar + 10 + "px" : "");
+        var y1 = window.innerHeight - (bar ? bar + 10 : 16), y0 = y1 - 46, x0 = window.innerWidth - 62;
+        /* Aldrig ovanpå karusellpilar, knappar i kanten eller sidfoten. */
+        on = !Array.prototype.some.call(document.querySelectorAll("#store-main button, #store-main a.button, footer"), function (el) {
+          var r = el.getBoundingClientRect();
+          return r.width && r.bottom > y0 - 4 && r.top < y1 + 4 && r.right > x0 - 4 && (el.tagName === "FOOTER" || r.width < 90 || r.right < window.innerWidth) && getComputedStyle(el).visibility !== "hidden";
+        });
+      }
+      if (top.classList.contains("is-on") === on) return;
+      if (!on && document.activeElement === top) top.blur();
+      top.classList.toggle("is-on", on); top.inert = !on;
+    }
+    var ask = function () { if (!raf) raf = window.requestAnimationFrame(sync); };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask, { passive: true });
+    document.addEventListener("transitionend", ask, { passive: true });
+    new MutationObserver(ask).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open", "aria-modal"] });
+    sync();
   }
 
   /* ---------------- Produktteater ---------------- */
@@ -2223,10 +2129,27 @@
       var c = document.querySelector(".hz8-pdp-compat");
       if (!c || !st0) { if (tries++ < 20) window.setTimeout(moveCompat, 500); return; }
       if (c.parentNode === fit) return;
+      var row = fitRow(c);
+      if (!row) return;
+      c.replaceChildren(row); c.className = "hz8-pdp-compat"; c.removeAttribute("aria-labelledby"); c.setAttribute("aria-label", "Bra tillsammans med");
       fit.appendChild(c); fit.hidden = false;
-      var t = c.querySelector(".hz8-prail__title, h2"); if (t) t.textContent = "Bra tillsammans med";
     };
     moveCompat();
+  }
+  /* En kompakt rad ur butikens eget produktkort: bild, namn, pris och
+     länk. Högst ett märke (rea). Varianten väljs på produktens sida. */
+  function fitRow(rail) {
+    var card = rail.querySelector(".product-card"), all = rail.querySelector(".hz8-prail__all");
+    var q = function (s) { return card && card.querySelector(s); }, a = q("a[href]"), img = q("img"), name = ((q(".name") || {}).textContent || "").trim();
+    var now = q(".price ins") || q(".price"), was = q(".price del"), sale = q(".ribbon.sale");
+    if (!a || !name || !now) return null;
+    var seg = name.split(/\s+[–-]\s+/), href = esc(a.getAttribute("href"));
+    return node("div", "hz8-pair-bud hz8-pair-fit", '<div class="hz8-pair-top"><span>Bra tillsammans med</span>' +
+      (all ? '<a href="' + esc(all.getAttribute("href")) + '">' + esc(all.textContent.trim()) + " ↗</a>" : "") + "</div>" +
+      '<a class="hz8-pair-item" href="' + href + '">' + (img ? '<img width="58" height="58" loading="lazy" decoding="async" alt="" src="' + esc(img.getAttribute("src")) + '">' : "") +
+      "<span><strong>" + esc(seg[0]) + "</strong><small>" + esc(seg.slice(1).join(" · ")) + "</small><b>" + esc(now.textContent.trim()) +
+      (was ? " <del>" + esc(was.textContent.trim()) + "</del>" : "") + (sale ? " <i>" + esc(sale.textContent.trim().replace("-", "−")) + "</i>" : "") + "</b></span></a>" +
+      '<a class="hz8-pair-go" href="' + href + '" aria-label="Välj ' + esc(seg[0]) + '">Välj</a>');
   }
 
   /* Ett gemensamt ankare för båda mallarna, efter fakta och sorter men
@@ -2382,10 +2305,14 @@
     if (!DOC_HOLD[readProductId()] && S.values.length > 1) {
       var flat = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, ""); };
       var auto = {}, count = {};
+      /* En cart får inte automatiskt en rapport som är märkt engångsvape.
+         Bara rader i VERIFIED_DOCS (ägaren har sagt ja) visas då. */
+      var otherFormat = /\bcarts?\b|cartridge/i.test(productName() + " " + location.pathname) ? /disposable/i : /$^/;
       S.values.forEach(function (x) {
         var key = flat(strainParts(x.name)[0]); if (key.length < 4) return;
         links.forEach(function (a) {
           if (flat(fileOf(a.href)).indexOf(key) === -1 || flat(a.textContent).indexOf(key) === -1) return;
+          if (otherFormat.test(fileOf(a.href))) return;
           if (auto[x.name] === a.href) return;
           auto[x.name] = a.href; count[x.name] = (count[x.name] || 0) + 1;
         });
@@ -2464,6 +2391,7 @@
     buildBelow(detail);
     if (HZ8.pdpPairing && matchesCatalogue(readProductId())) HZ8.pdpPairing(st, readProductId(), productName(), authored());
     buildSticky();
+    buildTop();
     syncStation();
     HZ8.watch(function () {
       syncStation(); syncThumbs();
@@ -2497,7 +2425,7 @@
     return {
       S: S, esc: esc, node: node, ICON: ICON, kr: kr, MOBILE: MOBILE, assetBase: ASSET_BASE,
       productId: readProductId, productName: productName, nameParts: nameParts, verifiedDocs: S.analysis = analysisProfile(),
-      chooseValue: chooseValue, currentValue: currentValue, valueName: valueName, strainParts: strainParts,
+      chooseValue: function (id) { S.explicit = String(id); chooseValue(id); }, currentValue: currentValue, valueName: valueName, strainParts: strainParts,
       isBuyable: isBuyable, variantThumb: variantThumb, tierUnit: tierUnit, currentVariant: currentVariant,
       commonUnit: commonUnit, packSizes: upSizes, packFillable: upFillable,
       adoptDescription: adoptDescription, specRows: specRows, hideSpecList: hideSpecList, specFacts: specFacts,

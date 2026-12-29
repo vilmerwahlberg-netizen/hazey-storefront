@@ -5,12 +5,13 @@
 (function () {
   "use strict";
   var H = window.HZ8;
-  var LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 10 10 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>';
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  /* Bara strainens egen bild. En bild som flera strains delar, eller ingen
+     alls, ger ett rent namnval i stället för likadana rutor. */
   function thumb(it) {
-    return it.img ? '<img alt="" width="40" height="46" decoding="async" src="' + H.esc(it.img) + '">' : LEAF;
+    return it.img && it.ownImg !== false ? '<span class="hz8-dd__img"><img alt="" width="40" height="46" decoding="async" src="' + H.esc(it.img) + '"></span>' : "";
   }
   function stockText(it) {
     if (it.path) return it.meta || "";
@@ -33,8 +34,9 @@
 
     function targets() { return Array.prototype.slice.call(list.querySelectorAll(linked ? "a" : "[role=option]")); }
     function isOpen() { return box.classList.contains("is-open"); }
-    function open(focus) {
+    function open(focus, inStock) {
       if (isOpen()) return;
+      if (btn.getBoundingClientRect().top < 90) window.scrollBy({ top: btn.getBoundingClientRect().top - 120, behavior: "instant" });
       var r = btn.getBoundingClientRect(), room = window.innerHeight - r.bottom - 16;
       /* För lite plats under knappen: rulla upp sidan i stället för att
          lägga listan utanför skärmen. */
@@ -48,6 +50,9 @@
       pop.inert = false;
       btn.setAttribute("aria-expanded", "true");
       var on = list.querySelector(linked ? "[aria-current]" : '[aria-selected="true"]') || targets()[0];
+      /* "Visa N i lager" börjar på första köpbara valet. */
+      var free = inStock && items.filter(function (it) { return it.ok; })[0];
+      if (free) on = targets().filter(function (o) { return o.dataset.value === free.id; })[0] || on;
       if (on) {
         var row = on.closest("li");
         list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
@@ -112,7 +117,7 @@
       var on = items.filter(function (it) { return it.id === cur; })[0] || items[0];
       if (!on) return;
       var st = stockText(on);
-      var html = '<span class="hz8-dd__img">' + thumb(on) + '</span><span class="hz8-dd__name"><span class="hz8-visually-hidden">' + H.esc(opt.label) + ": </span>" + H.esc(on.name) +
+      var html = thumb(on) + '<span class="hz8-dd__name"><span class="hz8-visually-hidden">' + H.esc(opt.label) + ": </span>" + H.esc(on.name) +
         (on.fmt ? " <small>" + H.esc(on.fmt) + "</small>" : "") + "</span>" +
         (st ? '<span class="hz8-dd__stock' + (on.ok === false ? " is-out" : on.ok == null ? " is-meta" : "") + '">' + H.esc(on.ok === false ? "Slutsåld" : st) + "</span>" : "") + "<b>Byt " + CHEV + "</b>";
       if (btn.__html !== html) { btn.innerHTML = html; btn.__html = html; }
@@ -122,7 +127,7 @@
         var held = list.contains(document.activeElement) && document.activeElement.closest(".hz8-dd__opt"), at = list.scrollTop;
         held = held && held.dataset.value;
         list.innerHTML = items.map(function (it) {
-          var inner = '<span class="hz8-dd__img">' + thumb(it) + '</span><span class="hz8-dd__name">' + H.esc(it.name) + (it.fmt ? " <small>" + H.esc(it.fmt) + "</small>" : "") + "</span>" +
+          var inner = thumb(it) + '<span class="hz8-dd__name">' + H.esc(it.name) + (it.fmt ? " <small>" + H.esc(it.fmt) + "</small>" : "") + "</span>" +
             '<span class="hz8-dd__stock' + (it.ok === false ? " is-out" : it.ok == null ? " is-meta" : "") + '">' + H.esc(stockText(it)) + '</span><span class="hz8-dd__mark">' + CHECK + "</span>";
           return linked ? '<li><a class="hz8-dd__opt" href="' + H.esc(it.href) + '" data-value="' + H.esc(it.id) + '">' + inner + "</a></li>" :
             '<li class="hz8-dd__opt" role="option" tabindex="-1" data-value="' + H.esc(it.id) + '">' + inner + "</li>";
@@ -136,7 +141,7 @@
         else if (hit) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current");
       });
     }
-    var api = { sync: sync, open: function () { open(true); }, isOpen: isOpen, close: close, button: btn, onClose: null };
+    var api = { sync: sync, open: function (inStock) { open(true, inStock); }, isOpen: isOpen, close: close, button: btn, onClose: null };
     return api;
   };
 
@@ -150,7 +155,7 @@
     var file = function (src) { return decodeURIComponent(String(src || "").split(/[?#]/)[0].split("/").pop()); };
     var nativeFiles = native.map(function (t) { var i = t.querySelector("img"); return file(i && (i.getAttribute("src") || i.getAttribute("data-src"))); });
     var own = {};
-    items.forEach(function (it) { if (it.img) (own[file(it.img)] = own[file(it.img)] || []).push(it.id); });
+    items.forEach(function (it) { if (it.img && it.ownImg) (own[file(it.img)] = own[file(it.img)] || []).push(it.id); });
     var alts = native.map(function (t, i) { return { el: t, i: i, file: nativeFiles[i] }; }).filter(function (a) { return a.file && !own[a.file]; });
     /* Delar flera strains bild, eller saknar någon egen bild, räcker inte
        bilden för att skilja dem åt: då står namnen under rutorna. */
@@ -162,8 +167,9 @@
     strip.setAttribute("aria-label", "Välj strain eller bild");
     strip.innerHTML = items.map(function (it) {
       var label = it.name + (it.fmt ? ", " + it.fmt : "") + (it.ok === false ? ", slutsåld" : "");
-      return '<button type="button" class="thumb" data-value="' + H.esc(it.id) + '" aria-pressed="false" aria-label="Välj ' + H.esc(label) + '" title="' + H.esc(it.name) + '"><span class="hz8-st__img">' +
-        (it.img ? '<img alt="" width="54" height="54" loading="lazy" decoding="async" src="' + H.esc(it.img) + '">' : LEAF) + "</span>" +
+      var pic = it.img && it.ownImg;
+      return '<button type="button" class="thumb' + (pic ? "" : " is-name") + '" data-value="' + H.esc(it.id) + '" aria-pressed="false" aria-label="Välj ' + H.esc(label) + '" title="' + H.esc(it.name) + '">' +
+        (pic ? '<span class="hz8-st__img"><img alt="" width="54" height="54" loading="lazy" decoding="async" src="' + H.esc(it.img) + '"></span>' : "") +
         (named ? '<span class="hz8-st__name">' + H.esc(it.name) + "</span>" : "") + "</button>";
     }).join("") + alts.map(function (a, n) {
       var src = a.el.querySelector("img");
@@ -229,7 +235,7 @@
       if (!f) return;
       if (!ids) { var a = alts.filter(function (x) { return x.file === f; })[0]; if (a && a.i !== alt) { alt = a.i; paint(); } return; }
       alt = -1;
-      if (ids.indexOf(cur) === -1) opt.pick(ids[0]); else paint();
+      if (ids.indexOf(cur) === -1) opt.pick(ids[0], true); else paint();
     }).observe(row, { subtree: true, attributes: true, attributeFilter: ["class"] });
 
     return {

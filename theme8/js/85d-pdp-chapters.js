@@ -260,7 +260,7 @@
       scrollSync(sa);
     }
     function sortRow(s) {
-      var img = s.img, pdf = reportFor(s);
+      var img = s.ownImg ? s.img : "", pdf = reportFor(s);
       /* v.id = Nyehandels variantadress, s.id = värdet i dess väljare. */
       var route = s.v && +s.v.id > 0 ? HZ8.link(here + "/" + s.v.id) : "";
       return sortCard(s, img, route, pdf);
@@ -538,6 +538,9 @@
       faq.hidden = true;
       k.storeFaq(C.goods).then(function (items) {
         if (!items.length) { faq.remove(); return; }
+        /* Butikens svar, inte skrivna för just den här produkten. */
+        faq.querySelector("h2").textContent = "Allmänna frågor";
+        faq.dataset.faq = "store";
         faqList.innerHTML = items.map(faqItem).join("");
         faq.hidden = false;
       });
@@ -681,7 +684,7 @@
     return '<li tabindex="-1" data-sort="' + esc(s.id) + '"><' + tag + ' class="hz8-sorts__pick"' +
       (route ? ' href="' + esc(route) + '"' + (s.path ? ' aria-label="Visa ' + who + '"' :
         ' data-value="' + esc(s.id) + '" aria-label="Välj ' + who + ' i köpdelen"') : "") + '>' +
-      '<span class="hz8-sorts__image' + (img ? '"><img loading="lazy" decoding="async" alt="" width="180" height="180" src="' + esc(img) + '">' : ' is-empty">' + ICONS.leaf) + "</span>" +
+      '<span class="hz8-sorts__image' + (img ? '"><img loading="lazy" decoding="async" alt="" width="180" height="180" src="' + esc(img) + '">' : ' is-empty"><span aria-hidden="true">' + name + "</span>") + "</span>" +
       '<span class="hz8-sorts__name">' + name + '</span></' + tag + '>' +
       '<span class="hz8-sorts__meta"><span class="hz8-sorts__' + (s.path ? "price" : "stock" + (s.ok === false ? " is-out" : "")) + '">' + format + stock + '</span>' + doc + '</span></li>';
   }
