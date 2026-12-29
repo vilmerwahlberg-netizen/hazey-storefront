@@ -40,6 +40,13 @@
       { kind: "strain", qty: 3, packageId: 270, route: "/sv/products/d10-2ml-3-pack-blandbart", verified: true, display: "upsell" },
       { kind: "strain", qty: 5, packageId: 271, route: "/sv/products/d10-2ml-5-pack-blandbart", verified: true, display: "upsell" }
     ] },
+    /* Cart 1 ml: de befintliga paketen 151 och 153. Egen lagerstyrning är
+       avstängd och korgprov är gjorda 2026-12-29/30 (prisrattning/RESULTAT.md).
+       Kassa och lagerdrag vid order är INTE provade. */
+    262: { home: "/sv/products/cart-magic-sauce-magic-farmers-1ml", label: "Magic Sauce 3.0 1\u00a0ml", packs: [
+      { kind: "strain", qty: 3, packageId: 151, route: "/sv/products/ms-30-1ml-3-pack", verified: true, display: "upsell" },
+      { kind: "strain", qty: 5, packageId: 153, route: "/sv/products/ms-30-1ml-5-pack", verified: true, display: "upsell" }
+    ] },
     /* TASK 26: 5 g-familjebaser (en bas per familj, strains som varianter,
        blandning bara inom familjen). Skarp övergång 2026-12-09: saldot är
        flyttat från de fristående 5 g-produkterna till basernas varianter,
