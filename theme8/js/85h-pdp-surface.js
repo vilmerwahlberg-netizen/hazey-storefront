@@ -19,20 +19,21 @@
     var list = function () { return Array.prototype.filter.call(box.children, function (s) { return !s.hasAttribute("data-cloned"); }); };
     var slides = list(), thumbs = Array.prototype.slice.call(row.querySelectorAll(".thumb"));
     if (slides.length < 2 || slides.length !== thumbs.length || slides.some(function (s) { return !s.classList.contains("slide"); })) return null;
-    var order = slides.slice(), moved = false, turned = 0, keyed = false;
-    /* Plattformen släpper fokus när den byter bild. Med tangentbord ska det
-       stå kvar på rutan eller pilen. */
+    var order = slides.slice(), moved = false, turned = 0, tapped = 0, keyed = false;
+    /* Plattformen släpper sidans fokus varje gång den byter bild, var det än
+       står. Det ska ligga kvar med tangentbord, i en öppen lista och i ett
+       fält. Ett tryck någon annanstans får släppa det som vanligt. */
     document.addEventListener("keydown", function () { keyed = true; }, true);
-    document.addEventListener("pointerdown", function () { keyed = false; }, true);
+    document.addEventListener("pointerdown", function () { keyed = false; tapped = Date.now(); }, true);
     document.addEventListener("focusout", function (e) {
       var held = e.target;
-      if (!keyed || e.relatedTarget || Date.now() - turned > 400 || !held.matches(".hz8-gallery-step, .thumb")) return;
+      if (e.relatedTarget || Date.now() - turned > 700 || tapped > turned || !(keyed || held.matches(".hz8-dd__opt, input, textarea"))) return;
       Promise.resolve().then(function () { if (document.activeElement === document.body && held.isConnected) held.focus({ preventScroll: true }); });
     });
     /* Även plattformens egna bildbyten (färgval, rullista) ska komma från
        rätt håll sedan spelet gått runt. */
     var slide = sw.slide;
-    sw.slide = function (i, speed) { if (i !== sw.getPos()) sw.setup(); slide(i, speed); };
+    sw.slide = function (i, speed) { turned = Date.now(); if (i !== sw.getPos()) sw.setup(); slide(i, speed); };
     function now() { return list()[sw.getPos()]; }
     /* Byter plats på bilderna utan att den som visas ändras. Allt sker
        innan webbläsaren hinner måla. */
