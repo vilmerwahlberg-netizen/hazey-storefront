@@ -50,6 +50,24 @@ html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pc[aria-checked=true]::after {displa
 @media (hover:hover) {
   html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pc[aria-checked=false]:not([aria-disabled=true]):hover {background:var(--pdp-tint)!important}
 }
+/* Sänkta typografiska nivåer på dator. Behåll valytorna och mobilens egna mått. */
+@media (min-width:1024px) {
+  html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pc .hz8-pc__p {
+    font-size:19px !important; font-weight:600 !important; font-variant-numeric:tabular-nums;
+  }
+  html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pc .hz8-pc__q {
+    font-size:15px !important; font-weight:500 !important;
+  }
+  html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pc :is(.hz8-pc__save,.hz8-pc__u) {
+    font-size:14px !important; font-weight:500 !important;
+  }
+  html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pp__choice legend {
+    font-size:16px !important; font-weight:600 !important;
+  }
+  html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pp__sum .hz8-pp__price {
+    font-size:28px !important; font-weight:600 !important;
+  }
+}
 @media(max-width:767px) {
   /* På mobil räcker gruppens tillgängliga namn. */
   html.hz8-pdp-pilot #store-main .hz8-pp .hz8-pp__choice legend {
