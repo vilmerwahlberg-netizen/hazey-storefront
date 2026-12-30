@@ -140,7 +140,7 @@ html.hz8-pdp-pilot body .hz8-pp-sticky .hz8-pp-sticky__sel {font-size:15px!impor
   html.hz8-pdp-pilot #store-main .hz8-pp--pack .hz8-pp__buy {order:1}
   html.hz8-pdp-pilot #store-main .hz8-pp--pack .hz8-pp__msg {order:2}
   html.hz8-pdp-pilot #store-main .hz8-pp--pack .hz8-pp__buy:has([data-total]) {
-    grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;
+    grid-template-columns:minmax(0,1fr);align-items:center;
     padding:9px; gap:6px;border:1px solid var(--pdp-edge);border-radius:24px;
     background:var(--choice-glass);box-shadow:var(--choice-shadow);
   }

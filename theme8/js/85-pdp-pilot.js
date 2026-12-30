@@ -733,6 +733,24 @@
     revealTile(strip, strip.querySelector(".active"), false);
   }
 
+  /* Lagerraden beskriver det som köps: vald variant, eller paketets egna
+     val. Ett tidigare enstaka val säger inget om ett giltigt paket, men en
+     riktig brist i paketet visas alltid. */
+  function renderStock(st, v, cur, anyBuyable) {
+    var stock = st.querySelector(".hz8-pp__stock"), n = buyableValues().length, all = S.values.length;
+    var ok = all > 1 && S.product && n < all ? "I lager · " + n + " av " + all + " " + labelPlural() : "I lager";
+    var pack = packMode(), short = pack ? upProblems() : [];
+    var nativeOut = document.documentElement.classList.contains("hz8-pdp-out"), out = pack ? !anyBuyable || !!short.length || !upFillable(UPS.qty) : !isBuyable(v) || nativeOut;
+    var text = !anyBuyable || !pack && nativeOut && isBuyable(v) ? "Slutsåld" :
+      pack ? (short.length ? stockMessage(short.slice(0, 1), shortName) : out ? "Lagret räcker inte till ett " + packWord(UPS.qty) : ok) :
+      isBuyable(v) ? ok : valueName(cur) + " är slut i lager";
+    if (stock.textContent !== text) stock.textContent = text;
+    stock.classList.toggle("is-out", out);
+    /* Rullistan visar redan "Slutsåld" vid namnet. Raden finns kvar för
+       skärmläsare men skrivs inte ut två gånger. */
+    stock.classList.toggle("hz8-visually-hidden", !!S.picker && !S.pages && !isBuyable(v) && !pack);
+  }
+
   function syncStation() {
     var st = document.querySelector(".hz8-pp");
     if (!st) return;
@@ -743,16 +761,6 @@
     renderMeta(st);
     var all = S.values.length ? S.values.map(function (x) { return x.variant; }) : ((S.product && S.product.variants) || [null]);
     var anyBuyable = all.some(isBuyable);
-    /* Lager */
-    var stock = st.querySelector(".hz8-pp__stock");
-    var inStock = buyableValues().length;
-    var nativeOut = document.documentElement.classList.contains("hz8-pdp-out");
-    var stTxt = !anyBuyable || nativeOut && isBuyable(v) ? "Slutsåld" : isBuyable(v) ? (S.values.length > 1 && S.product && inStock < S.values.length ? "I lager · " + inStock + " av " + S.values.length + " " + labelPlural() : "I lager") : valueName(cur) + " är slut i lager";
-    if (stock.textContent !== stTxt) stock.textContent = stTxt;
-    stock.classList.toggle("is-out", !isBuyable(v) || nativeOut);
-    /* Rullistan visar redan "Slutsåld" vid namnet. Raden finns kvar för
-       skärmläsare men skrivs inte ut två gånger. */
-    stock.classList.toggle("hz8-visually-hidden", !!S.picker && !S.pages && !isBuyable(v) && !packMode());
     /* Strainval: bara med minst två strains (en strain = ingen väljare). */
     var sf = st.querySelector(".hz8-pp__strains");
     if (S.pages && S.values.length < 2) syncPageLinks(sf);
@@ -796,6 +804,7 @@
     if (builderActive() && B.__cur !== cur) { B.__cur = cur; if (isBuyable(v)) fillSlots(cur, false); }
     renderBuilder(st);
     renderUpsells(st, anyBuyable);
+    renderStock(st, v, cur, anyBuyable);
     renderSum(st);
     renderCta(st, anyBuyable);
     if (S.updateReport) S.updateReport(st, packMode() || builderActive());
