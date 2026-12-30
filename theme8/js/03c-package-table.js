@@ -77,6 +77,18 @@
       { kind: "strain", qty: 5, packageId: 273, route: "/sv/products/faraoh-thcba-47-2ml-5-pack-blandbart", verified: true, display: "upsell" }
     ] }
   };
+  /* Testkit: en strain ur varje serie, sålt som ETT paket. id = paketets
+     produkt-id, series = bas-id och kundens serienamn i den ordning de
+     visas. Rad-id, pris, val, lager och bilder läses live (80a-testkit.js),
+     och raderna paras på bas-id. live: true krävs för att kitet ska synas;
+     annars ligger kategorins vanliga guide kvar.
+     338 är ett utkast i Nyehandel och får inte visas förrän det är släppt. */
+  window.HZ8.testkits = [
+    { id: 301, live: true, route: "/sv/products/bygg-ditt-2-ml-paket", paths: ["/sv/categories/alla-vapes"], size: "2 ml", kicker: "3 × 2 ml",
+      series: [{ id: 255, name: "Hero’s Core" }, { id: 261, name: "Magic Sauce" }, { id: 236, name: "Faraoh THCbA" }] },
+    { id: 338, live: false, route: "/sv/products/bygg-ditt-5-g-paket", paths: ["/sv/categories/blommor-buds", "/sv/categories/hasch"], size: "5 g", kicker: "Buds & Hasch",
+      series: [{ id: 284, name: "D10" }, { id: 281, name: "Nano11" }, { id: 278, name: "Magic Sauce" }, { id: 287, name: "High Life" }] }
+  ];
   /* Paketartikelns produkt-id -> { pid, home, label, qty, route }. */
   window.HZ8.packageIdentity = function (packageProductId) {
     var T = window.HZ8.packageTable, out = null;

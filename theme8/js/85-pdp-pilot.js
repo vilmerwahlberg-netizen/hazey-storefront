@@ -1187,6 +1187,8 @@
     return { product_variant_id: step.variantId, quantity: 1, meta: { data: { packageProductVariants: variantIds.map(function (vid, i) { return { id: +vid, pivot_id: step.pivots[i] }; }) } } };
   }
   HZ8.packagePayload = packagePayload;
+  HZ8.postPackage = postPackage; // testkitet på kategorisidorna (80a)
+  HZ8.strainParts = strainParts;
   /* Ett anrop för både förpackningssteg och paketkort: löser först när
      varukorgens antal faktiskt ökat, annars fel med kundtext (userMsg)
      ur serverns besked. Öppnar minicarten vid lyckat köp. */

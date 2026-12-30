@@ -1723,13 +1723,17 @@
 
   function pilotGuide(root, steps, openQuiz, noun) {
     noun = noun || "vape";
+    /* Testkit (80a): samma ruta, tre andra texter. Guiden är reserv. */
+    var kit = HZ8.testkit && HZ8.testkit(HZ8.path(location.href).split("?")[0].replace(/\/$/, ""));
     var g = node("aside", "hz8-pguide");
     g.setAttribute("aria-labelledby", "hz8-pguide-title");
     g.innerHTML = '<span class="hz8-pguide__emblem" aria-hidden="true">' + EMBLEM + '</span>' +
-      '<div class="hz8-pguide__body"><p class="hz8-pguide__title" id="hz8-pguide-title">Osäker på vad som passar?</p>' +
-      '<div class="hz8-pguide__row"><button type="button" class="hz8-pcta hz8-pguide__cta" aria-haspopup="dialog"><span>Hitta rätt ' + HZ8.esc(noun) + '</span>' + ARROW + '</button>' +
-      '<p class="hz8-pguide__steps">' + HZ8.esc(steps.join(" · ")) + '</p></div></div>';
-    g.querySelector("button").addEventListener("click", openQuiz);
+      '<div class="hz8-pguide__body"><p class="hz8-pguide__title" id="hz8-pguide-title">' + HZ8.esc(kit ? kit.title : "Osäker på vad som passar?") + '</p>' +
+      '<div class="hz8-pguide__row"><button type="button" class="hz8-pcta hz8-pguide__cta" aria-haspopup="dialog"><span>' + HZ8.esc(kit ? kit.button : "Hitta rätt " + noun) + '</span>' + ARROW + '</button>' +
+      '<p class="hz8-pguide__steps">' + HZ8.esc(kit ? kit.steps : steps.join(" · ")) + '</p></div></div>';
+    var cta = g.querySelector("button");
+    cta.addEventListener("click", kit ? function () { kit.open(cta, openQuiz); } : openQuiz);
+    if (kit) ["pointerenter", "touchstart", "focus"].forEach(function (ev) { cta.addEventListener(ev, kit.warm, { once: true, passive: true }); });
     root.appendChild(g);
     return g;
   }
