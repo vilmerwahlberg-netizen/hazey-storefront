@@ -138,7 +138,7 @@ const cases = {
   } },
   "mobil: ett klick ger ett köp, sedan tomt utkast": { url: MS, accept: true, async t(p, posts) {
     await S.pack(p, 3); await S.add(p, 0, 1, 1); const ids = await S.picked(p);
-    await p.locator(S.sheet + " .hz8-mix__buy").dblclick(); await p.waitForTimeout(2500);
+    await p.locator(S.sheet + " .hz8-mix__buy").dblclick(); await p.waitForFunction(() => !document.querySelector("dialog[open].hz8-mix-sheet"), null, { timeout: 15000 }); await p.waitForTimeout(700);
     const buys = posts.filter((x) => /cart\/item$/.test(x.path));
     assert.equal(buys.length, 1, JSON.stringify(posts));
     const v = buys[0].body.meta.data.packageProductVariants; assert.equal(v.length, 3);
