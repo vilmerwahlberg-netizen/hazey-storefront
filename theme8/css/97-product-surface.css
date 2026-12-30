@@ -207,7 +207,7 @@ html.hz8-pdp-pilot #store-main .hz8-pp__choice {
 }
 html.hz8-pdp-pilot #store-main .hz8-pp__strains { margin: 0 !important; }
 html.hz8-pdp-pilot #store-main .hz8-pp__strains .hz8-pp__tiles { padding-block: 6px 7px !important; }
-html.hz8-pdp-pilot #store-main :is(.hz8-pc,.hz8-pp__tile,.hz8-pp__qty,.hz8-pp-volume a) {
+html.hz8-pdp-pilot #store-main :is(.hz8-pc,.hz8-pp__tile,.hz8-pp__qty) {
   color: var(--hz8-olive); background: var(--pdp-porcelain) !important;
   border-radius: 13px !important; border: 1px solid var(--pdp-edge) !important; box-shadow: var(--pdp-line) !important;
 }
@@ -220,7 +220,7 @@ html.hz8-pdp-pilot #store-main .hz8-pc .hz8-pc__q { font-size: 15px !important; 
 html.hz8-pdp-pilot #store-main .hz8-pc .hz8-pc__p { font-size: 19px !important; }
 html.hz8-pdp-pilot #store-main .hz8-pc :is(.hz8-pc__u,.hz8-pc__save) { font-size: 12px !important; margin: 0; line-height: 1.3 !important; }
 html.hz8-pdp-pilot #store-main .hz8-pc .hz8-pc__save { color:var(--hz8-cta-hover) !important; }
-html.hz8-pdp-pilot #store-main :is(.hz8-pc[aria-checked=true],.hz8-pp-volume a[aria-current]) {
+html.hz8-pdp-pilot #store-main .hz8-pc[aria-checked=true] {
   background: linear-gradient(160deg, var(--pdp-cream),color-mix(in srgb, var(--pdp-paper) 60%,transparent)),var(--pdp-porcelain) !important;
   border-color: var(--hz8-olive) !important;
   box-shadow: inset 0 0 0 1px var(--hz8-olive),var(--pdp-line) !important;
@@ -530,7 +530,18 @@ html.hz8-pdp-pilot #store-main #liknande :is(a,button):focus-visible { outline:2
 }
 
 html.hz8-pdp-pilot #store-main .hz8-pp-volume { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
-html.hz8-pdp-pilot #store-main .hz8-pp-volume a { display: grid; min-height: 44px; padding: 0 18px; place-content: center; }
+html.hz8-pdp-pilot #store-main .hz8-pp-volume strong { flex: none; margin-right: 8px; font: 600 16px/1.2 var(--hz8-font-ui) !important; color: var(--hz8-ink) !important; }
+html.hz8-pdp-pilot #store-main .hz8-vol {
+  display: flex; flex: 0 1 auto; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-width: 104px; min-height: 46px; padding: 0 16px;
+  border: 1px solid var(--pdp-edge); border-radius: 13px; background: var(--pdp-porcelain); box-shadow: var(--pdp-line);
+  color: var(--hz8-olive) !important; font: 600 16px/1.2 var(--hz8-font-ui) !important; text-decoration: none !important; white-space: nowrap;
+}
+html.hz8-pdp-pilot #store-main .hz8-vol svg { flex: none; width: 18px; height: 18px; }
+html.hz8-pdp-pilot #store-main .hz8-vol[aria-current] { background: var(--hz8-olive); border-color: var(--hz8-olive); color: var(--hz8-text-on-dark) !important; }
+html.hz8-pdp-pilot #store-main .hz8-vol.is-locked { flex: 1 1 auto; max-width: 220px; background: color-mix(in srgb,var(--hz8-ink) 8%,transparent); border-color: transparent; box-shadow: none; color: var(--hz8-text-muted) !important; font-weight: 500 !important; cursor: default; }
+html.hz8-pdp-pilot #store-main .hz8-vol.is-unknown { background: none; border-style: dashed; border-color: var(--pdp-rule); box-shadow: none; color: var(--hz8-text-muted) !important; cursor: default; }
+html.hz8-pdp-pilot #store-main .hz8-vol button { min-height: 44px; margin: 0 -8px 0 0; padding: 0 8px; border: 0; background: none; color: var(--hz8-ink); font: 500 14px/1.2 var(--hz8-font-ui) !important; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html.hz8-pdp-pilot #store-main .hz8-vol:is(a,button):focus-visible, html.hz8-pdp-pilot #store-main .hz8-vol button:focus-visible { outline: 2px solid var(--hz8-olive); outline-offset: 2px; }
 html.hz8-pdp-pilot #store-main a.hz8-pair {
   margin-top: 16px !important; padding: 10px 16px; border-radius: 16px; border: 1px solid var(--pdp-rule);
   box-shadow: var(--pdp-line); background: linear-gradient(120deg,color-mix(in srgb, var(--hz8-ivory) 66%, transparent),color-mix(in srgb, var(--hz8-ivory) 31%, transparent));
