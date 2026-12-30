@@ -242,7 +242,9 @@
   }
   function resultsMarkup(q, d, max) {
     var productResults = d.hits || [];
-    var available = productResults.filter(function (h) { return !HZ8.retiredCatalogEntry(h.url, h.title); });
+    var available = productResults.filter(function (h) {
+      return !HZ8.retiredCatalogEntry(h.url, h.title) && !HZ8.variantCards.isPackageEntry(h.url, h.title);
+    });
     var hits = available.slice(0, max || 5);
     var cats = (d.categories || []).filter(function (c) { return !HZ8.retiredCatalogEntry(c.url, c.name); }).slice(0, 3);
     var total = Math.max(available.length, (d.total_count || productResults.length) - (productResults.length - available.length));

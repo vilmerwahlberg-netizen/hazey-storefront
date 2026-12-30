@@ -6,10 +6,9 @@
 
    1. Paketkort hålls borta från listorna. Ett kort är ett paketkort när
       dess länk är en paketartikel i HZ8.packageTable (03c), eller när
-      namnet slutar på "– N-pack" där N är en paketstorlek i samma tabell
-      (Woo-importerade paketskal före/efter adminstädningen). 10-pack och
-      kollektioner av ml-produkter döljs också (TASK 23b). Paket-
-      artiklarna inaktiveras inte -- köpmodulen hämtar dem som vanligt.
+      namn eller adress slutar på N-pack eller (Hela) kollektionen.
+      Det gäller även importerade paket utan koppling i tabellen.
+      Köpmodulen kan fortfarande hämta artiklarna och deras lagersaldon.
 
    2. Variantprodukter visas som ett kort per variant. Bara kort som
       Nyehandel själv märker "Finns i flera varianter" läses (en produktsida
@@ -44,28 +43,22 @@
   function cardPath(html) { return pathOf(cardHref(html)); }
   function cardName(html) { var m = String(html).match(/class="name"[^>]*>\s*([^<]+?)\s*</); return m ? decode(m[1]) : ""; }
 
-  /* Paketregeln (se ovan). Tabellens routes och storlekar läses varje gång
-     (03c kan utökas utan ändring här). */
-  function packageRoutes() {
-    var T = HZ8.packageTable || {}, routes = {}, sizes = {};
-    Object.keys(T).forEach(function (pid) {
-      (T[pid].packs || []).forEach(function (e) { routes[e.route] = true; sizes[e.qty] = true; });
+  /* Delas av HTML-kort och listor byggda från namn + länk. En produkt
+     med två kammare (1+1 ml), ett startpaket och ett eget testkit är
+     separata produkter. Filtrera därför aldrig på is_package ensamt. */
+  var MULTI = /(?:^|[\s\u2010-\u2015-])(?:\d+\s*[\u2010-\u2015-]?\s*pack|kollektion(?:en)?)(?:\s*\(blandbart\)|-blandbart)?$/i;
+  function isPackageEntry(href, name) {
+    if (MULTI.test(String(name || "").trim())) return true;
+    var path = pathOf(href);
+    if (!path) return false;
+    if (MULTI.test(path.split("/").pop())) return true;
+    var table = HZ8.packageTable || {};
+    return Object.keys(table).some(function (pid) {
+      return (table[pid].packs || []).some(function (pack) { return pack.route === path; });
     });
-    return { routes: routes, sizes: Object.keys(sizes) };
   }
-  /* TASK 23b: alla flerpack av ml-produkter (vapes, carts, liquids) --
-     "– N-pack" eller "Kollektion" i namnet -- hålls borta oavsett N.
-     3-/5-pack (tabellens storlekar) döljs i alla enheter som förut. Gram-
-     10-pack (buds/pre-rolls) och startpaket (batteri + carts) visas. */
-  var MULTI = /([-–]\s*\d+\s*-?\s*pack|[-–]\s*(hela\s+)?kollektion(en)?)\s*$/i;
-  var ML = /\d+(?:[.,]\d+)?\s*ml\b/i;
   function isPackageCard(html) {
-    var P = packageRoutes(), path = cardPath(html);
-    if (path && P.routes[path]) return true;
-    var name = cardName(html).replace(/\s*\(blandbart\)\s*$/i, "");
-    if (MULTI.test(name) && ML.test(name)) return true;
-    if (!P.sizes.length) return false;
-    return new RegExp("[-–]\\s*(" + P.sizes.join("|") + ")\\s*-?\\s*pack\\s*$", "i").test(name);
+    return isPackageEntry(cardHref(html), cardName(html));
   }
 
   function hasVariants(html) { return /class="has-variants"/.test(String(html)); }
@@ -184,6 +177,7 @@
 
   HZ8.variantCards = {
     settle: settle,
+    isPackageEntry: isPackageEntry,
     isPackageCard: isPackageCard,
     expand: function (list, opts) { return collect(list, opts, false); },
     count: function (list, opts) { return collect(list, opts, true); },

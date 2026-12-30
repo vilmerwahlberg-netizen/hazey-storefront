@@ -93,7 +93,7 @@
       var next = function () {
         url.searchParams.set("page", String(page));
         return HZ8.fetchPage(url.pathname + url.search, HZ8.categoryCards).then(function (cards) {
-          collected = collected.concat(cards.filter(function (c) { return c.sale; }));
+          collected = collected.concat(cards.filter(function (c) { return c.sale && !HZ8.variantCards.isPackageCard(c.html); }));
           if (!cards.length || collected.length >= opts.limit || page >= MAX_SALE_PAGES || cards.length < 25) return collected;
           page += 1;
           return next();
@@ -108,7 +108,7 @@
   function fillList(grid, source, opts) {
     grid.setAttribute("aria-busy", "true");
     return cardsFor(source, opts).then(function (cards) {
-      var picked = cards.slice(0, opts.limit || 8);
+      var picked = cards.filter(function (c) { return !HZ8.variantCards.isPackageCard(c.html); }).slice(0, opts.limit || 8);
       if (!picked.length) {
         grid.innerHTML = '<div class="hz8-state hz8-list-empty"><p>Inga produkter att visa just nu.</p></div>';
       } else {

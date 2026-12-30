@@ -589,17 +589,14 @@
 
     /* Karusell "Upptäck fler": små egna produktkort (bild, varumärke,
        namn, riktigt pris) ur produktens vapekategorier, prioritetsordning
-       enligt innehållsposten. Bort: aktuell PDP, paketartiklar (alla
-       paketroutes i HZ8.packageTable + "N-pack" i namnet), frakt/avgift och
+       enligt innehållsposten. Bort: aktuell PDP, paketartiklar enligt
+       samma regel som i katalogen, frakt/avgift och
        serier som inte marknadsförs just nu (C.more.exclude, bara i den här
        karusellen -- katalogen ändras inte). Namn med dubbelkodade tecken
        (&amp;amp;) avkodas. */
     function decode(t) { var ta = document.createElement("textarea"), n = 0; t = String(t || ""); while (/&(amp|#\d+|quot|lt|gt);/.test(t) && n++ < 3) { ta.innerHTML = t; t = ta.value; } return t.replace(/\s+/g, " ").trim(); }
     function buildMore(slot) {
       var M = C.more; if (!M) { slot.remove(); return; }
-      var packRoutes = {};
-      var PT = HZ8.packageTable || {};
-      Object.keys(PT).forEach(function (id) { (PT[id].packs || []).forEach(function (p) { packRoutes[pathOf(p.route)] = true; }); });
       var taken = {}; taken[here] = true;
       pagesReady.then(function (pages) {
         pages.forEach(function (p) { taken[pathOf(p.path)] = true; });
@@ -622,7 +619,7 @@
             var a = d.querySelector("a[href*='/products/']"), nameEl = d.querySelector(".name"), price = d.querySelector(".price ins") || d.querySelector(".price"), img = d.querySelector("img");
             if (!a || !nameEl || !price) return;
             var href = a.getAttribute("href"), p = pathOf(href), name = decode(nameEl.textContent);
-            if (taken[p] || packRoutes[p] || /\b\d+\s*[-‑]?\s*pack\b|paket|frakt|avgift|presentkort/i.test(name)) return;
+            if (taken[p] || HZ8.variantCards.isPackageEntry(href, name) || /paket|frakt|avgift|presentkort/i.test(name)) return;
             if (M.exclude && M.exclude.test(name)) return;
             /* M.formats: bara kort vars format hör till rubriken. Samma
                klassning som seriehubben (81: namn, sedan adress; isolat

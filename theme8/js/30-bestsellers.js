@@ -103,6 +103,7 @@
       var k = key(p.href);
       log.order.push(p.name);
       if (!p.href || !p.name || !p.price) return log.excluded.push({ name: p.name || "(okänd)", reason: "ofullständigt kort" });
+      if (HZ8.variantCards.isPackageEntry(p.href, p.name)) return log.excluded.push({ name: p.name, reason: "flerpack eller kollektion" });
       if (seen[k]) return log.excluded.push({ name: p.name, reason: "dubblett" });
       seen[k] = true;
       if (!p.brand) return log.excluded.push({ name: p.name, reason: "inget varumärke (tjänsteprodukt)" });

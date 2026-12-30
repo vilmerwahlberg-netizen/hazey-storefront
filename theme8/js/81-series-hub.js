@@ -74,7 +74,7 @@
   function brandRouteFor(format, brand) {
     return format.href + (format.href.indexOf("?") === -1 ? "?" : "&") + "filters=" + encodeURIComponent("Varumärke_" + brand);
   }
-  function validCard(c) { return !!productPath(c.html) && /\d\s*kr/.test(c.html); }
+  function validCard(c) { return !!productPath(c.html) && /\d\s*kr/.test(c.html) && !HZ8.variantCards.isPackageCard(c.html); }
 
   HZ8.relatedByManufacturer = function (opts) {
     var format = opts.format, series = opts.series, route = opts.route;
@@ -447,9 +447,6 @@
         if (!validCard(c) || inSeries[p] || seen[p]) return false;
         seen[p] = true;
         var name = cardName(c.html);
-        /* TASK 25b: inga flerpack/paketartiklar i raden, oavsett enhet
-           (paketartiklarna nås via köpmodulen, inte som egna kort). */
-        if (SIB_MULTI.test(decode(name))) return false;
         return cardBrand(c.html) === brand && (typeOf(name) || sib.format) === sib.format;
       });
       if (!cards.length) return null;
@@ -492,7 +489,6 @@
     out.html = box.innerHTML.trim();
     return out;
   }
-  var SIB_MULTI = /[-–]\s*\d+\s*-?\s*pack\b|\bkollektion(en)?\b/i;
   function siblingOn(sb, where) { return (sb.on || ["hub"]).indexOf(where) !== -1; }
 
   /* TASK 25b: tillverkarens syskonserie på en produktsida (Magic Sauce

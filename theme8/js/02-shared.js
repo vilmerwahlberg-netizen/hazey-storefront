@@ -298,10 +298,10 @@
      egen sortering "Mest populära" (?sort=popular) -- serverrenderade,
      samma markup som i gridet. */
   HZ8.popularCards = {
-    key: "pop2",
+    key: "pop3",
     run: function (doc) {
       return Array.prototype.filter.call(doc.querySelectorAll("#category-products .product-card"), function (card) {
-        return !HZ8.retiredProductCard(card);
+        return !HZ8.retiredProductCard(card) && !HZ8.variantCards.isPackageCard(card.outerHTML);
       }).slice(0, 5).map(function (card) { return card.outerHTML; });
     }
   };

@@ -95,13 +95,17 @@
        (seriehubbar); startsidans och produktsidans rälsar visar produkter.
        section.__products/__cards = antal produkter/kort i underlaget. */
     function finish(cards) {
-      if (!opts.variants || !HZ8.variantCards) { render(cards); return; }
+      function renderProducts() {
+        render(cards.filter(function (c) { return !HZ8.variantCards.isPackageCard(c.html); }));
+      }
+      if (!HZ8.variantCards) { render(cards); return; }
+      if (!opts.variants) { renderProducts(); return; }
       section.__products = cards.length;
       HZ8.variantCards.expand(cards).then(function (x) {
         x = HZ8.variantCards.settle(x, "");
         section.__cards = x.length;
         render(x);
-      }, function () { render(cards); });
+      }, renderProducts);
     }
     function load() {
       if (opts.cards) { finish(opts.cards); return; }

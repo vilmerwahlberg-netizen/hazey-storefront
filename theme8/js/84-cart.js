@@ -802,6 +802,7 @@
       var seen = {};
       var cands = cards.map(cardInfo).filter(function (c) {
         if (!c.path || inCart[c.path] || seen[c.path] || !(c.priceValue > 0)) return false;
+        if (HZ8.variantCards.isPackageEntry(c.href, c.name)) return false;
         if (kind === "battery" && !isBattery(c.name)) return false;
         if (kind === "cart" && !isCart(c.name)) return false;
         seen[c.path] = true; return true;

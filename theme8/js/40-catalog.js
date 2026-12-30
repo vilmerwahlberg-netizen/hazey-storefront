@@ -107,6 +107,7 @@
     var seen = {};
     return list.filter(function (p) {
       var k = pkey(p);
+      if (HZ8.variantCards.isPackageEntry(p.href, p.name)) return false;
       if (!p.href || !p.name || !p.price || !p.brand || HZ8.retiredCatalogEntry(p.href, p.name) || seen[k] || /frakt|avgift|presentkort/i.test(p.name) || PAUSED.test(p.name + " " + p.brand)) return false;
       seen[k] = true;
       return true;

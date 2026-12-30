@@ -90,7 +90,7 @@
     var seen = {}, out = [];
     (cards || []).forEach(function (c) {
       var path = cardPath(c.html);
-      if (!path || seen[path] || !cardBrand(c.html)) return;
+      if (!path || seen[path] || !cardBrand(c.html) || HZ8.variantCards.isPackageCard(c.html)) return;
       seen[path] = true;
       out.push({ path: path, html: c.html, name: cardName(c.html) });
     });
