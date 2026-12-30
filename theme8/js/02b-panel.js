@@ -50,6 +50,13 @@
       back.setAttribute("data-hz8-quiet", "");
       document.addEventListener("keydown", off, true); back.addEventListener("blur", off);
     });
+    /* Skärmtangentbordet lägger sig över sidans nederkant: lyft panelen. */
+    var vv = window.visualViewport;
+    function lift() {
+      var gap = el.open ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0, on = gap > 80 && window.matchMedia("(max-width: 1023px)").matches && vv.scale < 1.05;
+      el.style.bottom = on ? gap + "px" : ""; el.style.maxHeight = on ? Math.round(vv.height - 12) + "px" : "";
+    }
+    if (vv) { vv.addEventListener("resize", lift); vv.addEventListener("scroll", lift); }
     var y0 = null, top = $(".hz8-panel__top");
     top.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     top.addEventListener("touchmove", function (e) { if (y0 != null && e.touches[0].clientY - y0 > 70) { y0 = null; api.close(); } }, { passive: true });

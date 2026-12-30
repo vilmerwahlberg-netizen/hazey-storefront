@@ -52,3 +52,14 @@ html.hz8 .hz8-altlist svg { width:18px; height:18px; flex:none; transform:rotate
   html.hz8 .hz8-altlist button:hover { background:color-mix(in srgb,var(--hz8-cta) 8%,transparent); }
 }
 @media (prefers-reduced-motion:reduce) { html.hz8 .hz8-panel[open] { animation:none; } }
+
+/* ---- Bevaka (85l-pdp-monitor.js) ---- */
+html.hz8 .hz8-watch__sub { margin:3px 0 0!important; font-size:16px!important; line-height:1.4!important; color:var(--hz8-text-muted)!important; }
+html.hz8 .hz8-watch label { display:block; margin:18px 0 7px!important; color:var(--hz8-ink)!important; font-size:15px!important; font-weight:600!important; }
+html.hz8 .hz8-watch input { box-sizing:border-box; width:100%; height:54px; margin:0; padding:0 16px!important; border:1px solid color-mix(in srgb,var(--hz8-olive) 34%,transparent)!important; border-radius:14px!important; background:color-mix(in srgb,white 62%,var(--p-paper))!important; box-shadow:inset 0 1px 2px color-mix(in srgb,var(--hz8-ink) 8%,transparent)!important; color:var(--hz8-ink)!important; font-size:17px!important; appearance:none; }
+html.hz8 .hz8-watch input::placeholder { color:var(--hz8-text-muted); opacity:.8; }
+html.hz8 .hz8-watch input[aria-invalid=true] { border-color:var(--hz8-cta-hover)!important; }
+html.hz8 .hz8-watch__err { min-height:20px; margin:6px 0 8px!important; color:var(--hz8-cta-hover)!important; font-size:14px!important; line-height:1.4!important; font-weight:600!important; }
+html.hz8 .hz8-watch__cancel { display:block; min-height:46px; margin:6px auto 0; padding:4px 16px!important; border:0; background:none; color:var(--hz8-ink)!important; font-size:16px!important; font-weight:500!important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; cursor:pointer; }
+html.hz8 .hz8-watch__done p { display:flex; align-items:center; gap:12px; margin:18px 0 6px!important; padding:15px 16px; border:1px solid var(--p-rule); border-radius:14px; background:color-mix(in srgb,white 55%,var(--p-paper)); color:var(--hz8-ink)!important; font-size:16px!important; line-height:1.4!important; font-weight:600!important; outline:0; }
+html.hz8 .hz8-watch__done svg { flex:none; width:24px; height:24px; color:var(--hz8-olive); }
