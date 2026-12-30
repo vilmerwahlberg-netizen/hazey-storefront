@@ -233,6 +233,8 @@
       box.closest(".hz8-pp").appendChild(sheet);
       sheet.querySelector("button").addEventListener("click", close);
       sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
+      sheet.addEventListener("pointerdown", function () { byKey = false; }, true);
+      sheet.addEventListener("keydown", function () { byKey = true; }, true);
       sheet.addEventListener("close", function () { document.documentElement.classList.remove("hz8-mix-open"); k.changed(); });
       /* Dra ner panelens överkant för att stänga. */
       var y0 = null, top = sheet.firstElementChild;
@@ -252,7 +254,29 @@
       sheet.focus();
       k.refresh();
     }
-    function close() { if (isOpen()) sheet.close(); }
+    function close() {
+      if (!isOpen()) return;
+      quiet(!byKey);
+      sheet.close();
+    }
+    /* Panelen lämnar tillbaka fokus till kortet som öppnade den. WebKit
+       räknar det som tangentbordsfokus även efter ett tryck, och kortet får
+       en ram till. Märket gäller bara just det kortet och försvinner vid
+       första tangenttryckningen eller när fokus går vidare. */
+    var byKey = false;
+    function quiet(on) {
+      var st = box.closest(".hz8-pp") || sheet.parentNode;
+      if (!on) { delete st.dataset.touchReturn; return; }
+      st.dataset.touchReturn = "";
+      if (quiet.bound) return;
+      quiet.bound = true;
+      var off = function () { delete st.dataset.touchReturn; };
+      document.addEventListener("keydown", off, true);
+      st.addEventListener("focusin", function (e) {
+        var card = e.target.closest(".hz8-pc, .hz8-mixsum button, .hz8-pp__cta");
+        if (!sheet.open && (!card || card.matches(".hz8-pc") && card.getAttribute("aria-checked") !== "true")) off();
+      });
+    }
     mobile.addEventListener("change", function () { close(); k.changed(); });
 
     return {
