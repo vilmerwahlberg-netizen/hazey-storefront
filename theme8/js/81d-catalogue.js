@@ -36,11 +36,16 @@
       HZ8.cardTypeOf(name) || HZ8.cardTypeOf(slug);
     if (!type && /\bbatter(i|y)\b/i.test(name + " " + slug)) type = "battery";
     if (!type && /\bisolat[e]?\b/i.test(name)) type = "isolat";
+    /* Variantkort visar produktnamnet på varumärkets rad (04). */
+    var maker = brand ? (brand.getAttribute("data-hz8-brand") || brand.textContent).trim() : "";
+    /* En variant ligger bara i sitt eget format, aldrig i syskonens. */
+    var own = card.variant && (card.variant.format || (!type && card.variant.kind));
+    if (own) type = own;
     var s = series.find(function (def) { return def.pattern.test(slug) || def.pattern.test(name); });
     var tokens = name.toUpperCase().replace(/THC[ -]?V\b/g,"THC-V").match(/\b(?:H4CBD|CBD|CBN|CBG9?|THC-V|THCBA|THCB)\b\+?/g) || [];
     return { html:card.html, path:path, name:name, slug:slug, format:[type || "other"], series:s ? [s.name] : [],
       subject:marks.filter(function (m) { return tokens.includes(m.toUpperCase()); }),
-      maker:brand && brand.textContent.trim() ? [brand.textContent.trim()] : [],
+      maker:maker ? [maker] : [],
       image:img && (img.getAttribute("data-src") || img.getAttribute("src")), variant:card.variant };
   }
   function classify(entry) {
@@ -309,16 +314,24 @@
     if (!native || !native.contains(o.shelf) || !window.HTMLDialogElement) return;
     var mf = o.path === "/sv/brand/magic-farmers";
     HZ8.categoryInventory.load(o.path).then(function (cards) {
-      var rows = cards.filter(function (c) { return !HZ8.variantCards.isPackageCard(c.html); }).map(read);
+      cards = cards.filter(function (c) { return !HZ8.variantCards.isPackageCard(c.html); });
+      var rows = cards.map(read);
       if (o.buds) rows = rows.filter(function (r) {
         return HZ8.isCbdBud(r.name,r.path,r.maker[0] || "");
       }).map(function (r) { r.format = ["buds"]; return r; });
-      return Promise.all(rows.map(classify));
-    }).then(function (rows) {
+      /* Ett kort per strain, samma regel och ordning som kategorierna.
+         Kan en produkts val inte läsas ligger dess vanliga kort kvar.
+         CBD-buds visar produkter, inte strains. */
+      var shown = o.buds ? null : HZ8.variantCards.expand(cards).then(function (list) {
+        return Promise.all(HZ8.variantCards.settle(list,"").map(read).map(classify));
+      });
+      return Promise.all([Promise.all(rows.map(classify)), shown]);
+    }).then(function (both) {
+      var products = both[0], rows = both[1] || products;
       if (!o.grid.isConnected || !o.hero.isConnected || !rows.length || location.pathname.replace(/\/$/,"") !== o.path) return;
       var view = catalogue(rows,{ title:o.buds ? "Alla sorter" : "Hela sortimentet", mf:mf, buds:o.buds });
       if (!view) return;
-      if (mf) seriesLinks(rows,o.hero);
+      if (mf) seriesLinks(products,o.hero);
       if (o.buds && o.shelf.querySelector("a")) {
         var back = o.shelf.querySelector("a").cloneNode(true);
         back.className="hz8-inv-back"; view.appendChild(back);

@@ -50,7 +50,7 @@ async function test(browser, width, target, failPage) {
       }));
       const expected=await page.evaluate(async route=>{
         const all=await window.HZ8.categoryInventory.load(route);
-        return all.filter(c=>!window.HZ8.variantCards.isPackageCard(c.html)).length;
+        return window.HZ8.variantCards.count(all);
       },route);
       assert.equal(total,expected);
       await filters.click();
@@ -58,7 +58,7 @@ async function test(browser, width, target, failPage) {
       await dlg.locator('input[value="D10"]').check();
       await dlg.locator('input[value="vapes"]').check();
       await dlg.locator('[type="submit"]').click();
-      const titles=await cards.locator(".name").allTextContents();
+      const titles=await cards.locator(".name").evaluateAll(l=>l.map(n=>n.dataset.hz8Product||n.textContent));
       assert(titles.length>0&&titles.every(t=>/D10/i.test(t)));
       await page.goBack();
       assert.equal(await cards.count(),total);

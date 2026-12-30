@@ -135,7 +135,7 @@
           out.html = variantHtml(c.html, state, v) || c.html;
           out.path = path;
           out.product = decode(state.name);
-          out.variant = { id: v.id, name: v.name, orderable: v.orderable, format: v.format || null };
+          out.variant = { id: v.id, name: v.name, orderable: v.orderable, format: v.format || null, kind: v.kind || null };
           if (v.format && !fmt && out.src && out.src !== "all") out.src = v.format;
           return out;
         });
