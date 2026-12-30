@@ -3,7 +3,7 @@
    testet eller stoppas. Inget når Nyehandel.
    node <test> [chromium|webkit|del av namnet] */
 "use strict";
-const { chromium, webkit } = require("playwright");
+const { chromium, webkit, request } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path");
 const base = "https://hazeyse.nyehandel.se", out = path.resolve("dist/theme8");
@@ -12,13 +12,37 @@ const pages = "https://vilmerwahlberg-netizen.github.io/hazey-storefront/theme8/
 /* o: url, w, h, touch, motion, state(produkt, svar) -> "fel" | "vänta",
    states {id: svar}, write(route, url, body) -> true när besvarad,
    get(route, url) -> true när besvarad, ready (väljare att vänta på). */
-const files = new Map();
-function once(key, r) {
-  if (!files.has(key)) files.set(key, (async () => {
-    for (let i = 0; ; i++) try { const x = await r.fetch({ timeout: 12000 }), h = { ...x.headers() }; for (const n of ["content-encoding", "content-length", "transfer-encoding", "set-cookie"]) delete h[n]; return { status: x.status(), headers: h, body: await x.body() }; }
-    catch (e) { if (i > 1) { files.delete(key); throw e; } }
-  })());
-  return files.get(key);
+/* Lästa sidor och svar återanvänds i 30 minuter (egen mapp i systemets
+   temp). Butiken belastas en gång per adress i stället för en gång per
+   prov; dess skydd stoppar annars täta testkörningar. */
+const store = path.join(require("node:os").tmpdir(), "hz8-test-cache"), TTL = 30 * 6e4, files = new Map();
+fs.mkdirSync(store, { recursive: true });
+/* Lagersvaret kräver en besökssession. En gemensam räcker för alla prov. */
+let visit = null;
+async function readState(q) {
+  visit = visit || (async () => { const c = await request.newContext(), h = await (await c.get(base + "/sv/page/kontakt")).text(); return { c, token: (h.match(/csrf-token" content="([^"]+)/) || [])[1] }; })();
+  const s = await visit;
+  return s.c.post(q.url(), { headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest", "X-CSRF-TOKEN": s.token || "" }, data: q.postDataJSON(), timeout: 15000 });
+}
+function once(r, fixed) {
+  const q = r.request(), key = q.method() + " " + q.url() + " " + (q.postData() || "");
+  if (files.has(key)) return files.get(key);
+  const f = path.join(store, require("node:crypto").createHash("sha1").update(key).digest("hex"));
+  const job = (async () => {
+    if (fs.existsSync(f) && (fixed || Date.now() - fs.statSync(f).mtimeMs < TTL)) { const b = fs.readFileSync(f), n = b.readUInt32LE(0); return { ...JSON.parse(b.subarray(4, 4 + n)), body: b.subarray(4 + n) }; }
+    for (let i = 0; ; i++) try {
+      const x = /\/product\/state/.test(q.url()) ? await readState(q) : await r.fetch({ timeout: 15000 }), headers = { ...x.headers() }, body = await x.body(), status = x.status();
+      for (const n of ["content-encoding", "content-length", "transfer-encoding", "set-cookie"]) delete headers[n];
+      const page = /text\/html/.test(headers["content-type"] || "");
+      if (status === 200 && (!page || body.includes("store-main") || body.includes("package-product"))) {
+        const h = Buffer.from(JSON.stringify({ status, headers })), n = Buffer.alloc(4), tmp = f + "." + process.pid + Math.random(); n.writeUInt32LE(h.length);
+        fs.writeFileSync(tmp, Buffer.concat([n, h, body])); fs.renameSync(tmp, f);
+      } else files.delete(key);
+      return { status, headers, body };
+    } catch (e) { if (i > 1) { files.delete(key); throw e; } }
+  })();
+  files.set(key, job);
+  return job;
 }
 async function run(browser, o, check) {
   const w = o.w || 393, touch = o.touch == null ? w < 1024 : o.touch;
@@ -37,11 +61,12 @@ async function run(browser, o, check) {
         if (state && (o.state || o.states)) {
           const id = q.postDataJSON().product_id;
           if (o.states && o.states[id]) return await r.fulfill({ json: o.states[id] });
-          const res = await r.fetch(), d = await res.json();
+          const res = await once(r), d = JSON.parse(res.body);
           const v = d.product && o.state ? await o.state(d.product, d) : null;
           if (v === "fel") return await r.fulfill({ status: 500, json: {} });
-          return await r.fulfill({ response: res, json: d });
+          return await r.fulfill({ json: d });
         }
+        if (state) return await r.fulfill(await once(r));
         if (q.method() !== "GET" && !state) {
           let body = null; try { body = q.postDataJSON(); } catch (e) { body = q.postData(); }
           posts.push({ method: q.method(), path: u.pathname, body });
@@ -49,13 +74,14 @@ async function run(browser, o, check) {
           return await r.abort();
         }
         if (o.get && await o.get(r, u, posts)) return;
-        if (q.method() === "GET" && /\.(js|css|png|jpe?g|webp|svg|woff2?)$/.test(u.pathname)) return await r.fulfill(await once(u.href, r));
+        if (q.method() === "GET" && /\.(js|css|png|jpe?g|webp|svg|woff2?)$/.test(u.pathname)) return await r.fulfill(await once(r, true));
+        if (q.method() === "GET" && !/cart|checkout|account/.test(u.pathname)) return await r.fulfill(await once(r));
         return await r.continue();
       } catch (e) { return r.abort().catch(() => {}); }
     });
     if (o.init) await ctx.addInitScript(o.init);
     const p = await ctx.newPage();
-    p.on("pageerror", (e) => { if (!/approve-gdpr/.test(e.message)) errors.push(e.message); });
+    p.on("pageerror", (e) => { if (!/approve-gdpr|AwsWafIntegration/.test(e.message)) errors.push(e.message); });
     /* Nätet kan hänga vid sidladdning: nytt försök, aldrig för själva provet. */
     for (let i = 0; ; i++) try {
       await p.goto(base + o.url, { waitUntil: "domcontentloaded", timeout: 20000 });

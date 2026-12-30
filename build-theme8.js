@@ -16,10 +16,10 @@ const OUT = path.join(__dirname, "dist", "theme8");
 const HOME_SKIP = new Set([
   "80-category.css", "80b-series-format.css", "81-series-hub.css", "81b-collection.css", "81c-coast.css", "81d-label.css", "82-product.css",
   "85-pdp-pilot.css", "85b-pdp-upsell.css", "85c-pdp-chapters.css", "85e-pdp-stage-authored.css",
-  "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "97-product-surface.css", "98-product-choice.css", "99-pdp-universal.css", "99b-pdp-mixer.css", "88g-offers.css", "86-checkout.css",
+  "85f-pdp-authored-r4.css", "85g-pdp-authored-r6.css", "85h-pdp-paper-polish.css", "97-product-surface.css", "98-product-choice.css", "99-pdp-universal.css", "99b-pdp-mixer.css", "99c-panel.css", "88g-offers.css", "86-checkout.css",
   "87-shop.css", "88a-bestsellers.css", "88b-landing.css", "88c-landing-format.css", "88d-landing-guide.css",
   "88e-landing-atlas.css", "88f-landing-hub.css", "89-service.css", "90-blog.css",
-  "80-category.js", "81-series-hub.js", "81b-collection.js", "81d-catalogue.js", "82-product.js", "83-pdp-purchase.js", "85c-pdp-content.js",
+  "02b-panel.js", "80-category.js", "81-series-hub.js", "81b-collection.js", "81d-catalogue.js", "82-product.js", "83-pdp-purchase.js", "85c-pdp-content.js",
   "85d-pdp-chapters.js", "85f-pdp-faq.js", "85g-product-pairing.js", "85h-pdp-surface.js", "85i-pdp-strains.js", "85j-pdp-mixer.js", "85k-review-archive.js", "88g-offers.js", "87-shop.js", "88a-bestsellers.js", "88b-landing.js", "88d-landing-guide.js",
   "88e-landing-atlas.js", "88f-landing-hub.js", "89-service.js", "90-blog.js"
 ]);

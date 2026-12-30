@@ -1011,6 +1011,29 @@
      Nyehandels Bevaka. Inget byts och inget läggs i varukorgen här. */
   /* Samma skrivning som i rullistan: "Buds – Yoda" -> "Yoda Buds". */
   function strainLabel(name) { return strainParts(name).filter(Boolean).join(" "); }
+  /* Knappval (färg, vikt, doft): de köpbara valen i en egen panel. Ett
+     tryck där är samma sak som ett tryck på valets knapp på sidan; annars
+     ändras ingenting. */
+  var altPanel = null;
+  function openAlternatives(st, go) {
+    var tiles = Array.prototype.filter.call(st.querySelectorAll(".hz8-pp__tile[data-value]"), function (t) { return isBuyable(S.byOption[t.getAttribute("data-value")]); });
+    if (!tiles.length) return;
+    if (!altPanel) {
+      altPanel = HZ8.panel({ name: "hz8-panel--alt" });
+      altPanel.body.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-pick]"), t = b && st.querySelector('.hz8-pp__tile[data-value="' + CSS.escape(b.getAttribute("data-pick")) + '"]');
+        if (!t) return;
+        t.click();
+        altPanel.close(t);
+      });
+    }
+    altPanel.head("I lager", "Välj " + label());
+    altPanel.body.innerHTML = '<p class="hz8-panel__lead">' + tiles.length + " " + (tiles.length === 1 ? label() : labelPlural()) + ' går att köpa nu.</p><ul class="hz8-altlist">' + tiles.map(function (t) {
+      var id = t.getAttribute("data-value"), img = variantThumb(S.byOption[id]), name = strainLabel(valueName(id)), state = t.querySelector(".hz8-pp__tile-stock").textContent;
+      return '<li><button type="button" data-pick="' + esc(id) + '">' + (img ? '<img alt="" width="52" height="52" src="' + esc(img) + '">' : "") + "<strong>" + esc(name) + "</strong><span>" + esc(state) + "</span>" + ICON.chev + "</button></li>";
+    }).join("") + "</ul>";
+    altPanel.open(go);
+  }
   function syncAlternatives(st, soldOut) {
     var alts = soldOut && S.product && !isBuyable(currentVariant()) ? buyableValues() : [];
     var go = document.querySelector(".hz8-pp-altgo");
@@ -1027,8 +1050,7 @@
       (tip && tip.matches(".hz8-pair") ? tip : st).after(go);
       go.addEventListener("click", function () {
         if (S.picker) { S.picker.open(true); return; }
-        var t = st.querySelector(".hz8-pp__tile:not(.is-out)");
-        if (t) { t.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); t.focus({ preventScroll: true }); }
+        openAlternatives(st, go);
       });
     }
     var text = "Visa " + alts.length + " " + (alts.length === 1 ? label() : labelPlural()) + " i lager";
