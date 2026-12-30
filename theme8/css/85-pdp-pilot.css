@@ -901,6 +901,9 @@ html.hz8-pdp-pilot .hz8-pr__who { display: flex; align-items: center; gap: 12px;
 html.hz8-pdp-pilot .hz8-pr__av { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #e7dccb; color: var(--pp-ink); font: 400 16px/1 var(--hz8-font-ui) !important; }
 html.hz8-pdp-pilot .hz8-pr__who > div { display: grid; gap: 4px; }
 html.hz8-pdp-pilot .hz8-pr__meta { color: var(--pp-muted); font: 400 12.5px/1.2 var(--hz8-font-ui) !important; }
+html.hz8-pdp-pilot .hz8-pr__origin { display: block; margin-top: 3px; font: inherit !important; color: inherit !important; }
+html.hz8-pdp-pilot .hz8-pr__who:has(.hz8-pr__origin) .hz8-pr__av { font: 600 30px/1 Georgia,serif !important; padding-top: 9px; }
+html.hz8-pdp-pilot :is(.hz8-pr__card, .hz8-pr__row):has(.hz8-pr__origin) > p { overflow-wrap: anywhere; white-space: pre-line; }
 html.hz8-pdp-pilot :is(.hz8-pr__card, .hz8-pr__row) p { margin: 0; color: var(--pp-ink); font: 400 14.5px/1.55 var(--hz8-font-ui) !important; }
 html.hz8-pdp-pilot .hz8-pr__reply { margin-top: 6px !important; color: var(--pp-muted) !important; }
 html.hz8-pdp-pilot .hz8-pr__reply span { font-weight: 600; }

@@ -115,7 +115,8 @@
           return seen.size === previous || all.length >= total || offset >= 400 ? all : next();
         });
     }
-    return next().catch(function () { return null; });
+    var live = next().catch(function () { return null; });
+    return HZ8.withReviewArchive && matchesCatalogue(pid) ? HZ8.withReviewArchive(pid, ASSET_BASE, live) : live;
   }
 
   /* Innan product/state har svarat byggs stationen ur sidans egen,
@@ -2216,12 +2217,14 @@
     var d = new Date(iso);
     return isNaN(d) ? "" : d.toLocaleDateString("sv-SE", { day: "numeric", month: "short", year: "numeric" });
   }
-  /* Ett omdöme -- kundens text oförändrad. Ingen "verifierat köp" eller
-     köpt strain (finns inte i datan). */
+  /* Omdömets ursprungliga sida är känd för arkivet. Inget antagande
+     om köp, identitet eller vilken strain ett nytt omdöme gäller. */
   function reviewItem(r, card) {
-    var initial = String(r.anonymous ? "?" : r.name || "?").trim().charAt(0).toUpperCase();
+    var initial = r.archiveStrain ? "”" : String(r.anonymous ? "?" : r.name || "?").trim().charAt(0).toUpperCase();
+    var byline = r.archiveStrain ? esc(r.archiveStrain) + " · " + esc(fmtDate(r.created_at)) + '<span class="hz8-pr__origin">Från tidigare butik</span>' :
+      esc(r.anonymous || !r.name ? "Anonym" : r.name) + " · " + esc(fmtDate(r.created_at));
     return '<li class="' + (card ? "hz8-pr__card" : "hz8-pr__row") + '"><div class="hz8-pr__who"><span class="hz8-pr__av" aria-hidden="true">' + esc(initial) + '</span><div><span class="hz8-pr__stars" role="img" aria-label="' + r.rating + ' av 5"><span style="width:' + (r.rating * 20) + '%"></span></span>' +
-      '<span class="hz8-pr__meta">' + esc(r.anonymous || !r.name ? "Anonym" : r.name) + " · " + esc(fmtDate(r.created_at)) + "</span></div></div><p>" + esc(r.review) + "</p>" + (r.store_reply ? '<p class="hz8-pr__reply"><span>Svar från butiken:</span> ' + esc(r.store_reply) + "</p>" : "") + "</li>";
+      '<span class="hz8-pr__meta">' + byline + "</span></div></div><p>" + esc(r.review) + "</p>" + (r.store_reply ? '<p class="hz8-pr__reply"><span>Svar från butiken:</span> ' + esc(r.store_reply) + "</p>" : "") + "</li>";
   }
   function reviewsHtml(list, title, picks) {
     if (!list || !list.length) return "";
