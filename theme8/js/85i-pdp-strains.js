@@ -179,7 +179,20 @@
     media.classList.add("hz8-has-pages", "hz8-has-strains");
     media.classList.toggle("hz8-has-names", named);
     media.appendChild(strip);
+    /* Pilar som hann byggas för plattformens egen rad bläddrar i dess
+       ordning. Strainraden får egna. */
+    media.querySelectorAll(".hz8-gallery-step, #hz8-gallery-hint").forEach(function (x) { x.remove(); });
     H.productArrows(media, strip, opt.arrow, false);
+
+    /* Huvudbilderna i radens ordning: en bild som flera strains delar
+       ligger vid den första av dem. */
+    function imageOf(t) {
+      if (t.dataset.alt) return +t.dataset.alt;
+      var it = items.filter(function (x) { return x.id === t.dataset.value; })[0];
+      return it && it.img ? nativeFiles.indexOf(file(it.img)) : -1;
+    }
+    var deck = H.gallery();
+    if (deck) deck.sort(Array.prototype.map.call(strip.children, imageOf).filter(function (i, n, all) { return i >= 0 && all.indexOf(i) === n; }));
 
     var alt = -1, cur = "", swiped = 0, tiles = Array.prototype.slice.call(strip.children);
     var note = document.createElement("p");
@@ -190,9 +203,12 @@
       var i = native.findIndex(function (t) { return t.classList.contains("active"); });
       return i >= 0 ? nativeFiles[i] : "";
     }
+    /* Raden ligger still när hela rutan syns, annars rullas den precis så
+       långt att rutan får plats. */
     function reveal(t) {
-      var a = strip.getBoundingClientRect(), b = t.getBoundingClientRect();
-      if (b.left < a.left || b.right > a.right) strip.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+      var a = strip.getBoundingClientRect(), b = t.getBoundingClientRect(), pad = 3;
+      if (b.left < a.left - 1) strip.scrollLeft += b.left - a.left - pad;
+      else if (b.right > a.right + 1) strip.scrollLeft += b.right - a.right + pad;
     }
     function paint() {
       var shown = "";
@@ -212,19 +228,27 @@
     strip.addEventListener("click", function (e) {
       var t = e.target.closest(".thumb");
       if (!t) return;
-      if (t.dataset.alt) { alt = +t.dataset.alt; native[alt].click(); paint(); return; }
+      var step = strip.hz8Step || tiles.indexOf(t) - tiles.indexOf(strip.querySelector(".active"));
+      if (t.dataset.alt) { alt = +t.dataset.alt; turn(alt, step); paint(); return; }
       var same = t.dataset.value === cur;
-      alt = -1;
-      if (!same) opt.pick(t.dataset.value);
-      show(t.dataset.value);
+      alt = -1; cur = t.dataset.value;
+      turn(imageOf(t), step);
+      if (!same) opt.pick(cur);
       paint();
     });
+    /* Kundens senaste val gäller: ett svep som fortfarande rapporteras får
+       inte välja något efter det. */
+    function turn(i, step) {
+      swiped = 0;
+      if (i < 0) return;
+      if (deck) deck.go(i, step > 0 ? 1 : step < 0 ? -1 : 0);
+      else if (!native[i].classList.contains("active")) native[i].click();
+    }
     /* Huvudbilden följer strainens egen bild. Utan egen bild ligger den
        bild som redan visas kvar, med en rad om att den saknas. */
     function show(id) {
-      var it = items.filter(function (x) { return x.id === id; })[0];
-      var i = it && it.img ? nativeFiles.indexOf(file(it.img)) : -1;
-      if (i >= 0 && !native[i].classList.contains("active")) native[i].click();
+      var t = tiles.filter(function (x) { return x.dataset.value === id; })[0];
+      if (t) turn(imageOf(t), tiles.indexOf(t) - tiles.indexOf(strip.querySelector(".active")));
     }
     /* Svep på huvudbilden: samma sak som ett tryck på strainens ruta. */
     var slides = media.querySelector("#product-slides") || media;
@@ -235,10 +259,13 @@
       if (!f) return;
       if (!ids) { var a = alts.filter(function (x) { return x.file === f; })[0]; if (a && a.i !== alt) { alt = a.i; paint(); } return; }
       alt = -1;
-      if (ids.indexOf(cur) === -1) opt.pick(ids[0], true); else paint();
+      /* Rutan följer svepet direkt, så att nästa tryck räknar därifrån. */
+      if (ids.indexOf(cur) === -1) { cur = ids[0]; opt.pick(cur, true); }
+      paint();
     }).observe(row, { subtree: true, attributes: true, attributeFilter: ["class"] });
 
     return {
+      show: function (id) { show(String(id)); },
       sync: function (value) {
         value = String(value);
         if (value === cur) return;

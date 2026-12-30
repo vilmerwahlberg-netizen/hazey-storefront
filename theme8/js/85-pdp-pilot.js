@@ -700,6 +700,7 @@
   }
   function pickStrain(id, browsing) {
     if (!browsing) S.explicit = String(id); // svep i galleriet är inget paketval
+    if (!browsing && S.strip && S.strip.show) S.strip.show(id); // bilden följer raden, inte plattformens ordning
     chooseValue(id);
     B.msg = ""; B.added = false;
     window.setTimeout(syncStation, 60);

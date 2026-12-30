@@ -4,12 +4,95 @@
   "use strict";
   var H = window.HZ8;
 
+  /* ---- Bildspelet i den ordning kunden ser ----
+     Nyehandels bildspel (Swipe) flyttar bilder efter deras plats i DOM, och
+     den ordningen är inte alltid radens. Här ligger bilderna i radens
+     ordning, så att pilar, svep och rutor går samma väg, och ett steg
+     framåt alltid kommer från höger. Bilder, varianter och miniatyrer är
+     plattformens egna; bara ordningen ändras. */
+  H.gallery = function () {
+    var api = H.gallery.api;
+    if (api) return api;
+    var slider = window.productSlider, sw = slider && slider.swipe;
+    var box = document.querySelector("#product-slides"), row = document.querySelector("#product-thumbnails");
+    if (!sw || !sw.setup || !box || !row) return null;
+    var list = function () { return Array.prototype.filter.call(box.children, function (s) { return !s.hasAttribute("data-cloned"); }); };
+    var slides = list(), thumbs = Array.prototype.slice.call(row.querySelectorAll(".thumb"));
+    if (slides.length < 2 || slides.length !== thumbs.length || slides.some(function (s) { return !s.classList.contains("slide"); })) return null;
+    var order = slides.slice(), moved = false, turned = 0, keyed = false;
+    /* Plattformen släpper fokus när den byter bild. Med tangentbord ska det
+       stå kvar på rutan eller pilen. */
+    document.addEventListener("keydown", function () { keyed = true; }, true);
+    document.addEventListener("pointerdown", function () { keyed = false; }, true);
+    document.addEventListener("focusout", function (e) {
+      var held = e.target;
+      if (!keyed || e.relatedTarget || Date.now() - turned > 400 || !held.matches(".hz8-gallery-step, .thumb")) return;
+      Promise.resolve().then(function () { if (document.activeElement === document.body && held.isConnected) held.focus({ preventScroll: true }); });
+    });
+    /* Även plattformens egna bildbyten (färgval, rullista) ska komma från
+       rätt håll sedan spelet gått runt. */
+    var slide = sw.slide;
+    sw.slide = function (i, speed) { if (i !== sw.getPos()) sw.setup(); slide(i, speed); };
+    function now() { return list()[sw.getPos()]; }
+    /* Byter plats på bilderna utan att den som visas ändras. Allt sker
+       innan webbläsaren hinner måla. */
+    function arrange(next) {
+      var cur = now(), old = sw.getPos();
+      next.forEach(function (s) { box.appendChild(s); });
+      var parent = thumbs[0].parentNode;
+      next.forEach(function (s) { parent.appendChild(thumbs[slides.indexOf(s)]); });
+      sw.setup();
+      if (next.indexOf(cur) !== old) sw.slide(next.indexOf(cur), 1);
+    }
+    function tidy() { if (moved) { moved = false; arrange(order); } }
+    document.addEventListener("touchstart", function (e) { if (box.contains(e.target)) tidy(); }, { capture: true, passive: true });
+    document.addEventListener("mousedown", function (e) { if (box.contains(e.target)) tidy(); }, true);
+    return (H.gallery.api = {
+      slides: slides,
+      thumbs: thumbs,
+      current: function () { return slides.indexOf(now()); },
+      /* first = index i plattformens ordning, i den följd raden visar dem. */
+      sort: function (first) {
+        if (slides.length < 3) return;
+        var next = first.map(function (i) { return slides[i]; });
+        slides.forEach(function (s) { if (next.indexOf(s) < 0) next.push(s); });
+        order = next; moved = false;
+        if (list().some(function (s, i) { return s !== next[i]; })) arrange(next);
+      },
+      /* dir = kundens riktning. Utan dir gäller platsen i raden. */
+      go: function (i, dir) {
+        var to = slides[i];
+        if (!to || to === now()) return;
+        turned = Date.now();
+        tidy();
+        var all = list(), n = all.length, a = sw.getPos(), b = all.indexOf(to);
+        dir = dir || (b > a ? 1 : -1);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { sw.slide(b, 1); return; }
+        if (n > 2 && b !== (a + dir + n) % n) {
+          if (b > a === dir > 0) { sw.slide(b); return; }
+          /* Bilden ligger åt andra hållet: lägg den intill så länge. */
+          all.splice(b, 1); all.splice(all.indexOf(now()) + (dir > 0 ? 1 : 0), 0, to);
+          moved = true; arrange(all);
+        }
+        if (dir > 0) sw.next(); else sw.prev();
+      }
+    });
+  };
+
   /* Använd Nyehandels riktiga bildval även för pilarna. Raden med separata
      produktsidor får bara rullas, aldrig välja en ny vara åt kunden. */
   H.productArrows = function (media, row, svg, links) {
     var tiles = Array.from(row.querySelectorAll(".thumb"));
     if (tiles.length < 2 || media.querySelector(".hz8-gallery-step")) return;
     if (!row.id) row.id = "hz8-product-pages";
+    /* Produktens vanliga bilder: rutorna är plattformens egna. */
+    var plain = !links && row.id === "product-thumbnails";
+    if (plain) row.addEventListener("click", function (e) {
+      var t = e.target.closest(".thumb"), deck = t && !t.querySelector(".play-button") && H.gallery();
+      if (!deck) return;
+      e.stopPropagation();
+      deck.go(tiles.indexOf(t), row.hz8Step);
+    }, true);
     function move(step, focus) {
       if (links) {
         var stride = Math.max(1, tiles[1].offsetLeft - tiles[0].offsetLeft);
@@ -18,9 +101,12 @@
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         return;
       }
-      var from = tiles.findIndex(function (t) { return t.classList.contains("active"); });
+      var deck = plain && H.gallery();
+      var from = deck ? deck.current() : tiles.findIndex(function (t) { return t.classList.contains("active"); });
       var target = tiles[(Math.max(0, from) + step + tiles.length) % tiles.length];
+      row.hz8Step = step;
       target.click();
+      row.hz8Step = 0;
       if (focus) target.focus({ preventScroll: true });
     }
     function button(step, label) {
